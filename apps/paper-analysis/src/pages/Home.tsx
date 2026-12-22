@@ -1,0 +1,182 @@
+import { useEffect, useState } from "react";
+import { Download, FileSearch, GitBranch, Layers3, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2 } from "lucide-react";
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
+import { ReportView } from "@/components/ReportView";
+import { RunProgress } from "@/components/RunProgress";
+import { exampleReport } from "@/data/exampleReport";
+import { trpc } from "@/providers/trpc";
+
+function idFromHash() {
+  const match = window.location.hash.match(/^#run=(.+)$/);
+  return match ? decodeURIComponent(match[1]) : "example";
+}
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+export default function Home() {
+  const [selectedId, setSelectedId] = useState(idFromHash);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const utils = trpc.useUtils();
+  const history = trpc.analysis.list.useQuery();
+  const selected = trpc.analysis.byId.useQuery(
+    { id: selectedId },
+    {
+      enabled: selectedId !== "example",
+      refetchInterval: (query) => {
+        const status = query.state.data?.status;
+        return status === "RUNNING" || status === "QUEUED" ? 1500 : false;
+      },
+    },
+  );
+
+  const report = selectedId === "example" ? exampleReport : selected.data?.report ?? null;
+  const runTitle = selectedId === "example" ? exampleReport.source.title : selected.data?.title || "Loading analysis";
+
+  useEffect(() => {
+    const onHashChange = () => setSelectedId(idFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  useEffect(() => {
+    document.title = `${runTitle} · ORBITS Research Studio`;
+    if (selected.data?.status === "COMPLETE" || selected.data?.status === "FAILED") {
+      void utils.analysis.list.invalidate();
+    }
+  }, [runTitle, selected.data?.status, utils]);
+
+  function selectReport(id: string) {
+    setSelectedId(id);
+    window.location.hash = id === "example" ? "example" : `run=${encodeURIComponent(id)}`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleStarted(id: string) {
+    selectReport(id);
+    void utils.analysis.list.invalidate();
+    void selected.refetch();
+  }
+
+  function exportReport() {
+    if (!report) return;
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `${report.source.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "orbits-report"}.orbits.json`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    toast.success("Report exported", { description: "The JSON includes source, analysis, and API receipts." });
+  }
+
+  function printReport() {
+    document.querySelectorAll("details").forEach((detail) => detail.setAttribute("open", ""));
+    window.print();
+  }
+
+  async function shareReport() {
+    if (!report) return;
+    const hash = report.run_id.startsWith("EXAMPLE") ? "example" : `run=${encodeURIComponent(report.run_id)}`;
+    const url = `${window.location.origin}${window.location.pathname}#${hash}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const input = document.createElement("textarea");
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    }
+    toast.success("Report link copied");
+  }
+
+  const navItems = [
+    ["verdict", FileSearch, "Verdict"],
+    ["lenses", Layers3, "Lenses"],
+    ["claims", GitBranch, "Claims"],
+    ["story", Orbit, "Story"],
+    ["ledger", ReceiptText, "Ledger"],
+  ] as const;
+
+  return (
+    <div className="workspace">
+      <a className="skip-link" href="#main-content">Skip to report</a>
+      <aside className="workspace-sidebar">
+        <button className="brand" type="button" onClick={() => selectReport("example")} aria-label="ORBITS worked example">
+          <span className="brand-symbol"><Orbit size={25} /></span>
+          <span><strong>ORBITS</strong><small>Research Studio</small></span>
+        </button>
+        <button className="primary-button new-analysis" type="button" onClick={() => setDialogOpen(true)}><Plus size={17} /> New analysis</button>
+        {report && (
+          <nav className="sidebar-nav" aria-label="Report sections">
+            <span className="sidebar-label">Current report</span>
+            {navItems.map(([id, Icon, label]) => <button key={id} type="button" onClick={() => scrollToSection(id)}><Icon size={16} />{label}</button>)}
+          </nav>
+        )}
+        <div className="sidebar-history">
+          <div className="sidebar-label">Run history <span>{history.data?.length || 0}</span></div>
+          <button type="button" className={selectedId === "example" ? "history-item active" : "history-item"} onClick={() => selectReport("example")}>
+            <span className="history-dot example" />
+            <span><strong>AI agency · worked example</strong><small>Uploaded template</small></span>
+          </button>
+          {history.data?.map((run) => (
+            <button type="button" key={run.id} className={selectedId === run.id ? "history-item active" : "history-item"} onClick={() => selectReport(run.id)}>
+              <span className={`history-dot ${run.status.toLowerCase()}`} />
+              <span><strong>{run.title}</strong><small>{new Date(run.createdAt).toLocaleDateString()} · {run.status.toLowerCase()}</small></span>
+            </button>
+          ))}
+          {history.isLoading && <div className="history-loading"><LoaderCircle className="spin" size={16} /> Loading saved runs</div>}
+          {history.error && <p className="history-error">Saved runs are unavailable: {history.error.message}</p>}
+        </div>
+        <div className="sidebar-foot">Persistent workspace<br />Reports remain review-pending</div>
+      </aside>
+
+      <div className="workspace-main">
+        <header className="workspace-topbar">
+          <div className="topbar-title">
+            <span className="mobile-brand"><Orbit size={21} /><strong>ORBITS</strong></span>
+            <span className="desktop-breadcrumb">REPORTS <b>/</b> {runTitle}</span>
+          </div>
+          <div className="topbar-actions">
+            {report && (
+              <>
+                <button className="topbar-button" type="button" onClick={exportReport} title="Export JSON" aria-label="Export JSON"><Download size={16} /><span>Export</span></button>
+                <button className="topbar-button" type="button" onClick={printReport} title="Print or save as PDF" aria-label="Print or save as PDF"><Printer size={16} /><span>Print</span></button>
+                <button className="topbar-button" type="button" onClick={shareReport} title="Copy report link" aria-label="Copy report link"><Share2 size={16} /><span>Share</span></button>
+              </>
+            )}
+            <button className="primary-button topbar-new" type="button" onClick={() => setDialogOpen(true)} aria-label="New analysis"><Plus size={17} /><span>New analysis</span></button>
+          </div>
+        </header>
+
+        {selectedId === "example" && <ReportView key={exampleReport.run_id} report={exampleReport} />}
+        {selectedId !== "example" && selected.isLoading && (
+          <main className="loading-report" id="main-content"><LoaderCircle className="spin" size={25} /><p>Opening saved analysis…</p></main>
+        )}
+        {selectedId !== "example" && selected.error && (
+          <main className="loading-report" id="main-content"><p>{selected.error.message}</p><button className="secondary-button" type="button" onClick={() => selectReport("example")}>Open worked example</button></main>
+        )}
+        {selectedId !== "example" && selected.data && !report && (
+          <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => setDialogOpen(true)} />
+        )}
+        {selectedId !== "example" && report && <ReportView key={report.run_id} report={report} />}
+      </div>
+
+      {report && (
+        <nav className="mobile-bottom-nav" aria-label="Report sections">
+          {navItems.filter(([id]) => id !== "story").map(([id, Icon, label]) => <button key={id} type="button" onClick={() => scrollToSection(id)}><Icon size={19} /><span>{label}</span></button>)}
+        </nav>
+      )}
+
+      <NewAnalysisDialog open={dialogOpen} onOpenChange={setDialogOpen} onStarted={handleStarted} />
+      <Toaster position="bottom-right" theme="dark" closeButton />
+    </div>
+  );
+}

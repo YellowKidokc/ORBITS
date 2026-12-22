@@ -1,0 +1,14 @@
+{
+  "name": "ORBITS Research Studio",
+  "short_name": "ORBITS",
+  "description": "Six-lens analysis, claim dossiers, story chains, and API receipts for any paper or article.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "/icons/orbits-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/orbits-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
