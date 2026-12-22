@@ -103,3 +103,22 @@ Right action from mistaken perception, and the same wrong reached by misundersta
 ## 12. Formal results: what a proof does and doesn't carry
 GPT's Lean run on MIM.10B (`H:\Desktop\GPT\MIM - Truth layers and Witness\Gate.lean`, receipt `Lean.txt`, all four theorems "do not depend on any axioms"): under [σ, U_self] = 0 plus negation-respect, the orientation is preserved; crossing needs a non-commuting operation; and two different operators can produce the same crossing.
 **Record it as:** the *conditional mechanism* is proved. The load-bearing premise, that every unaided human operation commutes with σ, is **not** proved and is where the case now rests (with MIM.07 and MIM.09).
+
+## 13. Correspondence records: say how strong the map is (Dec 22)
+Every bridge, isomorphism or correspondence record (physics ↔ theology law pairs, Operator Grammar rows, ISO records) carries:
+- `map_type`: **isomorphism** (one-to-one and onto, structure identical) · **homomorphism** (structure preserved, some things merged) · **analogy** (resemblance, no formal map)
+- `preserved`: which structure carries over (the operations or relations that survive)
+- `kernel`: what the map **collapses or loses** (e.g. "extra qubits ≠ a person")
+- `kill`: what would break the correspondence
+IC-2 ("structural correspondence, identity not claimed") = **homomorphism**. Claim identity only for what survives after the kernel is factored out (First Isomorphism Theorem: G / ker φ ≅ Im φ). Cite a standard text (Gallian; Dummit & Foote), not low-quality proceedings.
+
+## 14. Three independent measurements for every mapping (GPT correction, Dec 22)
+**Correction (Claude was wrong):** "lossless both ways" does **not** equal isomorphism. A bijection on states can preserve 100% of the information and still break the operations. Example, ℤ₄: f(x) = x + 1 is reversible, but f(1+1) = 3 while f(1)+f(1) = 0. And a valid homomorphism can discard all information (map everything to the identity). Information and structure are separate measurements.
+| Measurement | Question | Instrument | Field |
+|---|---|---|---|
+| **Information** | How much can we recover? | Shannon: R(X←Y) = 1 − H(X\|Y)/H(X), each direction separately | `forward_recoverability`, `reverse_recoverability` |
+| **Structure** | Which operations survive? | Homomorphism tests: P = Pr[f(a∘b) = f(a)⋆f(b)] over tested operations | `operation_preservation`, `map_type`, `kernel` |
+| **Orientation** | Does what's preserved serve the reference good? | Moral operator vs the reference | `orientation` (aligned / opposed / undetermined / n.a.) |
+| *Restoration* | Can what was lost be restored? | Reachability, corrective intervention | `restorable` |
+Keep these separate; no single combined score until an aggregation rule is defended. A *perfectly transmitted lie* = information preserved, orientation opposed: that's why information alone can't be the coherence factor.
+**Formal isomorphism** still requires structure preserved by a bijection (AAA-000 Level 3, all four tests). The measurements let Level 2.5 be stated precisely (e.g. 0.94 / 0.72 recoverability, 0.88 operation preservation, lost: motive, authority, history) without claiming identity.
