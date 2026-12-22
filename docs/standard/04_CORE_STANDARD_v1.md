@@ -80,3 +80,26 @@ If a file moves, gets renamed or has its middle edited, the four points still fi
 - if found → re-anchored, with the shift recorded (`moved +2`) as a Review row;
 - if it's not within 7 words, or there are two candidates → **unresolved** for review. Never a whole-document first match.
 (This narrows the §5 retraction: unbounded first-match stays banned; a small, unique, context-checked window is allowed and logged.)
+
+## 10. The cumulative case (David, Dec 22: "it's right")
+**A single line of reasoning is fragile; a case is many independent lines that fail in different places.**
+- Concede it openly: a chained series (e.g. *Math Is Moral*) is a **conjunction**. Every link depends on the one before, so one broken link stops the walk. On its own it is one line, mostly on the Coherence bridge.
+- **The case is built across series:** Math Is Moral + Consciousness + Moral experience + Costly care for strangers + The world obeys the math (+ others as they qualify). Each runs on a different bridge and would fail for a different reason.
+- **Witness test:** the combined conclusion is robust only if no single removal kills it (cut set > 1). Report the cut set; never just the count.
+- **Rules:**
+  1. Don't double-count. The same argument in two series is one line, and everything derived from Theophysics itself counts as one line.
+  2. Claim only what convergence supports: *"independent lines converge on Mind/Logos as the best explanation"*, not proof.
+  3. The strongest counter-lines sit on the same board (the evidential problem of evil, debunking arguments).
+  4. Strengthen a chain by giving its key stations their **own independent support**, not by adding more links.
+
+## 11. Four judgment fields (from GPT's MIM / Tom analysis, Dec 22)
+An action alone never establishes the orientation behind it. Every moral evaluation (the Judgment layer, ORBITS Choice readings, the "counterfeit fruit" work) records four separate fields:
+1. **What was actually right**
+2. **What the person believed was right** (perception)
+3. **What the person authorized** (τ = the interval between perception and authorization)
+4. **What actually happened** (outcome)
+Right action from mistaken perception, and the same wrong reached by misunderstanding vs by deliberate rejection, must stay distinguishable. Never infer fields 2–3 from field 4.
+
+## 12. Formal results: what a proof does and doesn't carry
+GPT's Lean run on MIM.10B (`H:\Desktop\GPT\MIM - Truth layers and Witness\Gate.lean`, receipt `Lean.txt`, all four theorems "do not depend on any axioms"): under [σ, U_self] = 0 plus negation-respect, the orientation is preserved; crossing needs a non-commuting operation; and two different operators can produce the same crossing.
+**Record it as:** the *conditional mechanism* is proved. The load-bearing premise, that every unaided human operation commutes with σ, is **not** proved and is where the case now rests (with MIM.07 and MIM.09).
