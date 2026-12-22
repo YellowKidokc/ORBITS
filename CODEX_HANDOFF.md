@@ -15,7 +15,14 @@ The FIS dashboard (Kimi GUI at `http://127.0.0.1:3000`, backed by PostgreSQL `th
 1. Do **task 3 (the shared record format)** first, and **load it into `theophysics_corpus`**: Cases + standing, definitions (246 dossiers + the math/logic split), question records, worldview profiles, evidence reports, Operator Grammar notes. Every record keeps its mode (E/C/G/V) and source path.
 2. Make the **Knowledge graph, Definition Atlas, Consilience ledger and Paper Intelligence** pages read those records, so "Suffering" returns the Cases (both sides), the evidence, the definition, the questions and the worldview positions.
 3. Quick fix: the **Review queue** shows 7,638 open items, mostly `__pycache__` and other system folders flagged "high risk". Filter system and cache folders out of research review (log them separately), so the queue shows research items only.
-4. **Later, not now:** David wants the **Overview** page redone. It should show research state (Case standings, verification queue, question coverage, definitions status, latest runs), not file-system plumbing. Wait for his go and his design input.
+4. **Overview redesign (David, Dec 22), top to bottom:**
+   1. **Waiting on David:** decisions that stop at him (open rulings, AI proposals waiting to be promoted, unresolved anchors, review-gate items). Each with one-click Approve / Reject / Later.
+   2. **New since last visit:** files, notes and papers that came in, new runs, new Cases.
+   3. **New and changed terms:** definitions added or edited, and terms found in papers but not yet defined.
+   4. **Where the case stands:** Case standing counts (Supported / Argued / Contested …) and what changed.
+   5. **Verification queue:** load-bearing claims still not checked against sources.
+   6. **Health (small, at the bottom):** sync status, FIS online, file counts. Research review shows research items only; system and cache folders are filtered out.
+   (Old note:) David wants the **Overview** page redone. It should show research state (Case standings, verification queue, question coverage, definitions status, latest runs), not file-system plumbing. Wait for his go and his design input.
 
 ## Tasks, in order
 1. **Paper-analysis app runs locally on DeepSeek.**
