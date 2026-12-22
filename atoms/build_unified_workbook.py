@@ -8,6 +8,14 @@ from openpyxl.utils import get_column_letter
 ATOMS, MASTER, CATALOG, NODES, OUT = sys.argv[1:6]
 csv.field_size_limit(10**8)
 atoms = [json.loads(l) for l in open(ATOMS, encoding='utf-8')]
+SPIRIT = re.compile(r"\b(grace|sin|sins|god|repent\w*|confess\w*|spirit\w*|faith|salvation|church|holy|soul|divine|christ\w*|lie|lies|truth|forgiv\w*|guilt|moral\w*|righteous\w*|resurrection|prayer|scripture|covenant\w*|revelation|tradition|declared character|historical actuality)\b", re.I)
+def layer(a):
+    if a['nodeType'] in ('system', 'lens'): return 'CORE (physics-neutral)'
+    txt = a['name'] + ' ' + a.get('statementPlain', '') + ' ' + a.get('statementTechnical', '')
+    if a['nodeType'] in ('story_state', 'gate', 'rule', 'truth_kind'):
+        return 'APPLICATION (moral/spiritual)' if SPIRIT.search(txt) else 'STORY GRAMMAR (neutral)'
+    return 'APPLICATION (moral/spiritual)' if SPIRIT.search(txt) else 'CORE (physics-neutral)'
+for a in atoms: a['layer'] = layer(a)
 by_type = collections.defaultdict(list)
 for a in atoms: by_type[a['nodeType']].append(a)
 
@@ -44,7 +52,7 @@ for m in master:
 links = []
 for a in axioms:
     text = a['title'] + ' ' + a['claim']
-    for sn in by_type['lens_sense']:
+    for sn in [x for x in by_type['lens_sense'] if x['layer'].startswith('CORE')]:
         pat = sn.get('search_pattern')
         if not pat: continue
         try:
@@ -84,7 +92,7 @@ def sheet(name, rows, note, cols=None):
         ws.column_dimensions[get_column_letter(i)].width = min(60, max(10, w))
     ws.freeze_panes = 'A3'; ws.auto_filter.ref = f'A2:{get_column_letter(len(cols))}{len(rows) + 2}'
 def atom_rows(t, extra=()):
-    return [{'id': a['nodeID'], 'name': a['name'], 'plain': a.get('statementPlain', ''), 'technical': a.get('statementTechnical', ''),
+    return [{'id': a['nodeID'], 'layer': a['layer'], 'name': a['name'], 'plain': a.get('statementPlain', ''), 'technical': a.get('statementTechnical', ''),
              'links': '; '.join(f"{e['type']}→{e['target'].split('/')[-1]}" for e in a['edges']),
              **{k: (json.dumps(a.get(k), ensure_ascii=False) if isinstance(a.get(k), (dict, list)) else a.get(k, '')) for k in extra},
              'source': a['provenance']['sourcePath'], 'mode': a['provenance']['mode']} for a in by_type[t]]
@@ -106,7 +114,11 @@ sheet('ORBITS_States', atom_rows('story_state', ('height',)), 'Twelve story stat
 sheet('ORBITS_Gates', atom_rows('gate'), 'Four gates')
 sheet('ORBITS_Rules', atom_rows('rule'), 'Rules (R5, R7 absent in source)')
 sheet('Truth_Kinds', atom_rows('truth_kind', ('associated_with', 'where')), 'Kinds of truth and the lens each checks')
-sheet('ORBITS_Catalog', atom_rows('catalog_term', ('primary', 'secondary', 'origin_file', 'origin_line')), 'Catalog terms')
+cat_rows = atom_rows('catalog_term', ('primary', 'secondary', 'origin_file', 'origin_line'))
+sheet('ORBITS_Catalog_CORE', [r for r in cat_rows if r['layer'].startswith('CORE')], 'Catalog terms with no spiritual content: the physics-neutral ORBITS')
+sheet('ORBITS_Catalog_APPLIED', [r for r in cat_rows if not r['layer'].startswith('CORE')], 'Catalog terms that apply ORBITS to moral/spiritual cases')
+lay = collections.Counter((a['nodeType'], a['layer']) for a in atoms)
+sheet('Layer_Summary', [{'type': t, 'layer': l, 'count': n} for (t, l), n in sorted(lay.items())], 'CORE = physics-neutral ORBITS; APPLICATION = moral/spiritual uses (kept separate)')
 sheet('Axiom_ORBITS_Links', links, 'Proposed: axiom text matched by a sense pattern')
 sheet('Findings', [dict(zip(('id', 'title', 'detail', 'found_by', 'investigation'), f)) for f in findings], 'Open findings')
 out.save(OUT)
