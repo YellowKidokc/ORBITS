@@ -10,6 +10,13 @@ From David (via Claude), 2026-12-22. Push it as far as you can. Claude Opus will
 5. **Store full label names**; short codes are display only.
 6. **No secrets in the repo.** API keys come from the environment (`DEEPSEEK_API_KEY`).
 
+## PRIORITY 0 (David, Dec 22): connect everything to the File Intelligence Hub
+The FIS dashboard (Kimi GUI at `http://127.0.0.1:3000`, backed by PostgreSQL `theophysics_corpus`) is what David actually uses. Its knowledge graph is a **September 2026 snapshot**: searching "Suffering" returns **0 entries**, so none of the new work is visible there.
+1. Do **task 3 (the shared record format)** first, and **load it into `theophysics_corpus`**: Cases + standing, definitions (246 dossiers + the math/logic split), question records, worldview profiles, evidence reports, Operator Grammar notes. Every record keeps its mode (E/C/G/V) and source path.
+2. Make the **Knowledge graph, Definition Atlas, Consilience ledger and Paper Intelligence** pages read those records, so "Suffering" returns the Cases (both sides), the evidence, the definition, the questions and the worldview positions.
+3. Quick fix: the **Review queue** shows 7,638 open items, mostly `__pycache__` and other system folders flagged "high risk". Filter system and cache folders out of research review (log them separately), so the queue shows research items only.
+4. **Later, not now:** David wants the **Overview** page redone. It should show research state (Case standings, verification queue, question coverage, definitions status, latest runs), not file-system plumbing. Wait for his go and his design input.
+
 ## Tasks, in order
 1. **Paper-analysis app runs locally on DeepSeek.**
    - Replace the Kimi gateway (`apps/paper-analysis/api/ai/ai-client.ts`, `provider.ts`) with `createOpenAICompatible({ baseURL: 'https://api.deepseek.com', apiKey: process.env.DEEPSEEK_API_KEY })`, model `deepseek-chat`.
