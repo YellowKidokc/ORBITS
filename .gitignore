@@ -8,3 +8,4 @@ out/
 locked/
 *.sqlite
 .wrangler/
+!atoms/out/
