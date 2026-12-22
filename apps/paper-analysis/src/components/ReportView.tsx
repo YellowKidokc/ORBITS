@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { lensSuggestions, concepts } from "@contracts/atoms";
+import { useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronDown, CircleAlert, FileText, Info, X } from "lucide-react";
 import { ORBITS_META, type LensKey, type OrbitsReport } from "@contracts/orbits";
 import { ClaimDossier } from "./ClaimDossier";
@@ -16,6 +17,7 @@ function scrollTo(id: string) {
 }
 
 export function ReportView({ report }: { report: OrbitsReport }) {
+  const suggestions = useMemo(() => lensSuggestions(report.source.text), [report.source.text]);
   const [activeLens, setActiveLens] = useState<LensKey | null>("O");
   const [openClaim, setOpenClaim] = useState<string | null>(report.executive.bottleneck_claim_id || report.claims[0]?.id || null);
   const [claimFilter, setClaimFilter] = useState<ClaimFilter>("ALL");
@@ -61,10 +63,10 @@ export function ReportView({ report }: { report: OrbitsReport }) {
 
       <section className="metric-strip" aria-label="Report metrics">
         <div><strong>{report.metrics.total_claims}</strong><span>claims examined</span></div>
-        <div><strong>{report.metrics.source_supported}</strong><span>source-supported</span></div>
+        <div><strong>{report.metrics.source_supported}</strong><span>with exact quotes</span></div>
         <div><strong>{report.metrics.needs_work}</strong><span>need work</span></div>
-        <div><strong>{report.metrics.average_confidence}%</strong><span>mean confidence</span></div>
-        <div><strong>{report.metrics.contradicted}</strong><span>contradicted</span></div>
+        <div><strong>{report.metrics.average_confidence}%</strong><span>mean model confidence</span></div>
+        <div><strong>{report.metrics.contradicted}</strong><span>proposed contradictions</span></div>
       </section>
 
       <section className="verdict-evidence">
@@ -91,6 +93,7 @@ export function ReportView({ report }: { report: OrbitsReport }) {
           {ORBITS_META.map((meta) => {
             const lens = report.lenses.find((item) => item.key === meta.key);
             if (!lens) return null;
+            const matches = suggestions.filter(([,s]) => s.lens === concepts[`LENS.${meta.key}`].id);
             const open = activeLens === meta.key;
             return (
               <article className={`lens-row ${open ? "open" : ""}`} id={`lens-${meta.key}`} key={meta.key}>
@@ -104,6 +107,14 @@ export function ReportView({ report }: { report: OrbitsReport }) {
                   <p className="lens-reason">{lens.reason}</p>
                   {(
                     <div className="lens-body" id={`lens-${meta.key}-body`} hidden={!open}>
+                      {matches.length > 0 && <details className="atom-suggestions">
+                        <summary>{matches.length} suggested {matches.length === 1 ? "sense" : "senses"} · review required</summary>
+                        <p>These words may point to a lens. Check their meaning in the passage.</p>
+                        {matches.map(([id, sense]) => <p key={id}>
+                          <strong>{sense.name}</strong> · {Array.from(sense.words).map(w => `“${w}”`).join(", ")}
+                          <br/>{sense.question}
+                        </p>)}
+                      </details>}
                       <dl className="answer-grid">
                         {Object.entries(report.answers[meta.key]).map(([field, value]) => (
                           <div key={field}><dt>{labelize(field)}</dt><dd>{value || "Not supplied."}</dd></div>

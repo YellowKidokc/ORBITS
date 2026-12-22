@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const ORBITS_RULE_PACK_VERSION = "2026-12-16.1";
 export const ORBITS_REPORT_SCHEMA = "orbits-report/1.0";
-export const MAX_SOURCE_CHARS = 120_000;
+export const MAX_SOURCE_CHARS = 2_000_000;
 
 export const lensKeySchema = z.enum(["O", "R", "B", "I", "T", "S"]);
 export type LensKey = z.infer<typeof lensKeySchema>;
@@ -68,6 +68,8 @@ export const contextSchema = z.object({
 export const sourceSupportSchema = z.object({
   quote: z.string().min(1).max(1400),
   locator: z.string().min(1),
+  role: z.enum(["Direct", "Attribution", "Premise", "Limit", "Analogy", "Unknown"]).optional(),
+  verification: z.enum(["exact","unresolved"]).optional(),
 });
 
 export const claimSchema = z.object({
@@ -84,6 +86,9 @@ export const claimSchema = z.object({
   evidence_gap: z.string(),
   proof: z.string(),
   counterevidence: z.array(z.string()).max(5),
+  bridge: z.string().nullable().optional(),
+  rival: z.string().nullable().optional(),
+  discriminator: z.string().nullable().optional(),
   kill_condition: z.string(),
   required_concession: z.string(),
   lens_refs: z.array(lensKeySchema).min(1).max(6),
@@ -164,6 +169,7 @@ export const metricsSchema = z.object({
 });
 
 export const apiCallSchema = z.object({
+  mode: z.literal("Generate").optional(),
   id: z.string(),
   stage: z.enum(["SURVEY", "ORBITS", "ADVERSARIAL", "SYNTHESIS"]),
   status: z.enum(["RUNNING", "COMPLETE", "FAILED"]),
@@ -191,6 +197,13 @@ export const receiptsSchema = z.object({
 });
 
 export const reportSchema = z.object({
+  provenance: z.object({
+    default: z.literal("G/proposed"),
+    extracted: z.array(z.string()),
+    generated: z.array(z.string()),
+    computed: z.array(z.string()),
+    evaluation: z.literal("not_checked"),
+  }).optional(),
   schema_version: z.literal(ORBITS_REPORT_SCHEMA),
   rule_pack_version: z.literal(ORBITS_RULE_PACK_VERSION),
   review_status: z.literal("PENDING"),

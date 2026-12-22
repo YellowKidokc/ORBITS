@@ -6,26 +6,46 @@ import {
   type AnalysisRunOptions,
   type InsertAnalysisRun,
   type InsertAnalysisRunOptions,
-} from "@db/schema";
+} from "../../db/schema";
 import { getDb } from "./connection";
 
-export async function createAnalysisRun(data: InsertAnalysisRun): Promise<void> {
+export async function createAnalysisRun(
+  data: InsertAnalysisRun
+): Promise<void> {
   await getDb().insert(analysisRuns).values(data);
 }
 
-export async function findAnalysisRun(id: string): Promise<AnalysisRun | undefined> {
-  const rows = await getDb().select().from(analysisRuns).where(eq(analysisRuns.id, id)).limit(1);
+export async function findAnalysisRun(
+  id: string
+): Promise<AnalysisRun | undefined> {
+  const rows = await getDb()
+    .select()
+    .from(analysisRuns)
+    .where(eq(analysisRuns.id, id))
+    .limit(1);
   return rows[0];
 }
 
-export async function saveAnalysisRunOptions(data: InsertAnalysisRunOptions): Promise<void> {
-  await getDb().insert(analysisRunOptions).values(data).onDuplicateKeyUpdate({
-    set: { modelId: data.modelId, updatedAt: new Date() },
-  });
+export async function saveAnalysisRunOptions(
+  data: InsertAnalysisRunOptions
+): Promise<void> {
+  await getDb()
+    .insert(analysisRunOptions)
+    .values(data)
+    .onConflictDoUpdate({
+      target: analysisRunOptions.runId,
+      set: { modelId: data.modelId, updatedAt: new Date() },
+    });
 }
 
-export async function findAnalysisRunOptions(runId: string): Promise<AnalysisRunOptions | undefined> {
-  const rows = await getDb().select().from(analysisRunOptions).where(eq(analysisRunOptions.runId, runId)).limit(1);
+export async function findAnalysisRunOptions(
+  runId: string
+): Promise<AnalysisRunOptions | undefined> {
+  const rows = await getDb()
+    .select()
+    .from(analysisRunOptions)
+    .where(eq(analysisRunOptions.runId, runId))
+    .limit(1);
   return rows[0];
 }
 
@@ -49,7 +69,21 @@ export async function listAnalysisRuns() {
 
 export async function updateAnalysisRun(
   id: string,
-  data: Partial<Pick<AnalysisRun, "title" | "status" | "currentStage" | "report" | "error" | "completedAt">>,
+  data: Partial<
+    Pick<
+      AnalysisRun,
+      | "title"
+      | "status"
+      | "currentStage"
+      | "report"
+      | "sections"
+      | "error"
+      | "completedAt"
+    >
+  >
 ): Promise<void> {
-  await getDb().update(analysisRuns).set({ ...data, updatedAt: new Date() }).where(eq(analysisRuns.id, id));
+  await getDb()
+    .update(analysisRuns)
+    .set({ ...data, updatedAt: new Date() })
+    .where(eq(analysisRuns.id, id));
 }

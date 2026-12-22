@@ -1,0 +1,14 @@
+name = "orbits-studio"
+compatibility_date = "2026-06-01"
+pages_build_output_dir = "./dist/public"
+
+# For a separate API Worker after the runtime port and access review:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "orbits"
+# database_id = "<assigned by Cloudflare>"
+# migrations_dir = "db/sqlite"
+#
+# [[r2_buckets]]
+# binding = "PAPERS"
+# bucket_name = "orbits-private"

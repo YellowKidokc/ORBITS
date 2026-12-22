@@ -1,8 +1,9 @@
+import { splitSections } from "@contracts/record";
 import { useRef, useState } from "react";
 import { FileText, Globe2, LoaderCircle, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { MAX_SOURCE_CHARS } from "@contracts/orbits";
-import { trpc } from "@/providers/trpc";
+import { trpc } from "@/providers/client";
 import {
   Dialog,
   DialogContent,
@@ -72,7 +73,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
   function updatePastedText(value: string) {
     setOriginalCharCount(value.length);
     setTruncated(value.length > MAX_SOURCE_CHARS);
-    setText(value.slice(0, MAX_SOURCE_CHARS));
+    setText(value);
   }
 
   async function handleFetch() {
@@ -117,7 +118,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
         }
         applySource({
           title: fileTitle(file.name),
-          text: raw.replace(/\r\n?/g, "\n").replace(/[\t ]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, MAX_SOURCE_CHARS),
+          text: raw,
           locator: `Uploaded file · ${file.name}`,
           charCount: raw.length,
           truncated: raw.length > MAX_SOURCE_CHARS,
@@ -146,7 +147,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
       locator: locator.trim() || "Pasted text",
       author: author.trim() || "Not supplied",
       publishedAt: publishedAt.trim() || "Not supplied",
-      text: text.trim(),
+      text,
       originalCharCount: originalCharCount || text.trim().length,
       truncated,
       modelId: modelId || models.data?.defaultModelId,
@@ -159,7 +160,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
         <DialogHeader className="analysis-dialog-head">
           <div>
             <DialogTitle>New ORBITS analysis</DialogTitle>
-            <DialogDescription>One source. Four analysis calls. One reviewable report.</DialogDescription>
+            <DialogDescription>Four calls per section. {text ? splitSections(text).length * 4 : 0} planned calls.</DialogDescription>
           </div>
           <button className="icon-button" type="button" aria-label="Close new analysis" onClick={() => onOpenChange(false)}>
             <X size={19} />
@@ -238,7 +239,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
                 <span>Source ready</span>
                 <span>{(originalCharCount || text.length).toLocaleString()} characters</span>
               </div>
-              {truncated && <p>The analysis uses the first {MAX_SOURCE_CHARS.toLocaleString()} characters. Split very long works into parts for complete coverage.</p>}
+              {truncated && <p>Source exceeds {MAX_SOURCE_CHARS.toLocaleString()} characters. Split it before running.</p>}
               <div className="metadata-grid">
                 <label className="field-label">
                   Working title
@@ -286,7 +287,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
 
         <div className="analysis-dialog-foot">
           <p><strong>Full battery</strong> · source survey → ORBITS map → adversarial audit → executive verdict. AI calls consume the site owner’s quota; no automatic retries.</p>
-          <button className="primary-button" type="button" onClick={handleStart} disabled={busy || text.trim().length < 120}>
+          <button className="primary-button" type="button" onClick={handleStart} disabled={busy || truncated || text.trim().length < 120}>
             {start.isPending ? <LoaderCircle className="spin" size={17} /> : <span className="button-orbit">O</span>}
             Run analysis
           </button>

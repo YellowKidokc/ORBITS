@@ -7,21 +7,11 @@ import {
   type OrbitsReport,
 } from "./orbits";
 
-export function normalizeWhitespace(value: string): string {
-  return value
-    .normalize("NFKC")
-    .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
 export function computeMetrics(report: Pick<OrbitsReport, "claims">): OrbitsMetrics {
   const total = report.claims.length;
   return {
     total_claims: total,
-    source_supported: report.claims.filter((claim) => claim.source_support.length > 0).length,
+    source_supported: report.claims.filter((claim) => claim.source_support.some(s=>s.verification === "exact")).length,
     needs_work: report.claims.filter((claim) => claim.action !== "KEEP").length,
     contradicted: report.claims.filter((claim) => claim.status === "contradicted").length,
     average_confidence: total
@@ -35,10 +25,10 @@ export function computeMetrics(report: Pick<OrbitsReport, "claims">): OrbitsMetr
 
 export function runDeterministicChecks(report: OrbitsReport): OrbitsCheck[] {
   const checks: OrbitsCheck[] = [];
-  const normalizedSource = normalizeWhitespace(report.source.text);
+
   const missingQuotes = report.claims.flatMap((claim) =>
     claim.source_support
-      .filter((support) => !normalizedSource.includes(normalizeWhitespace(support.quote)))
+      .filter((support) => !support.quote.trim() || !report.source.text.includes(support.quote))
       .map(() => claim.id),
   );
   checks.push({

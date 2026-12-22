@@ -51,3 +51,4 @@ db/migrations/*.sql
 build/
 # Test coverage
 .nyc_output/
+*.sqlite-*

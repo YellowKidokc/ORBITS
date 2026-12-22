@@ -1,17 +1,33 @@
-import sys, json, copy; sys.path.insert(0, '.')
-src = open('board.py', encoding='utf-8').read(); ns = {}
-exec(src[src.index('WEAK_SOURCES'):src.index('for d, v in R.items():\n    g = collections.defaultdict(dict)')], ns)
-st = ns['standing']
-g = {0: {'source_type': 'Academic', 'checkable': 'yes', 'independence_key': 'x'}}
-print('1 proof labelled "No receipt exists"     ->', st({'support': [{'kind': 'proof', 'label': 'No receipt exists'}]}, g)[0])
-print('2 "Unverified rumor", graded secondhand  ->', st({'support': [{'kind': 'evidence', 'label': 'Unverified rumor'}]}, {0: {'source_type': 'Ministry/secondhand', 'checkable': 'no'}})[0])
-print('3 same evidence with NO grade            ->', st({'support': [{'kind': 'evidence', 'label': 'Julian letter'}]}, {})[0])
-print('4 same evidence, graded academic+checkable->', st({'support': [{'kind': 'evidence', 'label': 'Julian letter'}]}, g)[0])
-R = json.load(open('raw3.json', encoding='utf-8')); R.pop('_cross')
-ch = 0; tot = 0
-for d, v in R.items():
-    G = {}
-    for x in v['grades']: G.setdefault(x['case'].split()[0].strip('#'), {})[x.get('support_index')] = x
-    for c in v['cases']:
-        tot += 1; ch += st(c, G.get(c['id'], {}))[0] != st(c, {})[0]
-print(f'5 remove all grades: {ch} of {tot} standings change')
+"""Run with python3 pipeline/negtest_standing.py, no private data required."""
+import unittest
+from standing import standing
+
+GRADE = {0: {"source_type":"Academic","checkable":"yes","independence_key":"letter"}}
+
+
+class StandingTests(unittest.TestCase):
+    def test_fake_receipt(self):
+        case = {"support":[{"kind":"proof","label":"No receipt exists"}]}
+        self.assertEqual(standing(case,GRADE,approved={0})[0],"Argued")
+
+    def test_rumor(self):
+        case = {"support":[{"kind":"evidence","label":"Unverified rumor"}]}
+        for source in ("Ministry/secondhand","Discovery only","unknown",""):
+            grade = {0: {"source_type":source,"checkable":"yes"}}
+            self.assertEqual(standing(case,grade,approved={0})[0],"Asserted (support unverified)")
+
+    def test_removed_grades(self):
+        case = {"support":[{"kind":"evidence","label":"Letter"}]}
+        self.assertEqual(standing(case,GRADE,approved={0}),("Supported",1))
+        self.assertEqual(standing(case,{},approved={0}),("Asserted (support unverified)",0))
+
+    def test_kill_condition(self):
+        case = {"tests":[{"kind":"kill-condition","effect":"refutes"}]}
+        self.assertEqual(standing(case,{}),("Asserted",0))
+
+    def test_model_verdict(self):
+        self.assertNotEqual(standing({"tests":[{"effect":"refutes","verified_by_human":True,"citation":"made up"}]}, {})[0],"Refuted")
+
+
+if __name__ == "__main__":
+    unittest.main()

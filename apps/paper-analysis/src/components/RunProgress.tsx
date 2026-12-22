@@ -16,7 +16,7 @@ interface RunProgressProps {
 }
 
 export function RunProgress({ title, status, currentStage, error, onNew }: RunProgressProps) {
-  const match = currentStage.match(/^(\d) of 4/);
+  const match = currentStage.match(/(\d) of 4/);
   const currentIndex = match ? Number(match[1]) - 1 : -1;
   const failed = status === "FAILED";
   return (

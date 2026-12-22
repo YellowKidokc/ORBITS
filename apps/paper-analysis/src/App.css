@@ -473,3 +473,7 @@
   .receipt-table { min-width: 0; }
   button { color: inherit !important; }
 }
+
+.atom-suggestions { border-left: 2px solid var(--dim); margin-bottom: 20px; padding: 4px 14px; font-size: 14px; }
+.atom-suggestions summary { cursor: pointer; font-weight: 600; }
+.atom-suggestions p { margin: 10px 0 0; line-height: 1.5; overflow-wrap: anywhere; }

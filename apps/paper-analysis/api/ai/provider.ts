@@ -1,8 +1,14 @@
-import { createKimiGateway } from "./ai-client";
+import "dotenv/config";
+import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
+import { modelId } from "./ai-client";
 
-let cached: ReturnType<typeof createKimiGateway> | undefined;
-
-export function kimiGw(modelId: string) {
-  cached ??= createKimiGateway();
-  return cached(modelId);
+export function deepseek() {
+  const apiKey = process.env.DEEPSEEK_API_KEY;
+  if (!apiKey?.trim()) throw new Error("Missing DEEPSEEK_API_KEY");
+  return createOpenAICompatible({
+    name: "deepseek",
+    baseURL: "https://api.deepseek.com",
+    apiKey,
+    supportsStructuredOutputs: false,
+  })(modelId);
 }

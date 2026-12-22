@@ -307,6 +307,9 @@ export const exampleReport: OrbitsReport = (() => {
       checks: [],
     },
   };
+  for (const claim of report.claims) for(const support of claim.source_support) {
+    support.verification = sourceText.includes(support.quote) ? "exact" : "unresolved";
+  }
   report.metrics = computeMetrics(report);
   report.receipts.checks = runDeterministicChecks(report);
   return report;

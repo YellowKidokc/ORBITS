@@ -23,7 +23,7 @@ export function cleanSourceText(value: string): string {
 export function capSourceText(value: string): { text: string; truncated: boolean; charCount: number } {
   const text = cleanSourceText(value);
   return {
-    text: text.slice(0, MAX_SOURCE_CHARS),
+    text,
     truncated: text.length > MAX_SOURCE_CHARS,
     charCount: text.length,
   };
@@ -41,10 +41,8 @@ function prepareTextOnlyPdfEnvironment(): void {
     readonly isIdentity = true;
   };
   globals.ImageData ??= class {
-    constructor(..._args: unknown[]) { /* Rendering is intentionally unsupported. */ }
   };
   globals.Path2D ??= class {
-    constructor(..._args: unknown[]) { /* Rendering is intentionally unsupported. */ }
   };
 }
 

@@ -12,3 +12,7 @@ Classification and analysis system for David Lowe's Theophysics / faiththruphysi
 | `docs/notes/` | Review notes and Build-2 suggestions | Claude |
 
 **Start here: `CODEX_HANDOFF.md`.**
+
+## Running locally
+
+Start with [Research Studio setup](apps/paper-analysis/README.md) and the [shared record, Python and Cloudflare notes](docs/ORBITS_LOCAL.md). CODEX_HANDOFF.md describes the original implementation goals.

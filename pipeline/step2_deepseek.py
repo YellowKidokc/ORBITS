@@ -18,7 +18,7 @@ def ask(system, user, tag):
             out = json.loads(r['choices'][0]['message']['content'])
             print(f"  {tag}: {r['usage']['prompt_tokens']}+{r['usage']['completion_tokens']}", flush=True); return out
         except Exception as e: print('  retry', tag, a, str(e)[:80], flush=True); time.sleep(15)
-    return {}
+    raise RuntimeError(f"{tag} failed. No incomplete section was marked done.")
 CLASSIFY = f"""Classify each sentence using ONLY these full-name labels (never invent):
 domain 1-3 {DOMAIN}; question 1-2 {QUESTION}; function exactly 1 {FUNCTION}
  (Define = terms/scope · Assert = claims, hypotheses, conclusions · Support = evidence, data, sources, proofs, stories offered as evidence · Test = objections, counterexamples, limits, concessions, kill conditions)
@@ -27,7 +27,13 @@ key_words: up to 3 meaning-carrying words, each with its domain (word only; no n
 JSON {{"rows":[{{"id":..,"domain":[..],"question":[..],"function":"..","evaluation_applies":[..],"key_words":[{{"w":"..","domain":".."}}]}}]}}"""
 CASES = f"""Build the CASES in this section. A Case = one central claim + what bears on it.
 Each Case: id (C01..), claim (<=15 words, faithful), claim_sentences [ids],
- support: [{{"label":"<=8 words","sentences":[ids],"kind":"evidence|testimony|story|scripture|argument|proof"}}],
+ Separate an admitted foundation from findings. Distinguish the source's statement from the conclusion.
+ Split compound claims at changes in scope or order (God, Formal, Empirical, Historical, Personal).
+ Include bridge (premise needed to cross from finding to conclusion), rival (strongest alternative),
+ discriminator (observation that would separate them). Use null where absent.
+ Direct means the source bears on this exact proposition. A source reporting someone's view supports attribution.
+ A caveat belongs under tests. A shared premise is not another independent witness.
+ support: [{{"role":"Direct|Attribution|Premise|Limit|Analogy|Unknown","label":"<=8 words","sentences":[ids],"kind":"evidence|testimony|story|scripture|argument|proof"}}],
  tests: [{{"label":"<=8 words","sentences":[ids],"kind":"objection|counterexample|limit|concession|kill-condition","effect":"weakens|limits|refutes"}}].
 Connections between Cases: [{{"from":..,"to":..,"type": one of {CONNECT},"why":"<=10 words"}}].
 DIRECTION RULES: Supports = FROM makes TO stronger (evidence -> claim, never claim -> evidence). Challenges = FROM makes TO weaker (objection -> claim it attacks). Depends on = FROM needs TO.
@@ -42,7 +48,10 @@ outp = pathlib.Path(f'out/{DOC}_deepseek.json')
 R = json.loads(outp.read_text(encoding='utf-8')) if outp.exists() else {}
 secs = sorted({s['section'] for s in A['spans'] if s['section']})
 for sec in secs:
-    if sec in R and R[sec].get('done'): continue
+    if sec in R and R[sec].get('done'):
+        if R[sec].get('source_sha256') != A['reference_points']['sha256']:
+            raise ValueError("Cached section has a different or unknown source. Use a new document ID.")
+        continue
     sp = [s for s in A['spans'] if s['section'] == sec]; print('==', sec, len(sp), 'spans', flush=True)
     rows = []
     for i in range(0, len(sp), 45):
@@ -53,7 +62,7 @@ for sec in secs:
     sup = '\n'.join(f"{c['id']} #{k}: {x.get('label','')} | " + ' '.join(txt.get(i, '') for i in x.get('sentences', []))
                     for c in cs.get('cases', []) for k, x in enumerate(c.get('support', [])))
     gr = ask(GRADE, sup, f'{sec} grade') if sup else {}
-    R[sec] = {'rows': rows, 'cases': cs.get('cases', []), 'connections': cs.get('connections', []), 'grades': gr.get('grades', []),
+    R[sec] = {'source_sha256': A['reference_points']['sha256'], 'rows': rows, 'cases': cs.get('cases', []), 'connections': cs.get('connections', []), 'grades': gr.get('grades', []),
               'modes': {'rows': 'C', 'cases': 'G-proposed', 'connections': 'G-proposed', 'grades': 'C'}, 'done': True}
     outp.write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding='utf-8')
 print('DONE', len(R), 'sections')

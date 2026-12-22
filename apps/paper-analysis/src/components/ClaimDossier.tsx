@@ -1,6 +1,6 @@
 import { AlertTriangle, ChevronDown, Quote, ShieldCheck } from "lucide-react";
 import type { LensKey, OrbitsClaim, OrbitsReport } from "@contracts/orbits";
-import { normalizeWhitespace } from "@contracts/validation";
+
 
 interface ClaimDossierProps {
   claim: OrbitsClaim;
@@ -18,15 +18,15 @@ function List({ items, empty = "None supplied." }: { items: string[]; empty?: st
 }
 
 export function ClaimDossier({ claim, sourceText, expanded, onToggle, onOpenLens, onOpenClaim, report }: ClaimDossierProps) {
-  const normalizedSource = normalizeWhitespace(sourceText);
+
   return (
     <article className={`claim-dossier ${expanded ? "expanded" : ""}`} id={`claim-${claim.id}`} data-action={claim.action}>
       <button className="claim-row" type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={`${claim.id}-detail`}>
         <span className="claim-id">{claim.id}</span>
         <span className="claim-title">{claim.claim}</span>
-        <span className={`status-chip status-${claim.status}`}>{claim.status.replace("_", " ")}</span>
+        <span className={`status-chip status-${claim.status}`}>G · proposed · {claim.status.replace("_", " ")}</span>
         <span className="claim-confidence">
-          <span>{Math.round(claim.confidence)}%</span>
+          <span>G · {Math.round(claim.confidence)}%</span>
           <i><b style={{ transform: `scaleX(${claim.confidence / 100})` }} /></i>
         </span>
         <span className={`action-chip action-${claim.action}`}>{claim.action}</span>
@@ -51,6 +51,11 @@ export function ClaimDossier({ claim, sourceText, expanded, onToggle, onOpenLens
             </section>
           </div>
 
+          <div className="cep-chain" aria-label="Proposed reasoning to review">
+            <section><span className="detail-label">Premise needed · G</span><p>{claim.bridge || "Open"}</p></section>
+            <section><span className="detail-label">Strongest rival · G</span><p>{claim.rival || "Open"}</p></section>
+            <section><span className="detail-label">What could distinguish them · G</span><p>{claim.discriminator || "Open"}</p></section>
+          </div>
           <section className="evidence-gap-block">
             <div className="gap-heading">
               <AlertTriangle size={18} />
@@ -66,12 +71,12 @@ export function ClaimDossier({ claim, sourceText, expanded, onToggle, onOpenLens
             <section className="source-support">
               <span className="detail-label">Source support</span>
               {claim.source_support.length ? claim.source_support.map((support, index) => {
-                const matched = normalizedSource.includes(normalizeWhitespace(support.quote));
+                const matched = support.quote.trim() && sourceText.includes(support.quote);
                 return (
                   <blockquote key={`${support.locator}-${index}`} className={matched ? "" : "quote-mismatch"}>
                     <Quote size={15} aria-hidden="true" />
                     <p>“{support.quote}”</p>
-                    <footer>{support.locator} · {matched ? "exact match" : "not found verbatim — unverified"}</footer>
+                    <footer>{support.locator} · {matched ? "E · exact match" : "unresolved"} · G · {support.role ?? "Unknown"} · relevance pending</footer>
                   </blockquote>
                 );
               }) : <p className="muted">No exact source quotation supplied.</p>}

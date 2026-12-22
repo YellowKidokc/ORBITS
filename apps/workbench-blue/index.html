@@ -610,7 +610,12 @@ function renderVocabulary(){
 </script>
 <script>
 function renderRun(){
-  const r=RUN||BLANK_RUN,m=r.model||{},src=r.source||{},env=r.envelope||{},verdict=r.verdict||{},isSample=String(r.status||'').includes('sample');
+  // Render a shared record without mutating its export or promoting proposals.
+  const r=RUN?.schema==="orbits.record.v1"?{
+    schema:RUN.schema,run_id:RUN.run_id,status:"G · proposed",source:RUN.source,
+    claims:RUN.cases.map(c=>({id:c.id,label:c.claim,source_span:c.claim_sentences?.join(", "),
+      evidence:c.support?.map(x=>x.quote||x.label).join(" · "),reason:"G · proposed · verification pending"}))
+  }:RUN||BLANK_RUN,m=r.model||{},src=r.source||{},env=r.envelope||{},verdict=r.verdict||{},isSample=String(r.status||'').includes('sample');
   const lensRows=r.lenses?[['Event',...['O','R','B','I','T','S'].map(k=>r.lenses[k])]]:(r.steps||[]).map((s,i)=>{const l=s.lenses||s;return [s.id||s.label||`Step ${i+1}`,...['O','R','B','I','T','S'].map(k=>l[k])]});
   const readouts=r.readouts||[],operations=r.operations||[],claims=r.claims||[],human=r.human_queue||[];
   const verdictName=verdict.run||'UNREVIEWED',vclass=verdictName==='RIGHT'?'right':verdictName==='WRONG'?'wrong':'';
@@ -663,7 +668,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const n=e.target.closest?.('[data-map-node]');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mapNode=n.dataset.mapNode;updateMap()}});
 document.addEventListener('input',e=>{if(e.target.id==='class-search'){classQuery=e.target.value;renderClassContent()}if(e.target.id==='vocab-search'){vocabQuery=e.target.value;censusLimit=100;vocabResults()}});
 document.addEventListener('change',e=>{if(e.target.id==='vocab-group'){vocabGroup=e.target.value;vocabResults()}if(e.target.id==='census-review'){censusReview=e.target.value;censusLimit=100;vocabResults()}if(e.target.id==='census-dynamic'){censusDynamic=e.target.value;censusLimit=100;vocabResults()}});
-$('#run-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('The file must contain one JSON object.');if(!parsed.run_id)throw Error('Missing required run_id. Load the blank run to see the working shape.');RUN=parsed;renderRun();toast(`Loaded ${parsed.run_id}`)}catch(err){const box=$('#run-error');if(box)box.textContent='Import failed: '+err.message;else{renderRun();$('#run-error').textContent='Import failed: '+err.message}toast('Import failed')}finally{e.target.value=''}});
+$('#run-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('The file must contain one JSON object.');if(!parsed.run_id)throw Error('Missing required run_id. Load the blank run to see the working shape.');if(parsed.schema==="orbits.record.v1"){
+    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(parsed.source.text));
+    const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
+    if(hash!==parsed.reference_points?.sha256||!Array.isArray(parsed.cases))throw Error("Invalid record or source hash mismatch.");
+  }
+  RUN=parsed;renderRun();toast(`Loaded ${parsed.run_id}`)}catch(err){const box=$('#run-error');if(box)box.textContent='Import failed: '+err.message;else{renderRun();$('#run-error').textContent='Import failed: '+err.message}toast('Import failed')}finally{e.target.value=''}});
 window.addEventListener('popstate',()=>nav(location.hash.slice(1)||'overview',false));
 
 renderOverview();renderGeneral();renderMoral();renderMap();renderClassifications();renderVocabulary();updateVocabModeControls();renderRun();

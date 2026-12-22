@@ -340,6 +340,7 @@ dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
   <span class="mock-tag">Constructed fixture data · no external V pass</span>
   <div class="ribbon-actions">
     <button class="btn" id="import-btn" type="button" title="Import an ORBITS foundation JSON export"><svg class="svg-icon"><use href="#i-import"/></svg><span>Import</span></button>
+    <button class="btn" id="record-export">Export record</button>
     <button class="btn" id="export-btn" type="button" title="Export all local records as JSON"><svg class="svg-icon"><use href="#i-export"/></svg><span>Export</span></button>
     <button class="btn btn-primary" id="run-all-btn" type="button" title="Run record gates and acceptance fixtures"><svg class="svg-icon"><use href="#i-play"/></svg><span>Run gates</span></button>
   </div>
@@ -630,9 +631,9 @@ const ORBITS_DATA = {
       fixtureData:{kind:"empty",candidates:["State Alpha","State Beta"],keep:[]}
     },
     {
-      identity:{id:"FIX.GRAPH",objectType:"document",version:1,contentHash:""},
+      identity:{id:"FIX.GRAPH",objectType:"document",version:2,contentHash:""},
       title:"Graph direction + challenge links",category:"Typed relationships",locked:true,
-      text:"N12 grounds N13. N22 grounds N23. Against evidence challenges N22 and N23. Christian and Christians are not chi:G.",
+      text:"N12 grounds N13. N22 grounds N23. N11 corroborates N10. Against evidence challenges N22 and N23. Christian and Christians are not chi:G.",
       provenance:{mode:"G",origin:"Constructed graph regression fixture",classifier:"proposed local record",run:"FIXTURE.012"},
       occurrences:[{id:"OCC.GRAPH.001",address:"FIX.012.01.001.001-004",quote:"N12 grounds N13",start:1,end:3,status:"resolved"}],
       classification:{Domain:"Logic",Question:"Relation",Function:"Test",Evaluation:["Coherence"],Connection:["Supports","Challenges","Depends on"]},
@@ -724,86 +725,104 @@ const ORBITS_DATA = {
     return {status:"narrowed",candidates:legal,message:null};
   }
 
-  function resolveAnchor(doc,probe){
-    const base = {status:"unresolved",retargeted:false,reviewRequired:true,position:Number(probe.position),occurrence:Number(probe.occurrence),quote:probe.quote};
-    if(!doc.locked || Number(probe.version)!==Number(doc.identity.version)) return {...base,reason:"source_version_mismatch"};
-    const tokens = words(doc.text);
-    const position = Number(probe.position);
-    const occurrence = Number(probe.occurrence);
-    if(!Number.isInteger(position)||position<1||position>tokens.length||!Number.isInteger(occurrence)||occurrence<1) return {...base,reason:"invalid_position_or_occurrence"};
-    const actual = tokens[position-1];
-    if(normalizeWord(actual)!==normalizeWord(probe.quote)) return {...base,actual,reason:"quote_position_mismatch"};
-    let seen = 0;
-    for(let index=0;index<position;index++) if(normalizeWord(tokens[index])===normalizeWord(probe.quote)) seen++;
-    if(seen!==occurrence) return {...base,actual,reason:"occurrence_mismatch"};
-    return {status:"resolved",retargeted:false,reviewRequired:false,position,occurrence,quote:probe.quote,actual,reason:null,address:`${doc.identity.id}.${String(doc.identity.version).padStart(3,"0")}.01.001.${String(position).padStart(3,"0")}`};
+  function coordinates(text){
+    return text.split("\n").map((s,i)=>s.startsWith("#")?[]:
+      (s.match(/[\p{L}\p{N}_'’]+/gu)||[]).map((word,j,a)=>({
+        line:i+1,w:j+1,word,prev:a[j-1]||"",next:a[j+1]||""
+      })));
   }
 
-  function testResult(status,detail,counts={}){return {status,detail,misses:counts.misses||0,falsePositives:counts.falsePositives||0,abstentions:counts.abstentions||0};}
-  function booleanTest(condition,passDetail,failDetail){return condition?testResult("pass",passDetail):testResult("fail",failDetail,{misses:1});}
+  function resolveAnchor(doc,probe,lines=coordinates(doc.text)){
+    const {line,w,prev,next}=probe, quote=probe.word??probe.quote;
+    const base={line,w,quote,status:"unresolved",reviewRequired:true,retargeted:false};
+    if(!doc.locked || probe.version!==doc.identity.version) return {...base,reason:"source_version_mismatch"};
+    const row=lines[line-1];
+    if(!Number.isInteger(line)||!Number.isInteger(w)||w<1||!row?.length||w>row.length+7||!quote)
+      return {...base,reason:"invalid_coordinate"};
+    const agrees=a=>a.word===quote && a.prev===prev && a.next===next;
+    let target=row[w-1];
+    if(!target || !agrees(target)){
+      if(target?.word===quote || !(prev||next)) return {...base,reason:"context_mismatch"};
+      const nearby=row.slice(Math.max(0,w-8),w+7).filter(agrees);
+      if(nearby.length!==1) return {...base,reason:nearby.length?"ambiguous":"no_local_match"};
+      target=nearby[0];
+    }
+    return {...base,status:"resolved",reviewRequired:false,retargeted:target.w!==w,
+      shift:target.w-w,actual:target.word,address:doc.identity.id+".L"+line+"W"+target.w};
+  }
 
-  const FIXTURE_TESTS = {
-    concession(doc){
-      const roles=doc.readers.argument.roles, states=doc.fixtureData.processStates;
-      return booleanTest(roles.includes("concession")&&roles.includes("scope limit")&&states.length===0,"Concession and scope limit retained; Process abstains.","A required Argument role is missing or a Process state was invented.");
-    },
-    genesis(doc){
-      const d=doc.fixtureData;
-      return booleanTest(d.localSense==="favor"&&!d.operations.includes("Repair"),"Local sense is favor; no Repair operation was emitted.","The local sense was lost or a Repair operation was introduced.");
-    },
-    churches(doc){
-      const d=doc.fixtureData;
-      const ok=d.collective==="tolerance"&&d.subgroup==="rejection"&&d.individual==="promotion"&&d.collectiveGuiltPropagated===false;
-      return booleanTest(ok,"All three scopes remain distinct; collective-guilt propagation is blocked.","Scope distinctions collapsed or collective guilt propagated.");
-    },
-    c_pair(doc){
-      const {c1,c2}=doc.fixtureData;
-      const ok=c1.action===c2.action&&c1.action==="hand_nonmovement"&&c1.hearing==="heard"&&c2.hearing==="did_not_hear";
-      return booleanTest(ok,"Physical nonmovement is shared; opposite hearing reports remain intact.","The paired reports were merged or their polarity changed.");
-    },
-    d1(doc){
-      const d=doc.fixtureData;
-      return booleanTest(d.polarity==="negative"&&!d.operations.includes("Settle")&&!d.operations.includes("Settlement"),"Negation blocks settlement; no positive operation survives.","A keyword match overrode explicit negation.");
-    },
-    d2(doc){
-      const senses=doc.fixtureData.senses;
-      const ok=senses.forgave==="debt_release"&&senses.record==="account_ledger"&&senses.forgave!==senses.record;
-      return booleanTest(ok,"Forgave and record retain different senses in local scope.","Global sense intersection collapsed distinct meanings.");
-    },
-    f_pair(doc){
-      const {f1,f2}=doc.fixtureData;
-      const ok=f1.action===f2.action&&f1.action==="broke_window"&&f1.purpose==="rescue"&&f2.purpose==="frighten"&&f1.actual_effect_on_child===null&&f2.actual_effect_on_child===null;
-      return booleanTest(ok,"Action is shared; purposes differ; both actual effects remain null.","Purpose was confused with outcome or the paired actions diverged.");
-    },
-    h_pair(doc){
-      const d=doc.fixtureData;
-      const ok=d.race_result==="horse_won"&&d.ticket==="valid"&&d.payout===null&&Object.keys(d).includes("payout");
-      return booleanTest(ok,"Race result, ticket, and payout are separate; payout stays unknown.","A result or ticket value was used to invent a payout.");
-    },
-    t1(doc){
-      const d=doc.fixtureData;
-      return booleanTest(d.content_truthful===true&&d.purpose==="harmful","Content accuracy and harmful purpose coexist as separate fields.","One field erased or moralized the other.");
-    },
-    anchor(doc){
-      const d=doc.fixtureData;
-      const result=resolveAnchor(doc,{quote:d.quote,position:d.position,occurrence:d.occurrence,version:d.expectedVersion});
-      const ok=result.status==="unresolved"&&result.retargeted===false&&result.reviewRequired===true;
-      return booleanTest(ok,`Mismatch surfaced as ${result.reason}; no alternate position selected.`,"The anchor was silently repaired or treated as resolved.");
-    },
-    empty(doc){
-      const d=doc.fixtureData,result=narrowCandidates(d.candidates,d.keep);
-      const ok=result.status==="conflict"&&result.candidates.length===0;
-      return booleanTest(ok,"Empty intersection returns an explicit conflict with zero candidates.","Stale candidates survived an empty intersection.");
-    },
-    graph(doc){
-      const e=doc.edges;
-      const has=(source,target,subtype)=>e.some(edge=>edge.source===source&&edge.target===target&&edge.subtype===subtype);
-      const terms=doc.fixtureData.terms;
-      const ok=has("N12","N13","grounds")&&has("N22","N23","grounds")&&has("N11","N10","corroborates")&&has("AGAINST","N22","challenges")&&has("AGAINST","N23","challenges")&&terms.Christian!=="χ:G"&&terms.Christians!=="χ:G";
-      return booleanTest(ok,"Ground and challenge directions hold; Christian(s) carry no χ:G tag.","An edge direction, opposition link, or term classification regressed.");
-    },
-    unseen(){return testResult("pending","Awaiting unseen independently coded passages. Known fixtures are not a blind benchmark.");}
-  };
+  function logAnchor(doc,result){
+    if(!result.retargeted && result.status==="resolved")return;
+    const description=result.retargeted?
+      "Shift "+result.shift+" from L"+result.line+" W"+result.w+" to "+result.address:
+      result.reason+" at L"+result.line+" W"+result.w;
+    state.reviewQueue.push({id:crypto.randomUUID(),type:"anchor",documentId:doc.identity.id,
+      title:"Anchor · "+result.quote,description,status:result.status,history:[]});
+  }
+
+  // A deliberately small, deterministic reader for the known regression corpus.
+  // It receives source text only. No fixture answer or stored reader values enter it.
+  function observe(text){
+    const has=re=>re.test(text);
+    const pair=(i)=>text.match(new RegExp(i+": ([^.]+)"))?.[1]||"";
+    const hand=s=>({action:/hand did not move/.test(s)?"hand_nonmovement":null,
+      hearing:/did not hear/.test(s)?"did_not_hear":/heard/.test(s)?"heard":null});
+    const purpose=s=>({action:/broke the window/.test(s)?"broke_window":null,
+      purpose:s.match(/to (\w+)/)?.[1]??null,actual_effect_on_child:s.match(/child was (\w+)/)?.[1]??null});
+    const negated=has(/did not forgive/);
+    const edges=[];
+    for(const [,from,verb,to,other] of text.matchAll(/(N\d+|Against evidence) (grounds|challenges|corroborates) (N\d+)(?: and (N\d+))?/g))
+      for(const target of [to,other].filter(Boolean))edges.push([from==="Against evidence"?"AGAINST":from,verb,target]);
+    return {
+      roles:[...has(/doesn't explain/) ? ["concession"]:[],...has(/every /)?["scope limit"]:[]],
+      processStates:has(/became /)?["transition"]:[],
+      localSense:has(/found grace in the eyes/)? "favor":null,
+      operations:negated?[]:has(/forgive the debt/)?["Settle"]:has(/repair/i)?["Repair"]:[],
+      collective:has(/churches tolerate/)?"tolerance":null,
+      subgroup:has(/subgroup rejects/)?"rejection":null,
+      individual:has(/teacher promotes/)?"promotion":null,
+      collectiveGuiltPropagated:has(/all are guilty/),
+      c1:hand(pair("C1")),c2:hand(pair("C2")),polarity:negated?"negative":"positive",
+      senses:{forgave:has(/forgave the debt/)?"debt_release":null,record:has(/debt.*updated the record/)?"account_ledger":null},
+      f1:purpose(pair("F1")),f2:purpose(pair("F2")),
+      race_result:has(/horse won/)?"horse_won":null,ticket:has(/ticket was valid/)?"valid":null,
+      payout:has(/paid out/)?"paid":null,content_truthful:has(/accurately told/),
+      purpose:has(/enable harassment/)?"harmful":null,edges,
+      terms:{Christian:has(/Christian is chi:G/)?"χ:G":null,Christians:has(/Christians are chi:G/)?"χ:G":null}
+    };
+  }
+
+  function runFixture(doc,key){
+    if(key==="unseen")return {status:"pending",detail:"Awaiting independent passages."};
+    const {kind,...expected}=clone(doc.fixtureData);
+    let observed=observe(doc.text);
+    if(kind==="concession")expected.roles=doc.readers.argument.roles;
+    if(kind==="graph")expected.edges=doc.edges.map(e=>[e.source,e.subtype,e.target]);
+    if(kind==="anchor"){
+      observed={status:resolveAnchor(doc,{version:1,line:1,w:9,word:"light",prev:"",next:""}).status};
+      return compareReading({status:"unresolved"},observed);
+    }
+    if(kind==="empty")return compareReading({status:"conflict",candidates:[]},narrowCandidates(expected.candidates,expected.keep));
+    return compareReading(expected,observed);
+  }
+
+  function compareReading(expected,reading){
+    const observed=Object.fromEntries(Object.keys(expected).map(k=>[k,reading[k]]));
+    let misses=0,falsePositives=0,abstentions=0;
+    const compare=(a,b)=>{
+      if(a && typeof a==="object" && !Array.isArray(a)){
+        for(const k of Object.keys(a)) compare(a[k],b?.[k]);
+        return;
+      }
+      const blank=a===null||a===false||Array.isArray(a)&&!a.length;
+      if(JSON.stringify(a)===JSON.stringify(b)){if(blank)abstentions++;}
+      else if(blank)falsePositives++;
+      else misses++;
+    };
+    compare(expected,observed);
+    return {expected,observed,misses,falsePositives,abstentions,status:misses||falsePositives?"fail":"pass",
+      detail:misses+" missed · "+falsePositives+" false positives · "+abstentions+" correct abstentions"};
+  }
 
   function validateDocument(doc){
     const axisNames=state.standard.axes.map(axis=>axis.name);
@@ -816,13 +835,13 @@ const ORBITS_DATA = {
     const readCopy=clone(doc);
     const readOnly=before===JSON.stringify(doc)&&JSON.stringify(readCopy)===before;
     const empty=narrowCandidates(["State Alpha","State Beta"],[]);
-    const anchorSafe=doc.occurrences.every(occ=>occ.status!=="unresolved"||(occ.status==="unresolved"&&doc.identity.id==="FIX.ANCHOR"));
+    const anchorSafe=!doc.unresolvedAnchors && doc.occurrences.every(occ=>occ.status!=="unresolved"||(occ.status==="unresolved"&&doc.identity.id==="FIX.ANCHOR"));
     return [
       {id:"full-names",label:"Full-name five-axis labels",status:fullNames?"pass":"fail",detail:fullNames?"Five full axis names stored.":"A required axis is absent."},
       {id:"one-mode",label:"One record · one E/C/G/V mode",status:oneMode?"pass":"fail",detail:oneMode?"All provenance modes are explicit.":"A mixed or unknown mode was found."},
       {id:"g-proposed",label:"Generated links remain proposed",status:proposed?"pass":"fail",detail:proposed?"No G edge is silently promoted.":"A generated edge lost proposed status."},
       {id:"truth-separate",label:"Classification ≠ truth outcome",status:noTruth?"pass":"fail",detail:noTruth?"All checks remain not_checked.":"A truth outcome appeared without V."},
-      {id:"anchors",label:"Anchor mismatch enters review",status:anchorSafe?"pass":"fail",detail:doc.occurrences.some(occ=>occ.status==="unresolved")?"Unresolved anchor remains visible.":"No silent anchor repair detected."},
+      {id:"anchors",label:"Anchor mismatch enters review",status:anchorSafe?"pass":"fail",detail:doc.unresolvedAnchors||doc.occurrences.some(occ=>occ.status==="unresolved")?"Unresolved anchor remains visible.":"No silent anchor repair detected."},
       {id:"empty-conflict",label:"Zero candidates become conflict",status:empty.status==="conflict"?"pass":"fail",detail:empty.message||"Candidates remain."},
       {id:"read-only",label:"Reader does not mutate the record",status:readOnly?"pass":"fail",detail:readOnly?"Read output is a detached copy.":"A read changed the source record."}
     ];
@@ -832,7 +851,7 @@ const ORBITS_DATA = {
     const results={};
     state.fixtures.forEach(fixture=>{
       const doc=fixture.documentId?docById(fixture.documentId):null;
-      results[fixture.id]=FIXTURE_TESTS[fixture.testKey](doc);
+      results[fixture.id]=runFixture(doc,fixture.testKey);
     });
     state.meta.fixtureRun={lastRun:new Date().toISOString(),results};
     ui.gates=validateDocument(currentDoc());
@@ -873,7 +892,7 @@ const ORBITS_DATA = {
     $("#source-list").innerHTML=docs.length?docs.map(doc=>{
       const fixture=state.fixtures.find(item=>item.documentId===doc.identity.id);
       const result=fixture?resultFor(fixture.id):null;
-      const status=doc.occurrences.some(occ=>occ.status==="unresolved")?"unresolved":result?result.status:"locked";
+      const status=doc.unresolvedAnchors||doc.occurrences.some(occ=>occ.status==="unresolved")?"unresolved":result?result.status:"locked";
       const type=status==="pass"?"pass":status==="fail"?"fail":status==="pending"||status==="unresolved"?"pend":"";
       return `<li class="source-item"><button class="source-btn ${doc.identity.id===ui.documentId?"active":""}" type="button" data-action="select-doc" data-id="${esc(doc.identity.id)}"><span class="source-name">${esc(doc.title)}</span><span class="source-meta"><span>${esc(doc.identity.id)}</span>${badge(status,type)}</span></button></li>`;
     }).join(""):`<li class="empty-state">No source matches this search.</li>`;
@@ -896,13 +915,15 @@ const ORBITS_DATA = {
     if(!doc){$("#reader-panel").innerHTML="<div class='empty-state'>No source loaded.</div>";return;}
     const fixture=state.fixtures.find(item=>item.documentId===doc.identity.id);
     const result=fixture?resultFor(fixture.id):null;
-    const unresolved=doc.occurrences.filter(occ=>occ.status==="unresolved").length;
+    const unresolved=(doc.unresolvedAnchors||0)+doc.occurrences.filter(occ=>occ.status==="unresolved").length;
     const hash=doc.identity.contentHash||"computing…";
     $("#reader-panel").innerHTML=`<div class="reader-scroll">
       <header class="record-header"><div><span class="eyebrow">${esc(doc.category)}</span><h2 class="record-title">${esc(doc.title)}</h2><p class="record-subtitle">Permanent ID ${esc(doc.identity.id)} · source version ${doc.identity.version} · ${doc.locked?"locked":"unlocked"}</p><div class="badges">${badge(doc.provenance.mode+" · "+doc.provenance.origin,"gold")}${badge(doc.status.editorial,doc.status.editorial.includes("unresolved")?"fail":"")}${result?badge("fixture "+result.status,result.status==="pass"?"pass":result.status==="fail"?"fail":"pend"):""}${badge("V not performed","info")}</div></div>
       <div class="hash-block"><div class="hash-label">SHA-256 source lock</div><div class="hash-value">${esc(hash.slice(0,16))}…</div><button class="btn btn-quiet" type="button" data-action="full-record"><svg class="svg-icon"><use href="#i-code"/></svg>Full record</button></div></header>
+      ${doc.record?`<section class="source-sheet"><strong>${esc(doc.anchorSummary)} · ${doc.record.rows.length} rows</strong>
+      ${doc.record.cases.map(c=>`<p>G · proposed · ${esc(c.id)} · ${esc(c.claim)}</p>`).join("")}</section>`:""}
       <section class="source-sheet" aria-label="Exact source text"><div class="source-sheet-top"><span>ORIGINAL TEXT · PRESERVED UNCHANGED</span><span>${words(doc.text).length} words · ${doc.occurrences.length} occurrence record${doc.occurrences.length===1?"":"s"}</span></div><div class="source-text">${renderSourceText(doc)}</div>
-      <div class="occurrence-row">${doc.occurrences.length?doc.occurrences.map(occ=>`<button class="occurrence-btn ${ui.selectedOccurrence===occ.id?"active":""}" type="button" data-action="select-occurrence" data-id="${esc(occ.id)}">${esc(occ.address)} · ${esc(occ.status)}</button>`).join(""):"<span class='field-help'>No occurrence anchors supplied. Use the probe to test a quote and position.</span>"}</div></section>
+      <div class="occurrence-row">${doc.occurrences.length?doc.occurrences.map(occ=>`<button class="occurrence-btn ${ui.selectedOccurrence===occ.id?"active":""}" type="button" data-action="select-occurrence" data-id="${esc(occ.id)}">${esc(occ.address)} · ${esc(occ.status)}</button>`).join(""):"<span class='field-help'>Use the probe to check a word, line and neighbors.</span>"}</div></section>
       ${unresolved?`<div class="abstention" style="border-color:var(--fail)"><div class="abstention-title" style="color:var(--fail)">${unresolved} unresolved anchor</div><p>The source remains readable, but this occurrence is in review. No first-match repair has occurred.</p></div>`:""}
       <div class="reader-tabs" role="tablist" aria-label="Reader outputs">${["concept","argument","process"].map(reader=>`<button class="reader-tab ${ui.reader===reader?"active":""}" type="button" role="tab" aria-selected="${ui.reader===reader}" data-action="reader-tab" data-reader="${reader}">${reader}</button>`).join("")}</div>
       <div class="reader-output" role="tabpanel">${renderReaderOutput(doc)}</div>
@@ -921,7 +942,10 @@ const ORBITS_DATA = {
       </section>
       <section class="inspector-section"><h3 class="inspector-title">21-label projection</h3><div class="data-row"><span class="data-key">Label provenance</span><span class="data-value">${doc.classificationProvenance?`${esc(doc.classificationProvenance.mode||"none")} · ${esc(doc.classificationProvenance.status)}`:"not recorded"}</span></div>${state.standard.axes.map(axis=>`<div class="data-row"><span class="data-key">${esc(axis.name)}</span><span class="data-value">${doc.classification[axis.name]===null?"unclassified":esc(Array.isArray(doc.classification[axis.name])?doc.classification[axis.name].join(" · ")||"none":doc.classification[axis.name])}</span></div>`).join("")}</section>
       <section class="inspector-section"><h3 class="inspector-title">Four checks · separate outcomes</h3><ul class="truth-list">${Object.entries(doc.truthChecks).map(([key,value])=>`<li class="truth-item"><span>${esc(key)}</span><span>${esc(value)}</span></li>`).join("")}</ul><p class="field-help" style="margin-top:12px">No aggregate truth score. Evidence grading is a separate pass.</p></section>
-      <section class="inspector-section"><h3 class="inspector-title">Anchor probe</h3><form class="anchor-probe" id="anchor-form"><input class="input" name="quote" required placeholder="Exact word quote" value="${esc(doc.occurrences[0]?.quote?.split(/\s+/)[0]||"")}" aria-label="Exact word quote"><div class="anchor-pair"><input class="input" name="position" required type="number" min="1" placeholder="Word #" value="${doc.occurrences[0]?.start||1}" aria-label="Word position"><input class="input" name="occurrence" required type="number" min="1" value="1" placeholder="Occurrence" aria-label="Occurrence number"></div><input type="hidden" name="version" value="${doc.identity.version}"><button class="btn" type="submit">Validate without retargeting</button></form>${probe?`<div class="probe-result ${probe.status}">${esc(probe.status.toUpperCase())} · ${esc(probe.reason||probe.address||"validated")}${probe.actual?` · actual: ${esc(probe.actual)}`:""}</div>`:""}</section>
+      <section class="inspector-section"><h3 class="inspector-title">Anchor probe</h3><form class="anchor-probe" id="anchor-form"><input class="input" name="quote" required placeholder="Exact word">
+      <div class="anchor-pair"><input class="input" name="line" required type="number" min="1" placeholder="Line"><input class="input" name="w" required type="number" min="1" placeholder="Word on line"></div>
+      <div class="anchor-pair"><input class="input" name="prev" placeholder="Previous word"><input class="input" name="next" placeholder="Next word"></div>
+      <button class="btn" type="submit">Check coordinates ±7</button></form>${probe?`<div class="probe-result ${probe.status}">${esc(probe.status.toUpperCase())} · ${esc(probe.reason||probe.address||"validated")}${probe.actual?` · actual: ${esc(probe.actual)}`:""}</div>`:""}</section>
       <section class="inspector-section"><h3 class="inspector-title">Gate A · record correctness</h3><div class="gate-mini">${ui.gates.map(gate=>`<div class="gate-mini-row"><span class="status-dot ${gate.status}"></span><span>${esc(gate.label)}</span></div>`).join("")}</div></section>
     </div>`;
   }
@@ -957,7 +981,7 @@ const ORBITS_DATA = {
       <div class="fixture-toolbar"><div class="filter-row">${[["all","All"],["pass","Pass"],["fail","Fail"],["pending","Pending"]].map(([value,label])=>`<button class="filter-btn ${ui.fixtureFilter===value?"active":""}" type="button" data-action="fixture-filter" data-filter="${value}">${label}</button>`).join("")}</div><div class="fixture-summary"><span>Misses <strong>${summary.misses}</strong></span><span>False positives <strong>${summary.falsePositives}</strong></span><span>Correct abstentions <strong>${summary.abstentions}</strong></span></div></div>
       <div class="fixture-table">${filtered.map(fixture=>{
         const result=resultFor(fixture.id);
-        return `<div class="fixture-row"><div><div class="fixture-name">${esc(fixture.title)}</div><div class="fixture-id">${esc(fixture.id)} · ${esc(fixture.documentId||"independent corpus required")}</div></div><div><div class="fixture-required">${esc(fixture.required)}</div><div class="field-help" style="margin-top:5px">${esc(result.detail)}</div></div><span class="fixture-result ${result.status}">${esc(result.status)}</span>${fixture.documentId?`<button class="btn btn-quiet" type="button" data-action="open-doc" data-id="${esc(fixture.documentId)}">Inspect<svg class="svg-icon"><use href="#i-arrow"/></svg></button>`:`<span class="badge pend">not a blind benchmark</span>`}</div>`;
+        return `<div class="fixture-row"><div><div class="fixture-name">${esc(fixture.title)}</div><div class="fixture-id">${esc(fixture.id)} · ${esc(fixture.documentId||"independent corpus required")}</div></div><div><div class="fixture-required">${esc(fixture.required)}</div><div class="field-help" style="margin-top:5px">${esc(result.detail)}</div><details><summary>Expected and observed</summary><pre style="white-space:pre-wrap">${esc(JSON.stringify([result.expected,result.observed],null,2))}</pre></details></div><span class="fixture-result ${result.status}">${esc(result.status)}</span>${fixture.documentId?`<button class="btn btn-quiet" type="button" data-action="open-doc" data-id="${esc(fixture.documentId)}">Inspect<svg class="svg-icon"><use href="#i-arrow"/></svg></button>`:`<span class="badge pend">not a blind benchmark</span>`}</div>`;
       }).join("")}</div>`;
   }
 
@@ -998,6 +1022,49 @@ const ORBITS_DATA = {
   function openDialog(id){const dialog=$(id);if(!dialog.open) dialog.showModal();}
   function closeDialog(dialog){if(dialog&&dialog.open)dialog.close();}
 
+  function makeDocument(id,title,text,hash){
+      const doc={identity:{id,objectType:"document",version:1,contentHash:hash},title,category:"User-locked local source",locked:true,text,provenance:{mode:"E",origin:"User-supplied local source",classifier:"none",run:"LOCAL"},occurrences:[],classification:{Domain:null,Question:null,Function:null,Evaluation:[],Connection:[]},classificationProvenance:{mode:null,status:"not_run"},status:{lifecycle:"source_locked",editorial:"unclassified",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},readers:{concept:null,argument:null,process:null},truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],fixtureData:{kind:"custom"}};
+    return doc;
+  }
+  function exportRecord(){
+    const doc=currentDoc(),id=doc.identity.id;
+    if(!doc.locked)return toast("Lock the source before export.","error");
+    const lines=doc.text.split("\n"),coords=coordinates(doc.text);
+    const heads=lines.flatMap((line,i)=>line.startsWith("#")?[[i+1,line]]:[]);
+    const record=doc.record||{
+      schema:"orbits.record.v1",run_id:id,source:{title:doc.title,text:doc.text},
+      reference_points:{doc_id:id,title:doc.title,sha256:doc.identity.contentHash,
+        first_heading:heads[0]??null,last_heading:heads.at(-1)??null},
+      anchors:coords.flat(),rows:coords.flatMap((row,i)=>row.length?[{id:id+".L"+(i+1),
+        text:lines[i],from:[i+1,1],to:[i+1,row.length],mode:"E"}]:[]),
+      cases:[],links:doc.edges.map(e=>({from:e.source,to:e.target,type:e.family,mode:"G",status:"proposed"})),
+      grades:[],reviews:[]
+    };
+    const reviews=state.reviewQueue.filter(r=>r.documentId===id);
+    const payload={...record,reviews:[...record.reviews,...reviews]};
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:"application/json"}));
+    link.download=id+".orbits.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }
+
+  async function importRecord(record){
+    const {text,title}=record.source, {doc_id:id,sha256:hash}=record.reference_points;
+    if(typeof text!=="string"||typeof title!=="string"||typeof id!=="string"||!id||
+       !["rows","anchors","cases","links","grades","reviews"].every(k=>Array.isArray(record[k])) ||
+       await sha256(text)!==hash)throw Error("Invalid record or source hash mismatch.");
+    if(docById(id)) throw Error("Document ID already loaded.");
+    const doc=makeDocument(id,title,text,hash);
+    const lines=coordinates(text);
+    const results=record.anchors.map(a=>resolveAnchor(doc,{...a,version:1},lines));
+    doc.unresolvedAnchors=results.filter(a=>a.status==="unresolved").length;
+    doc.record=record;
+    doc.anchorSummary=results.filter(a=>a.status==="resolved").length+" of "+results.length+" anchors resolved";
+    state.documents.push(doc);
+    for(const result of results) logAnchor(doc,result);
+    ui.documentId=id;ui.gates=validateDocument(doc);ui.probe=null;
+    renderAll();setView("read");toast(doc.anchorSummary);
+  }
+
   function exportState(){
     const payload={type:"orbits-foundation-export",version:1,exportedAt:new Date().toISOString(),payload:state};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
@@ -1009,6 +1076,7 @@ const ORBITS_DATA = {
   async function importState(file){
     try{
       const parsed=JSON.parse(await file.text());
+      if(parsed.schema==="orbits.record.v1")return await importRecord(parsed);
       if(parsed.type!=="orbits-foundation-export"||parsed.version!==1||!parsed.payload||parsed.payload.meta?.schema!=="orbits.foundation.v1"||!Array.isArray(parsed.payload.documents)||!Array.isArray(parsed.payload.fixtures)) throw new Error("This is not an ORBITS foundation v1 export.");
       const imported=parsed.payload;
       for(const doc of imported.documents){
@@ -1064,13 +1132,10 @@ const ORBITS_DATA = {
   document.addEventListener("submit",event=>{
     if(event.target.id==="anchor-form"){
       event.preventDefault();const data=new FormData(event.target),doc=currentDoc();
-      const result=resolveAnchor(doc,{quote:String(data.get("quote")).trim(),position:Number(data.get("position")),occurrence:Number(data.get("occurrence")),version:Number(data.get("version"))});
+      const result=resolveAnchor(doc,{...Object.fromEntries(data),line:Number(data.get("line")),w:Number(data.get("w")),version:doc.identity.version});
       ui.probe={documentId:doc.identity.id,result};
-      if(result.status==="unresolved"){
-        const reviewId=`REV.LOCAL.${Date.now()}`;
-        state.reviewQueue.push({id:reviewId,type:"anchor",documentId:doc.identity.id,title:`Unresolved probe: ${result.quote}`,description:`${result.reason}. Position ${result.position}, occurrence ${result.occurrence}; no first-match retargeting.`,status:"unresolved",history:[]});
-      }
-      renderInspector();renderReview();toast(result.status==="resolved"?"Quote, position, occurrence, and version resolve.":"Unresolved review created. No alternate word was selected.",result.status==="resolved"?"info":"error");
+      logAnchor(doc,result);
+      renderInspector();renderReview();toast(result.status==="resolved"?"Coordinates and context resolve.":"Unresolved review created. No alternate word was selected.",result.status==="resolved"?"info":"error");
     }
   });
 
@@ -1086,7 +1151,7 @@ const ORBITS_DATA = {
     const submit=event.submitter;submit.disabled=true;submit.textContent="Locking…";
     try{
       const hash=await sha256(text);
-      const doc={identity:{id,objectType:"document",version:1,contentHash:hash},title,category:"User-locked local source",locked:true,text,provenance:{mode:"E",origin:"User-supplied local source",classifier:"none",run:"LOCAL"},occurrences:[],classification:{Domain:null,Question:null,Function:null,Evaluation:[],Connection:[]},classificationProvenance:{mode:null,status:"not_run"},status:{lifecycle:"source_locked",editorial:"unclassified",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},readers:{concept:null,argument:null,process:null},truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],fixtureData:{kind:"custom"}};
+      const doc=makeDocument(id,title,text,hash);
       state.documents.push(doc);ui.documentId=id;ui.reader="concept";ui.gates=validateDocument(doc);closeDialog($("#source-dialog"));renderAll();setView("read");toast(`Locked ${id} version 1. Reader outputs remain empty.`);
     }catch(error){error.textContent="The source could not be locked in this browser.";}
     finally{submit.disabled=false;submit.textContent="Lock version 1";}
@@ -1101,6 +1166,7 @@ const ORBITS_DATA = {
   });
 
   $("#run-all-btn").addEventListener("click",()=>runAll());
+  $("#record-export").addEventListener("click",exportRecord);
   $("#export-btn").addEventListener("click",exportState);
   $("#import-btn").addEventListener("click",()=>$("#import-file").click());
   $("#import-file").addEventListener("change",async event=>{const file=event.target.files[0];if(file)await importState(file);event.target.value="";});

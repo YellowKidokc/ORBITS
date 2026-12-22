@@ -1,3 +1,5 @@
+import { makeRecord } from "@contracts/record";
+import { RecordImport } from "@/components/RecordImport";
 import { useEffect, useState } from "react";
 import { Download, FileSearch, GitBranch, Layers3, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2 } from "lucide-react";
 import { toast } from "sonner";
@@ -6,7 +8,7 @@ import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
 import { ReportView } from "@/components/ReportView";
 import { RunProgress } from "@/components/RunProgress";
 import { exampleReport } from "@/data/exampleReport";
-import { trpc } from "@/providers/trpc";
+import { trpc } from "@/providers/client";
 
 function idFromHash() {
   const match = window.location.hash.match(/^#run=(.+)$/);
@@ -33,11 +35,13 @@ export default function Home() {
     },
   );
 
-  const report = selectedId === "example" ? exampleReport : selected.data?.report ?? null;
+  const [section,setSection] = useState(0);
+  const sections = selectedId === "example" ? [exampleReport] : selected.data?.sections ?? [];
+  const report = sections[section] ?? sections[0] ?? null;
   const runTitle = selectedId === "example" ? exampleReport.source.title : selected.data?.title || "Loading analysis";
 
   useEffect(() => {
-    const onHashChange = () => setSelectedId(idFromHash());
+    const onHashChange = () => {setSection(0);setSelectedId(idFromHash());};
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
@@ -50,7 +54,7 @@ export default function Home() {
   }, [runTitle, selected.data?.status, utils]);
 
   function selectReport(id: string) {
-    setSelectedId(id);
+    setSection(0);setSelectedId(id);
     window.location.hash = id === "example" ? "example" : `run=${encodeURIComponent(id)}`;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -61,9 +65,9 @@ export default function Home() {
     void selected.refetch();
   }
 
-  function exportReport() {
+  async function exportReport() {
     if (!report) return;
-    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(await makeRecord(sections.length ? sections : [report]), null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -114,6 +118,7 @@ export default function Home() {
           <span><strong>ORBITS</strong><small>Research Studio</small></span>
         </button>
         <button className="primary-button new-analysis" type="button" onClick={() => setDialogOpen(true)}><Plus size={17} /> New analysis</button>
+        <RecordImport/>
         {report && (
           <nav className="sidebar-nav" aria-label="Report sections">
             <span className="sidebar-label">Current report</span>
@@ -147,7 +152,7 @@ export default function Home() {
           <div className="topbar-actions">
             {report && (
               <>
-                <button className="topbar-button" type="button" onClick={exportReport} title="Export JSON" aria-label="Export JSON"><Download size={16} /><span>Export</span></button>
+                <button className="topbar-button" type="button" onClick={exportReport} disabled={selected.data?.status==="FAILED"} title="Export JSON" aria-label="Export JSON"><Download size={16} /><span>Export</span></button>
                 <button className="topbar-button" type="button" onClick={printReport} title="Print or save as PDF" aria-label="Print or save as PDF"><Printer size={16} /><span>Print</span></button>
                 <button className="topbar-button" type="button" onClick={shareReport} title="Copy report link" aria-label="Copy report link"><Share2 size={16} /><span>Share</span></button>
               </>
@@ -156,6 +161,13 @@ export default function Home() {
           </div>
         </header>
 
+        {report && <div style={{padding:"1rem 5%"}}>
+          {sections.length>1 && <label>Section <select value={sections[section]?section:0} onChange={e=>setSection(Number(e.target.value))}>
+            {sections.map((r,i)=><option key={i} value={i}>{i+1} / {sections.length} · {r.source.text.trim().slice(0,60)}</option>)}
+          </select></label>}
+          {selected.data?.status==="FAILED" && <p role="alert">Partial analysis · Only finished sections are shown. {selected.data.error}</p>}
+          <p>G · Model judgments and links are proposals. E · Only exact source matches are quotations. Verification pending.</p>
+        </div>}
         {selectedId === "example" && <ReportView key={exampleReport.run_id} report={exampleReport} />}
         {selectedId !== "example" && selected.isLoading && (
           <main className="loading-report" id="main-content"><LoaderCircle className="spin" size={25} /><p>Opening saved analysis…</p></main>
@@ -166,7 +178,7 @@ export default function Home() {
         {selectedId !== "example" && selected.data && !report && (
           <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => setDialogOpen(true)} />
         )}
-        {selectedId !== "example" && report && <ReportView key={report.run_id} report={report} />}
+        {selectedId !== "example" && report && <ReportView key={report.run_id+section} report={report} />}
       </div>
 
       {report && (

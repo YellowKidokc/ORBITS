@@ -1,18 +1,27 @@
-import { drizzle } from "drizzle-orm/mysql2";
-import { env } from "../lib/env";
-import * as schema from "@db/schema";
-import * as relations from "@db/relations";
+import "dotenv/config";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { drizzle } from "drizzle-orm/sqlite-proxy";
 
-const fullSchema = { ...schema, ...relations };
-
-let instance: ReturnType<typeof drizzle<typeof fullSchema>>;
-
-export function getDb() {
-  if (!instance) {
-    instance = drizzle(env.databaseUrl, {
-      mode: "planetscale",
-      schema: fullSchema,
-    });
+function connect() {
+  const db = new DatabaseSync(process.env.ORBITS_DB || "orbits.sqlite");
+  db.exec("PRAGMA busy_timeout=5000");
+  if (!db.prepare("PRAGMA user_version").get()?.user_version) {
+    const migration = readFileSync("db/sqlite/0000_initial.sql", "utf8");
+    db.exec("BEGIN IMMEDIATE;" + migration + "; PRAGMA user_version=1; COMMIT");
   }
-  return instance;
+  return drizzle(async (sql, params, method) => {
+    const stmt = db.prepare(sql);
+    if (method === "run") {
+      stmt.run(...params);
+      return { rows: [] };
+    }
+    stmt.setReturnArrays(true);
+    const rows = stmt.all(...params) as unknown as unknown[][];
+    return { rows: method === "get" ? rows[0] : rows };
+  });
+}
+let instance: ReturnType<typeof connect> | undefined;
+export function getDb() {
+  return (instance ??= connect());
 }
