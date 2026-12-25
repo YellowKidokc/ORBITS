@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en" data-template="orbits-integrated" data-version="0.2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Offline ORBITS argument report assembled from versioned JSON: immutable source, 13 levels, argument record, people, review history, and portable carry packet.">
+<title>ORBITS · Integrated Report</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:dark;
+  --p-bg:oklch(0.14 0.018 265);--p-panel:oklch(0.18 0.02 265);--p-lift:oklch(0.22 0.022 265);
+  --p-ink:oklch(0.93 0.012 250);--p-dim:oklch(0.70 0.022 260);--p-line:oklch(0.29 0.025 265);
+  --p-blue:oklch(0.72 0.13 250);--p-gold:oklch(0.77 0.12 85);--p-green:oklch(0.79 0.13 145);
+  --p-red:oklch(0.72 0.15 25);--p-amber:oklch(0.80 0.13 85);--p-deep:oklch(0.11 0.016 265);
+  --bg:var(--p-bg);--panel:var(--p-panel);--lift:var(--p-lift);--ink:var(--p-ink);--dim:var(--p-dim);
+  --line:var(--p-line);--blue:var(--p-blue);--gold:var(--p-gold);--green:var(--p-green);--red:var(--p-red);
+  --amber:var(--p-amber);--deep:var(--p-deep);--topbar:70px;--rail:278px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter Tight","Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;opacity:.09}
+button,input,textarea,select{font:inherit}button,summary{cursor:pointer}button{color:inherit}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+::selection{background:var(--gold);color:var(--deep)}
+[hidden]{display:none!important}h1,h2,h3,h4{line-height:1.15;margin:0;text-wrap:balance}p{margin:0;max-width:74ch}
+h1{font-size:clamp(40px,5.5vw,72px);font-weight:300;letter-spacing:-.035em}h2{font-size:clamp(27px,3vw,40px);font-weight:350;letter-spacing:-.02em}h3{font-size:20px}
+code,pre,.mono{font-family:"JetBrains Mono","Cascadia Mono",Consolas,monospace}code{color:var(--blue);font-size:.9em;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim);font-size:12px}
+.skip{position:fixed;left:16px;top:8px;transform:translateY(-160%);background:var(--gold);color:var(--deep);padding:8px 14px;z-index:80}.skip:focus{transform:translateY(0)}
+.topbar{position:sticky;top:0;z-index:40;min-height:var(--topbar);display:flex;align-items:center;gap:12px;padding:10px 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:4px;text-align:left;min-height:46px}.brand-mark{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:600 12px "Cascadia Mono",monospace;position:relative}.brand-mark::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--blue);top:-3px;left:15px}.brand-name{display:block;font-size:20px;font-weight:650;letter-spacing:.08em}.brand-sub{display:block;font:10px "Cascadia Mono",monospace;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.top-meta{display:flex;gap:12px;margin-left:auto;color:var(--dim);font:10px "Cascadia Mono",monospace;letter-spacing:.05em;text-transform:uppercase}.status-dot{display:inline-block;width:7px;height:7px;background:var(--amber);border-radius:50%;margin-right:5px}
+.top-actions{display:flex;gap:6px;margin-left:18px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;min-height:44px;border-radius:5px;font-size:13px;font-weight:600;transition:border-color .18s,color .18s,background .18s}.btn:hover{border-color:var(--dim)}.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--deep)}.btn.primary:hover{background:var(--ink);border-color:var(--ink)}.btn.text{background:none;border-color:transparent;color:var(--blue)}.btn.small{min-height:36px;padding:6px 10px;font-size:12px}.btn.danger{color:var(--red)}.btn[aria-pressed=true],.btn.on{border-color:var(--gold);color:var(--gold)}
+.icon-btn{width:44px;height:44px;padding:0;display:grid;place-items:center}.contents-btn{display:none}
+.rail{position:fixed;left:0;top:var(--topbar);bottom:0;width:var(--rail);z-index:30;overflow-y:auto;padding:24px 18px 40px;background:color-mix(in srgb,var(--deep) 82%,var(--bg));border-right:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}.rail-title{font:600 10px "Cascadia Mono",monospace;color:var(--gold);letter-spacing:.13em;text-transform:uppercase;margin:0 8px 16px}.path-list{list-style:none;margin:0;padding:0;counter-reset:path}.path-list>li{margin:2px 0}.path-link{width:100%;display:grid;grid-template-columns:30px 1fr;gap:8px;text-align:left;border:0;border-left:2px solid transparent;background:none;color:var(--dim);padding:10px 8px;min-height:44px;font-size:13px;transition:color .18s,border-color .18s}.path-link:hover{color:var(--ink)}.path-link[aria-current=page]{color:var(--gold);border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 5%,transparent)}.path-num{font:10px "Cascadia Mono",monospace;color:var(--blue);padding-top:3px}.rail-divider{height:1px;background:var(--line);margin:18px 8px}.rail-note{margin:20px 8px 0;color:var(--dim);font-size:12px}.rail-close{display:none}
+main{margin-left:var(--rail);min-height:100dvh}.view{width:100%;max-width:1480px;margin:0 auto;padding:0 34px 80px}.hero{padding:58px 0 42px;border-bottom:1px solid var(--line)}.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:52px;align-items:center}.kicker,.eyebrow{font:600 11px "Cascadia Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}.deck{font-size:clamp(17px,1.7vw,20px);line-height:1.65;color:var(--dim);margin-top:20px;max-width:68ch}.deck strong{color:var(--ink);font-weight:550}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.section{padding:44px 0;border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.8fr);gap:30px;align-items:end;margin-bottom:26px}.section-head p{color:var(--dim)}
+.ledger{border-top:1px solid var(--line)}.ledger-row{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.ledger-row>span:first-child{font:14px "Cascadia Mono",monospace;color:var(--blue)}.ledger-row b{display:block;font-weight:550}.ledger-row small{display:block;color:var(--dim);font-size:13px;margin-top:3px}
+.review-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:26px}.review-item{padding:13px 0;border-top:1px solid var(--line)}.review-item b{display:block;color:var(--blue);font:600 10px "Cascadia Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.review-item span{color:var(--dim)}
+.notice{border-left:2px solid var(--gold);padding:14px 18px;margin-top:20px;background:color-mix(in srgb,var(--panel) 72%,transparent);color:var(--dim);font-size:14px;max-width:88ch}.notice strong{color:var(--ink)}.notice.warning{border-color:var(--amber)}.notice.error{border-color:var(--red)}.notice.good{border-color:var(--green)}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font:500 10px "Cascadia Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);white-space:nowrap}.chip.gold{border-color:var(--gold);color:var(--gold)}.chip.blue{border-color:var(--blue);color:var(--blue)}.chip.green{border-color:var(--green);color:var(--green)}.chip.red{border-color:var(--red);color:var(--red)}.chip.amber{border-color:var(--amber);color:var(--amber)}
+.level-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:start}.level-index{position:sticky;top:92px;max-height:calc(100dvh - 112px);overflow:auto;padding-right:8px;scrollbar-width:thin}.level-index ol{list-style:none;padding:0;margin:0;counter-reset:item}.level-index li{counter-increment:item}.level-index button{width:100%;display:grid;grid-template-columns:28px 1fr;gap:7px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--dim);padding:10px 4px;min-height:44px;font-size:12px}.level-index button::before{content:counter(item,decimal-leading-zero);font:10px "Cascadia Mono",monospace;color:var(--blue)}.level-index button:hover,.level-index button.on{color:var(--gold)}
+.level-list{counter-reset:level}.level{border-bottom:1px solid var(--line);counter-increment:level}.level>summary{list-style:none;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;padding:20px 0;min-height:76px}.level>summary::-webkit-details-marker{display:none}.level>summary::before{content:counter(level,decimal-leading-zero);font:14px "Cascadia Mono",monospace;color:var(--blue)}.level>summary:hover .level-name{color:var(--gold)}.level-name{font-size:22px;font-weight:500}.level-answer-preview{display:block;color:var(--dim);font-size:13px;margin-top:4px}.level-body{padding:0 0 34px 68px}.level-body h4{margin:26px 0 10px;color:var(--gold);font-size:15px}.question-list{color:var(--dim);padding-left:20px}.direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}.direction{background:var(--panel);padding:18px}.direction b{display:block;color:var(--blue);font:600 10px "Cascadia Mono",monospace;text-transform:uppercase;margin-bottom:7px}.direction p{color:var(--dim);font-size:14px}
+.proposal{padding:22px 0;border-top:1px solid var(--line)}.proposal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.proposal-id{font:10px "Cascadia Mono",monospace;color:var(--dim)}.text-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}.text-pair>div{min-width:0}.text-pair b,.kv b{display:block;color:var(--blue);font:600 10px "Cascadia Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}.text-pair p{font-family:Georgia,"Times New Roman",serif;font-size:17px}.text-pair .empty-text{color:var(--dim);font-family:inherit;font-size:14px}.kv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:18px}.kv span{color:var(--dim);font-size:14px}.result-diverge{border-left:2px solid var(--red);padding-left:14px}
+.source-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0}.source-text{width:100%;min-height:430px;resize:vertical;background:var(--deep);border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:24px;font:17px/1.75 Georgia,"Times New Roman",serif}.source-text:focus{border-color:var(--blue)}.source-inspector{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}.source-inspector blockquote{margin:0 0 14px;padding:14px 18px;border-left:2px solid var(--blue);background:var(--panel);font:17px/1.6 Georgia,serif}.hash{font:11px "Cascadia Mono",monospace;color:var(--dim);overflow-wrap:anywhere}
+.argument-list{border-top:1px solid var(--line)}.argument{padding:26px 0;border-bottom:1px solid var(--line)}.argument-top{display:flex;justify-content:space-between;gap:18px;align-items:start}.argument h3{font-size:24px;font-weight:450;max-width:28ch}.argument-meta{color:var(--dim);font:10px "Cascadia Mono",monospace;margin-top:7px}.argument-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}.argument-grid h4{color:var(--gold);margin-bottom:10px}.argument-grid dl{margin:0}.argument-grid dt{color:var(--blue);font:600 10px "Cascadia Mono",monospace;text-transform:uppercase;margin-top:10px}.argument-grid dd{margin:2px 0 0;color:var(--dim);font-size:14px}
+.person-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}.person-block{border-top:1px solid var(--line);padding-top:24px}.person-title{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.faculty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}.faculty{background:var(--panel);padding:16px}.faculty b{display:block;color:var(--blue);font-size:13px;margin-bottom:4px}.faculty span{color:var(--dim);font-size:13px}
+.table-scroll{overflow:auto;max-width:100%;scrollbar-width:thin}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--gold);font:500 10px "Cascadia Mono",monospace;text-transform:uppercase;padding:11px 12px;border-bottom:1px solid var(--dim);white-space:nowrap}td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}td:first-child{color:var(--ink);font-weight:550}tbody tr:hover{background:color-mix(in srgb,var(--panel) 65%,transparent)}
+.empty{padding:24px 0;color:var(--dim);border-bottom:1px solid var(--line)}.footer{margin-left:var(--rail);padding:28px 34px 36px;border-top:1px solid var(--line);text-align:center;color:var(--dim);font:10px "Cascadia Mono",monospace;letter-spacing:.04em}
+.backdrop{position:fixed;inset:0;background:oklch(0.08 0.01 260 / .7);z-index:45}.drawer{position:fixed;right:0;top:0;bottom:0;width:min(460px,100%);z-index:50;background:var(--deep);border-left:1px solid var(--line);padding:24px;overflow:auto}.drawer-head{display:flex;align-items:start;justify-content:space-between;gap:16px}.carry-item{padding:18px 0;border-bottom:1px solid var(--line)}.carry-item b{display:block}.carry-item p{color:var(--dim);font-size:14px;margin-top:5px}.carry-item small{display:block;color:var(--blue);font:10px "Cascadia Mono",monospace;margin-top:8px}
+.dialog{width:min(820px,calc(100% - 28px));max-height:90dvh;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:24px}.dialog::backdrop{background:oklch(0.08 0.01 260 / .75)}.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:18px}.dialog p{color:var(--dim);font-size:14px;margin-top:10px}.json-preview{width:100%;min-height:260px;background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:14px;margin-top:18px;font:11px/1.55 "Cascadia Mono",monospace;resize:vertical}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:70;background:var(--ink);color:var(--deep);padding:10px 16px;border-radius:4px;font-size:13px;transition:opacity .18s,transform .18s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1180px){.top-meta span:not(:first-child){display:none}.hero-grid{grid-template-columns:1fr 300px;gap:32px}.level-layout{grid-template-columns:190px minmax(0,1fr)}.faculty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){:root{--rail:280px}.contents-btn{display:grid}.rail{transform:translateX(-102%);transition:transform .2s;z-index:55;top:0;padding-top:70px}body.nav-open .rail{transform:translateX(0)}.rail-close{display:grid;position:absolute;right:12px;top:12px}.rail-backdrop{display:block}main,.footer{margin-left:0}.topbar{padding-inline:14px}.top-actions{margin-left:auto}.top-meta{display:none}.view{padding-inline:22px}.level-layout{grid-template-columns:1fr}.level-index{position:static;max-height:none}.level-index ol{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}.level-index button{flex:0 0 54px;display:block;text-align:center;border:1px solid var(--line);padding:8px;min-height:48px}.level-index button::before{display:block}.level-index button .index-label{display:none}.section-head{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}.argument-grid{grid-template-columns:1fr}.footer{padding-inline:20px}}
+@media(max-width:640px){.brand-sub{display:none}.brand-name{font-size:17px}.top-actions{gap:3px}.top-actions .btn .button-label{display:none}.top-actions .btn{width:44px;padding:0}.view{padding-inline:16px}.hero{padding-top:38px}.review-strip,.text-pair,.direction-grid,.kv-grid{grid-template-columns:1fr}.level>summary{grid-template-columns:40px minmax(0,1fr);gap:8px}.level>summary .chip{grid-column:2;justify-self:start}.level-body{padding-left:0}.faculty-grid{grid-template-columns:1fr}.source-text{padding:17px;min-height:360px}.section{padding-block:34px}h1{font-size:42px}.drawer{padding:18px}.stack-table thead{display:none}.stack-table,.stack-table tbody,.stack-table tr,.stack-table td{display:block;width:100%}.stack-table tr{padding:10px 0;border-bottom:1px solid var(--line)}.stack-table td{border:0;padding:4px 0 4px 120px;position:relative}.stack-table td::before{content:attr(data-l);position:absolute;left:0;width:108px;color:var(--gold);font:500 9px/1.5 "Cascadia Mono",monospace;text-transform:uppercase}.stack-table td:first-child{padding-left:0}.stack-table td:first-child::before{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  :root{color-scheme:light;--bg:oklch(0.98 0.005 90);--panel:oklch(0.97 0.005 90);--deep:oklch(0.98 0.005 90);--ink:oklch(0.20 0.02 260);--dim:oklch(0.35 0.02 260);--line:oklch(0.78 0.02 260)}
+  body{font-size:11pt}body::before,.topbar,.rail,.footer,.actions,.source-tools,.person-tabs,.drawer,.backdrop,.toast,.btn,.level-index{display:none!important}main,.footer{margin:0}.view{max-width:none;padding:0}.view[hidden]{display:block!important;break-before:page}.hero{padding-top:0}.level-layout{display:block}.level-body{padding-left:0}.level>summary{list-style:none}.level:not([open]) .level-body{display:block!important}.source-text{min-height:0;height:auto!important;border:0;padding:0;color:var(--ink);background:transparent;resize:none}.section,.level,.argument{break-inside:avoid}.chip{border-color:var(--dim);color:var(--dim)!important}a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to report</a>
+<header class="topbar">
+  <button class="btn icon-btn contents-btn" id="contents-open" aria-label="Open reading path" aria-controls="reading-rail" aria-expanded="false">☰</button>
+  <button class="brand" data-view="overview" aria-label="ORBITS report overview">
+    <span class="brand-mark" aria-hidden="true">O</span>
+    <span><span class="brand-name">ORBITS</span><span class="brand-sub">Integrated report · 0.2</span></span>
+  </button>
+  <div class="top-meta"><span><i class="status-dot"></i>Manual review</span><span id="top-run">Standalone</span><span>Offline</span></div>
+  <div class="top-actions">
+    <button class="btn" id="import-open" title="Import integrated JSON"><span aria-hidden="true">↑</span> <span class="button-label">Import</span></button>
+    <button class="btn" id="export-open" title="Export integrated JSON"><span aria-hidden="true">↓</span> <span class="button-label">Export</span></button>
+    <button class="btn primary" id="carry-open" aria-controls="carry-drawer" aria-expanded="false"><span aria-hidden="true">＋</span> <span class="button-label">Carry <span id="carry-count">0</span></span></button>
+  </div>
+</header>
+
+<aside class="rail" id="reading-rail" aria-label="Reading path">
+  <button class="btn icon-btn rail-close" id="contents-close" aria-label="Close reading path">×</button>
+  <p class="rail-title">Reading path · pecking order</p>
+  <ol class="path-list">
+    <li><button class="path-link" data-view="overview" aria-current="page"><span class="path-num">00</span><span>Report &amp; lenses</span></button></li>
+    <li><button class="path-link" data-view="source"><span class="path-num">01</span><span>Source in its own terms</span></button></li>
+    <li><button class="path-link" data-view="levels"><span class="path-num">02</span><span>Thirteen examinations</span></button></li>
+    <li><button class="path-link" data-view="arguments"><span class="path-num">03</span><span>Argument map</span></button></li>
+    <li><button class="path-link" data-view="people"><span class="path-num">04</span><span>People &amp; fruits</span></button></li>
+    <li><button class="path-link" data-view="traceability"><span class="path-num">05</span><span>Methods &amp; history</span></button></li>
+    <li><button class="path-link" data-view="review"><span class="path-num">06</span><span>Review &amp; carry line</span></button></li>
+  </ol>
+  <div class="rail-divider"></div>
+  <button class="path-link" id="print-report"><span class="path-num">↧</span><span>Print complete report</span></button>
+  <p class="rail-note">Source first. Interpretation second. Personal scores never enter the argument verdict. Nothing here publishes automatically.</p>
+</aside>
+<div class="backdrop rail-backdrop" id="rail-backdrop" hidden></div>
+
+<main id="main" tabindex="-1">
+  <section class="view" id="view-overview" data-view-panel="overview">
+    <div class="hero">
+      <div class="hero-grid">
+        <div><p class="kicker">One source · two readings · thirteen checks</p><h1 id="report-title">ORBITS report</h1><p class="deck">A traceable reading from <strong>what the source actually says</strong> to what may responsibly be inferred—and what must remain unresolved.</p></div>
+        <div class="ledger" id="report-vitals" aria-label="Report vitals"></div>
+      </div>
+      <div class="actions"><button class="btn primary" data-view="source">Begin with the source →</button><button class="btn" data-view="levels">Open the thirteen checks</button></div>
+      <div class="notice"><strong>Reading contract.</strong> Original text is immutable. Editorial changes remain proposals until a named reviewer accepts them with a reason. Blank fields stay blank; unrun methods stay unrun.</div>
+    </div>
+    <section class="section" aria-labelledby="lenses-title">
+      <div class="section-head"><div><p class="eyebrow">Native grammar</p><h2 id="lenses-title">Six lenses, one examination</h2></div><p>The lenses describe the object under review. They do not manufacture agreement between the source and any interpretation.</p></div>
+      <div class="table-scroll"><table class="stack-table"><thead><tr><th>Lens</th><th>Question</th><th>This report</th></tr></thead><tbody id="lens-rows"></tbody></table></div>
+    </section>
+    <section class="section" aria-labelledby="order-title">
+      <div class="section-head"><div><p class="eyebrow">How to read</p><h2 id="order-title">The pecking order</h2></div><p>Each layer answers a different kind of question. A later layer cannot borrow certainty from an earlier blank.</p></div>
+      <div class="ledger">
+        <div class="ledger-row"><span>01</span><div><b>Establish the record</b><small>Read the immutable source and locate literal spans before judging a claim.</small></div></div>
+        <div class="ledger-row"><span>02</span><div><b>Examine the inference</b><small>Work through all thirteen native headings, both directions, and every wording proposal.</small></div></div>
+        <div class="ledger-row"><span>03</span><div><b>Map support and attack</b><small>Inspect warrants, qualifiers, exceptions, competing explanations, and ASPIC+ targets.</small></div></div>
+        <div class="ledger-row"><span>04</span><div><b>Keep persons distinct</b><small>Separate testimony, conduct, opportunity, rival explanations, faculties, and fruit evidence.</small></div></div>
+        <div class="ledger-row"><span>05</span><div><b>Audit the trail</b><small>Check methods, review states, missing support, rechecks, changes, and decisions.</small></div></div>
+      </div>
+    </section>
+    <section class="section" id="overview-open-section" aria-labelledby="open-title"><div class="section-head"><div><p class="eyebrow">Before acceptance</p><h2 id="open-title">Unresolved at a glance</h2></div><p id="open-summary"></p></div><div id="overview-open"></div></section>
+  </section>
+
+  <section class="view" id="view-source" data-view-panel="source" hidden>
+    <div class="hero"><p class="kicker">01 · Source record</p><h1>Start with what is there.</h1><p class="deck">Select a word, drag across a phrase, or mark a sentence. The inspector finds related literal spans without rewriting the source.</p></div>
+    <section class="section" aria-labelledby="immutable-title">
+      <div class="section-head"><div><p class="eyebrow">Immutable text</p><h2 id="immutable-title">Source in its own terms</h2></div><p>Offsets are zero-based, end-exclusive Unicode code-point offsets. Duplicate quotes are separated by occurrence number.</p></div>
+      <div class="source-tools" role="group" aria-label="Source selection tools"><button class="btn small" data-select="word">Select word</button><button class="btn small" data-select="phrase">Select phrase</button><button class="btn small" data-select="sentence">Select sentence</button><button class="btn small" id="carry-selection" disabled>Carry selection</button><span class="chip blue" id="selection-mode">Word / phrase / sentence</span></div>
+      <textarea class="source-text" id="source-text" readonly spellcheck="false" aria-label="Immutable source text"></textarea>
+      <div class="source-inspector" id="source-inspector" aria-live="polite"><p class="empty">Place the caret in the source or select text to inspect it.</p></div>
+      <p class="hash" id="source-hash"></p>
+      <div class="notice good"><strong>Write protection.</strong> This control is read-only. Proposals live beside the source under their own revision IDs; acceptance never alters this text.</div>
+    </section>
+    <section class="section" aria-labelledby="span-title"><div class="section-head"><div><p class="eyebrow">Literal anchors</p><h2 id="span-title">Source spans</h2></div><p>Choose any span to locate its exact occurrence in the source.</p></div><div class="table-scroll"><table class="stack-table"><thead><tr><th>ID</th><th>Literal quote</th><th>Occurrence</th><th>Offsets</th></tr></thead><tbody id="source-span-rows"></tbody></table></div></section>
+  </section>
+
+  <section class="view" id="view-levels" data-view-panel="levels" hidden>
+    <div class="hero"><p class="kicker">02 · Thirteen ordered examinations</p><h1>Follow the inference.</h1><p class="deck">Every native heading remains in order. Top-down and bottom-up readings stay separate; a reverse pass guided by target clues is not independent.</p></div>
+    <section class="section">
+      <div class="notice warning"><strong>Wording grades are proposed editorial labels.</strong> Preserved requires equivalent meaning. Narrowed/Broadened changes scope or strength; Changed alters content; Ambiguous retains rival readings; Unchecked has no completed check; N/A requires a reason. Writing quality is not truth.</div>
+      <div id="level-alerts"></div>
+      <div class="level-layout" style="margin-top:30px"><nav class="level-index" aria-label="Thirteen levels"><ol id="level-index"></ol></nav><div class="level-list" id="level-list"></div></div>
+    </section>
+  </section>
+
+  <section class="view" id="view-arguments" data-view-panel="arguments" hidden>
+    <div class="hero"><p class="kicker">03 · Support, warrant, attack</p><h1>Make the argument answerable.</h1><p class="deck">A claim is shown with its data and warrant, then with the precise point an objection attacks. Missing warrants are recorded, not silently repaired.</p></div>
+    <section class="section"><div id="argument-alerts"></div><div class="argument-list" id="argument-list"></div></section>
+  </section>
+
+  <section class="view" id="view-people" data-view-panel="people" hidden>
+    <div class="hero"><p class="kicker">04 · Persons, faculties, fruits</p><h1>Describe without overreading.</h1><p class="deck">Stated belief is not behavior. A single event is not enduring character. Inferred motives remain provisional, and salvation is never inferred.</p></div>
+    <section class="section"><div class="notice warning"><strong>Separate verdicts.</strong> Fruit scores, including null/unassessed scores, never enter the argument verdict. Observer, narrator, and first-person testimony must not be collapsed.</div><div id="people-content" style="margin-top:28px"></div></section>
+  </section>
+
+  <section class="view" id="view-traceability" data-view-panel="traceability" hidden>
+    <div class="hero"><p class="kicker">05 · Evidence trail</p><h1>Show what ran. Show what did not.</h1><p class="deck">Python, NLP, and AI findings remain separate. Disagreement is visible; unrun and blocked methods are not converted into negative findings.</p></div>
+    <section class="section" aria-labelledby="methods-title"><div class="section-head"><div><p class="eyebrow">Method separation</p><h2 id="methods-title">Findings &amp; review states</h2></div><p>No automatic grading is connected to this report.</p></div><div class="table-scroll"><table class="stack-table"><thead><tr><th>Method</th><th>Status</th><th>Finding</th><th>Reviewer</th></tr></thead><tbody id="method-rows"></tbody></table></div></section>
+    <section class="section" aria-labelledby="recheck-title"><div class="section-head"><div><p class="eyebrow">Open loops</p><h2 id="recheck-title">Recheck queue</h2></div><p>Dependent-level propagation requires the unavailable routing contract; current queue entries do not pretend that propagation ran.</p></div><div id="recheck-list"></div></section>
+    <section class="section" aria-labelledby="unsupported-title"><div class="section-head"><div><p class="eyebrow">Honest blanks</p><h2 id="unsupported-title">Unsupported sections</h2></div><p>Unsupported material is reported rather than filled by assumption.</p></div><div id="unsupported-list"></div></section>
+    <section class="section" aria-labelledby="history-title"><div class="section-head"><div><p class="eyebrow">Accountability</p><h2 id="history-title">Changes &amp; decisions</h2></div><p>Accepted wording requires a named acceptor and a reason. Rejections and later changes remain in history.</p></div><h3>Decision history</h3><div id="decision-list" style="margin-bottom:28px"></div><h3>Change log</h3><div id="change-list"></div></section>
+  </section>
+
+  <section class="view" id="view-review" data-view-panel="review" hidden>
+    <div class="hero"><p class="kicker">06 · Review, meaning, reflection</p><h1>Leave with the right uncertainty.</h1><p class="deck">The final review states a position without erasing unknowns. Meaning and reflection are offered as human reading layers, not additional evidence.</p></div>
+    <section class="section"><div class="review-strip" id="review-fields"></div><div id="review-open"></div><div class="actions"><button class="btn primary" id="carry-review">Carry the review</button><button class="btn" id="carry-open-review">Open private packet</button></div></section>
+  </section>
+</main>
+<footer class="footer">ORBITS integrated/0.2 · Offline report · Manual examples are not automated findings · No automatic publication</footer>
+
+<div class="backdrop" id="carry-backdrop" hidden></div>
+<aside class="drawer" id="carry-drawer" role="dialog" aria-modal="true" aria-labelledby="carry-title" hidden>
+  <div class="drawer-head"><div><p class="eyebrow">Browser-local · private</p><h2 id="carry-title">Carry packet</h2></div><button class="btn icon-btn" id="carry-close" aria-label="Close carry packet">×</button></div>
+  <p style="color:var(--dim);font-size:14px;margin-top:12px">Keep selected source passages, proposals, and review lines. This packet is separate from the immutable report JSON and stays in this browser unless you export it.</p>
+  <div class="actions"><button class="btn small" id="carry-copy">Copy Markdown</button><button class="btn small" id="carry-markdown">Download Markdown</button><button class="btn small" id="carry-json">Download JSON</button></div>
+  <div id="carry-items" style="margin-top:20px"></div>
+</aside>
+
+<dialog class="dialog" id="json-dialog" aria-labelledby="json-title">
+  <div class="dialog-head"><div><p class="eyebrow">Portable report data</p><h2 id="json-title">Export integrated JSON</h2></div><button class="btn icon-btn" id="json-close" aria-label="Close JSON dialog">×</button></div>
+  <p id="json-description">The exported envelope preserves the base report, companion, source, proposals, and review history.</p>
+  <input type="file" id="json-file" accept="application/json,.json" hidden>
+  <textarea class="json-preview" id="json-text" spellcheck="false" aria-label="Integrated JSON"></textarea>
+  <div class="actions"><button class="btn primary" id="json-download">Download JSON</button><button class="btn" id="json-copy">Copy JSON</button><button class="btn" id="json-choose" hidden>Choose JSON file</button><button class="btn primary" id="json-apply" hidden>Validate &amp; replace report</button></div>
+  <div id="json-error" aria-live="polite"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="integrated-data" type="application/json">__ORBITS_PAYLOAD__</script>
+<script>
+(() => {
+'use strict';
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const LEVELS = ['Foundation','Axiom','Definition','Proposition','Dependency','Derivation','Evidence','Support','Challenge','Alternative','Interpretation','ORBITS check','Assessment'];
+const LENS_QUESTIONS = {Operator:'Who or what acts?',Readout:'What is observed or measured?',Boundary:'Where does the claim stop?',Invariant:'What must remain fixed?',Transition:'What changes, and when?',State:'What condition results?'};
+const FRUITS = ['Love','Joy','Peace','Patience','Kindness','Goodness','Faithfulness','Gentleness','Self-control'];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const shown = (value, fallback = 'Not recorded') => String(value ?? '').trim() ? esc(value) : `<span style="color:var(--dim)">${esc(fallback)}</span>`;
+const statusClass = value => ({Accepted:'green',Clear:'green',Run:'green',Preserved:'green',Proposed:'blue',Pending:'blue',Paused:'amber',Unrun:'',Blocked:'red',Open:'amber',Disagreed:'red',Broadened:'amber',Changed:'red',Ambiguous:'amber',Rejected:'red'}[value] || '');
+const chip = (value, extra = '') => `<span class="chip ${extra || statusClass(value)}">${esc(value || 'Unrecorded')}</span>`;
+const clone = value => JSON.parse(JSON.stringify(value));
+let report = JSON.parse($('#integrated-data').textContent);
+let currentView = 'overview';
+let selectedPerson = 0;
+let selectionState = {start:0,end:0,mode:''};
+let carryItems = [];
+let lastFocus = null;
+let toastTimer = null;
+const sourceEl = $('#source-text');
+const companion = () => report.companion;
+const spanMap = () => new Map(companion().spans.map(span => [span.span_id, span]));
+const pyLength = text => [...text].length;
+const jsToPy = (text, index) => pyLength(text.slice(0, index));
+const pyToJs = (text, index) => index <= 0 ? 0 : [...text].slice(0, index).join('').length;
+const displayOffsets = (start, end) => `${start}–${end}`;
+const toast = message => { const el=$('#toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2800); };
+const emptyBlock = message => `<p class="empty">${esc(message)}</p>`;
+const download = (name, content, type = 'application/json') => { const blob=new Blob([content],{type:type+';charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); };
+const copyText = async (text, success) => { try { await navigator.clipboard.writeText(text); toast(success); } catch (_) { const area=document.createElement('textarea'); area.value=text; area.style.position='fixed'; area.style.opacity='0'; document.body.appendChild(area); area.select(); const ok=document.execCommand('copy'); area.remove(); toast(ok?success:'Copy failed; select and copy manually.'); } };
+const safeName = () => (companion().title || 'orbits-report').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60) || 'orbits-report';
+
+function missingWarrants() {
+  const missing = [...companion().unsupported_sections];
+  companion().levels.forEach(level => { if (!level.answer.trim()) missing.push(`${level.level_id} ${level.level}: answer unsupported`); });
+  companion().arguments.forEach(argument => { if (!argument.toulmin.warrant.trim()) missing.push(`${argument.argument_id}: Toulmin warrant missing`); });
+  return missing;
+}
+function openNotices(limit = 0) {
+  const missing = missingWarrants();
+  const paused = companion().levels.filter(level => level.recheck_status === 'Paused');
+  let html = '';
+  if (paused.length) html += `<div class="notice warning"><strong>${paused.length} paused inference${paused.length===1?'':'s'}.</strong> ${esc(paused.map(l=>l.level_id+' '+l.level).join(' · '))}. Both readings remain available; dependent rechecks are not assumed complete.</div>`;
+  if (missing.length) {
+    const visible = limit ? missing.slice(0,limit) : missing;
+    html += `<div class="notice error"><strong>${missing.length} unsupported slot${missing.length===1?'':'s'}.</strong><ul>${visible.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>${limit && missing.length>limit?`<p>Plus ${missing.length-limit} more; see Review.</p>`:''}</div>`;
+  }
+  return html || '<div class="notice good"><strong>No unsupported slots recorded.</strong> This does not convert proposed interpretations into verified findings.</div>';
+}
+
+function renderOverview() {
+  const c=companion();
+  $('#report-title').textContent=c.title || 'Untitled ORBITS report';
+  document.title=(c.title?c.title+' · ':'')+'ORBITS Integrated Report';
+  $('#top-run').textContent=c.base_run_id ? `Run ${c.base_run_id}` : 'Standalone demo';
+  const proposals=c.levels.reduce((n,level)=>n+level.wording.length,0);
+  const open=c.recheck_queue.filter(item=>item.status==='Open').length;
+  $('#report-vitals').innerHTML=[
+    ['01','Source',`${pyLength(c.source_text).toLocaleString()} code points · ${c.spans.length} literal spans`],
+    ['02','Examination',`${c.levels.length} levels · ${proposals} wording records`],
+    ['03','Arguments & people',`${c.arguments.length} argument records · ${c.people.length} people`],
+    ['04','Review state',`${open} open rechecks · ${missingWarrants().length} unsupported slots`]
+  ].map(([n,b,s])=>`<div class="ledger-row"><span>${n}</span><div><b>${b}</b><small>${s}</small></div></div>`).join('');
+  $('#lens-rows').innerHTML=Object.entries(c.lenses).map(([name,value])=>`<tr><td data-l="Lens">${esc(name)}</td><td data-l="Question">${esc(LENS_QUESTIONS[name]||'')}</td><td data-l="This report">${shown(value)}</td></tr>`).join('');
+  $('#open-summary').textContent=`${c.recheck_queue.length} queued rechecks and ${missingWarrants().length} unsupported slots are carried into review.`;
+  $('#overview-open').innerHTML=openNotices(6);
+}
+
+function renderSource() {
+  const c=companion();
+  sourceEl.value=c.source_text;
+  $('#source-hash').textContent=`SHA-256 · ${c.source_hash}`;
+  $('#source-span-rows').innerHTML=c.spans.length ? c.spans.map(span=>`<tr><td data-l="ID"><button class="btn text small" data-span="${esc(span.span_id)}">${esc(span.span_id)}</button></td><td data-l="Literal quote">${esc(span.quote)}</td><td data-l="Occurrence">${span.occurrence}</td><td data-l="Offsets" class="mono">${displayOffsets(span.start,span.end)}</td></tr>`).join('') : '<tr><td colspan="4">No source spans recorded.</td></tr>';
+  inspectSelection();
+}
+
+function renderLevels() {
+  const c=companion();
+  $('#level-alerts').innerHTML=openNotices();
+  $('#level-index').innerHTML=c.levels.map(level=>`<li><button data-level="${level.level_id}" aria-label="Open ${esc(level.level)}"><span class="index-label">${esc(level.level)}</span></button></li>`).join('');
+  $('#level-list').innerHTML=c.levels.map((level,index)=>{
+    const divergent=level.wording.some(w=>w.original_result && w.revised_result && w.original_result!==w.revised_result);
+    const wording=level.wording.length ? level.wording.map(w=>{
+      const differs=w.original_result && w.revised_result && w.original_result!==w.revised_result;
+      const accepted=w.status==='Accepted';
+      return `<article class="proposal" id="${esc(w.revision_id)}">
+        <div class="proposal-head"><div><span class="proposal-id">${esc(w.revision_id)} · ${esc(w.span_id||'no span')}</span><div style="margin-top:5px">${chip(w.grade)} ${chip(w.status)}</div></div><button class="btn small" data-carry-kind="revision" data-carry-id="${esc(w.revision_id)}">Carry proposal</button></div>
+        <div class="text-pair"><div><b>Original · immutable</b><p>${w.original?esc(w.original):'<span class="empty-text">No original wording supplied.</span>'}</p></div><div><b>Proposal · not source text</b><p>${w.proposed?esc(w.proposed):'<span class="empty-text">No proposal supplied.</span>'}</p></div></div>
+        <div class="kv-grid">
+          <div class="kv"><b>Reason</b><span>${shown(w.reason,'No reason recorded')}</span></div><div class="kv"><b>Affected operator</b><span>${shown(w.affected_operator)}</span></div>
+          <div class="kv"><b>Scope</b><span>${shown(w.scope)}</span></div><div class="kv"><b>Review decision</b><span>${accepted?`Accepted by ${shown(w.accepted_by,'Unnamed')}: ${shown(w.accepted_reason,'No reason recorded')}`:shown(w.status,'Proposed')}</span></div>
+          <div class="kv ${differs?'result-diverge':''}"><b>Original reading result</b><span>${shown(w.original_result,'Not evaluated')}</span></div><div class="kv ${differs?'result-diverge':''}"><b>Revised reading result</b><span>${shown(w.revised_result,'Not evaluated')}</span></div>
+        </div><div class="kv" style="margin-top:16px"><b>Downstream changes / effect</b><span>${shown(w.effect,'Not recorded')}</span></div>
+      </article>`;
+    }).join('') : emptyBlock('No wording records at this level.');
+    return `<details class="level" id="${level.level_id}" ${index===0||divergent?'open':''}>
+      <summary><span><span class="level-name">${esc(level.level)}</span><span class="level-answer-preview">${shown(level.answer,'Answer unsupported')}</span></span>${chip(level.recheck_status)}</summary>
+      <div class="level-body"><div class="proposal-head"><div>${chip(level.review_status)} ${level.independent_reverse?chip('Independent reverse','green'):chip('Reverse not independent')}</div><button class="btn small" data-carry-kind="level" data-carry-id="${level.level_id}">Carry level</button></div>
+      <h4>Discovery questions</h4>${level.questions.length?`<ul class="question-list">${level.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:emptyBlock('No discovery questions recorded.')}
+      <h4>Answer at this level</h4><p>${shown(level.answer,'Unsupported — no answer recorded')}</p>
+      <div class="direction-grid"><div class="direction"><b>Top-down</b><p>${shown(level.top_down,'Unrun')}</p></div><div class="direction"><b>Bottom-up</b><p>${shown(level.bottom_up,'Unrun')}</p></div></div>
+      <div class="kv-grid"><div class="kv"><b>Source / record IDs</b><span>${level.record_ids.length?level.record_ids.map(id=>esc(id)).join(' · '):'None recorded'}</span></div><div class="kv"><b>Depends on</b><span>${level.depends_on.length?level.depends_on.map(id=>esc(id)).join(' · '):'No dependencies recorded'}</span></div></div>
+      <h4>Word, phrase &amp; sentence proposals</h4>${wording}</div></details>`;
+  }).join('');
+}
+
+function renderArguments() {
+  const c=companion();
+  $('#argument-alerts').innerHTML=openNotices();
+  $('#argument-list').innerHTML=c.arguments.length ? c.arguments.map(argument=>{
+    const t=argument.toulmin, a=argument.aspic;
+    const dl=(entries)=>`<dl>${entries.map(([key,value])=>`<dt>${esc(key)}</dt><dd>${shown(value,'Missing / not recorded')}</dd>`).join('')}</dl>`;
+    return `<article class="argument" id="${esc(argument.argument_id)}"><div class="argument-top"><div><h3>${esc(argument.claim)}</h3><p class="argument-meta">${esc(argument.argument_id)} · ${esc(argument.review_status)}</p></div><button class="btn small" data-carry-kind="argument" data-carry-id="${esc(argument.argument_id)}">Carry argument</button></div>
+      <div class="kv-grid"><div class="kv"><b>Source spans</b><span>${argument.span_ids.length?argument.span_ids.map(id=>`<button class="btn text small" data-span="${esc(id)}">${esc(id)}</button>`).join(' '):'No spans linked'}</span></div><div class="kv"><b>Depends on</b><span>${argument.depends_on.length?argument.depends_on.map(esc).join(' · '):'No dependencies recorded'}</span></div></div>
+      <div class="argument-grid"><div><h4>Toulmin · support</h4>${dl([['Data',t.data],['Warrant',t.warrant],['Backing',t.backing],['Qualifier',t.qualifier],['Exception',t.exception]])}</div><div><h4>ASPIC+ · attack</h4>${dl([['Target',a.target],['Attack type',a.attack_type],['Objection',a.objection],['Reply',a.reply]])}</div></div></article>`;
+  }).join('') : emptyBlock('No argument records supplied. No inference is added by the shell.');
+}
+
+function fruitRows(person) {
+  return FRUITS.map(name=>{
+    const fruit=person.fruits[name] || {};
+    const score=fruit.score===null||fruit.score===undefined?'Unassessed':String(fruit.score);
+    return `<tr><td data-l="Fruit">${esc(name)}<div style="margin-top:5px">${chip(score,fruit.score===null||fruit.score===undefined?'':'blue')}</div></td><td data-l="Observed">${shown(fruit.observed,'Not assessed')}${fruit.quote?`<div style="margin-top:5px"><q>${esc(fruit.quote)}</q></div>`:''}</td><td data-l="Adverse evidence">${shown(fruit.counterevidence,'None recorded')}</td><td data-l="Direction / cost">${shown(fruit.direction,'Unknown')}<br><span style="color:var(--ink)">Cost:</span> ${shown(fruit.cost,'Not recorded')}</td><td data-l="Origin / uncertainty">${shown(fruit.origin,'Unknown')}<br>${shown(fruit.source_uncertainty,'No uncertainty note')}<br><span style="color:var(--ink)">Counterfeit:</span> ${shown(fruit.counterfeit_check,'Not checked')}</td></tr>`;
+  }).join('');
+}
+function renderPeople() {
+  const people=companion().people;
+  if (!people.length) { $('#people-content').innerHTML='<div class="notice good"><strong>No person in scope.</strong> The <code>people</code> array is intentionally empty. This is the correct shape for a nonhuman paper; no human disposition or fruit record has been invented.</div>'; return; }
+  if (selectedPerson>=people.length) selectedPerson=0;
+  const tabs=`<div class="person-tabs" role="tablist" aria-label="People in scope">${people.map((person,index)=>`<button class="btn small ${index===selectedPerson?'on':''}" role="tab" aria-selected="${index===selectedPerson}" aria-controls="person-${index}" data-person="${index}">${esc(person.person||person.person_id)}</button>`).join('')}</div>`;
+  const blocks=people.map((person,index)=>{
+    const disposition=[['Stated belief',person.belief],['Observed behavior',person.behavior],['Opportunity',person.opportunity],['Apparent variance',person.variance],['Rival explanation',person.other_explanation],['Candidate bias',person.bias_candidate],['Candidate need',person.need_candidate]];
+    const faculties=Object.entries(person.faculties).map(([name,value])=>`<div class="faculty"><b>${esc(name)}</b><span>${shown(value,'Question set unanswered')}</span></div>`).join('');
+    return `<section class="person-block" id="person-${index}" role="tabpanel" ${index===selectedPerson?'':'hidden'}><div class="person-title"><div><p class="eyebrow">${esc(person.person_id)}</p><h2>${esc(person.person||'Unnamed person')}</h2></div><button class="btn small" data-carry-kind="person" data-carry-id="${esc(person.person_id)}">Carry disposition</button></div>
+      <div class="kv-grid">${disposition.map(([key,value])=>`<div class="kv"><b>${key}</b><span>${shown(value)}</span></div>`).join('')}</div>
+      <div class="review-strip"><div class="review-item"><b>Observer / narrator / testimony</b><span>${shown(person.observer_role,'Unrecorded — do not infer')}</span></div><div class="review-item"><b>Worldview label</b><span>${shown(person.worldview,'Unrecorded')}</span></div><div class="review-item"><b>Worldview swap</b><span>${chip(person.worldview_swap)} ${person.worldview_swap==='Run'?'Swap recorded; inferred motives remain provisional.':'No swapped reading is claimed.'}</span></div></div>
+      <h3 style="margin-top:30px">Seven faculty question sets</h3><div class="faculty-grid">${faculties}</div>
+      <h3 style="margin:32px 0 12px">Fruit summary · adverse evidence included</h3><p style="color:var(--dim);font-size:14px;margin-bottom:14px">A null score means unassessed. A single event cannot establish enduring character. Native station gates and counterfeit checks are not replaced by this summary.</p><div class="table-scroll"><table class="stack-table"><thead><tr><th>Fruit / score</th><th>Observed</th><th>Adverse evidence</th><th>Direction / cost</th><th>Origin / uncertainty</th></tr></thead><tbody>${fruitRows(person)}</tbody></table></div></section>`;
+  }).join('');
+  $('#people-content').innerHTML=tabs+blocks;
+}
+
+function historyTable(items, kind) {
+  if (!items.length) return emptyBlock(kind==='decision'?'No reviewer decisions recorded.':'No changes recorded.');
+  return `<div class="table-scroll"><table class="stack-table"><thead><tr><th>ID / revision</th><th>${kind==='decision'?'Decision':'Action'}</th><th>Actor</th><th>Reason</th><th>Timestamp</th></tr></thead><tbody>${items.map(item=>{
+    const id=kind==='decision'?item.decision_id:item.change_id, action=kind==='decision'?item.decision:item.action;
+    return `<tr><td data-l="ID / revision">${esc(id)}<br><span class="mono">${esc(item.revision_id)}</span></td><td data-l="${kind==='decision'?'Decision':'Action'}">${esc(action)}</td><td data-l="Actor">${shown(item.actor)}</td><td data-l="Reason">${shown(item.reason,'No reason recorded')}</td><td data-l="Timestamp">${shown(item.timestamp)}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+function renderTraceability() {
+  const c=companion();
+  $('#method-rows').innerHTML=c.method_reviews.length?c.method_reviews.map(method=>`<tr><td data-l="Method">${esc(method.method)}</td><td data-l="Status">${chip(method.status)}</td><td data-l="Finding">${shown(method.finding,method.status==='Unrun'?'Unrun — no finding claimed':'No finding recorded')}</td><td data-l="Reviewer">${shown(method.reviewer,'No reviewer')}</td></tr>`).join(''):'<tr><td colspan="4">No method records.</td></tr>';
+  $('#recheck-list').innerHTML=c.recheck_queue.length?`<div class="ledger">${c.recheck_queue.map(item=>`<div class="ledger-row"><span>↻</span><div><b>${esc(item.level_id)} · ${esc(item.status)}</b><small>${esc(item.reason)} <span class="mono">${esc(item.queue_id)}</span></small></div></div>`).join('')}</div>`:emptyBlock('No rechecks queued. This does not assert that all checks passed.');
+  const missing=missingWarrants();
+  $('#unsupported-list').innerHTML=missing.length?`<div class="notice error"><strong>${missing.length} unresolved item${missing.length===1?'':'s'}.</strong><ul>${missing.map(item=>`<li>${esc(item)}</li>`).join('')}</ul></div>`:emptyBlock('No unsupported sections or missing warrants recorded.');
+  $('#decision-list').innerHTML=historyTable(c.decision_history,'decision');
+  $('#change-list').innerHTML=historyTable(c.change_log,'change');
+}
+function renderReview() {
+  const r=companion().review;
+  const fields=[['Position',r.position],['Unknowns',r.unknowns],['Next test',r.next_test],['Reviewer',r.reviewer],['Meaning · interpretive layer',r.meaning],['Reflection · personal layer',r.reflection],['Carry line',r.carry_line]];
+  $('#review-fields').innerHTML=fields.map(([key,value])=>`<div class="review-item"><b>${esc(key)}</b><span>${shown(value,'Left blank — not inferred')}</span></div>`).join('');
+  $('#review-open').innerHTML=openNotices();
+}
+function renderAll() {
+  renderOverview(); renderSource(); renderLevels(); renderArguments(); renderPeople(); renderTraceability(); renderReview();
+}
+
+function inspectSelection() {
+  const start=sourceEl.selectionStart||0, end=sourceEl.selectionEnd||0;
+  selectionState.start=start; selectionState.end=end;
+  const source=sourceEl.value, quote=source.slice(start,end);
+  const pyStart=jsToPy(source,start), pyEnd=jsToPy(source,end);
+  $('#carry-selection').disabled=start===end;
+  if (start===end) { $('#source-inspector').innerHTML=`<p class="empty">Caret at code-point offset ${pyStart}. Use Word, drag across a Phrase, or choose Sentence.</p>`; return; }
+  const related=companion().spans.filter(span=>{
+    const spanStart=pyToJs(source,span.start), spanEnd=pyToJs(source,span.end);
+    return start<spanEnd && end>spanStart;
+  });
+  $('#source-inspector').innerHTML=`<p class="eyebrow">${esc(selectionState.mode||'Manual selection')} · ${displayOffsets(pyStart,pyEnd)} · ${pyLength(quote)} code points</p><blockquote>${esc(quote)}</blockquote><div>${related.length?`<b style="color:var(--gold)">Related literal spans</b><div style="margin-top:8px">${related.map(span=>`<button class="btn small" data-span="${esc(span.span_id)}">${esc(span.span_id)} · occurrence ${span.occurrence}</button>`).join(' ')}</div>`:'<span style="color:var(--dim)">No recorded span overlaps this selection. It can still be carried as a source excerpt.</span>'}</div>`;
+}
+function chooseSelection(mode) {
+  const source=sourceEl.value;
+  let start=sourceEl.selectionStart||0, end=sourceEl.selectionEnd||0;
+  if (mode==='phrase' && end>start) { selectionState.mode='Phrase'; inspectSelection(); $('#selection-mode').textContent='Phrase'; return; }
+  const isWord=ch=>/[\p{L}\p{N}_’'\-]/u.test(ch||'');
+  if (mode==='word') {
+    if (end===start) {
+      if (!isWord(source[start]) && (start===0 || !isWord(source[start-1]))) {
+        while(start>0&&!isWord(source[start-1]))start--;
+        end=start;
+      }
+      while(start>0&&isWord(source[start-1]))start--;
+      while(end<source.length&&isWord(source[end]))end++;
+    }
+  } else {
+    const boundary=mode==='sentence'?/[!?\n]/:/[,.!?;:\n]/;
+    if (end===start || mode==='sentence') {
+      start=end=sourceEl.selectionStart||0;
+      while(start>0&&!boundary.test(source[start-1]))start--;
+      while(end<source.length&&!boundary.test(source[end]))end++;
+      if (mode==='sentence'&&source[end]&&/[!?]/.test(source[end]))end++;
+    }
+  }
+  while(start<end&&/\s/.test(source[start]))start++;
+  while(end>start&&/\s/.test(source[end-1]))end--;
+  sourceEl.focus(); sourceEl.setSelectionRange(start,end);
+  selectionState.mode=mode[0].toUpperCase()+mode.slice(1);
+  $('#selection-mode').textContent=selectionState.mode;
+  inspectSelection();
+}
+function locateSpan(spanId) {
+  const span=spanMap().get(spanId); if(!span){toast('Span not found: '+spanId);return;}
+  setView('source');
+  const start=pyToJs(sourceEl.value,span.start), end=pyToJs(sourceEl.value,span.end);
+  sourceEl.focus(); sourceEl.setSelectionRange(start,end); selectionState.mode=`Span ${spanId}`;
+  $('#selection-mode').textContent=`Occurrence ${span.occurrence}`;
+  inspectSelection(); sourceEl.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function setView(view, target = '', updateHash = true) {
+  if (!$(`#view-${view}`)) view='overview';
+  currentView=view;
+  $$('[data-view-panel]').forEach(panel=>panel.hidden=panel.dataset.viewPanel!==view);
+  $$('.path-link[data-view]').forEach(button=>button.setAttribute('aria-current',button.dataset.view===view?'page':'false'));
+  closeNav();
+  if (updateHash) history.replaceState(null,'',`#view=${view}${target?`&level=${target}`:''}`);
+  if (target && view==='levels') {
+    const detail=document.getElementById(target); if(detail){detail.open=true; $$('#level-index button').forEach(b=>b.classList.toggle('on',b.dataset.level===target)); setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}),20);}
+  } else window.scrollTo({top:0,behavior:'smooth'});
+}
+function openNav(){lastFocus=document.activeElement;document.body.classList.add('nav-open');$('#rail-backdrop').hidden=false;$('#contents-open').setAttribute('aria-expanded','true');$('#contents-close').focus();}
+function closeNav(){document.body.classList.remove('nav-open');$('#rail-backdrop').hidden=true;$('#contents-open').setAttribute('aria-expanded','false');}
+
+function carryKey(){return `orbits-carry/0.1:${companion().source_hash}`;}
+function loadCarry(){try{const value=JSON.parse(localStorage.getItem(carryKey())||'[]');carryItems=Array.isArray(value)?value:[];}catch(_){carryItems=[];}renderCarry();}
+function saveCarry(){try{localStorage.setItem(carryKey(),JSON.stringify(carryItems));}catch(_){toast('Browser storage is unavailable; export the packet before closing.');}renderCarry();}
+function carryReference(kind,id){
+  const c=companion();
+  if(kind==='selection'){
+    const quote=sourceEl.value.slice(selectionState.start,selectionState.end);if(!quote)return null;
+    return {key:`selection:${selectionState.start}:${selectionState.end}`,title:`Source excerpt · ${displayOffsets(jsToPy(sourceEl.value,selectionState.start),jsToPy(sourceEl.value,selectionState.end))}`,text:quote,ref:'SOURCE'};
+  }
+  if(kind==='review')return {key:'review',title:'Final review',text:[rLine('Position',c.review.position),rLine('Unknowns',c.review.unknowns),rLine('Next test',c.review.next_test),rLine('Meaning',c.review.meaning),rLine('Reflection',c.review.reflection),rLine('Carry line',c.review.carry_line)].filter(Boolean).join('\n'),ref:'REVIEW'};
+  if(kind==='level'){const level=c.levels.find(l=>l.level_id===id);return level?{key:`level:${id}`,title:`${id} · ${level.level}`,text:level.answer||'Answer unsupported',ref:id}:null;}
+  if(kind==='argument'){const a=c.arguments.find(x=>x.argument_id===id);return a?{key:`argument:${id}`,title:`${id} · argument`,text:`${a.claim}\nWarrant: ${a.toulmin.warrant||'Missing'}\nObjection: ${a.aspic.objection}`,ref:id}:null;}
+  if(kind==='person'){const p=c.people.find(x=>x.person_id===id);return p?{key:`person:${id}`,title:`${id} · ${p.person}`,text:`Belief: ${p.belief||'Not recorded'}\nBehavior: ${p.behavior||'Not recorded'}\nRival explanation: ${p.other_explanation||'Not recorded'}\nPersonal evidence is separate from the argument verdict.`,ref:id}:null;}
+  if(kind==='revision'){
+    for(const level of c.levels){const w=level.wording.find(x=>x.revision_id===id);if(w)return {key:`revision:${id}`,title:`${id} · ${level.level} · ${w.grade}`,text:`Original: ${w.original||'None'}\nProposal: ${w.proposed||'None'}\nReason: ${w.reason||'Not recorded'}\nOriginal result: ${w.original_result||'Not evaluated'}\nRevised result: ${w.revised_result||'Not evaluated'}`,ref:id};}
+  }
+  return null;
+}
+function rLine(label,value){return String(value||'').trim()?`${label}: ${value}`:'';}
+function addCarry(kind,id){const item=carryReference(kind,id);if(!item){toast('Nothing available to carry.');return;}if(carryItems.some(existing=>existing.key===item.key)){toast('Already in the carry packet.');return;}carryItems.push({...item,added_at:new Date().toISOString()});saveCarry();toast('Added to the private carry packet.');}
+function carryMarkdown(){const c=companion();return `# ORBITS carry packet\n\n${c.title||'Untitled report'}\n\nSource SHA-256: \`${c.source_hash}\`\n\nPrivate browser-local export. This packet is separate from the immutable report.\n\n${carryItems.map((item,index)=>`## ${index+1}. ${item.title}\n\nReference: \`${item.ref}\`\n\n${item.text}`).join('\n\n')||'No items carried.'}\n`;}
+function renderCarry(){
+  $('#carry-count').textContent=carryItems.length;
+  $('#carry-items').innerHTML=carryItems.length?carryItems.map((item,index)=>`<article class="carry-item"><b>${esc(item.title)}</b><p style="white-space:pre-wrap">${esc(item.text)}</p><small>${esc(item.ref)} · ${esc(item.added_at||'')}</small><button class="btn text small danger" data-carry-remove="${index}">Remove</button></article>`).join(''):emptyBlock('No carried items yet. Add a source selection, level, proposal, argument, disposition, or the final review.');
+}
+function openCarry(){lastFocus=document.activeElement;$('#carry-drawer').hidden=false;$('#carry-backdrop').hidden=false;$('#carry-open').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';$('#carry-close').focus();}
+function closeCarry(){if($('#carry-drawer').hidden)return;$('#carry-drawer').hidden=true;$('#carry-backdrop').hidden=true;$('#carry-open').setAttribute('aria-expanded','false');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+
+async function sha256(text){const bytes=new TextEncoder().encode(text);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+function quoteOccurrences(source,quote){const found=[];if(!quote)return found;let cursor=0;while(true){const start=source.indexOf(quote,cursor);if(start<0)return found;found.push([jsToPy(source,start),jsToPy(source,start+quote.length)]);cursor=start+quote.length;}}
+async function validateClient(candidate){
+  if(!candidate||candidate.version!=='orbits-integrated/0.2')throw new Error('Expected orbits-integrated/0.2. Migrate companion/0.1 with migrate.py first.');
+  const c=candidate.companion;if(!c||c.version!=='orbits-companion/0.2')throw new Error('Expected companion version orbits-companion/0.2.');
+  if(typeof c.source_text!=='string'||!Array.isArray(c.levels)||c.levels.length!==13)throw new Error('The report needs source text and exactly thirteen levels.');
+  if(c.levels.map(level=>level.level).join('|')!==LEVELS.join('|'))throw new Error('The thirteen native headings are missing or out of order.');
+  const actual=await sha256(c.source_text);if(actual!==c.source_hash)throw new Error('Source hash mismatch; the immutable source or hash changed.');
+  if(!c.base_run_id){if(candidate.base_report!==null)throw new Error('Standalone companion must have a null base report.');}
+  else{const base=candidate.base_report;if(!base)throw new Error('Base join blocked: no base report supplied.');if(base.version!=='orbits-report/1.0')throw new Error('Base join blocked: base version is not orbits-report/1.0.');if(base.run_id!==c.base_run_id)throw new Error('Base join blocked: run IDs do not match.');if(base.source_hash!==actual)throw new Error('Base join blocked: verified source hashes do not match.');}
+  const levelIds=c.levels.map(l=>l.level_id);if(new Set(levelIds).size!==levelIds.length)throw new Error('Level IDs must be unique.');
+  const spanIds=c.spans.map(s=>s.span_id);if(new Set(spanIds).size!==spanIds.length)throw new Error('Span IDs must be unique.');
+  const spans=new Map(c.spans.map(s=>[s.span_id,s]));
+  for(const span of c.spans){const locations=quoteOccurrences(c.source_text,span.quote);if(span.occurrence>locations.length)throw new Error(`Literal excerpt missing for ${span.span_id}.`);const [start,end]=locations[span.occurrence-1];if(start!==span.start||end!==span.end)throw new Error(`Offsets changed for ${span.span_id}.`);}
+  const revisions=new Set();
+  for(const level of c.levels){for(const w of level.wording){if(revisions.has(w.revision_id))throw new Error(`Duplicate revision ID ${w.revision_id}.`);revisions.add(w.revision_id);if(w.original){const span=spans.get(w.span_id);if(!span||span.quote!==w.original)throw new Error(`${w.revision_id} does not resolve to its literal source span.`);}else if(w.span_id)throw new Error(`Blank original text may not claim ${w.span_id}.`);if(w.status==='Accepted'&&(!w.accepted_by.trim()||!w.accepted_reason.trim()))throw new Error(`${w.revision_id} needs an acceptor and acceptance reason.`);if(w.grade==='N/A'&&!w.reason.trim())throw new Error(`${w.revision_id} uses N/A without a reason.`);}}
+  return candidate;
+}
+let jsonMode='export';
+function openJson(mode){jsonMode=mode;const importing=mode==='import';$('#json-title').textContent=importing?'Import integrated JSON':'Export integrated JSON';$('#json-description').textContent=importing?'Paste an integrated/0.2 envelope or choose a JSON file. Validation blocks mismatched joins, changed source hashes, and invalid literal spans. Browser import does not migrate companion/0.1.':'The exported envelope preserves the base report, companion, immutable source, proposals, and review history.';$('#json-text').value=importing?'':JSON.stringify(report,null,2);$('#json-text').readOnly=!importing;$('#json-download').hidden=importing;$('#json-copy').hidden=importing;$('#json-choose').hidden=!importing;$('#json-apply').hidden=!importing;$('#json-file').hidden=!importing;$('#json-error').innerHTML='';$('#json-dialog').showModal();if(importing)$('#json-text').focus();else $('#json-text').select();}
+function closeJson(){if($('#json-dialog').open)$('#json-dialog').close();}
+
+$('#contents-open').addEventListener('click',openNav);
+$('#contents-close').addEventListener('click',closeNav);
+$('#rail-backdrop').addEventListener('click',closeNav);
+$('#print-report').addEventListener('click',()=>window.print());
+$('#import-open').addEventListener('click',()=>openJson('import'));
+$('#export-open').addEventListener('click',()=>openJson('export'));
+$('#json-close').addEventListener('click',closeJson);
+$('#json-download').addEventListener('click',()=>download(`${safeName()}.integrated.json`,JSON.stringify(report,null,2)));
+$('#json-copy').addEventListener('click',()=>copyText(JSON.stringify(report,null,2),'Integrated JSON copied.'));
+$('#json-choose').addEventListener('click',()=>$('#json-file').click());
+$('#json-file').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{$('#json-text').value=await file.text();$('#json-error').innerHTML='';}catch(error){$('#json-error').innerHTML=`<div class="notice error">${esc(error.message)}</div>`;}});
+$('#json-apply').addEventListener('click',async()=>{const button=$('#json-apply');button.disabled=true;$('#json-error').innerHTML='';try{const candidate=JSON.parse($('#json-text').value);report=clone(await validateClient(candidate));selectedPerson=0;selectionState={start:0,end:0,mode:''};renderAll();loadCarry();closeJson();setView('overview');toast('Integrated JSON validated and loaded. Nothing was published.');}catch(error){$('#json-error').innerHTML=`<div class="notice error"><strong>Import blocked.</strong> ${esc(error.message)}</div>`;}finally{button.disabled=false;}});
+
+$('#carry-open').addEventListener('click',openCarry);
+$('#carry-open-review').addEventListener('click',openCarry);
+$('#carry-close').addEventListener('click',closeCarry);
+$('#carry-backdrop').addEventListener('click',closeCarry);
+$('#carry-json').addEventListener('click',()=>download(`${safeName()}.carry.json`,JSON.stringify({version:'orbits-carry/0.1',report_title:companion().title,source_hash:companion().source_hash,items:carryItems},null,2)));
+$('#carry-markdown').addEventListener('click',()=>download(`${safeName()}.carry.md`,carryMarkdown(),'text/markdown'));
+$('#carry-copy').addEventListener('click',()=>copyText(carryMarkdown(),'Carry packet Markdown copied.'));
+$('#carry-review').addEventListener('click',()=>addCarry('review',''));
+$('#carry-selection').addEventListener('click',()=>addCarry('selection',''));
+$$('[data-select]').forEach(button=>button.addEventListener('click',()=>chooseSelection(button.dataset.select)));
+['select','keyup','mouseup'].forEach(name=>sourceEl.addEventListener(name,()=>{if(!selectionState.mode||name==='select')inspectSelection();}));
+
+document.addEventListener('click',event=>{
+  const view=event.target.closest('[data-view]');if(view){setView(view.dataset.view);return;}
+  const span=event.target.closest('[data-span]');if(span){locateSpan(span.dataset.span);return;}
+  const level=event.target.closest('[data-level]');if(level){setView('levels',level.dataset.level);return;}
+  const person=event.target.closest('[data-person]');if(person){selectedPerson=Number(person.dataset.person);renderPeople();return;}
+  const carry=event.target.closest('[data-carry-kind]');if(carry){addCarry(carry.dataset.carryKind,carry.dataset.carryId);return;}
+  const remove=event.target.closest('[data-carry-remove]');if(remove){carryItems.splice(Number(remove.dataset.carryRemove),1);saveCarry();toast('Removed from the carry packet.');}
+});
+
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){if(!$('#carry-drawer').hidden){closeCarry();event.preventDefault();}else if(document.body.classList.contains('nav-open')){closeNav();$('#contents-open').focus();}}
+  if(event.key==='Tab'&&!$('#carry-drawer').hidden){const focusable=$$('button,[href],input,textarea,select,[tabindex]:not([tabindex="-1"])',$('#carry-drawer')).filter(el=>!el.disabled&&!el.hidden);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){last.focus();event.preventDefault();}else if(!event.shiftKey&&document.activeElement===last){first.focus();event.preventDefault();}}
+});
+let printOpen=[];
+window.addEventListener('beforeprint',()=>{printOpen=$$('details.level').map(d=>d.open);$$('details.level').forEach(d=>d.open=true);});
+window.addEventListener('afterprint',()=>{$$('details.level').forEach((d,i)=>d.open=printOpen[i]);});
+window.addEventListener('hashchange',()=>{const params=new URLSearchParams(location.hash.slice(1));setView(params.get('view')||'overview',params.get('level')||'',false);});
+
+renderAll();loadCarry();
+const initial=new URLSearchParams(location.hash.slice(1));setView(initial.get('view')||'overview',initial.get('level')||'',false);
+})();
+</script>
+</body>
+</html>

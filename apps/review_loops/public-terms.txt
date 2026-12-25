@@ -1,0 +1,20 @@
+Negation|Which proposition is denied?|not,never,no,neither,without,cannot,nor
+Quantifiers|Which members and how many?|all,every,some,none,many,few,most,no,each,exactly one,at least,at most,both
+Modality|Possibility, permission, ability or obligation?|may,might,must,can,could,should,would,shall
+Exclusivity|What is excluded and where is the focus?|only,solely,exclusively,alone
+Conditionality|Which clause is required and in which direction?|if,unless,provided,provided that,only if,if and only if,even if
+Temporality|What order or interval is specified?|before,after,until,during,when,since,already,still
+Causality|Cause, enablement, prevention or sequence?|causes,enables,prevents,because,since,caused by,leads to
+Logical connectives|Which clauses are joined and how?|and,or,nor,either,neither,both
+Certainty|Whose degree of confidence?|possibly,probably,certainly,apparently,likely
+Exceptions|Which cases fall outside scope?|except,excluding,notwithstanding,except for
+Identity|Identity, attribution, comparison or membership?|is,equals,constitutes,resembles,is identical to
+Evidence|How strong is the inference?|proves,suggests,implies,supports,indicates,shows
+Necessity and sufficiency|Which way does implication run?|necessary,sufficient,required,requires,necessary for,sufficient for
+Frequency|Over which opportunities or time period?|always,sometimes,rarely,never,often
+Presupposition|What background is taken for granted?|again,still,stopped,stop,continue,know,both,only
+Comparison|Relative to which reference?|more,less,equivalent,more than,less than,resembles
+Attribution|What does the speaker endorse or only report?|know,knows,knew,believes,believed,said,reported,claims,claim,realize,realized
+Focus|What is emphasized or taken for granted?|even,also,just,too
+Contrast|Which expectation is qualified?|but,although,however,yet,therefore,so
+Negation|What is denied?|can't,won't,didn't,isn't,wasn't,don't,doesn't,shouldn't,mustn't

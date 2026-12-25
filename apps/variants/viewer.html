@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>ORBITS · Variant explorer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101718;
+      color: #f3f0e7;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      color-scheme: dark;
+    }
+    main,
+    header {
+      max-width: 1380px;
+      margin: auto;
+      padding: 20px 4%;
+    }
+    header,
+    .flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #324040;
+    }
+    header b {
+      letter-spacing: 4px;
+    }
+    header span {
+      color: #e9be74;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(28px, 3vw, 43px)/1.15 Georgia,
+        serif;
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 26px;
+    }
+    h3,
+    label,
+    .tag {
+      font: 600 12px/1.5 system-ui;
+      text-transform: uppercase;
+      letter-spacing: 1.35px;
+      color: #b3c4c3;
+    }
+    p {
+      margin: 8px 0 16px;
+    }
+    small,
+    footer {
+      color: #adbfbe;
+      font-size: 13px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      background: #192526;
+      color: inherit;
+      border: 1px solid #405151;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      background: #334344;
+      border-color: #e9be74;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    label select,
+    textarea {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      font: 15px/1.45 system-ui;
+      text-transform: none;
+      letter-spacing: normal;
+      color: white;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .controls,
+    .layout,
+    .stats {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .layout {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .stats {
+      grid-template-columns: repeat(3, 1fr);
+      margin: 22px 0 8px;
+      gap: 8px;
+    }
+    .stats button {
+      text-align: left;
+      padding: 12px 16px;
+    }
+    .stats b {
+      font: 32px Georgia;
+      display: block;
+    }
+    .gold,
+    .Changed {
+      color: #efbf6d;
+    }
+    .Review {
+      color: #88d6d1;
+    }
+    .Outside {
+      color: #b6c4c4;
+    }
+    .panel {
+      background: #162021;
+      border: 1px solid #354344;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .pad,
+    aside {
+      padding: 20px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      padding: 0 20px 14px;
+    }
+    .filters > * {
+      min-width: 0;
+      width: 50%;
+    }
+    #rows {
+      max-height: 620px;
+      overflow: auto;
+    }
+    .row {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid #344041;
+      border-radius: 0;
+      align-items: center;
+      padding: 13px 20px;
+    }
+    .row.active {
+      box-shadow: inset 3px 0 #e9be74;
+    }
+    .row small {
+      display: block;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    #before,
+    .route,
+    #changeList {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #before {
+      border-left: 2px solid #93aaa8;
+      padding: 3px 14px;
+      margin: 12px 0 20px;
+      color: #d5dfdc;
+      max-height: 230px;
+      overflow: auto;
+    }
+    .primary {
+      background: #e9be74;
+      color: #181d1c;
+      font-weight: 650;
+    }
+    .primary:hover {
+      background: #ffd998;
+    }
+    .route {
+      padding: 12px;
+      background: #101718;
+      border-radius: 6px;
+      margin: 10px 0;
+      color: #95d6d1;
+    }
+    .route button {
+      padding: 2px 6px;
+      margin: 3px;
+      font-size: 13px;
+    }
+    #note {
+      display: block;
+      margin-bottom: 18px;
+    }
+    footer {
+      margin-top: 22px;
+      overflow-wrap: anywhere;
+    }
+    #changeList > div {
+      border-top: 1px solid #354344;
+      padding: 10px 0;
+    }
+    #warnings {
+      color: #fac180;
+    }
+    @media (max-width: 760px) {
+      .layout,
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      #rows {
+        max-height: 300px;
+      }
+      .stats button {
+        padding: 9px;
+        font-size: 12px;
+      }
+      .stats b {
+        font-size: 23px;
+      }
+      header {
+        gap: 6px;
+      }
+      button {
+        font-size: 14px;
+      }
+    }
+    dialog {
+      background: #162021;
+      color: inherit;
+      border: 1px solid #405151;
+      border-radius: 14px;
+      width: min(1000px, 96vw);
+      padding: 22px;
+      max-height: 92dvh;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #03090bca;
+    }
+    dialog table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      margin: 16px 0;
+    }
+    dialog th,
+    dialog td {
+      text-align: left;
+      padding: 6px 9px;
+      border-bottom: 1px solid #354344;
+    }
+    dialog td button {
+      padding: 6px 10px;
+      width: 100%;
+      text-align: left;
+    }
+    dialog details {
+      margin: 14px 0;
+    }
+    dialog summary {
+      cursor: pointer;
+      color: #9fd8d2;
+    }
+    dialog input {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+    }
+    dialog label {
+      display: block;
+      margin-top: 10px;
+    }
+    dialog p,
+    dialog pre {
+      overflow-wrap: anywhere;
+    }
+    #reviewButton {
+      margin-bottom: 18px;
+      color: #9fd8d2;
+    }
+  </style>
+  <header>
+    <div><b>ORBITS</b> &nbsp; / &nbsp; <span>Variant explorer</span></div>
+    <div class="flex">
+      <button id="reset">Reset</button><button id="save">Save variant ↓</button
+      ><button id="report" class="primary">Export analysis ↓</button>
+    </div>
+  </header>
+  <main>
+    <div id="warnings"></div>
+    <h1>What changes if we swap a premise?</h1>
+    <p>
+      Choose a model and a scenario. Select a row to trace its connections or
+      change another part. Open Review to assess all 13 steps.
+    </p>
+    <div class="controls">
+      <label>Source model<select id="model"></select></label
+      ><label>Scenario<select id="variant"></select></label>
+    </div>
+    <div class="stats" id="stats"></div>
+    <small id="note"></small>
+    <div class="layout">
+      <section class="panel">
+        <div class="flex pad">
+          <h2>Impact by item</h2>
+          <button id="all">Show all</button>
+        </div>
+        <div class="filters">
+          <input
+            id="search"
+            aria-label="Search"
+            placeholder="Find words or IDs"
+          /><select id="type" aria-label="Filter by type"></select>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <aside class="panel" id="editor"></aside>
+    </div>
+    <section id="history" class="panel pad" style="margin-top: 18px">
+      <h2>Proposed changes</h2>
+      <div id="changeList"></div>
+    </section>
+    <footer id="source"></footer>
+  </main>
+  <dialog id="scope" aria-labelledby="scopeTitle">
+    <div class="flex">
+      <span class="tag gold">13-step review</span
+      ><button onclick="this.closest('dialog').close()">Close ×</button>
+    </div>
+    <h2 id="scopeTitle"></h2>
+    <p id="scopeText"></p>
+    <strong id="scopeSummary"></strong>
+    <p>
+      Choose a step to record what the paper establishes, what outside evidence
+      supports and what the author owes. “Resolved” applies only within the
+      recorded scope.
+    </p>
+    <details>
+      <summary>When must the paper make the argument?</summary>
+      <p>
+        Argue for a new or disputed inference. For an established result, cite
+        the exact source and show that its assumptions fit. For a conditional
+        argument, name the premise and limit the conclusion. Exclude a question
+        only if the conclusion can stand without it.
+      </p>
+      <p>
+        Example: A published calibration study establishes accuracy from 10 to
+        20 V. A paper uses the instrument at 8 V. Record the study as resolved
+        within its range. The application remains unresolved. The author must
+        justify extrapolation or restrict the claim.
+      </p>
+    </details>
+    <div style="overflow: auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Step</th>
+            <th>In paper</th>
+            <th>Wider evidence</th>
+            <th>Paper’s duty</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="reviewRows"></tbody>
+      </table>
+    </div>
+    <small id="storage"
+      >Saved in this browser by item and scenario. Export analysis for a
+      portable history of this scenario.</small
+    >
+  </dialog>
+  <dialog id="step" aria-labelledby="prompt">
+    <form id="stepForm">
+      <div class="flex">
+        <span class="tag gold">Reviewer assessment</span
+        ><button type="button" onclick="this.closest('dialog').close()">
+          Cancel
+        </button>
+      </div>
+      <h2 id="prompt"></h2>
+      <div class="controls">
+        <label>In this paper<select name="paper"></select></label>
+        <label>Wider evidence<select name="external"></select></label>
+        <label>Passage or section<textarea name="passage"></textarea></label>
+        <label
+          >Outside sources and limits<textarea name="source"></textarea>
+        </label>
+        <label>Paper’s duty<select name="duty"></select></label>
+        <label>Reviewer<input name="reviewer" required /></label>
+      </div>
+      <label
+        >Why this duty? What remains open?<textarea
+          name="reason"
+          required
+        ></textarea>
+      </label>
+      <label
+        >How does the outside result apply here?<textarea name="fit"></textarea>
+      </label>
+      <details open>
+        <summary>Toulmin · How is the argument built?</summary>
+        <div class="controls">
+          <label>Claim<textarea name="claim"></textarea></label>
+          <label>Grounds or evidence<textarea name="grounds"></textarea></label>
+          <label>Warrant<textarea name="warrant"></textarea></label>
+          <label>Backing<textarea name="backing"></textarea></label>
+          <label
+            >Qualifier or condition<textarea name="qualifier"></textarea>
+          </label>
+          <label
+            >Rebuttal or exception<textarea name="rebuttal"></textarea>
+          </label>
+        </div>
+      </details>
+      <details open>
+        <summary>Carneades · How does it stand against challenges?</summary>
+        <div class="controls">
+          <label>Who carries the burden?<input name="burden" /></label>
+          <label>Standard of proof<input name="standard" /></label>
+          <label>Arguments for<textarea name="pro"></textarea></label>
+          <label
+            >Counterargument and target<textarea name="attack"></textarea>
+          </label>
+        </div>
+        <label
+          >Reviewer's finding under this standard<textarea
+            name="finding"
+          ></textarea>
+        </label>
+      </details>
+      <details>
+        <summary>Earlier reviews of this step</summary>
+        <pre id="past" style="white-space: pre-wrap"></pre>
+      </details>
+      <p role="alert" id="stepError" class="gold"></p>
+      <div class="flex">
+        <div>Editorial action · <b class="gold" id="stepAction"></b></div>
+        <button class="primary">Record review</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const data = /*MODEL_DATA*/ null;
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) =>
+      String(s ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    let dirty = false,
+      model,
+      nodes,
+      changes,
+      selected,
+      filter = "",
+      draftName,
+      historyLog = [];
+    const labels = {
+      Changed: "Changed",
+      Review: "Recheck",
+      Outside: "Outside path",
+    };
+    const rules = data.resolution;
+    const reviews = new Map();
+    const keyFor = (id) =>
+      JSON.stringify([
+        model.digest,
+        model.name,
+        id,
+        [...changes.values()]
+          .map((c) => [c.id, c.action, c.text || ""])
+          .sort((a, b) => a[0].localeCompare(b[0])),
+      ]);
+    function reviewRows(id) {
+      const log = reviews.get(keyFor(id)) || [];
+      return rules.rungs.map(([name], index) => {
+        const latest = log.filter((row) => row.index === index).at(-1);
+        return (
+          latest || {
+            index,
+            name,
+            paper: "Unreviewed",
+            external: "Unreviewed",
+            duty: "Undecided",
+            action: "Set burden",
+          }
+        );
+      });
+    }
+    function summary(id) {
+      const rows = reviewRows(id);
+      const marked = rows.filter((r) => r.date).length;
+      const met = rows.filter((r) => r.action === "Duty met").length;
+      return marked
+        ? marked + "/13 reviewed · " + met + (met===1?" duty met":" duties met")
+        : "13 steps · Unreviewed";
+    }
+    function listReviews() {
+      const rows = reviewRows(selected);
+      $("scopeTitle").textContent = nodes.get(selected).title;
+      $("scopeText").textContent = changes.has(selected)
+        ? changes.get(selected).action === "withhold"
+          ? "Withheld in this scenario"
+          : changes.get(selected).text
+        : nodes.get(selected).text;
+      $("scopeSummary").textContent = summary(selected);
+      $("reviewRows").innerHTML = rows
+        .map(
+          (r) =>
+            `<tr><td><button type="button" data-index="${r.index}">${String(r.index + 1).padStart(2, "0")} · ${esc(r.name)}</button></td><td>${esc(r.paper)}</td><td>${esc(r.external)}</td><td>${esc(r.duty)}</td><td class="${r.action === "Duty met" ? "Review" : r.date ? "gold" : ""}">${esc(r.action)}</td></tr>`,
+        )
+        .join("");
+      for (const el of $("reviewRows").querySelectorAll("button"))
+        el.onclick = () => editStep(+el.dataset.index);
+    }
+    function editStep(index) {
+      const r = reviewRows(selected)[index],
+        form = $("stepForm");
+      $("prompt").textContent =
+        index + 1 + " · " + rules.rungs[index].join(" — ");
+      for (const [name, options] of Object.entries({
+        paper: rules.paper,
+        external: rules.external,
+        duty: rules.duties,
+      })) {
+        const input = form.elements[name];
+        input.replaceChildren(...options.map((v) => new Option(v, v)));
+        input.value = r[name];
+      }
+      for (const input of form.querySelectorAll("textarea,input"))
+        input.value = r[input.name] || "";
+      const past = (reviews.get(keyFor(selected)) || []).filter(
+        (x) => x.index === index,
+      );
+      $("past").textContent = past.length
+        ? past.map((x) => JSON.stringify(x, null, 2)).join("\n")
+        : "No prior entries for this step.";
+      const fields = () => Object.fromEntries(new FormData(form));
+      function advise() {
+        const f = fields();
+        $("stepAction").textContent =
+          rules.actions[[f.paper, f.external, f.duty].join("|")];
+        $("stepError").textContent = "";
+      }
+      form.oninput = advise;
+      advise();
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const f = fields();
+        const fail = (msg) => ($("stepError").textContent = msg);
+        if (!f.reason.trim() || !f.reviewer.trim())
+          return fail("Record the reason and reviewer.");
+        if (
+          !["Outside scope", "Unreviewed", "Unresolved", "Not discussed"].includes(f.paper) &&
+          !f.passage.trim()
+        )
+          return fail("Identify the paper passage or section.");
+        if (
+          !["Not applicable", "Unreviewed"].includes(f.external) &&
+          !f.source.trim()
+        )
+          return fail("Record an outside source or the scope of the search.");
+        if (
+          f.duty === "Cite and apply" &&
+          f.paper === "Resolved" &&
+          !f.fit.trim()
+        )
+          return fail("Explain how the cited result applies here.");
+        if (
+          f.duty === "Declare assumption" &&
+          f.paper === "Conditional" &&
+          !f.qualifier.trim()
+        )
+          return fail("State the condition on the conclusion.");
+        if (
+          (f.external === "Contested" || f.paper === "Contested") &&
+          !f.attack.trim()
+        )
+          return fail("Describe the competing argument.");
+        advise();
+        const entry = {
+          ...f,
+          index,
+          name: r.name,
+          action: $("stepAction").textContent,
+          date: new Date().toISOString(),
+        };
+        const key = keyFor(selected);
+        const log = [...(reviews.get(key) || []), entry];
+        reviews.set(key, log);
+        try {
+          localStorage.setItem("orbits.review.1." + key, JSON.stringify(log));
+        } catch {
+          $("storage").textContent =
+            "Browser storage unavailable. Export analysis before closing.";
+        }
+        $("step").close();
+        listReviews();
+        draw(true);
+        $("reviewButton").textContent = "Review · " + summary(selected);
+      };
+      $("step").showModal();
+      $("step").scrollTop = 0;
+    }
+    function restoreReviews() {
+      for (const n of model.nodes) {
+        const key = keyFor(n.id);
+        if (reviews.has(key)) continue;
+        try {
+          const log = JSON.parse(
+            localStorage.getItem("orbits.review.1." + key),
+          );
+          if (
+            Array.isArray(log) &&
+            log.every((x) => x && Number.isInteger(x.index))
+          )
+            reviews.set(key, log);
+        } catch {
+          $("storage").textContent =
+            "Export analysis to keep a copy outside this session.";
+        }
+      }
+    }
+    function chooseModel() {
+      model = data.models[+$("model").value];
+      nodes = new Map(model.nodes.map((n) => [n.id, n]));
+      $("variant").replaceChildren(
+        new Option("Original model", "-1"),
+        ...model.variants.map((v, i) => new Option(v.name, i)),
+        new Option("Custom changes", "-2"),
+      );
+      $("type").replaceChildren(
+        new Option("All types", ""),
+        ...[...new Set(model.nodes.map((n) => n.kind))].map(
+          (k) => new Option(k, k),
+        ),
+      );
+      $("variant").value = model.variants.length ? "0" : "-1";
+      chooseVariant();
+    }
+    function chooseVariant() {
+      dirty = false;
+      const v = model.variants[+$("variant").value];
+      changes = new Map((v?.changes || []).map((c) => [c.id, c]));
+      selected = changes.keys().next().value ?? model.nodes[0].id;
+      draftName = v?.name || "Custom changes";
+      historyLog = Array.isArray(v?.history) ? [...v.history] : [];
+      if (!historyLog.length)
+        for (const c of changes.values())
+          historyLog.push({ action: "load", change: c });
+      filter = "";
+      $("search").value = "";
+      $("type").value = "";
+      draw();
+    }
+    function path(a, b) {
+      const tree = model.routes[a];
+      if (!Object.hasOwn(tree, b)) return null;
+      const route = [b];
+      while (route[0] !== a) route.unshift(tree[route[0]]);
+      return route;
+    }
+    // Keep the original roots fixed. A cut must not create a new foundation.
+    function alternateRoutes() {
+      const incoming = new Set(model.edges.map((e) => e[1]));
+      const outgoing = new Map(model.nodes.map((n) => [n.id, []]));
+      for (const [a, b] of model.edges) outgoing.get(a).push(b);
+      const routes = new Map(),
+        queue = [];
+      for (const n of model.nodes)
+        if (!incoming.has(n.id) && !changes.has(n.id)) {
+          routes.set(n.id, [n.id]);
+          queue.push(n.id);
+        }
+      for (const a of queue)
+        for (const b of outgoing.get(a)) {
+          if (changes.has(b) || routes.has(b)) continue;
+          routes.set(b, [...routes.get(a), b]);
+          queue.push(b);
+        }
+      return routes;
+    }
+    function analysis() {
+      const routes = alternateRoutes();
+      return model.nodes
+        .map((n) => {
+          const paths = [...changes.keys()]
+            .map((k) => path(k, n.id))
+            .filter(Boolean);
+          const group = changes.has(n.id)
+            ? "Changed"
+            : paths.length
+              ? "Review"
+              : "Outside";
+          return {
+            ...n,
+            group,
+            paths,
+            alternate:
+              group === "Review" ? (routes.get(n.id) ?? null) : undefined,
+            change: changes.get(n.id),
+            cycle: model.cycles.includes(n.id),
+          };
+        })
+        .sort(
+          (a, b) =>
+            Object.keys(labels).indexOf(a.group) -
+            Object.keys(labels).indexOf(b.group),
+        );
+    }
+    function go(id) {
+      selected = id;
+      draw();
+      if (innerWidth <= 760) $("editor").scrollIntoView({ block: "start" });
+    }
+    function draw(keepEditor = false) {
+      restoreReviews();
+      const items = analysis(),
+        active = items.find((x) => x.id === selected);
+      $("stats").innerHTML = Object.keys(labels)
+        .map(
+          (k) =>
+            `<button class="${filter === k ? "active" : ""}" data-key="${k}"><b class="${k}">${items.filter((x) => x.group === k).length}</b>${labels[k]}</button>`,
+        )
+        .join("");
+      for (const b of $("stats").children)
+        b.onclick = () => {
+          filter = filter === b.dataset.key ? "" : b.dataset.key;
+          draw(true);
+        };
+      $("note").textContent =
+        model.basis +
+        " " +
+        (model.edges.length
+          ? "Recheck means reachable through a recorded link. Check meaning and support separately."
+          : "No links supplied. Only direct edits can be assessed.");
+      const q = $("search").value.toLowerCase();
+      const matched = items.filter(
+        (n) =>
+          (!filter || n.group === filter) &&
+          (!$("type").value || n.kind === $("type").value) &&
+          [n.title, n.id, n.text, n.change?.text]
+            .join(" ")
+            .toLowerCase()
+            .includes(q),
+      );
+      $("rows").innerHTML =
+        matched
+          .map(
+            (n) =>
+              `<button class="row ${n === active ? "active" : ""}"><span>${esc(n.title)}<small>${esc(n.id)} · ${esc(n.kind)}<br>${summary(n.id)}${n.cycle ? " · cycle" : ""}</small></span><span class="pill ${n.group}">${n.change?.action === "withhold" ? "Withheld" : n.alternate ? "Other route" : labels[n.group]}</span></button>`,
+          )
+          .join("") || '<p class="pad">No rows match these filters.</p>';
+      [...$("rows").children].forEach(
+        (b, i) => (b.onclick = () => go(matched[i].id)),
+      );
+      if (keepEditor === true) return;
+      const c = active.change;
+      const links = model.edges.filter(
+        ([a, b]) => a === active.id || b === active.id,
+      );
+      $("editor").innerHTML =
+        `<div class="tag gold">${esc(active.id)} · ${esc(active.kind)}</div>
+  <h2>${esc(active.title)}</h2><small>Original ${active.status ? " · recorded standing " + esc(active.status) : ""}</small>
+  <div id="before">${esc(active.text) || "No answer recorded"}</div>
+  ${active.cycle ? '<p class="gold">Cycle detected. Check the direction and independence of these links.</p>' : ""}
+  <button id="reviewButton">Review · ${summary(selected)}</button><div id="paths"></div>
+  <label>Proposed wording<textarea id="wording"></textarea></label>
+  <label>Reason for the change<textarea id="reason" placeholder="What are you testing?"></textarea></label>
+  <p id="error" class="gold" role="alert"></p>
+  <div class="flex"><button class="primary" id="replace">Apply edit</button><button id="omit">Withhold</button><button id="undo" ${c ? "" : "disabled"}>Restore</button></div>
+  <details><summary style="margin-top:18px;cursor:pointer">Recorded links · ${links.length}</summary>${links.map(([a, b, k]) => `<p>${esc(a)} → ${esc(b)} · ${esc(k)}</p>`).join("")}</details>`;
+      $("reviewButton").onclick = () => {
+        listReviews();
+        $("scope").showModal();
+        $("scope").scrollTop = 0;
+      };
+      for (const route of [
+        ...active.paths,
+        ...(active.alternate ? [active.alternate] : []),
+      ]) {
+        const el = document.createElement("div");
+        el.className = "route";
+        el.innerHTML =
+          route === active.alternate
+            ? "<small>Alternate route avoiding all edited items</small><br>"
+            : "<small>One shortest impact path</small><br>";
+        route.forEach((id, i) => {
+          const b = document.createElement("button");
+          b.textContent = id;
+          b.title = nodes.get(id).title;
+          b.onclick = () => go(id);
+          if (i) el.append(" → ");
+          el.append(b);
+        });
+        $("paths").append(el);
+      }
+      if (active.group === "Review") {
+        const message = document.createElement("p");
+        message.textContent = active.alternate
+          ? "Another route exists. Check whether it supplies enough support."
+          : "No route found from an original zero-incoming node avoiding all edits. This does not establish failure.";
+        $("paths").append(message);
+      }
+      $("wording").value = c?.action === "replace" ? c.text : active.text;
+      $("reason").value = c?.reason || "";
+      $("replace").onclick = () => apply("replace");
+      $("omit").onclick = () => apply("withhold");
+      $("undo").onclick = () => apply("restore");
+      $("changeList").innerHTML =
+        [...changes.values()]
+          .map(
+            (x) =>
+              `<div><b class="gold">${esc(nodes.get(x.id).title)}</b> · ${esc(x.action)}<br>${esc(nodes.get(x.id).text)} → ${x.action === "withhold" ? "[withheld]" : esc(x.text)}<br><small>${esc(x.reason)}</small></div>`,
+          )
+          .join("") || "Original model selected. Apply an edit to begin.";
+      $("source").textContent =
+        model.source +
+        " · " +
+        items.length +
+        " items · " +
+        model.edges.length +
+        " links · " +
+        model.cycles.length +
+        " items in cycles · SHA-256 " +
+        model.digest +
+        " • Changes are temporary. Save your variant before resetting, switching or closing.";
+      $("save").disabled = !changes.size;
+    }
+    function apply(action) {
+      const text = $("wording").value,
+        reason = $("reason").value.trim();
+      if (
+        action === "replace" &&
+        (!text.trim() || text === nodes.get(selected).text)
+      )
+        return ($("error").textContent =
+          "Enter a different wording or use Restore.");
+      if (!reason && action !== "restore")
+        return ($("error").textContent = "Enter a reason first.");
+      const change = {
+        id: selected,
+        action,
+        reason,
+        text: action === "replace" ? text : "",
+      };
+      dirty = true;
+      historyLog.push({
+        date: new Date().toISOString(),
+        before: changes.get(selected) ?? nodes.get(selected).text,
+        change,
+      });
+      if (action === "restore") changes.delete(selected);
+      else changes.set(selected, change);
+      lastVariant = $("variant").value = "-2";
+      draftName = "Custom changes";
+      filter = "";
+      draw();
+    }
+    function download(filename, value) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(value, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    function variant() {
+      return {
+        schema: "orbits.variant.v1",
+        model: model.name,
+        digest: model.digest,
+        name: draftName,
+        changes: [...changes.values()],
+        history: historyLog,
+      };
+    }
+    $("save").onclick = () => {
+      const title = prompt("Name this variant", draftName);
+      if (title?.trim()) {
+        draftName = title.trim();
+        download("variant.json", variant());
+        dirty = false;
+      }
+    };
+    $("report").onclick = () =>
+      download("impact.json", {
+        schema: "orbits.impact.v1",
+        source: model.source,
+        basis: model.basis,
+        variant: variant(),
+        items: analysis().map((n) => ({
+          ...n,
+          steps: reviewRows(n.id),
+          reviewHistory: reviews.get(keyFor(n.id)) || [],
+        })),
+        links: model.edges,
+      });
+    $("warnings").textContent = data.notices.join(" • ");
+    $("model").replaceChildren(
+      ...data.models.map((m, i) => new Option(m.name, i)),
+    );
+    $("model").value = String(
+      Math.max(
+        0,
+        data.models.findIndex((m) => m.name === "Atlas · Spine"),
+      ),
+    );
+    let lastModel = $("model").value,
+      lastVariant = "";
+    function discard() {
+      return (
+        !dirty ||
+        confirm("Discard applied changes? Cancel to save the variant first.")
+      );
+    }
+    $("model").onchange = () => {
+      if (!discard()) {
+        $("model").value = lastModel;
+        return;
+      }
+      chooseModel();
+      lastModel = $("model").value;
+      lastVariant = $("variant").value;
+    };
+    $("variant").onchange = () => {
+      if (!discard()) {
+        $("variant").value = lastVariant;
+        return;
+      }
+      chooseVariant();
+      lastVariant = $("variant").value;
+    };
+    $("reset").onclick = () => {
+      if (!discard()) return;
+      lastVariant = $("variant").value = "-1";
+      chooseVariant();
+    };
+    $("all").onclick = () => {
+      filter = "";
+      $("type").value = "";
+      $("search").value = "";
+      draw(true);
+    };
+    $("search").oninput = $("type").onchange = () => draw(true);
+    chooseModel();
+    lastVariant = $("variant").value;
+  </script>
+</html>

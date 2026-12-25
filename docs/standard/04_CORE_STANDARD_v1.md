@@ -122,3 +122,11 @@ IC-2 ("structural correspondence, identity not claimed") = **homomorphism**. Cla
 | *Restoration* | Can what was lost be restored? | Reachability, corrective intervention | `restorable` |
 Keep these separate; no single combined score until an aggregation rule is defended. A *perfectly transmitted lie* = information preserved, orientation opposed: that's why information alone can't be the coherence factor.
 **Formal isomorphism** still requires structure preserved by a bijection (AAA-000 Level 3, all four tests). The measurements let Level 2.5 be stated precisely (e.g. 0.94 / 0.72 recoverability, 0.88 operation preservation, lost: motive, authority, history) without claiming identity.
+
+## 15. Assessment invariance and two levels of verification
+
+**When expression changes and meaning stays fixed, the assessment must stay the same under the same evidence, assumptions and evaluation rules.** Investigate every discrepancy. A definition change can change the proposition. Establish which proposition each version expresses before judging the difference.
+
+Apply ORBITS and the applicable Witness Logic checks locally at every rung. At rung 12, check the assembled argument globally. At rung 13, report the assessment and its sensitivity to changes in the inputs. A collection of sound steps can still fail if one step uses a term differently from the next.
+
+Follow the [verification procedure and definition change record](05_VERIFICATION.md). The principle governs the system. The individual Witness Logic assignments remain proposals.

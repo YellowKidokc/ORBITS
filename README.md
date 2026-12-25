@@ -13,6 +13,12 @@ Classification and analysis system for David Lowe's Theophysics / faiththruphysi
 
 **Start here: `CODEX_HANDOFF.md`.**
 
+[Verification across the thirteen rungs](docs/standard/05_VERIFICATION.md) covers assessment invariance, definition changes and local and global checks.
+
+## Guided ORBITS
+
+Open [the self-contained workbench](apps/guided/index.html) locally for the six chapters, simulation, SPINE and printable reports. See the [guide](apps/guided/README.md) for JSON exchange. Run `python3 test.py` and `python3 test_paper.py` from apps/guided with Chromium, Playwright and jsonschema.
+
 ## Running locally
 
 Start with [Research Studio setup](apps/paper-analysis/README.md) and the [shared record, Python and Cloudflare notes](docs/ORBITS_LOCAL.md). CODEX_HANDOFF.md describes the original implementation goals.

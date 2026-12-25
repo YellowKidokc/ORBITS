@@ -1,0 +1,14 @@
+{
+  "schema": "orbits.variant.v1",
+  "model": "Example · Alarm rule",
+  "digest": "dbcbe497a68fa9ac51deef9dba861eb69a026d58696da82a201c11f9fbabe243",
+  "name": "Rephrase the rule",
+  "changes": [
+    {
+      "id": "D",
+      "action": "replace",
+      "text": "A reading qualifies at or above 10 volts.",
+      "reason": "Check whether a paraphrase preserves the same threshold."
+    }
+  ]
+}

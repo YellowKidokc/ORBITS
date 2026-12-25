@@ -1,0 +1,1045 @@
+[
+ [
+  "not",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "literal"
+ ],
+ [
+  "no",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "literal"
+ ],
+ [
+  "never",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "literal"
+ ],
+ [
+  "neither",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "literal"
+ ],
+ [
+  "without",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "literal"
+ ],
+ [
+  "un-",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "reference"
+ ],
+ [
+  "dis-",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "reference"
+ ],
+ [
+  "-less",
+  "1. Negation (Explicit, Affixal & Sub-clausal)",
+  "Reverses truth polarity; introduces downward-monotone (↓) context; scope and focus govern exactly what is negated",
+  "Research §2 · line 255",
+  "reference"
+ ],
+ [
+  "all",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "every",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "each",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "always",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "some",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "at least one",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "exists",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "most",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "few",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "no",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "literal"
+ ],
+ [
+  "exactly N",
+  "2. Quantifiers (Universality, Existence, Proportional, Exact)",
+  "Controls domain scope and assigns dual monotonicity polarities across restrictor vs. nuclear scope",
+  "Research §2 · line 269",
+  "reference"
+ ],
+ [
+  "must",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "necessarily",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "requires",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "may",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "might",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "potentially",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "can",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "could",
+  "3. Modality (Necessity, Possibility, Ability)",
+  "Shifts propositions from factual assertion to alethic, epistemic, or dynamic necessity, possibility, or ability",
+  "Research §2 · line 283",
+  "literal"
+ ],
+ [
+  "should",
+  "4. Normativity (Deontic Modality)",
+  "Separates descriptive (\"is\") claims from prescriptive/deontic (\"ought\") rules and permissions",
+  "Research §2 · line 294",
+  "literal"
+ ],
+ [
+  "ought",
+  "4. Normativity (Deontic Modality)",
+  "Separates descriptive (\"is\") claims from prescriptive/deontic (\"ought\") rules and permissions",
+  "Research §2 · line 294",
+  "literal"
+ ],
+ [
+  "permissible",
+  "4. Normativity (Deontic Modality)",
+  "Separates descriptive (\"is\") claims from prescriptive/deontic (\"ought\") rules and permissions",
+  "Research §2 · line 294",
+  "literal"
+ ],
+ [
+  "obligatory",
+  "4. Normativity (Deontic Modality)",
+  "Separates descriptive (\"is\") claims from prescriptive/deontic (\"ought\") rules and permissions",
+  "Research §2 · line 294",
+  "literal"
+ ],
+ [
+  "forbidden",
+  "4. Normativity (Deontic Modality)",
+  "Separates descriptive (\"is\") claims from prescriptive/deontic (\"ought\") rules and permissions",
+  "Research §2 · line 294",
+  "literal"
+ ],
+ [
+  "must",
+  "4. Normativity (Deontic Modality)",
+  "Separates descriptive (\"is\") claims from prescriptive/deontic (\"ought\") rules and permissions",
+  "Research §2 · line 294",
+  "literal"
+ ],
+ [
+  "only",
+  "5. Exclusivity & Focus Particles (Expanded)",
+  "Restricts semantic alternatives, shifts discourse focus, triggers prejacent inferences, and alters monotonicity",
+  "Research §2 · line 305",
+  "literal"
+ ],
+ [
+  "solely",
+  "5. Exclusivity & Focus Particles (Expanded)",
+  "Restricts semantic alternatives, shifts discourse focus, triggers prejacent inferences, and alters monotonicity",
+  "Research §2 · line 305",
+  "literal"
+ ],
+ [
+  "exclusively",
+  "5. Exclusivity & Focus Particles (Expanded)",
+  "Restricts semantic alternatives, shifts discourse focus, triggers prejacent inferences, and alters monotonicity",
+  "Research §2 · line 305",
+  "literal"
+ ],
+ [
+  "even",
+  "5. Exclusivity & Focus Particles (Expanded)",
+  "Restricts semantic alternatives, shifts discourse focus, triggers prejacent inferences, and alters monotonicity",
+  "Research §2 · line 305",
+  "literal"
+ ],
+ [
+  "also",
+  "5. Exclusivity & Focus Particles (Expanded)",
+  "Restricts semantic alternatives, shifts discourse focus, triggers prejacent inferences, and alters monotonicity",
+  "Research §2 · line 305",
+  "literal"
+ ],
+ [
+  "too",
+  "5. Exclusivity & Focus Particles (Expanded)",
+  "Restricts semantic alternatives, shifts discourse focus, triggers prejacent inferences, and alters monotonicity",
+  "Research §2 · line 305",
+  "literal"
+ ],
+ [
+  "just",
+  "5. Exclusivity & Focus Particles (Expanded)",
+  "Restricts semantic alternatives, shifts discourse focus, triggers prejacent inferences, and alters monotonicity",
+  "Research §2 · line 305",
+  "literal"
+ ],
+ [
+  "if",
+  "6. Conditionality & Sufficiency",
+  "Creates antecedent-consequent structure; conditional antecedents are downward-monotone (↓) and entailment-canceling",
+  "Research §2 · line 316",
+  "literal"
+ ],
+ [
+  "unless",
+  "6. Conditionality & Sufficiency",
+  "Creates antecedent-consequent structure; conditional antecedents are downward-monotone (↓) and entailment-canceling",
+  "Research §2 · line 316",
+  "literal"
+ ],
+ [
+  "provided that",
+  "6. Conditionality & Sufficiency",
+  "Creates antecedent-consequent structure; conditional antecedents are downward-monotone (↓) and entailment-canceling",
+  "Research §2 · line 316",
+  "literal"
+ ],
+ [
+  "only if",
+  "6. Conditionality & Sufficiency",
+  "Creates antecedent-consequent structure; conditional antecedents are downward-monotone (↓) and entailment-canceling",
+  "Research §2 · line 316",
+  "literal"
+ ],
+ [
+  "enough",
+  "6. Conditionality & Sufficiency",
+  "Creates antecedent-consequent structure; conditional antecedents are downward-monotone (↓) and entailment-canceling",
+  "Research §2 · line 316",
+  "literal"
+ ],
+ [
+  "sufficient",
+  "6. Conditionality & Sufficiency",
+  "Creates antecedent-consequent structure; conditional antecedents are downward-monotone (↓) and entailment-canceling",
+  "Research §2 · line 316",
+  "literal"
+ ],
+ [
+  "guarantees",
+  "6. Conditionality & Sufficiency",
+  "Creates antecedent-consequent structure; conditional antecedents are downward-monotone (↓) and entailment-canceling",
+  "Research §2 · line 316",
+  "literal"
+ ],
+ [
+  "would have",
+  "7. Counterfactuals",
+  "Links causal consequents to antecedents explicitly counter to actual fact",
+  "Research §2 · line 327",
+  "literal"
+ ],
+ [
+  "otherwise",
+  "7. Counterfactuals",
+  "Links causal consequents to antecedents explicitly counter to actual fact",
+  "Research §2 · line 327",
+  "literal"
+ ],
+ [
+  "had it been",
+  "7. Counterfactuals",
+  "Links causal consequents to antecedents explicitly counter to actual fact",
+  "Research §2 · line 327",
+  "literal"
+ ],
+ [
+  "if it weren't for",
+  "7. Counterfactuals",
+  "Links causal consequents to antecedents explicitly counter to actual fact",
+  "Research §2 · line 327",
+  "literal"
+ ],
+ [
+  "causes",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "produces",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "results in",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "enables",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "prevents",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "associated with",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "corresponds to",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "correlates with",
+  "8. Causation vs. Correlation",
+  "Separates asymmetric causal/interventional mechanisms from symmetric statistical co-variation",
+  "Research §2 · line 340",
+  "literal"
+ ],
+ [
+  "depends on",
+  "9. Dependency & Prerequisites",
+  "Encodes upstream necessary conditions whose failure invalidates downstream conclusions",
+  "Research §2 · line 353",
+  "literal"
+ ],
+ [
+  "requires",
+  "9. Dependency & Prerequisites",
+  "Encodes upstream necessary conditions whose failure invalidates downstream conclusions",
+  "Research §2 · line 353",
+  "literal"
+ ],
+ [
+  "presupposes",
+  "9. Dependency & Prerequisites",
+  "Encodes upstream necessary conditions whose failure invalidates downstream conclusions",
+  "Research §2 · line 353",
+  "literal"
+ ],
+ [
+  "rests on",
+  "9. Dependency & Prerequisites",
+  "Encodes upstream necessary conditions whose failure invalidates downstream conclusions",
+  "Research §2 · line 353",
+  "literal"
+ ],
+ [
+  "boundary condition",
+  "9. Dependency & Prerequisites",
+  "Encodes upstream necessary conditions whose failure invalidates downstream conclusions",
+  "Research §2 · line 353",
+  "literal"
+ ],
+ [
+  "before",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "after",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "precedes",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "until",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "during",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "always",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "sometimes",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "rarely",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "already",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "still",
+  "10. Temporal Priority, Sequence & Frequency",
+  "Constrains event ordering (TLINK), duration, recurrence, and aspectual phase boundaries",
+  "Research §2 · line 364",
+  "literal"
+ ],
+ [
+  "grounds",
+  "11. Ontological Priority & Constitution",
+  "Expresses non-causal metaphysical dependence and part-whole/structural constitution",
+  "Research §2 · line 375",
+  "literal"
+ ],
+ [
+  "constitutes",
+  "11. Ontological Priority & Constitution",
+  "Expresses non-causal metaphysical dependence and part-whole/structural constitution",
+  "Research §2 · line 375",
+  "literal"
+ ],
+ [
+  "sustains",
+  "11. Ontological Priority & Constitution",
+  "Expresses non-causal metaphysical dependence and part-whole/structural constitution",
+  "Research §2 · line 375",
+  "literal"
+ ],
+ [
+  "realizes",
+  "11. Ontological Priority & Constitution",
+  "Expresses non-causal metaphysical dependence and part-whole/structural constitution",
+  "Research §2 · line 375",
+  "literal"
+ ],
+ [
+  "supervenes on",
+  "11. Ontological Priority & Constitution",
+  "Expresses non-causal metaphysical dependence and part-whole/structural constitution",
+  "Research §2 · line 375",
+  "literal"
+ ],
+ [
+  "certainly",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "demonstrably",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "presumably",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "generally",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "typically",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "maybe",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "appears",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "might",
+  "12. Certainty, Qualification & Hedging",
+  "Modulates speaker epistemic commitment and defeasibility across modals, adverbs, epistemic verbs, and nouns",
+  "Research §2 · line 386",
+  "literal"
+ ],
+ [
+  "proves",
+  "13. Evidence & Inference Strength",
+  "Grades evidential warrant and source attribution—primary vector for claim-strength inflation",
+  "Research §2 · line 399",
+  "literal"
+ ],
+ [
+  "establishes",
+  "13. Evidence & Inference Strength",
+  "Grades evidential warrant and source attribution—primary vector for claim-strength inflation",
+  "Research §2 · line 399",
+  "literal"
+ ],
+ [
+  "indicates",
+  "13. Evidence & Inference Strength",
+  "Grades evidential warrant and source attribution—primary vector for claim-strength inflation",
+  "Research §2 · line 399",
+  "literal"
+ ],
+ [
+  "suggests",
+  "13. Evidence & Inference Strength",
+  "Grades evidential warrant and source attribution—primary vector for claim-strength inflation",
+  "Research §2 · line 399",
+  "literal"
+ ],
+ [
+  "implies",
+  "13. Evidence & Inference Strength",
+  "Grades evidential warrant and source attribution—primary vector for claim-strength inflation",
+  "Research §2 · line 399",
+  "literal"
+ ],
+ [
+  "is consistent with",
+  "13. Evidence & Inference Strength",
+  "Grades evidential warrant and source attribution—primary vector for claim-strength inflation",
+  "Research §2 · line 399",
+  "literal"
+ ],
+ [
+  "except",
+  "14. Exceptions & Claim Boundaries",
+  "Carves explicit exclusions out of universal or generic generalizations (maps to Carneades exceptions)",
+  "Research §2 · line 410",
+  "literal"
+ ],
+ [
+  "excluding",
+  "14. Exceptions & Claim Boundaries",
+  "Carves explicit exclusions out of universal or generic generalizations (maps to Carneades exceptions)",
+  "Research §2 · line 410",
+  "literal"
+ ],
+ [
+  "apart from",
+  "14. Exceptions & Claim Boundaries",
+  "Carves explicit exclusions out of universal or generic generalizations (maps to Carneades exceptions)",
+  "Research §2 · line 410",
+  "literal"
+ ],
+ [
+  "unless",
+  "14. Exceptions & Claim Boundaries",
+  "Carves explicit exclusions out of universal or generic generalizations (maps to Carneades exceptions)",
+  "Research §2 · line 410",
+  "literal"
+ ],
+ [
+  "notwithstanding",
+  "14. Exceptions & Claim Boundaries",
+  "Carves explicit exclusions out of universal or generic generalizations (maps to Carneades exceptions)",
+  "Research §2 · line 410",
+  "literal"
+ ],
+ [
+  "however",
+  "15. Reversal, Concession & Contrast",
+  "Signals discourse contrast, defeated expectation, or argumentative concession between clauses",
+  "Research §2 · line 423",
+  "literal"
+ ],
+ [
+  "although",
+  "15. Reversal, Concession & Contrast",
+  "Signals discourse contrast, defeated expectation, or argumentative concession between clauses",
+  "Research §2 · line 423",
+  "literal"
+ ],
+ [
+  "despite",
+  "15. Reversal, Concession & Contrast",
+  "Signals discourse contrast, defeated expectation, or argumentative concession between clauses",
+  "Research §2 · line 423",
+  "literal"
+ ],
+ [
+  "but",
+  "15. Reversal, Concession & Contrast",
+  "Signals discourse contrast, defeated expectation, or argumentative concession between clauses",
+  "Research §2 · line 423",
+  "literal"
+ ],
+ [
+  "whereas",
+  "15. Reversal, Concession & Contrast",
+  "Signals discourse contrast, defeated expectation, or argumentative concession between clauses",
+  "Research §2 · line 423",
+  "literal"
+ ],
+ [
+  "yet",
+  "15. Reversal, Concession & Contrast",
+  "Signals discourse contrast, defeated expectation, or argumentative concession between clauses",
+  "Research §2 · line 423",
+  "literal"
+ ],
+ [
+  "is",
+  "16. Identity vs. Classification & Analogy",
+  "Distinguishes strict definitional/mathematical identity from class membership or non-derivational analogy",
+  "Research §2 · line 435",
+  "literal"
+ ],
+ [
+  "equals",
+  "16. Identity vs. Classification & Analogy",
+  "Distinguishes strict definitional/mathematical identity from class membership or non-derivational analogy",
+  "Research §2 · line 435",
+  "literal"
+ ],
+ [
+  "identical to",
+  "16. Identity vs. Classification & Analogy",
+  "Distinguishes strict definitional/mathematical identity from class membership or non-derivational analogy",
+  "Research §2 · line 435",
+  "literal"
+ ],
+ [
+  "constitutes",
+  "16. Identity vs. Classification & Analogy",
+  "Distinguishes strict definitional/mathematical identity from class membership or non-derivational analogy",
+  "Research §2 · line 435",
+  "literal"
+ ],
+ [
+  "resembles",
+  "16. Identity vs. Classification & Analogy",
+  "Distinguishes strict definitional/mathematical identity from class membership or non-derivational analogy",
+  "Research §2 · line 435",
+  "literal"
+ ],
+ [
+  "parallels",
+  "16. Identity vs. Classification & Analogy",
+  "Distinguishes strict definitional/mathematical identity from class membership or non-derivational analogy",
+  "Research §2 · line 435",
+  "literal"
+ ],
+ [
+  "mirrors",
+  "16. Identity vs. Classification & Analogy",
+  "Distinguishes strict definitional/mathematical identity from class membership or non-derivational analogy",
+  "Research §2 · line 435",
+  "literal"
+ ],
+ [
+  "greater",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "less",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "equivalent",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "nearly",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "roughly",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "effectively",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "warm",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "hot",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "some",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "all",
+  "17. Comparison, Approximation & Scalar Scales",
+  "Encodes cardinal/ordinal ordering, approximation tolerances, and scalar implicatures",
+  "Research §2 · line 447",
+  "literal"
+ ],
+ [
+  "again",
+  "18. Presupposition Triggers (Added)",
+  "Projects background entailments that survive negation, questions, modals, and conditionals",
+  "Research §2 · line 458",
+  "literal"
+ ],
+ [
+  "stop",
+  "18. Presupposition Triggers (Added)",
+  "Projects background entailments that survive negation, questions, modals, and conditionals",
+  "Research §2 · line 458",
+  "literal"
+ ],
+ [
+  "continue",
+  "18. Presupposition Triggers (Added)",
+  "Projects background entailments that survive negation, questions, modals, and conditionals",
+  "Research §2 · line 458",
+  "literal"
+ ],
+ [
+  "know",
+  "18. Presupposition Triggers (Added)",
+  "Projects background entailments that survive negation, questions, modals, and conditionals",
+  "Research §2 · line 458",
+  "literal"
+ ],
+ [
+  "both",
+  "18. Presupposition Triggers (Added)",
+  "Projects background entailments that survive negation, questions, modals, and conditionals",
+  "Research §2 · line 458",
+  "literal"
+ ],
+ [
+  "clefts (\"It was X who...\")",
+  "18. Presupposition Triggers (Added)",
+  "Projects background entailments that survive negation, questions, modals, and conditionals",
+  "Research §2 · line 458",
+  "reference"
+ ],
+ [
+  "definite possessives",
+  "18. Presupposition Triggers (Added)",
+  "Projects background entailments that survive negation, questions, modals, and conditionals",
+  "Research §2 · line 458",
+  "reference"
+ ],
+ [
+  "know",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "discover",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "realize",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "manage to",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "fail to",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "believe",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "claim",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "pretend",
+  "19. Factivity, Veridicality & Implicatives (Added)",
+  "Controls speaker commitment to embedded clauses; implicative verbs carry monotonicity polarity (manage ↑, fail ↓)",
+  "Research §2 · line 470",
+  "literal"
+ ],
+ [
+  "think",
+  "20. Neg-Raising Predicates (Added)",
+  "Matrix negation (\"I don't think X\") shifts semantically into the embedded clause (\"I think not-X\") depending on verb, tense, and frame",
+  "Research §2 · line 483",
+  "literal"
+ ],
+ [
+  "believe",
+  "20. Neg-Raising Predicates (Added)",
+  "Matrix negation (\"I don't think X\") shifts semantically into the embedded clause (\"I think not-X\") depending on verb, tense, and frame",
+  "Research §2 · line 483",
+  "literal"
+ ],
+ [
+  "expect",
+  "20. Neg-Raising Predicates (Added)",
+  "Matrix negation (\"I don't think X\") shifts semantically into the embedded clause (\"I think not-X\") depending on verb, tense, and frame",
+  "Research §2 · line 483",
+  "literal"
+ ],
+ [
+  "seem",
+  "20. Neg-Raising Predicates (Added)",
+  "Matrix negation (\"I don't think X\") shifts semantically into the embedded clause (\"I think not-X\") depending on verb, tense, and frame",
+  "Research §2 · line 483",
+  "literal"
+ ],
+ [
+  "want",
+  "20. Neg-Raising Predicates (Added)",
+  "Matrix negation (\"I don't think X\") shifts semantically into the embedded clause (\"I think not-X\") depending on verb, tense, and frame",
+  "Research §2 · line 483",
+  "literal"
+ ],
+ [
+  "likely",
+  "20. Neg-Raising Predicates (Added)",
+  "Matrix negation (\"I don't think X\") shifts semantically into the embedded clause (\"I think not-X\") depending on verb, tense, and frame",
+  "Research §2 · line 483",
+  "literal"
+ ],
+ [
+  "and",
+  "21. Logical Connectives & NPIs (Added)",
+  "Controls Boolean composition; NPIs serve as grammatical diagnostics confirming downward-monotone licensing environments",
+  "Research §2 · line 494",
+  "literal"
+ ],
+ [
+  "or",
+  "21. Logical Connectives & NPIs (Added)",
+  "Controls Boolean composition; NPIs serve as grammatical diagnostics confirming downward-monotone licensing environments",
+  "Research §2 · line 494",
+  "literal"
+ ],
+ [
+  "nor",
+  "21. Logical Connectives & NPIs (Added)",
+  "Controls Boolean composition; NPIs serve as grammatical diagnostics confirming downward-monotone licensing environments",
+  "Research §2 · line 494",
+  "literal"
+ ],
+ [
+  "any",
+  "21. Logical Connectives & NPIs (Added)",
+  "Controls Boolean composition; NPIs serve as grammatical diagnostics confirming downward-monotone licensing environments",
+  "Research §2 · line 494",
+  "literal"
+ ],
+ [
+  "ever",
+  "21. Logical Connectives & NPIs (Added)",
+  "Controls Boolean composition; NPIs serve as grammatical diagnostics confirming downward-monotone licensing environments",
+  "Research §2 · line 494",
+  "literal"
+ ],
+ [
+  "at all",
+  "21. Logical Connectives & NPIs (Added)",
+  "Controls Boolean composition; NPIs serve as grammatical diagnostics confirming downward-monotone licensing environments",
+  "Research §2 · line 494",
+  "literal"
+ ],
+ [
+  "yet",
+  "21. Logical Connectives & NPIs (Added)",
+  "Controls Boolean composition; NPIs serve as grammatical diagnostics confirming downward-monotone licensing environments",
+  "Research §2 · line 494",
+  "literal"
+ ]
+]

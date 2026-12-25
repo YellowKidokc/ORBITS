@@ -1,0 +1,14 @@
+{
+  "schema": "orbits.variant.v1",
+  "model": "Example · Alarm rule",
+  "digest": "dbcbe497a68fa9ac51deef9dba861eb69a026d58696da82a201c11f9fbabe243",
+  "name": "Exclude the boundary",
+  "changes": [
+    {
+      "id": "D",
+      "action": "replace",
+      "text": "A reading qualifies above 10 volts.",
+      "reason": "Test whether excluding exactly 10 V changes the alarm."
+    }
+  ]
+}

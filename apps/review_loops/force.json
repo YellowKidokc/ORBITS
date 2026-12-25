@@ -1,0 +1,15 @@
+[
+ ["presupposes","necessarily grounds","What is taken for granted? What makes it necessary?"],
+ ["assumes","is logically necessary","Can the premise be denied without contradiction?"],
+ ["describes","defines precisely","Are membership and boundary conditions supplied?"],
+ ["suggests","asserts","Whose commitment is being reported?"],
+ ["relates to","requires","Would the conclusion survive removal?"],
+ ["infers","deductively establishes","Is there a countermodel with true premises and a false conclusion?"],
+ ["indicates","conclusively demonstrates","Which rival explanations does this evidence exclude?"],
+ ["is consistent with","entails","Could the grounds hold while the conclusion fails?"],
+ ["questions","refutes","Does the challenge actually defeat a premise or rule?"],
+ ["could explain","explains equally well","Which alternatives were compared under the same criteria?"],
+ ["resembles","is identical to","Which differences remain after mapping the properties?"],
+ ["appears consistent","passes specified checks","Which checks ran, under what inputs, and with what results?"],
+ ["remains plausible","is established within scope","What boundary conditions limit this conclusion?"]
+]

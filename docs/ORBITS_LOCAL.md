@@ -89,3 +89,18 @@ The matcher uses the registry's 66 search patterns with local exclusions in `pip
 * Open a lens in Research Studio to see suggested senses and their questions. Studio exports include graph IDs for the proposed lenses, story states and gates. The five truth kinds remain distinct from the four evaluation checks.
 * Run step 3 to include suggestions in the Python board and JSON record. The Run 3 archive command above also creates a filterable index.html. Each matched sentence retains its role as claim, support or challenge. Counts refer to distinct cases per sense.
 * After an update to the source JSONL, run `python3 pipeline/atom_catalog.py --write` from the repository root to regenerate the browser index. Run `python3 pipeline/atom_catalog.py` to validate the index and source links. The record carries the vocabulary version and SHA-256 digest. Keep the original registry unchanged when adjusting local exclusions.
+
+## 7Q review
+
+With Python 3 and openpyxl (tested with 3.1.5), fill the live forms in a copy of **7Q Full Method.xlsx**. Keep the original layout and enter literal answers in column C. Run from the repository root.
+
+```sh
+python3 pipeline/sevenq.py "7Q Full Method.xlsx" > review.json
+python3 pipeline/sevenq.py "filled.xlsx" --record out/PAPER01.orbits.json --case Q01.C1 > reviewed.json
+```
+
+Use distinct output files. The optional second command links the review to a chosen Case as a proposal in sevenq_reviews. Check that the answers concern that Case. Keep this JSON separately because existing readers may drop extension fields. Repeating the same workbook digest for the same Case adds no duplicate. The workbook hash identifies the revision and the report retains sheet names and cell addresses.
+
+Q0 is separate from seven completion indicators. A completed step means its workbook fields are present. Compare both directions by question and check any discrepancies manually. The importer handles the template's fixed rows and five forward examples. It does not execute spreadsheet formulas or adapt to edited rules. It uses the live Engine rubric (including its text-presence proxy for predictions), caps logic at one for T, and reports reverse T separately because five terms repeat C55. The five evidence gates retain their inputs. The calculator accepts numeric scores or dropdown labels ending in a parenthesized score. Evidence strength, workbook scores and ORBITS standing remain separate. No score verifies a claim.
+
+In the original template, unmerge B10:C10 on 7Q Reverse in a working copy before filling the first falsifier in C10. Use C7 for the reverse posture acknowledgement. The supplied working copy already has C10 available.

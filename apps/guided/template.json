@@ -1,0 +1,684 @@
+{
+  "version": "orbits-integrated/0.2",
+  "base_report": null,
+  "companion": {
+    "version": "orbits-companion/0.2",
+    "title": "",
+    "source_text": "",
+    "base_run_id": "",
+    "lenses": {
+      "Operator": "",
+      "Readout": "",
+      "Boundary": "",
+      "Invariant": "",
+      "Transition": "",
+      "State": ""
+    },
+    "levels": [
+      {
+        "level": "Foundation",
+        "questions": [
+          "What has to exist for the events to be possible?",
+          "What is the least we must grant to describe them?",
+          "What different starting point also works?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L01-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L01",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Axiom",
+        "questions": [
+          "What does the account take for granted without showing it?",
+          "Could a reader deny it while accepting the events?",
+          "Remove it. Which conclusion fails?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L02-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L02",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Definition",
+        "questions": [
+          "Which words carry more than one possible meaning?",
+          "What would count as a different use here?",
+          "Substitute the rival meaning. Does the result change?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L03-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L03",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Proposition",
+        "questions": [
+          "What is the smallest claim the words support?",
+          "Who makes it and how far does it extend?",
+          "Can you split it without losing anything?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L04-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L04",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Dependency",
+        "questions": [
+          "What else must hold for this claim to stand?",
+          "Which one could be removed without loss?",
+          "Are there substitute routes to the same result?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L05-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L05",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Derivation",
+        "questions": [
+          "How do you get from the stated facts to that conclusion?",
+          "Could the same facts hold while the conclusion fails?",
+          "What missing condition would close that gap?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L06-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L06",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Evidence",
+        "questions": [
+          "What exact passage bears on the question?",
+          "Who could have known that and how?",
+          "Is it a separate witness or another telling of one report?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L07-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L07",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Support",
+        "questions": [
+          "Why does this observation favor the proposed reading?",
+          "Would its closest rival also predict it?",
+          "What changes if the observation is removed?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L08-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L08",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Challenge",
+        "questions": [
+          "What is the strongest reason to doubt the reading?",
+          "Which exact statement or step would it weaken?",
+          "What would answer it fairly?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L09-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L09",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Alternative",
+        "questions": [
+          "What different account fits the same observations?",
+          "What would distinguish them?",
+          "Could both be true in different respects?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L10-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L10",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Interpretation",
+        "questions": [
+          "What meaning does a reader supply beyond the words?",
+          "Where does the source end and that reading begin?",
+          "Which other reading costs fewer assumptions?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L11-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L11",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "ORBITS check",
+        "questions": [
+          "Across the cases what changes and what stays fixed?",
+          "What disappears when the event is recorded or retold?",
+          "Swap labels and check whether the same rule still applies."
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L12-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L12",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      },
+      {
+        "level": "Assessment",
+        "questions": [
+          "What can we still say after the objections?",
+          "Where must we withhold judgment?",
+          "What new information would reopen the answer?"
+        ],
+        "answer": "",
+        "top_down": "",
+        "bottom_up": "",
+        "record_ids": [
+          ""
+        ],
+        "wording": [
+          {
+            "original": "",
+            "proposed": "",
+            "reason": "",
+            "grade": "Unchecked",
+            "original_result": "",
+            "revised_result": "",
+            "effect": "",
+            "revision_id": "REV-L13-W01",
+            "span_id": "",
+            "affected_operator": "Unassigned",
+            "scope": "Unrecorded",
+            "status": "Proposed",
+            "accepted_by": "",
+            "accepted_reason": ""
+          }
+        ],
+        "level_id": "L13",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "independent_reverse": false,
+        "recheck_status": "Pending"
+      }
+    ],
+    "people": [
+      {
+        "person": "",
+        "belief": "",
+        "behavior": "",
+        "opportunity": "",
+        "variance": "",
+        "other_explanation": "",
+        "bias_candidate": "",
+        "need_candidate": "",
+        "faculties": {
+          "Mind": "",
+          "Body": "",
+          "Heart": "",
+          "Will": "",
+          "Consciousness": "",
+          "Spirit": "",
+          "Soul": ""
+        },
+        "fruits": {
+          "Love": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Joy": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Peace": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Patience": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Kindness": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Goodness": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Faithfulness": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Gentleness": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          },
+          "Self-control": {
+            "score": null,
+            "observed": "",
+            "counterevidence": "",
+            "direction": "",
+            "origin": "Unknown",
+            "quote": "",
+            "cost": "",
+            "source_uncertainty": "",
+            "counterfeit_check": ""
+          }
+        },
+        "person_id": "PERSON-001",
+        "worldview": "Unrecorded",
+        "worldview_swap": "Unrun",
+        "observer_role": "Unrecorded"
+      }
+    ],
+    "arguments": [
+      {
+        "claim": "",
+        "toulmin": {
+          "data": "",
+          "warrant": "",
+          "backing": "",
+          "qualifier": "",
+          "exception": ""
+        },
+        "aspic": {
+          "target": "",
+          "attack_type": "",
+          "objection": "",
+          "reply": ""
+        },
+        "argument_id": "ARG-001",
+        "depends_on": [],
+        "review_status": "Proposed",
+        "span_ids": []
+      }
+    ],
+    "review": {
+      "position": "",
+      "unknowns": "",
+      "next_test": "",
+      "reviewer": "",
+      "meaning": "",
+      "reflection": "",
+      "carry_line": ""
+    },
+    "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "spans": [],
+    "unsupported_sections": [],
+    "method_reviews": [
+      {
+        "method": "Python",
+        "status": "Unrun",
+        "finding": "",
+        "reviewer": ""
+      },
+      {
+        "method": "NLP",
+        "status": "Unrun",
+        "finding": "",
+        "reviewer": ""
+      },
+      {
+        "method": "AI",
+        "status": "Unrun",
+        "finding": "",
+        "reviewer": ""
+      }
+    ],
+    "change_log": [],
+    "decision_history": [],
+    "recheck_queue": []
+  }
+}

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>ORBITS · Independent paper review</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101818;
+      color: #f3efe4;
+      color-scheme: dark;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    main,
+    header {
+      max-width: 1540px;
+      margin: auto;
+      padding: 20px 3%;
+    }
+    header,
+    .bar,
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .buttons {
+      justify-content: flex-start;
+    }
+    header {
+      border-bottom: 1px solid #334443;
+    }
+    b.brand {
+      letter-spacing: 4px;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(27px, 3vw, 41px)/1.12 Georgia,
+        serif;
+      margin: 10px 0 16px;
+    }
+    h2 {
+      font-size: 25px;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 8px 0;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      background: #1a2728;
+      color: inherit;
+      padding: 9px 12px;
+      max-width: 100%;
+      border: 1px solid #415150;
+      border-radius: 7px;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    button.on {
+      border-color: #d9ae66;
+      background: #293737;
+    }
+    button.primary {
+      background: #edc47e;
+      color: #101818;
+      font-weight: 650;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    small,
+    .muted,
+    summary {
+      color: #b5c6c5;
+      font-size: 13px;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+      color: #c6d4d0;
+      font-size: 14px;
+    }
+    label :is(textarea, select, input) {
+      display: block;
+      margin-top: 5px;
+      width: 100%;
+      color: white;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+    .card,
+    dialog {
+      border: 1px solid #344442;
+      border-radius: 12px;
+      background: #162222;
+      color: inherit;
+      padding: 18px;
+      min-width: 0;
+    }
+    dialog {
+      width: min(780px, 94vw);
+      max-height: 90vh;
+    }
+    dialog::backdrop {
+      background: #03090bcb;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(345px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .stats b {
+      font: 30px Georgia;
+      display: block;
+    }
+    .stats .card {
+      padding: 14px 18px;
+    }
+    .gold,
+    .split {
+      color: #edc47e;
+    }
+    .teal,
+    .agree {
+      color: #8bdbcb;
+    }
+    .red,
+    .diff,
+    #error {
+      color: #ffa499;
+    }
+    #matrix {
+      padding: 0;
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+    th,
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #324140;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-weight: 600;
+      color: #bdccca;
+    }
+    th:first-child,
+    td:first-child {
+      padding-left: 15px;
+    }
+    td button {
+      border: none;
+      background: none;
+      padding: 3px;
+      text-align: left;
+      font-weight: 650;
+    }
+    tr.selected {
+      background: #263634;
+      box-shadow: inset 3px 0 #edc47e;
+    }
+    td span {
+      display: block;
+      white-space: nowrap;
+    }
+    td span b {
+      font-size: 11px;
+      display: inline-block;
+      width: 23px;
+      color: #abbdb6;
+    }
+    #readers article {
+      border-top: 1px solid #354745;
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+    blockquote,
+    pre {
+      margin: 9px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    blockquote {
+      border-left: 2px solid #77b9aa;
+      background: #101919;
+      padding: 9px 13px;
+    }
+    p {
+      margin: 7px 0 11px;
+      overflow-wrap: anywhere;
+    }
+    #run {
+      max-width: min(450px, 90vw);
+    }
+    #flow {
+      margin-bottom: 14px;
+    }
+    .chain {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .chain button {
+      min-width: 0;
+      text-align: left;
+      height: 100%;
+      overflow-wrap: anywhere;
+    }
+    .chain b {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .arrow {
+      color: #a3bab6;
+      text-align: center;
+      font-size: 12px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    #detail {
+      overflow-wrap: anywhere;
+    }
+    details {
+      margin-top: 12px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 1100px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 700px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .chain {
+        grid-template-columns: 1fr;
+      }
+      .arrow {
+        font-size: 0;
+      }
+      .arrow:after {
+        content: "↓";
+        font-size: 16px;
+      }
+      main,
+      header {
+        padding: 12px;
+      }
+      td,
+      th {
+        padding: 7px 4px;
+      }
+      #matrix {
+        max-height: 480px;
+      }
+      .card {
+        padding: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <b class="brand">ORBITS</b> &nbsp; / &nbsp;
+      <span class="gold">Independent review</span>
+    </div>
+    <div class="buttons">
+      <select id="run" aria-label="Review history"></select
+      ><button id="new" class="primary">New paper</button
+      ><button id="export">Export JSON</button
+      ><button id="portable">Save report</button>
+    </div>
+  </header>
+  <main>
+    <div role="alert" id="error"></div>
+    <div class="bar">
+      <h1 id="title"></h1>
+      <button id="source">Read sources</button>
+    </div>
+    <div id="mode" class="muted"></div>
+    <div class="stats" id="stats"></div>
+    <div id="manual" class="buttons" hidden>
+      <button id="packet">Download blind packet</button
+      ><button id="import">Import AI response</button
+      ><input id="answer" type="file" hidden accept=".json" /><small
+        >Use a fresh AI session with only the packet. Keep the response as
+        JSON.</small
+      >
+    </div>
+    <details id="queue">
+      <summary>AI batches and errors</summary>
+      <div id="jobs"></div>
+    </details>
+    <section id="flow" class="card" style="margin-top: 16px">
+      <div class="bar">
+        <h2>Argument map</h2>
+        <select id="lens" aria-label="Argument map reader">
+          <option>AI</option>
+          <option>Cues</option>
+          <option>Relations</option>
+        </select>
+      </div>
+      <small
+        >Proposed inferences from explicit connectors in the paper. Check
+        whether the premise warrants the conclusion. Select a card to compare
+        the corresponding step.</small
+      >
+      <div id="map"></div>
+    </section>
+    <div class="bar">
+      <h2>13-step comparison</h2>
+      <div class="buttons">
+        <button id="all" class="on">All steps</button
+        ><button id="conflicts">Differences</button
+        ><button id="open">Pending decisions</button>
+      </div>
+    </div>
+    <p class="muted">
+      A · Python cues &nbsp; B · Python relations &nbsp; AI · Separate reader.
+      Scores measure coverage only. 2 resolved, 1 partial, 0 unresolved or
+      absent. Other labels remain unscored.
+    </p>
+    <div class="grid">
+      <section id="matrix" class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>In paper</th>
+              <th>Wider evidence</th>
+              <th>Paper’s duty</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <aside id="detail" class="card">
+        <div id="question"></div>
+        <div id="readers"></div>
+        <section id="ruling">
+          <h2>Record a decision</h2>
+          <small
+            >Choose one axis at a time. Prior readings and decisions stay on
+            record.</small
+          >
+          <form id="decision">
+            <label
+              >Axis<select name="axis" id="axis">
+                <option value="paper">In paper</option>
+                <option value="external">Wider evidence</option>
+                <option value="duty">Paper’s duty</option>
+              </select></label
+            >
+            <label
+              >Use<select name="choice" id="choice">
+                <option>Defer</option>
+                <option>Cues</option>
+                <option>Relations</option>
+                <option>AI</option>
+                <option>Own</option>
+              </select></label
+            >
+            <label id="own" hidden
+              >My label<select name="value" id="value"></select
+            ></label>
+            <label>Reviewer<input name="reviewer" required /></label
+            ><label>Reason<textarea name="reason" required></textarea></label>
+            <button class="primary">Record decision</button>
+          </form>
+        </section>
+        <div id="history"></div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="paperDialog">
+    <form id="start">
+      <div class="bar">
+        <h2>New paper</h2>
+        <button type="button" onclick="this.closest('dialog').close()">
+          Cancel
+        </button>
+      </div>
+      <label>Title<input name="title" required /></label
+      ><label
+        >Load plain text or Markdown<input
+          type="file"
+          id="file"
+          accept=".txt,.md"
+      /></label>
+      <label>Paper<textarea rows="8" name="paper" required></textarea></label>
+      <label
+        >Outside evidence · one excerpt per line, including its source and
+        scope<textarea
+          name="sources"
+          placeholder="Leave blank to keep the external review unreviewed"
+        ></textarea>
+      </label>
+      <label
+        >AI operation<select name="mode">
+          <option value="manual">
+            Separate AI session · download and import
+          </option>
+          <option value="live">
+            Live DeepSeek · sends full paper and sources with each batch, may
+            incur charges
+          </option>
+        </select></label
+      >
+      <label
+        >Queue AI after every<select name="batch">
+          <option value="2">2 steps · 7 requests</option>
+          <option value="3">3 steps · 5 requests</option>
+        </select></label
+      >
+      <small
+        >Only submit content you have permission to share. No web search is
+        performed.</small
+      >
+      <p id="startError" class="red"></p>
+      <button class="primary">Start review</button>
+    </form>
+  </dialog>
+  <dialog id="original">
+    <div class="bar">
+      <h2>Source record</h2>
+      <button onclick="this.closest('dialog').close()">Close</button>
+    </div>
+    <pre id="full"></pre>
+  </dialog>
+  <script>
+    const snapshot = /*SNAPSHOT*/ null;
+    const $ = (id) => document.getElementById(id),
+      esc = (s) =>
+        String(s ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const lanes = ["Cues", "Relations", "AI"],
+      axes = ["paper", "external", "duty"],
+      labels = ["In paper", "Wider evidence", "Paper’s duty"];
+    let state,
+      selected = 1,
+      filter = "all",
+      timer;
+    async function api(path, data) {
+      const res = await fetch(
+        path,
+        data
+          ? {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(data),
+            }
+          : {},
+      );
+      const value = await res.json();
+      if (!res.ok) throw Error(value.error);
+      return value;
+    }
+    window.onunhandledrejection = (e) =>
+      ($("error").textContent = e.reason.message);
+    function save(name, data) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([data], {
+          type: name.endsWith(".html") ? "text/html" : "application/json",
+        }),
+      );
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    function jump(n) {
+      if (n !== selected) {
+        $("decision").elements.reason.value = "";
+        $("choice").value = "Defer";
+        $("own").hidden = true;
+      }
+      selected = n;
+      draw();
+      $("detail").scrollIntoView({ block: "start" });
+    }
+    function drawMap() {
+      const lane = $("lens").value;
+      const links = state.links.map(
+        (l, i) => `<div class="chain">
+      <button data-n="8"><b class="teal">Stated reason · line ${l.line}</b>${esc(l.premise)}</button>
+      <span class="arrow">→</span>
+      <button data-n="6"><b class="gold">Check the inference</b>Does “${esc(l.kind)}” connect these clauses logically?</button>
+      <span class="arrow">→</span>
+      <button data-n="4"><b class="teal">Proposed conclusion</b>${esc(l.claim)}</button></div>`,
+      );
+      const checks = [
+        [7, "Evidence"],
+        [9, "Challenge"],
+        [10, "Alternative"],
+      ].map(([n, title]) => {
+        const r = state.rows[n - 1].readers[lane];
+        return `<button data-n="${n}"><b class="teal">${title} · ${n}</b>${esc(r?.quote || r?.need || "Awaiting review")}<br><small>${esc(r?.paper)}</small></button>`;
+      });
+      $("map").innerHTML =
+        (links[0] ||
+          "<p>No explicit inference pair detected. Inspect the paper for implicit reasoning.</p>") +
+        (links.length > 1
+          ? `<details><summary>${links.length - 1} more proposed inferences</summary>${links.slice(1).join("")}</details>`
+          : "") +
+        "<small>Paper-wide checks · " +
+        esc(lane) +
+        '</small><div class="chain">' +
+        checks.join("<span></span>") +
+        "</div>";
+      $("map")
+        .querySelectorAll("button")
+        .forEach((b) => (b.onclick = () => jump(+b.dataset.n)));
+    }
+    function draw() {
+      const { rows, run, jobs } = state;
+      $("title").textContent = run.title;
+      $("mode").textContent =
+        run.provider +
+        " · " +
+        (run.mode === "example"
+          ? "Illustrative reading prepared before the Python checks. No live calls. "
+          : "") +
+        (run.sources
+          ? "Wider review limited to supplied excerpts."
+          : "No outside sources supplied. Global status remains unreviewed.") +
+        (snapshot ? " Portable snapshot · read only." : "");
+      const count = (k) =>
+        rows.filter((r) => r.readers[k] && !r.readers[k].error).length;
+      $("stats").innerHTML = [
+        ["Python A / B", count("Cues") + " / " + count("Relations")],
+        ["AI steps", count("AI") + " / 13"],
+        ["Python checks differ", rows.filter((r) => r.split.length).length],
+        [
+          "AI differs from both",
+          rows.filter((r) => r.differences.length).length,
+        ],
+      ]
+        .map(
+          ([t, n]) => `<div class="card"><b>${n}</b><small>${t}</small></div>`,
+        )
+        .join("");
+      $("manual").hidden =
+        !!snapshot || run.mode !== "manual" || count("AI") > 0;
+      $("jobs").innerHTML = jobs
+        .map(
+          (j) =>
+            `<p>Steps ${j.first}–${j.last} · ${esc(j.state)} ${esc(j.error)}</p>`,
+        )
+        .join("");
+      if (jobs.some((j) => j.error)) $("queue").open = true;
+      drawMap();
+      const active = rows[selected - 1];
+      const missing = (n) =>
+        jobs.find((j) => j.first <= n && n <= j.last)?.state === "failed"
+          ? "Failed"
+          : "Pending";
+      const rulings = (row, axis) =>
+        row.rulings.filter((r) => r.axis === axis).at(-1);
+      const explain = axes
+        .map((axis, i) => {
+          const [a, b, ai] = lanes.map((k) => active.readers[k]?.[axis]);
+          if (!a || !b || !ai || (a === b && a === ai)) return "";
+          const detail =
+            ai === a
+              ? "AI matches A"
+              : ai === b
+                ? "AI matches B"
+                : a === b
+                  ? "AI differs from both"
+                  : "All three differ";
+          return `<p class="gold">${labels[i]} · ${detail}</p>`;
+        })
+        .join("");
+      $("rows").innerHTML =
+        rows
+          .filter(
+            (r) =>
+              filter === "all" ||
+              (filter === "conflicts"
+                ? r.split.length || r.differences.length
+                : axes.some(
+                    (a) =>
+                      !r.rulings.filter((x) => x.axis === a).at(-1) ||
+                      r.rulings.filter((x) => x.axis === a).at(-1).choice ===
+                        "Defer",
+                  )),
+          )
+          .map((r) => {
+            const cell = (a) =>
+              `<td class="${r.differences.includes(a) ? "diff" : r.split.includes(a) ? "split" : ""}">${lanes
+                .map((k, i) => {
+                  const x = r.readers[k],
+                    v = x?.[a + "_score"];
+                  return `<span><b>${["A", "B", "AI"][i]}</b>${esc(x?.[a] || x?.error || (k === "AI" ? missing(r.step) : "Pending"))}${v != null ? " · " + v : ""}</span>`;
+                })
+                .join(
+                  "",
+                )}${rulings(r, a) ? `<span class="teal">✓ ${esc(rulings(r, a).value)}</span>` : ""}</td>`;
+            return `<tr class="${r === active ? "selected" : ""}"><td><button data-n="${r.step}">${r.step}. ${esc(r.name)}</button><br><small class="${r.differences.length ? "diff" : "split"}">${r.differences.length ? "AI differs" : r.split.length ? "Python split" : r.readers.AI ? "" : "Awaiting AI"}</small></td>${axes.map(cell).join("")}</tr>`;
+          })
+          .join("") || '<tr><td colspan="4">No matching steps</td></tr>';
+      $("rows")
+        .querySelectorAll("button")
+        .forEach((b) => (b.onclick = () => jump(+b.dataset.n)));
+      $("question").innerHTML =
+        `<div class="tag gold">Step ${selected} / 13</div><h2>${esc(active.name)}</h2><p>${esc(active.question)}</p>${explain}`;
+      $("readers").innerHTML = lanes
+        .map((k, i) => {
+          const r = active.readers[k];
+          if (!r || r.error)
+            return (
+              "<p>" + k + " · " + esc(r?.error || "Awaiting result") + "</p>"
+            );
+          const quote = (text, loc, kind) =>
+            text
+              ? `<blockquote><small>${kind} · ${loc?.ambiguous ? "Repeated passage" : "line " + loc?.line}</small><br>${esc(text)}</blockquote>`
+              : "";
+          return `<article><b class="teal">${["Python A · Cues", "Python B · Relations", "AI · " + esc(run.provider)][i]}</b>
+ <p>${esc(r.paper)} in paper · ${esc(r.external)} externally</p>
+ ${quote(r.quote, r.location, "Paper")}${quote(r.second, r.second_location, "Related passage")}${quote(r.reference, r.outside_location, "Outside match")}
+ <p>${esc(r.reason)}</p><b class="gold">${esc(r.duty)} · ${esc(r.action)}</b><p>${esc(r.need)}</p></article>`;
+        })
+        .join("");
+      $("history").innerHTML =
+        "<h3>Decision history</h3>" +
+        active.rulings
+          .slice()
+          .reverse()
+          .map(
+            (r) =>
+              `<p>${esc(r.axis)} · ${esc(r.value)} via ${esc(r.choice)}<br>${esc(r.reason)}<br><small>${esc(r.reviewer)} · ${esc(r.created)} UTC</small></p>`,
+          )
+          .join("");
+    }
+    async function refresh() {
+      clearTimeout(timer);
+      const id = $("run").value;
+      const next = await api("/data?id=" + id);
+      if (id !== $("run").value) return;
+      state = next;
+      draw();
+      if (
+        state.jobs.at(-1)?.last !== 13 ||
+        state.jobs.some((j) => ["running", "queued"].includes(j.state))
+      )
+        timer = setTimeout(refresh, 900);
+    }
+    async function runs() {
+      const list = await api("/runs");
+      $("run").replaceChildren(
+        ...list.map(
+          (r) => new Option(r.title + " · " + r.created + " UTC", r.id),
+        ),
+      );
+      selected = 1;
+      await refresh();
+    }
+    $("run").onchange = () => {
+      selected = 1;
+      $("decision").reset();
+      $("own").hidden = true;
+      refresh();
+    };
+    $("new").onclick = () => $("paperDialog").showModal();
+    $("file").onchange = async () => {
+      const f = $("file").files[0];
+      if (f) {
+        $("start").elements.paper.value = await f.text();
+        $("start").elements.title.value = f.name;
+      }
+    };
+    $("start").onsubmit = async (e) => {
+      e.preventDefault();
+      const input = Object.fromEntries(new FormData(e.target));
+      input.batch = Number(input.batch);
+      if (
+        input.mode === "live" &&
+        !confirm(
+          "Send the full paper and outside excerpts to DeepSeek in each paid request?",
+        )
+      )
+        return;
+      e.submitter.disabled = true;
+      try {
+        await api("/start", input);
+        $("paperDialog").close();
+        e.target.reset();
+        $("decision").reset();
+        $("own").hidden = true;
+        await runs();
+      } catch (err) {
+        $("startError").textContent = err.message;
+      } finally {
+        e.submitter.disabled = false;
+      }
+    };
+    $("export").onclick = () =>
+      save("review.json", JSON.stringify(state, null, 2));
+    $("portable").onclick = async () =>
+      save(
+        "Review.html",
+        await (await fetch("/portable?id=" + state.run.id)).text(),
+      );
+    $("source").onclick = () => {
+      $("full").textContent =
+        state.run.paper +
+        "\n\nOutside evidence\n" +
+        (state.run.sources || "None") +
+        "\n\nInput SHA-256\n" +
+        state.run.digest;
+      $("original").showModal();
+    };
+    $("packet").onclick = async () =>
+      save(
+        "blind.json",
+        JSON.stringify(await api("/packet?id=" + state.run.id), null, 2),
+      );
+    $("import").onclick = () => $("answer").click();
+    $("answer").onchange = async () => {
+      const f = $("answer").files[0];
+      if (!f) return;
+      $("answer").value = "";
+      $("error").textContent = "";
+      const id = state.run.id;
+      await api("/import?id=" + id, JSON.parse(await f.text()));
+      await refresh();
+    };
+    $("lens").onchange = drawMap;
+    for (const id of ["all", "conflicts", "open"])
+      $(id).onclick = () => {
+        $(filter).classList.remove("on");
+        filter = id;
+        $(id).classList.add("on");
+        draw();
+      };
+    $("choice").onchange = $("axis").onchange = () => {
+      $("own").hidden = $("choice").value !== "Own";
+      $("value").replaceChildren(
+        ...state.axes[$("axis").value].map((v) => new Option(v, v)),
+      );
+    };
+    $("decision").onsubmit = async (e) => {
+      e.preventDefault();
+      $("error").textContent = "";
+      try {
+        await api("/rule?id=" + state.run.id, {
+          step: selected,
+          ...Object.fromEntries(new FormData(e.target)),
+        });
+        e.target.elements.reason.value = "";
+        await refresh();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+    if (snapshot) {
+      state = snapshot;
+      for (const id of ["run", "new", "portable", "ruling"])
+        $(id).hidden = true;
+      draw();
+    } else runs();
+  </script>
+</html>

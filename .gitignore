@@ -9,3 +9,12 @@ locked/
 *.sqlite
 .wrangler/
 !atoms/out/
+
+# Local workbook extracts and reports
+/apps/argument_lab/registry.json
+/apps/argument_lab/corpus.json
+/apps/argument_lab/Register.xlsx
+/apps/argument_lab/Report.html
+/apps/argument_lab/Report.pdf
+/apps/review_loops/Lexicon.json
+/apps/review_loops/Review.html

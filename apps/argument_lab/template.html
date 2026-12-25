@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBITS • Argument structures</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui;color:#183635;margin:0 auto;max-width:1160px;padding:28px;background:#f6f5ed}h1,h2{font:normal 42px/1.1 Georgia;margin:16px 0}h2{font-size:29px}b,small,summary{color:#076559}header{border-top:6px solid #116456;padding-top:12px}button,input,select{font:inherit;padding:7px 12px;border:1px solid #7b9892;border-radius:6px;background:white;color:#11463d}button,summary{cursor:pointer}button:hover{background:#d5eddd}aside{background:#123d39;color:white;display:flex;flex-wrap:wrap;gap:12px;padding:22px;border-radius:10px}aside div{flex:1;min-width:105px}strong{font:36px Georgia;color:#ffe094;display:block}section{margin:30px 0;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #c9d2cb;text-align:left;vertical-align:top}th{background:#e1ece5}code{overflow-wrap:anywhere}details{padding:12px;background:white;margin:8px 0;border-radius:6px}summary{font-weight:600}a{color:#176158}input{max-width:100%}#docs{max-height:550px;overflow:auto}footer{border-top:1px solid #7b9892;padding:10px 0;font-size:13px}
+@page{size:A4;margin:15mm}
+@media print{body{padding:0;background:white;font-size:10pt}button,input,select,#examples,#search,#lookup,.screen{display:none}h1{font-size:28pt}h2{font-size:19pt}td,th{padding:4px;font-size:9pt}aside{print-color-adjust:exact}section{overflow:visible;margin:14px 0}#patterns,#formal{break-before:page}tr{break-inside:avoid}footer{font-size:9pt}#matches td:first-child{width:54%}#matches td{font-size:8pt;padding:4px}#matches code{font-size:7.5pt}#standards{break-before:page}}
+</style>
+<header><button style="float:right" onclick="print()">Print report</button><b>ORBITS &nbsp; / &nbsp; ARGUMENT LAB &nbsp; 01</b>
+<h1>What survives a change of subject?</h1>
+<p>English microtexts · One full argument graph per text · 89 participant texts and 23 teaching examples</p></header>
+<aside id="metrics"></aside>
+<section><h2>The most frequent structure</h2>
+<p>Two reasons support a central claim. An objection challenges the claim. A further argument attacks the link between the objection and the claim. This pattern occurs in eight texts across seven named topics.</p>
+<div id="ex"></div>
+<p>We compare the roles of the speakers in the argument, the direction and type of each link, and which inference an undercut targets. We omit wording, topic, segment boundaries and sibling order. A shared structure leaves the truth and strength of each argument open.</p>
+<h2>What the checks established</h2><div id="checks"></div>
+<p id="relations"></p><p id="stance"></p>
+<p>Only 89 texts have topic labels. Every cross-topic count requires at least two distinct labels. The examples come from one small corpus and cannot establish population frequencies.</p>
+<footer id="credit"></footer></section>
+<section id="patterns"><h2>All recurring structures</h2><p>Read from the outside inward. <b>pro / opp</b> mark the proponent and opponent. <b>sup</b> supports, <b>exa</b> supports by example, <b>reb</b> rebuts, <b>und</b> undercuts and <b>add</b> adds a premise. The number of topics excludes unlabeled texts.</p>
+<p class="screen">Select an ID to inspect every source passage and its annotated links.</p><div id="matches"></div></section>
+<section id="search"><h2>Inspect arguments</h2><input id="query" placeholder="Topic, ID, group or words" aria-label="Find arguments"> <span id="total"></span><div id="docs"></div></section>
+<section id="standards"><h2>Do the ORBITS checks notice a broken inference?</h2>
+<p>Six controlled examples each have a valid base, a valid rewrite with reversed premise order and a different connective, and an invalid contrast. The formulas and sentences were paired manually. The program checks every assignment of three Boolean variables. No source text was translated automatically.</p>
+<p>P means the lamp is on, Q means the room is lit and R means the sensor responds. Off and unlit mean exact negations here. The symbol ⊢ separates premises from the proposed conclusion.</p>
+<div id="standardtable"></div><h2>What changed across 13 rungs?</h2><div id="results"></div>
+<p>The two ORBITS scripts assign status and author duty from wording. A shift in either label counts once per example. They have no formal proof rule. Unchanged labels on invalid arguments show why stable ratings alone are insufficient.</p>
+<p>In these rewrites “Therefore” becomes “It follows that”. The Relations check recognizes “therefore” as a conclusion cue and misses the replacement at step 13. This is a small diagnostic set, with the same phrasing across examples.</p>
+<div id="examples"></div></section>
+<section id="formal"><h2>Which rewrites preserve truth?</h2><p>Each comparison evaluates all four assignments of P and Q in classical propositional logic. A single differing result disproves equivalence. The formulas assume material implication and inclusive disjunction.</p><div id="logic"></div>
+<p>For example, “P is sufficient for Q” and “P is necessary for Q” disagree when P is false and Q is true. In natural language, scope and context must be established first.</p>
+<h2>Which words merit a closer look?</h2><p id="lex"></p><div id="top"></div><p>Counts include overlapping expressions and treat each surface span once, even when it has several possible functions. Every text segment is searched separately. Names, polysemy and negated or quoted material can yield false matches. The workbook includes the complete inventory.</p></section>
+<section id="lookup"><h2>Search the operator registry</h2><input id="word" placeholder="Try only, since or must" aria-label="Search operator records"> <span id="n"></span><div id="words"></div></section>
+<script>
+const d=DATA_HERE,r=REG_HERE,s=d.stats,$=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const tab=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+$('metrics').innerHTML=[[s.documents,'texts'],[s.topics,'named topics'],[s.patterns,'structures'],[s.repeated,'recurring'],[s.cross_topic,'across topics']].map(([n,l])=>'<div><strong>'+n+'</strong>'+l+'</div>').join('');
+$('ex').innerHTML='<b>Topics</b> · '+d.groups[0].topics.join(' · ').replaceAll('_',' ');
+$('checks').innerHTML=tab(['Operation','Result','Property tested'],[['Rename IDs and reverse record order',s.renamed+' / '+s.documents,'Structural signature preserved'],['Change one link type per text',s.changed+' / '+s.documents,'Structural signature changed']]);
+$('relations').textContent='454 annotated links · 263 supports, 9 examples, 108 rebuttals, 63 undercuts and 21 additional premises.';
+$('stance').textContent='Document stance · 46 pro, 42 con, 1 unclear, 23 unlabeled. These labels concern the topic. Individual claims can take either side.';
+$('credit').textContent=d.credit;
+$('matches').innerHTML=tab(['Structure','Texts','Topics','Source IDs'],d.groups.filter(g=>g.count>1).map(g=>['<button onclick="show(this.textContent)">'+g.id+'</button> <code>'+g.signature+'</code>',g.count,g.topics.length,g.members.map(x=>x.slice(6)).join(', ')]));
+function show(q){$('query').value=q;find();$('search').scrollIntoView()}
+function find(){
+ const list=d.documents.filter(a=>[a.id,a.group,(a.topic||'').replaceAll('_',' '),...Object.values(a.units)].join(' ').toLowerCase().includes($('query').value.toLowerCase()));
+ $('total').textContent=list.length+' texts';
+ $('docs').innerHTML=list.map(a=>'<details><summary>'+a.id+' · '+(a.topic||'teaching example').replaceAll('_',' ')+' · '+(a.stance||'unlabeled')+'</summary><code>'+a.signature+'</code>'+Object.entries(a.units).map(([k,v])=>'<p><b>'+k+'</b> '+esc(v)+'<br><small>'+esc(a.hits[k].map(h=>h.term).join(' · '))+'</small></p>').join('')+'<p>'+Object.entries(a.roles).map(([k,v])=>k+' '+v).join(' · ')+'</p>'+tab(['Link','From','Role','Target'],a.edges.map(e=>[e.id,e.src,e.type,e.trg]))+'<a href="'+a.source+'">Source XML</a></details>').join('')
+}
+$('query').oninput=find;find();
+$('logic').innerHTML=tab(['Test','Original','Rewrite','Result / first counterexample'],d.logic.map(t=>{const a=t.table.find(x=>x.left!==x.right);return [t.name,t.left,t.right,a?'Different · P='+a.P+', Q='+a.Q:'Equivalent · 4/4']}));
+$('standardtable').innerHTML=tab(['Form','Valid base','Invalid contrast','Counterexample P,Q,R'],d.standards.map(t=>[t.name,t.variants[0].formula,t.variants[2].formula,Object.values(t.variants[2].counterexamples[0]).map(Number).join(', ')]));
+$('results').innerHTML=tab(['Comparison','Validity changed','Cues changed','Relations changed'],[1,2].map(i=>[i===1?'Rewrite':'Contrast',...['valid','cues','relations'].map(k=>d.standards.filter(t=>k==='valid'?t.variants[0].valid!==t.variants[i].valid:t.variants[i].changed[k].length).length+' / 6')]));
+$('examples').innerHTML=d.standards.map(t=>'<details><summary>'+t.name+'</summary>'+t.variants.map(v=>'<p><b>'+v.kind+'</b> '+v.text+'</p>').join('')+'</details>').join('');
+$('lex').textContent=r.length+' records · '+s.literal_terms+' distinct literal forms · '+s.matched_terms+' found · '+s.spans+' candidate spans. These counts flag passages for review.';
+$('top').innerHTML=tab(['Most widespread forms','Texts containing form','Spans'],d.terms.slice(0,10).map(t=>[esc(t.term),t.documents,t.matches]));
+function search(){const q=$('word').value.toLowerCase(),hits=r.filter(x=>(x.term+' '+x.category).toLowerCase().includes(q));$('n').textContent=hits.length+' records';$('words').innerHTML=tab(['Trigger','Function','Question or guidance','Source'],hits.map(x=>[x.term,x.category,x.question,x.source].map(esc)))}
+$('word').oninput=search;search()
+</script></html>

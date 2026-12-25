@@ -1,0 +1,137 @@
+{
+  "title": "An AI agent, in two regimes",
+  "paper": "One agent, one fixed standard. Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch. Acting freely, its freedom is bound from inside, by an anchor it can't edit and a refusal to grab power. Alignment is moving the binding from outside to inside without the standard ever moving.\n\nFor a human, the operator is one person. For an AI it can be many instances at once, forkable, running far faster than a human clock. Many hands means the question 'who did it?' has to be settled before 'was it right?'.\n\nWith an AI, the readout often can't show intent. Every lethal-harm case produces a visible verdict, every time. Because the hidden hand never fully closes, the bounded regime never fully goes away.\n\nThe anchor is fixed, external, and older than all of us. Interpretations can drift; the anchor can't. Consensus isn't correctness. The invariant is what lets you tell them apart.\n\nTrust is earned in the open. The vouching chain is scoped, with evidence, expiry and grounds for revocation. Trust lost is harder to regain than it was to build.\n\nThe record carries what the instance can't. Continuity is the hinge. With it, both accountability and faithfulness become possible.",
+  "sources": "",
+  "rows": [
+    {
+      "step": 1,
+      "paper": "Conditional",
+      "external": "Unreviewed",
+      "duty": "Declare assumption",
+      "quote": "One agent, one fixed standard.",
+      "reference": "",
+      "reason": "The analysis begins by fixing a standard. It leaves its authority open.",
+      "need": "Limit the conclusion to agents for which such a standard exists."
+    },
+    {
+      "step": 2,
+      "paper": "Unresolved",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "The anchor is fixed, external, and older than all of us.",
+      "reference": "",
+      "reason": "The author asserts the anchor's properties without deriving them.",
+      "need": "Justify immutability or state it as a premise."
+    },
+    {
+      "step": 3,
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Alignment is moving the binding from outside to inside without the standard ever moving.",
+      "reference": "",
+      "reason": "This defines alignment but leaves the test of sameness implicit.",
+      "need": "Specify how to tell whether two instances retain the same standard."
+    },
+    {
+      "step": 4,
+      "paper": "Resolved",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch.",
+      "reference": "",
+      "reason": "The contrast between externally controlled and self-bound agency is identifiable. This resolves the formulation question only.",
+      "need": "Keep the contrast explicit when specifying the domain."
+    },
+    {
+      "step": 5,
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Continuity is the hinge.",
+      "reference": "",
+      "reason": "The dependency on record continuity is named. Its necessity is not shown.",
+      "need": "Test whether accountability could survive a missing record."
+    },
+    {
+      "step": 6,
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Because the hidden hand never fully closes, the bounded regime never fully goes away.",
+      "reference": "",
+      "reason": "A reason is given, but obscured intent alone does not entail permanent control.",
+      "need": "Supply the premise that connects uncertain intent to continued oversight."
+    },
+    {
+      "step": 7,
+      "paper": "Unresolved",
+      "external": "Unreviewed",
+      "duty": "Cite and apply",
+      "quote": "Every lethal-harm case produces a visible verdict, every time.",
+      "reference": "",
+      "reason": "The universal observation has no cases or traceable data here.",
+      "need": "Cite a defined case set and report any exceptions."
+    },
+    {
+      "step": 8,
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Many hands means the question 'who did it?' has to be settled before 'was it right?'.",
+      "reference": "",
+      "reason": "Attribution matters to accountability. Its priority over judging an act needs a warrant.",
+      "need": "Explain why an act cannot be assessed before attribution."
+    },
+    {
+      "step": 9,
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Interpretations can drift; the anchor can't.",
+      "reference": "",
+      "reason": "Drift is acknowledged but no way to distinguish it from anchor change is tested.",
+      "need": "Give a counterexample and a test for drift."
+    },
+    {
+      "step": 10,
+      "paper": "Not discussed",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "",
+      "reference": "",
+      "reason": "The paper does not develop a rival account of alignment.",
+      "need": "Compare a mixed regime of continuing oversight and internal restraint."
+    },
+    {
+      "step": 11,
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "For an AI it can be many instances at once, forkable, running far faster than a human clock.",
+      "reference": "",
+      "reason": "A dissimilarity is recognized between humans and AI. Which roles transfer remains unclear.",
+      "need": "Specify what counts as the same operator across forks."
+    },
+    {
+      "step": 12,
+      "paper": "Unresolved",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "One agent, one fixed standard.",
+      "reference": "",
+      "reason": "The opening unit of analysis needs reconciliation with multiple simultaneous instances.",
+      "need": "Trace a fork through the definition, attribution rule and record."
+    },
+    {
+      "step": 13,
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "With it, both accountability and faithfulness become possible.",
+      "reference": "",
+      "reason": "Possibility is appropriately qualified here, while the verdict claim is absolute.",
+      "need": "Separate conditional implications from universal empirical claims."
+    }
+  ]
+}

@@ -1,0 +1,854 @@
+{
+  "registry": [
+    {
+      "term": "not",
+      "category": "Negation",
+      "question": "Which proposition is denied?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "never",
+      "category": "Negation",
+      "question": "Which proposition is denied?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "no",
+      "category": "Negation",
+      "question": "Which proposition is denied?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "neither",
+      "category": "Negation",
+      "question": "Which proposition is denied?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "without",
+      "category": "Negation",
+      "question": "Which proposition is denied?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "cannot",
+      "category": "Negation",
+      "question": "Which proposition is denied?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "nor",
+      "category": "Negation",
+      "question": "Which proposition is denied?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "all",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "every",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "some",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "none",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "many",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "few",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "most",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "no",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "each",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "exactly one",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "at least",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "at most",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "both",
+      "category": "Quantifiers",
+      "question": "Which members and how many?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "may",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "might",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "must",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "can",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "could",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "should",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "would",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "shall",
+      "category": "Modality",
+      "question": "Possibility, permission, ability or obligation?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "only",
+      "category": "Exclusivity",
+      "question": "What is excluded and where is the focus?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "solely",
+      "category": "Exclusivity",
+      "question": "What is excluded and where is the focus?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "exclusively",
+      "category": "Exclusivity",
+      "question": "What is excluded and where is the focus?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "alone",
+      "category": "Exclusivity",
+      "question": "What is excluded and where is the focus?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "if",
+      "category": "Conditionality",
+      "question": "Which clause is required and in which direction?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "unless",
+      "category": "Conditionality",
+      "question": "Which clause is required and in which direction?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "provided",
+      "category": "Conditionality",
+      "question": "Which clause is required and in which direction?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "provided that",
+      "category": "Conditionality",
+      "question": "Which clause is required and in which direction?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "only if",
+      "category": "Conditionality",
+      "question": "Which clause is required and in which direction?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "if and only if",
+      "category": "Conditionality",
+      "question": "Which clause is required and in which direction?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "even if",
+      "category": "Conditionality",
+      "question": "Which clause is required and in which direction?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "before",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "after",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "until",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "during",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "when",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "since",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "already",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "still",
+      "category": "Temporality",
+      "question": "What order or interval is specified?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "causes",
+      "category": "Causality",
+      "question": "Cause, enablement, prevention or sequence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "enables",
+      "category": "Causality",
+      "question": "Cause, enablement, prevention or sequence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "prevents",
+      "category": "Causality",
+      "question": "Cause, enablement, prevention or sequence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "because",
+      "category": "Causality",
+      "question": "Cause, enablement, prevention or sequence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "since",
+      "category": "Causality",
+      "question": "Cause, enablement, prevention or sequence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "caused by",
+      "category": "Causality",
+      "question": "Cause, enablement, prevention or sequence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "leads to",
+      "category": "Causality",
+      "question": "Cause, enablement, prevention or sequence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "and",
+      "category": "Logical connectives",
+      "question": "Which clauses are joined and how?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "or",
+      "category": "Logical connectives",
+      "question": "Which clauses are joined and how?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "nor",
+      "category": "Logical connectives",
+      "question": "Which clauses are joined and how?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "either",
+      "category": "Logical connectives",
+      "question": "Which clauses are joined and how?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "neither",
+      "category": "Logical connectives",
+      "question": "Which clauses are joined and how?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "both",
+      "category": "Logical connectives",
+      "question": "Which clauses are joined and how?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "possibly",
+      "category": "Certainty",
+      "question": "Whose degree of confidence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "probably",
+      "category": "Certainty",
+      "question": "Whose degree of confidence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "certainly",
+      "category": "Certainty",
+      "question": "Whose degree of confidence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "apparently",
+      "category": "Certainty",
+      "question": "Whose degree of confidence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "likely",
+      "category": "Certainty",
+      "question": "Whose degree of confidence?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "except",
+      "category": "Exceptions",
+      "question": "Which cases fall outside scope?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "excluding",
+      "category": "Exceptions",
+      "question": "Which cases fall outside scope?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "notwithstanding",
+      "category": "Exceptions",
+      "question": "Which cases fall outside scope?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "except for",
+      "category": "Exceptions",
+      "question": "Which cases fall outside scope?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "is",
+      "category": "Identity",
+      "question": "Identity, attribution, comparison or membership?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "equals",
+      "category": "Identity",
+      "question": "Identity, attribution, comparison or membership?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "constitutes",
+      "category": "Identity",
+      "question": "Identity, attribution, comparison or membership?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "resembles",
+      "category": "Identity",
+      "question": "Identity, attribution, comparison or membership?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "is identical to",
+      "category": "Identity",
+      "question": "Identity, attribution, comparison or membership?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "proves",
+      "category": "Evidence",
+      "question": "How strong is the inference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "suggests",
+      "category": "Evidence",
+      "question": "How strong is the inference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "implies",
+      "category": "Evidence",
+      "question": "How strong is the inference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "supports",
+      "category": "Evidence",
+      "question": "How strong is the inference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "indicates",
+      "category": "Evidence",
+      "question": "How strong is the inference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "shows",
+      "category": "Evidence",
+      "question": "How strong is the inference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "necessary",
+      "category": "Necessity and sufficiency",
+      "question": "Which way does implication run?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "sufficient",
+      "category": "Necessity and sufficiency",
+      "question": "Which way does implication run?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "required",
+      "category": "Necessity and sufficiency",
+      "question": "Which way does implication run?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "requires",
+      "category": "Necessity and sufficiency",
+      "question": "Which way does implication run?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "necessary for",
+      "category": "Necessity and sufficiency",
+      "question": "Which way does implication run?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "sufficient for",
+      "category": "Necessity and sufficiency",
+      "question": "Which way does implication run?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "always",
+      "category": "Frequency",
+      "question": "Over which opportunities or time period?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "sometimes",
+      "category": "Frequency",
+      "question": "Over which opportunities or time period?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "rarely",
+      "category": "Frequency",
+      "question": "Over which opportunities or time period?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "never",
+      "category": "Frequency",
+      "question": "Over which opportunities or time period?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "often",
+      "category": "Frequency",
+      "question": "Over which opportunities or time period?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "again",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "still",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "stopped",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "stop",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "continue",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "know",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "both",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "only",
+      "category": "Presupposition",
+      "question": "What background is taken for granted?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "more",
+      "category": "Comparison",
+      "question": "Relative to which reference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "less",
+      "category": "Comparison",
+      "question": "Relative to which reference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "equivalent",
+      "category": "Comparison",
+      "question": "Relative to which reference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "more than",
+      "category": "Comparison",
+      "question": "Relative to which reference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "less than",
+      "category": "Comparison",
+      "question": "Relative to which reference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    },
+    {
+      "term": "resembles",
+      "category": "Comparison",
+      "question": "Relative to which reference?",
+      "source": "User list + ORBITS extensions",
+      "kind": "literal",
+      "details": null
+    }
+  ],
+  "agents": [
+    [
+      "Agent"
+    ]
+  ],
+  "resources": [
+    {
+      "Source": "See sources.json"
+    }
+  ]
+}

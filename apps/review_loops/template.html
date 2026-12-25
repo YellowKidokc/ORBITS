@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ORBITS · Argument review</title>
+<style>/*THEME*/</style>
+<a href="#app" class="skip">Skip to review</a>
+<header><div class="shell topline">
+<div class="brand"><span class="brand-mark" aria-hidden="true">O/R</span><div>ORBITS<span class="brand-sub">Review workbench</span></div></div>
+<div class="meta"><span class="dot"></span><span id="edition"></span></div>
+<button id="fresh" data-icon="plus">New</button><label class="load" data-icon="folder">Open JSON<input type="file" hidden id="open" accept=".json"></label><button id="save" data-icon="download">Export JSON</button>
+</div></header>
+<nav class="shell" aria-label="Workbench">
+<button class="view current" id="workspace" data-icon="layers">Review</button>
+<details id="dictionary"><summary class="view" data-icon="book">Lexicon</summary>
+<section class="drawer"><div class="kicker">Reference library</div><h2>Semantic lexicon</h2>
+<div id="localLex"></div><input type="search" id="term" placeholder="Search words, roles or sources" aria-label="Find a term">
+<small id="count"></small><div id="entries"></div></section></details>
+<details id="guide"><summary class="view" data-icon="compass">Review guide</summary>
+<section class="drawer"><div class="kicker">Method</div><h2>Review guide</h2>
+<p>Mark one complete argument at a time. If you leave the paper unmarked, it runs as a single argument. Review each argument before checking them together.</p>
+<h3>Run to a gap</h3><p>Use one argument per line. These formats allow automatic checks under the supplied assumptions. Ordinary prose may need your judgment.</p>
+<pre>Premise: P. Premise: P -&gt; Q. Conclusion: Q.
+Same day. Aaron at 12:14. June at 12:15. Conclusion: Aaron before June.</pre>
+<p>Use A–Z for propositions, ! for negation and -&gt; for material implication. Keep names and symbols consistent across arguments. The clock check compares minutes on a single day.</p>
+<h3>Detailed review</h3><p>Review each word in context, then assess all 13 rungs. Compare the author’s wording with the evidence. Save a hold to leave a question open. Correcting a decision reopens dependent findings.</p>
+<h3>Six lenses</h3><div id="lenses"></div><button class="primary" id="return">Return to review</button></section></details>
+</nav>
+<p id="alert" role="alert"></p><main id="app" class="shell"></main>
+<footer class="shell"><span id="saveState"></span><span>Export JSON before changing devices or clearing browser storage.</span>
+<details><summary>Font licenses</summary><pre>LICENSES_HERE</pre></details></footer>
+<script>
+const config=CONFIG_HERE;
+/*ENGINE*/
+/*UI*/
+</script></html>

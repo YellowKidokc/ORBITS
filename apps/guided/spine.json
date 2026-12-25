@@ -1,0 +1,77 @@
+{
+  "source": "Axiom / 00_ARGUMENT_ORDER_v1",
+  "order_fixed": true,
+  "questions_editable": true,
+  "foundation": "God",
+  "axiom_A0": "God Is",
+  "commitments": 1,
+  "levels": [
+    {
+      "order": 1,
+      "label": "Foundation",
+      "question": "What reality or ground is this account about?"
+    },
+    {
+      "order": 2,
+      "label": "Axiom",
+      "question": "What does this argument explicitly grant at the start?"
+    },
+    {
+      "order": 3,
+      "label": "Definition",
+      "question": "What does each essential term mean here?"
+    },
+    {
+      "order": 4,
+      "label": "Proposition",
+      "question": "What exactly is asserted in one sentence?"
+    },
+    {
+      "order": 5,
+      "label": "Dependency",
+      "question": "Which earlier claims, sources and assumptions does it require?"
+    },
+    {
+      "order": 6,
+      "label": "Derivation",
+      "question": "By what rule does each step follow, and with what force?"
+    },
+    {
+      "order": 7,
+      "label": "Evidence",
+      "question": "What observation, record, testimony or formal check bears on it?"
+    },
+    {
+      "order": 8,
+      "label": "Support",
+      "question": "Why does that evidence count for this claim, and how independent is it?"
+    },
+    {
+      "order": 9,
+      "label": "Challenge",
+      "question": "What could undermine a premise, undercut a step or rebut the conclusion?"
+    },
+    {
+      "order": 10,
+      "label": "Alternative",
+      "question": "Which rival accounts still fit?"
+    },
+    {
+      "order": 11,
+      "label": "Interpretation",
+      "question": "What further meaning is being proposed, and what extra premise does it need?"
+    },
+    {
+      "order": 12,
+      "label": "ORBITS check",
+      "question": "Who or what acts, what can be read out, what bounds it, what stays fixed, what changes, and what state results?"
+    },
+    {
+      "order": 13,
+      "label": "Assessment",
+      "question": "What holds, what remains open, what broke or was overstated, and what would change the judgment?"
+    }
+  ],
+  "top_down": "Start by granting “God Is.” Ask what follows, and name every extra assumption.",
+  "bottom_up": "Start with what the other person grants. Keep “God Is” out until the climb reaches it."
+}

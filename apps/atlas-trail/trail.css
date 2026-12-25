@@ -1,0 +1,108 @@
+#trail {
+  color: var(--text);
+  background: #100f0c;
+  width: min(760px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #68552d;
+  border-radius: 14px;
+}
+#trail::backdrop {
+  background: #000b;
+}
+#trail .body {
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+#trail label {
+  display: block;
+  font-size: 14px;
+  color: #d6cbb5;
+  margin: 10px 0;
+}
+#trail :is(textarea, input:not([type="checkbox"]), select) {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+  background: #080806;
+  color: var(--text);
+  border: 1px solid #52472e;
+  border-radius: 6px;
+  padding: 9px;
+  font: inherit;
+}
+#trail textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+#trail .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#trail .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#trail .copy {
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+#trail :is(mark, ins) {
+  background: #28422d;
+  color: #caffc9;
+}
+#trail del {
+  background: #522820;
+  color: #ffc6bc;
+}
+#trail article {
+  border-top: 1px solid #55472a;
+  padding: 16px 0;
+}
+#trail small {
+  color: #bfb299;
+}
+#trail strong {
+  color: #ebc856;
+}
+button.record {
+  background: #e2bd55;
+  color: #171208;
+  font-weight: 700;
+}
+#details .tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+@media (max-width: 550px) {
+  #trail .pair {
+    display: block;
+  }
+  #trail .body {
+    padding: 12px;
+  }
+}
+#trail .dialoghead {
+  padding: 12px 20px;
+  background: #19160e;
+  border-bottom: 1px solid #52472e;
+}
+#trail [data-token] {
+  cursor: pointer;
+}
+#trail [data-token]:hover,
+#trail [data-token]:focus {
+  outline: 1px solid gold;
+}
+#trail .flag {
+  color: #181409;
+  background: #edca60;
+}
+#trail .flag::before {
+  content: "★";
+}

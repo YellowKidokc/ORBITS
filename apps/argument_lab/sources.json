@@ -1,0 +1,9 @@
+[
+ ["Peldszus & Stede","https://github.com/peldszus/arg-microtexts","Verified GitHub API snapshot and refresh","English argument graphs • CC BY-NC-SA 4.0"],
+ ["args.me","https://www.args.me/api/","Experimental CLI and JSON parser • live call blocked","Confirm endpoint, rights, attribution and limits"],
+ ["Kialo","https://www.kialo.com/","Numbered text subset import • live site blocked","Use authorized exports only. No public API assumed"],
+ ["IBM Project Debater","https://research.ibm.com/interactive/project-debater/","Dataset lead • site blocked","Check license by dataset"],
+ ["ArgumenText","https://www.argumentext.de/","Service lead • site blocked","Access terms unverified"],
+ ["Internet Argument Corpus","https://nlds.soe.ucsc.edu/iac","Dataset lead • site blocked","Check release and terms"],
+ ["Argument Web","https://corpora.aifdb.org/","AIFdb corpus lead • site blocked","Check rights per corpus"]
+]

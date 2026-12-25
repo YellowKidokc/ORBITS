@@ -1,0 +1,13 @@
+{
+  "schema":"orbits.model.v1",
+  "name":"Example · Alarm rule",
+  "nodes":[
+    {"id":"D","kind":"Definition","title":"Qualifying voltage","text":"A reading qualifies at 10 volts or above."},
+    {"id":"E","kind":"Evidence","title":"Measured voltages","text":"The readings are 10 V and 11 V."},
+    {"id":"A","kind":"Axiom","title":"Trigger condition","text":"The alarm requires two qualifying readings."},
+    {"id":"P","kind":"Proposition","title":"Qualifying readings","text":"Both readings qualify."},
+    {"id":"C","kind":"Conclusion","title":"Alarm","text":"The alarm triggers."},
+    {"id":"S","kind":"Observation","title":"Housing","text":"The housing is red."}
+  ],
+  "edges":[["D","P","defines"],["E","P","supports"],["P","C","premise"],["A","C","condition"]]
+}
