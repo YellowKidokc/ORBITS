@@ -1,0 +1,16 @@
+.wm-bar,.wm-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.wm-bar p,.wm p{font:14px/1.55 var(--font-ui);color:var(--text-d);margin:7px 0}
+.wm-token{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.wm-hit{text-decoration:underline dotted var(--blue);text-underline-offset:5px}
+.wm-token:hover,.wm-token:focus,.wm strong{color:var(--accent-l);background:var(--accent-dim)}
+dialog.wm{width:min(1020px,96vw);max-width:96vw;overflow-wrap:anywhere}
+.wm-tools input{flex:2;min-width:120px}.wm-tools select{flex:1}
+.wm-grid{display:grid;grid-template-columns:30% 1fr;gap:18px}
+.wm-grid>div{max-height:62vh;overflow:auto;min-width:0;padding-right:8px}
+#wm-list button,.wm-use{display:block;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);padding:10px;text-align:left;width:100%;cursor:pointer}
+#wm-list button:hover,.wm-use:hover{background:var(--surface-high);color:var(--accent-l)}
+.wm summary,.wm small{color:var(--blue)}.wm summary{cursor:pointer;padding:6px 0}
+.wm h3{margin:18px 0 6px;color:var(--accent-l);font-size:15px}
+.wm label{display:block;margin:9px 0;font-size:13px}.wm .input{margin-top:4px}.wm [hidden]{display:none}
+.source-text{white-space:pre-wrap}
+@media(max-width:690px){.wm-grid{grid-template-columns:1fr}#wm-list{max-height:18vh}#wm-info{max-height:48vh}}

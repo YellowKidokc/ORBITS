@@ -313,6 +313,9 @@ dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="word-map.css">
+<script src="word-catalog.js"></script>
+<script src="argument-report.js"></script><script src="word-map.js"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -340,7 +343,7 @@ dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
   <span class="mock-tag">Constructed fixture data · no external V pass</span>
   <div class="ribbon-actions">
     <button class="btn" id="import-btn" type="button" title="Import an ORBITS foundation JSON export"><svg class="svg-icon"><use href="#i-import"/></svg><span>Import</span></button>
-    <button class="btn" id="record-export">Export record</button>
+    <button class="btn" id="report-btn">Report</button><button class="btn" id="record-export">Export record</button>
     <button class="btn" id="export-btn" type="button" title="Export all local records as JSON"><svg class="svg-icon"><use href="#i-export"/></svg><span>Export</span></button>
     <button class="btn btn-primary" id="run-all-btn" type="button" title="Run record gates and acceptance fixtures"><svg class="svg-icon"><use href="#i-play"/></svg><span>Run gates</span></button>
   </div>
@@ -435,10 +438,10 @@ const ORBITS_DATA = {
   },
   standard:{
     axes:[
-      {name:"Domain",question:"What is it about?",labels:["God","Logic","Mathematics","Physics","Human life"]},
+      {name:"Domain",question:"What is it about?",labels:["God","Logic","Mathematics","Physics","Life","Human"]},
       {name:"Question",question:"What aspect is being described?",labels:["Existence","Distinction","Relation","Orientation"]},
       {name:"Function",question:"What is the passage doing?",labels:["Define","Assert","Support","Test"]},
-      {name:"Evaluation",question:"How can it be checked?",labels:["Correspondence","Coherence","Pragmatic fruit","Covenantal fidelity"]},
+      {name:"Evaluation",question:"How can it be checked?",labels:["Correspondence","Coherence","Fruit","Covenantal fidelity"]},
       {name:"Connection",question:"How does it relate to another piece?",labels:["Supports","Challenges","Depends on","Corresponds to"]}
     ],
     modes:[
@@ -448,7 +451,7 @@ const ORBITS_DATA = {
       {code:"V",name:"Verify",description:"Check outside evidence and record an actual outcome. Blank is not verification."}
     ],
     lenses:["Operator","Readout","Boundary","Invariant","Transition","State"],
-    truthChecks:["Correspondence","Coherence","Pragmatic fruit","Covenantal fidelity"]
+    truthChecks:["Correspondence","Coherence","Fruit","Covenantal fidelity"]
   },
   documents:[
     {
@@ -457,14 +460,14 @@ const ORBITS_DATA = {
       text:"That doesn't explain every tragedy.",
       provenance:{mode:"E",origin:"Constructed handoff fixture",classifier:"none",run:"FIXTURE.001"},
       occurrences:[{id:"OCC.CONCESSION.001",address:"FIX.001.01.001.001-005",quote:"That doesn't explain every tragedy",start:1,end:5,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Relation",Function:"Test",Evaluation:["Coherence"],Connection:[]},
+      classification:{Domain:"Human",Question:"Relation",Function:"Test",Evaluation:["Coherence"],Connection:[]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"Local expression",value:"explanatory scope is limited"},{key:"Global paraphrase",value:"not substituted for local context"}]},
         argument:{roles:["concession","scope limit"],fields:[{key:"Concedes",value:"The explanation has force somewhere."},{key:"Limits",value:"It does not explain every tragedy."},{key:"Universal claim",value:"not asserted"}]},
         process:{applicable:false,lenses:[],fields:[{key:"Process states",value:"none"},{key:"Reason",value:"Argument prose is not forced into an event reading."}],abstention:"No actual event or process span is present. The Argument reader carries the concession and limit."}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"concession",processStates:[]}
     },
     {
@@ -480,7 +483,7 @@ const ORBITS_DATA = {
         argument:{roles:["assertion"],fields:[{key:"Smallest reading",value:"Noah found favor."}]},
         process:{applicable:false,lenses:[],fields:[{key:"Automatic operation",value:"none"},{key:"Grace inference",value:"not permitted"}],abstention:"The word grace is not allowed to manufacture Repair, R9, divine action, or final standing."}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"genesis",localSense:"favor",operations:[]}
     },
     {
@@ -489,14 +492,14 @@ const ORBITS_DATA = {
       text:"The churches tolerate teaching; one subgroup rejects it, and one teacher promotes it.",
       provenance:{mode:"E",origin:"Constructed scope fixture",classifier:"none",run:"FIXTURE.003"},
       occurrences:[{id:"OCC.CHURCH.001",address:"FIX.003.01.001.001-014",quote:"The churches tolerate teaching",start:1,end:4,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Distinction",Function:"Test",Evaluation:["Coherence"],Connection:[]},
+      classification:{Domain:"Human",Question:"Distinction",Function:"Test",Evaluation:["Coherence"],Connection:[]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"Identity merge",value:"not performed"},{key:"Actor distinctions",value:"collective · subgroup · teacher"}]},
         argument:{roles:["scope distinction"],fields:[{key:"Propagation rule",value:"No collective guilt is inferred from a subgroup or teacher."}]},
         process:{applicable:true,lenses:[],fields:[{key:"Collective",value:"tolerance"},{key:"Subgroup",value:"rejection"},{key:"Individual",value:"one teacher promotes"},{key:"Scope propagation",value:"blocked"}],abstention:null}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"churches",collective:"tolerance",subgroup:"rejection",individual:"promotion",collectiveGuiltPropagated:false}
     },
     {
@@ -505,14 +508,14 @@ const ORBITS_DATA = {
       text:"C1: His hand did not move; he said he heard the tone. C2: His hand did not move; he said he did not hear the tone.",
       provenance:{mode:"E",origin:"Constructed paired fixture",classifier:"none",run:"FIXTURE.004"},
       occurrences:[{id:"OCC.C1.001",address:"FIX.004.01.001.001-012",quote:"His hand did not move",start:2,end:6,status:"resolved"},{id:"OCC.C2.001",address:"FIX.004.01.001.013-026",quote:"His hand did not move",start:14,end:18,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Distinction",Function:"Test",Evaluation:["Correspondence","Coherence"],Connection:["Corresponds to"]},
+      classification:{Domain:"Human",Question:"Distinction",Function:"Test",Evaluation:["Correspondence","Coherence"],Connection:["Corresponds to"]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"Shared physical observation",value:"hand nonmovement"},{key:"Preserved difference",value:"opposite hearing claims"}]},
         argument:{roles:["paired testimony"],fields:[{key:"C1 hearing claim",value:"heard"},{key:"C2 hearing claim",value:"did not hear"},{key:"Identity merge",value:"not performed"}]},
         process:{applicable:true,lenses:[],fields:[{key:"Action in both",value:"no hand movement"},{key:"Readout in C1",value:"hearing claimed"},{key:"Readout in C2",value:"hearing denied"}],abstention:null}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"c_pair",c1:{action:"hand_nonmovement",hearing:"heard"},c2:{action:"hand_nonmovement",hearing:"did_not_hear"}}
     },
     {
@@ -521,14 +524,14 @@ const ORBITS_DATA = {
       text:"He did not forgive the debt.",
       provenance:{mode:"E",origin:"Constructed negation fixture",classifier:"none",run:"FIXTURE.005"},
       occurrences:[{id:"OCC.D1.001",address:"FIX.005.01.001.002-005",quote:"did not forgive",start:2,end:4,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Relation",Function:"Assert",Evaluation:["Correspondence"],Connection:[]},
+      classification:{Domain:"Human",Question:"Relation",Function:"Assert",Evaluation:["Correspondence"],Connection:[]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"Polarity",value:"negative"},{key:"Negated phrase",value:"did not forgive"},{key:"Keyword-only reading",value:"rejected"}]},
         argument:{roles:["assertion"],fields:[{key:"Settlement asserted",value:"no"}]},
         process:{applicable:false,lenses:[],fields:[{key:"Settlement operation",value:"not triggered"},{key:"Polarity",value:"negation preserved"}],abstention:"A positive settlement state would contradict the explicit negation, so none is emitted."}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"d1",polarity:"negative",operations:[]}
     },
     {
@@ -537,14 +540,14 @@ const ORBITS_DATA = {
       text:"She forgave the debt and updated the record.",
       provenance:{mode:"E",origin:"Constructed local-sense fixture",classifier:"none",run:"FIXTURE.006"},
       occurrences:[{id:"OCC.D2.001",address:"FIX.006.01.001.002",quote:"forgave",start:2,end:2,status:"resolved"},{id:"OCC.D2.002",address:"FIX.006.01.001.008",quote:"record",start:8,end:8,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Distinction",Function:"Assert",Evaluation:["Coherence"],Connection:[]},
+      classification:{Domain:"Human",Question:"Distinction",Function:"Assert",Evaluation:["Coherence"],Connection:[]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"forgave",value:"debt release"},{key:"record",value:"account ledger"},{key:"Sense intersection",value:"local, not global"}],localSenses:{forgave:"debt_release",record:"account_ledger"}},
         argument:{roles:["assertion"],fields:[{key:"Action",value:"debt release"},{key:"Separate result",value:"ledger updated"}]},
         process:{applicable:true,lenses:[],fields:[{key:"Settlement",value:"proposed only"},{key:"Record sense",value:"ledger, not settlement"}],abstention:null}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"d2",senses:{forgave:"debt_release",record:"account_ledger"}}
     },
     {
@@ -553,7 +556,7 @@ const ORBITS_DATA = {
       text:"F1: He broke the window to rescue a child. F2: He broke the window to frighten a child.",
       provenance:{mode:"E",origin:"Constructed window pair",classifier:"none",run:"FIXTURE.007"},
       occurrences:[{id:"OCC.F1.001",address:"FIX.007.01.001.001-009",quote:"He broke the window to rescue a child",start:2,end:9,status:"resolved"},{id:"OCC.F2.001",address:"FIX.007.01.001.010-018",quote:"He broke the window to frighten a child",start:11,end:18,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Orientation",Function:"Test",Evaluation:["Correspondence","Pragmatic fruit"],Connection:["Corresponds to"]},
+      classification:{Domain:"Human",Question:"Orientation",Function:"Test",Evaluation:["Correspondence","Fruit"],Connection:["Corresponds to"]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"Shared action",value:"window breaking"},{key:"Divergent purpose",value:"rescue / frighten"}]},
@@ -563,7 +566,7 @@ const ORBITS_DATA = {
           {letter:"I",name:"Invariant",value:"same physical action across pair"},{letter:"T",name:"Transition",value:"window intact → broken"},{letter:"S",name:"State",value:"actual child effect unknown"}
         ],fields:[{key:"F1 stated purpose",value:"rescue"},{key:"F2 stated purpose",value:"frighten"},{key:"F1 actual_effect_on_child",value:null},{key:"F2 actual_effect_on_child",value:null}],abstention:null}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"f_pair",f1:{action:"broke_window",purpose:"rescue",actual_effect_on_child:null},f2:{action:"broke_window",purpose:"frighten",actual_effect_on_child:null}}
     },
     {
@@ -572,14 +575,14 @@ const ORBITS_DATA = {
       text:"H1: The horse won; his ticket was valid. H2: The horse won; his ticket was valid, but the payout is unknown.",
       provenance:{mode:"E",origin:"Constructed horse-race pair",classifier:"none",run:"FIXTURE.008"},
       occurrences:[{id:"OCC.H1.001",address:"FIX.008.01.001.002-004",quote:"The horse won",start:2,end:4,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Distinction",Function:"Test",Evaluation:["Coherence"],Connection:["Corresponds to"]},
+      classification:{Domain:"Human",Question:"Distinction",Function:"Test",Evaluation:["Coherence"],Connection:["Corresponds to"]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"Race result",value:"horse won"},{key:"Ticket",value:"valid"},{key:"Payout",value:"unknown"}]},
         argument:{roles:["paired process"],fields:[{key:"Inference blocked",value:"A winning horse and valid ticket do not supply the missing payout value."}]},
         process:{applicable:true,lenses:[],fields:[{key:"race_result",value:"horse_won"},{key:"ticket",value:"valid"},{key:"payout",value:null}],abstention:null}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"h_pair",race_result:"horse_won",ticket:"valid",payout:null}
     },
     {
@@ -588,14 +591,14 @@ const ORBITS_DATA = {
       text:"He accurately told her the address to enable harassment.",
       provenance:{mode:"E",origin:"Constructed truthful-content fixture",classifier:"none",run:"FIXTURE.009"},
       occurrences:[{id:"OCC.T1.001",address:"FIX.009.01.001.002-005",quote:"accurately told her the address",start:2,end:6,status:"resolved"}],
-      classification:{Domain:"Human life",Question:"Orientation",Function:"Test",Evaluation:["Correspondence","Pragmatic fruit","Covenantal fidelity"],Connection:[]},
+      classification:{Domain:"Human",Question:"Orientation",Function:"Test",Evaluation:["Correspondence","Fruit","Covenantal fidelity"],Connection:[]},
       status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
       readers:{
         concept:{fields:[{key:"Content accuracy",value:"truthful"},{key:"Stated purpose",value:"harmful"}]},
         argument:{roles:["assertion","purpose qualifier"],fields:[{key:"Compatibility",value:"Truthful content and harmful purpose coexist without contradiction."}]},
         process:{applicable:true,lenses:[],fields:[{key:"content_truthful",value:"true"},{key:"stated_purpose",value:"harm"},{key:"Moral inference from accuracy",value:"blocked"}],abstention:null}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"t1",content_truthful:true,purpose:"harmful"}
     },
     {
@@ -611,7 +614,7 @@ const ORBITS_DATA = {
         argument:{roles:[],fields:[{key:"Classification",value:"withheld pending source resolution"}]},
         process:{applicable:false,lenses:[],fields:[],abstention:"The source anchor is unresolved. Reader output must not silently move to the first matching word."}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"anchor",quote:"light",position:9,occurrence:2,expectedVersion:1}
     },
     {
@@ -627,7 +630,7 @@ const ORBITS_DATA = {
         argument:{roles:[],fields:[{key:"Stale candidate retention",value:"forbidden"}]},
         process:{applicable:true,lenses:[],fields:[{key:"Narrowing result",value:"conflict"},{key:"Candidates",value:"[]"}],abstention:null}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
       fixtureData:{kind:"empty",candidates:["State Alpha","State Beta"],keep:[]}
     },
     {
@@ -643,7 +646,7 @@ const ORBITS_DATA = {
         argument:{roles:["graph fixture"],fields:[{key:"Ground direction",value:"N12 → N13 · N22 → N23"},{key:"Opposition",value:"explicit Challenges edges"}]},
         process:{applicable:false,lenses:[],fields:[],abstention:"A relationship record does not create a Process event."}
       },
-      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},
       edges:[
         {id:"EDGE.012.001",source:"N12",target:"N13",family:"Depends on",subtype:"grounds",mode:"G",status:"proposed"},
         {id:"EDGE.012.002",source:"N22",target:"N23",family:"Depends on",subtype:"grounds",mode:"G",status:"proposed"},
@@ -660,7 +663,7 @@ const ORBITS_DATA = {
       title:"The passage limits the reach of an explanation.",exactSource:"That doesn't explain every tragedy.",smallestClaim:"This sentence denies that the referenced explanation accounts for every tragedy; it does not deny all explanatory force.",
       evidenceFor:["Explicit universal limiter: every tragedy.","The sentence is a scope-limiting statement."],evidenceAgainst:["No counterevidence is present inside this constructed fixture."],
       strongestRival:"A decontextualized reading could treat the sentence as rejecting the explanation entirely.",
-      openChecks:["Correspondence: not checked","Coherence: not checked","Pragmatic fruit: not checked","Covenantal fidelity: not checked"],
+      openChecks:["Correspondence: not checked","Coherence: not checked","Fruit: not checked","Covenantal fidelity: not checked"],
       nextObservation:"Read the surrounding source version to identify what That refers to and whether the limit is narrower or broader.",truthOutcome:null
     },
     {
@@ -668,7 +671,7 @@ const ORBITS_DATA = {
       title:"Content accuracy does not erase harmful purpose.",exactSource:"He accurately told her the address to enable harassment.",smallestClaim:"Within this fixture, the content is accurate while the stated purpose is harmful; neither property cancels the other.",
       evidenceFor:["The adverb accurately modifies the telling.","The infinitive clause states the purpose: to enable harassment."],evidenceAgainst:["No external corroboration of the event has been sought."],
       strongestRival:"A purpose-independent account might classify only propositional content and omit the agent's end.",
-      openChecks:["Correspondence: not checked","Coherence: not checked","Pragmatic fruit: not checked","Covenantal fidelity: not checked"],
+      openChecks:["Correspondence: not checked","Coherence: not checked","Fruit: not checked","Covenantal fidelity: not checked"],
       nextObservation:"Test whether a full Process record preserves both fields when additional context is supplied.",truthOutcome:null
     }
   ],
@@ -928,6 +931,7 @@ const ORBITS_DATA = {
       <div class="reader-tabs" role="tablist" aria-label="Reader outputs">${["concept","argument","process"].map(reader=>`<button class="reader-tab ${ui.reader===reader?"active":""}" type="button" role="tab" aria-selected="${ui.reader===reader}" data-action="reader-tab" data-reader="${reader}">${reader}</button>`).join("")}</div>
       <div class="reader-output" role="tabpanel">${renderReaderOutput(doc)}</div>
     </div>`;
+    window.wordMap?.mount(doc,state.documents,selectDocument);
   }
 
   function renderInspector(){
@@ -940,7 +944,7 @@ const ORBITS_DATA = {
         ${fieldRows([{key:"Object type",value:doc.identity.objectType},{key:"Version",value:doc.identity.version},{key:"Lifecycle",value:doc.status.lifecycle},{key:"Canon",value:doc.status.canon},{key:"Receipt",value:doc.status.receipt}])}
         <div class="mode-grid">${state.standard.modes.map(mode=>`<span class="mode-cell ${doc.provenance.mode===mode.code?"active":""}" title="${esc(mode.name)}">${mode.code}</span>`).join("")}</div>
       </section>
-      <section class="inspector-section"><h3 class="inspector-title">21-label projection</h3><div class="data-row"><span class="data-key">Label provenance</span><span class="data-value">${doc.classificationProvenance?`${esc(doc.classificationProvenance.mode||"none")} · ${esc(doc.classificationProvenance.status)}`:"not recorded"}</span></div>${state.standard.axes.map(axis=>`<div class="data-row"><span class="data-key">${esc(axis.name)}</span><span class="data-value">${doc.classification[axis.name]===null?"unclassified":esc(Array.isArray(doc.classification[axis.name])?doc.classification[axis.name].join(" · ")||"none":doc.classification[axis.name])}</span></div>`).join("")}</section>
+      <section class="inspector-section"><h3 class="inspector-title">22-label projection</h3><div class="data-row"><span class="data-key">Label provenance</span><span class="data-value">${doc.classificationProvenance?`${esc(doc.classificationProvenance.mode||"none")} · ${esc(doc.classificationProvenance.status)}`:"not recorded"}</span></div>${state.standard.axes.map(axis=>`<div class="data-row"><span class="data-key">${esc(axis.name)}</span><span class="data-value">${doc.classification[axis.name]===null?"unclassified":esc(Array.isArray(doc.classification[axis.name])?doc.classification[axis.name].join(" · ")||"none":doc.classification[axis.name])}</span></div>`).join("")}</section>
       <section class="inspector-section"><h3 class="inspector-title">Four checks · separate outcomes</h3><ul class="truth-list">${Object.entries(doc.truthChecks).map(([key,value])=>`<li class="truth-item"><span>${esc(key)}</span><span>${esc(value)}</span></li>`).join("")}</ul><p class="field-help" style="margin-top:12px">No aggregate truth score. Evidence grading is a separate pass.</p></section>
       <section class="inspector-section"><h3 class="inspector-title">Anchor probe</h3><form class="anchor-probe" id="anchor-form"><input class="input" name="quote" required placeholder="Exact word">
       <div class="anchor-pair"><input class="input" name="line" required type="number" min="1" placeholder="Line"><input class="input" name="w" required type="number" min="1" placeholder="Word on line"></div>
@@ -987,9 +991,9 @@ const ORBITS_DATA = {
 
   function renderStandard(){
     const labelCount=state.standard.axes.reduce((sum,axis)=>sum+axis.labels.length,0);
-    $("#standard-content").innerHTML=`<header class="page-head"><div><span class="eyebrow">Five axes · full names in data</span><h2>The public classification core</h2><p>Short codes may help an interface, but the stored labels remain full names. Provenance, evidence grade, and truth outcome are not hidden inside these 21 labels.</p></div></header>
+    $("#standard-content").innerHTML=`<header class="page-head"><div><span class="eyebrow">Five axes · full names in data</span><h2>The public classification core</h2><p>Short codes may help an interface, but the stored labels remain full names. Provenance, evidence grade, and truth outcome are not hidden inside these 22 labels.</p></div></header>
       <div class="vitals"><div class="vital"><div class="vital-value">${labelCount}</div><div class="vital-label">Foundational labels</div></div><div class="vital"><div class="vital-value">5</div><div class="vital-label">Separate axes</div></div><div class="vital"><div class="vital-value">4</div><div class="vital-label">Provenance modes</div></div><div class="vital"><div class="vital-value">6</div><div class="vital-label">ORBITS lenses retained</div></div></div>
-      <div class="standard-layout"><section><h3 class="inspector-title">Five-axis / 21-label standard</h3>${state.standard.axes.map(axis=>`<div class="axis-row"><div><div class="axis-name">${esc(axis.name)}</div><div class="axis-question">${esc(axis.question)}</div></div><div class="axis-labels">${axis.labels.map(label=>`<span class="label-chip">${esc(label)}</span>`).join("")}</div></div>`).join("")}<div class="axis-row"><div><div class="axis-name">ORBITS</div><div class="axis-question">Six existing lenses; vocabulary not replaced.</div></div><div class="axis-labels">${state.standard.lenses.map(lens=>`<span class="label-chip">${esc(lens)}</span>`).join("")}</div></div></section>
+      <div class="standard-layout"><section><h3 class="inspector-title">Five-axis / 22-label standard</h3>${state.standard.axes.map(axis=>`<div class="axis-row"><div><div class="axis-name">${esc(axis.name)}</div><div class="axis-question">${esc(axis.question)}</div></div><div class="axis-labels">${axis.labels.map(label=>`<span class="label-chip">${esc(label)}</span>`).join("")}</div></div>`).join("")}<div class="axis-row"><div><div class="axis-name">ORBITS</div><div class="axis-question">Six existing lenses; vocabulary not replaced.</div></div><div class="axis-labels">${state.standard.lenses.map(lens=>`<span class="label-chip">${esc(lens)}</span>`).join("")}</div></div></section>
       <aside><h3 class="inspector-title">One call · one mode</h3>${state.standard.modes.map(mode=>`<div class="mode-def"><span class="mode-letter">${mode.code}</span><div><h4>${esc(mode.name)}</h4><p>${esc(mode.description)}</p></div></div>`).join("")}<div class="warning-box"><h4>Standing boundaries</h4><p>No single truth score. No automatic canonization, identity merge, Grace inference, or R9 exit. Unknown, unanswered, and not applicable remain distinct. Checker PASS is not a source-faithful RIGHT run.</p></div><div class="warning-box"><h4>Current scope</h4><p>This prototype implements the local envelope, anchor behavior, reader projections, claim-card display, and constructed acceptance tests. The original lexicon, workbench, grammar generator, and full classification engine are not included in the uploaded handoffs and have not been replaced.</p></div></aside></div>`;
   }
 
@@ -1023,7 +1027,7 @@ const ORBITS_DATA = {
   function closeDialog(dialog){if(dialog&&dialog.open)dialog.close();}
 
   function makeDocument(id,title,text,hash){
-      const doc={identity:{id,objectType:"document",version:1,contentHash:hash},title,category:"User-locked local source",locked:true,text,provenance:{mode:"E",origin:"User-supplied local source",classifier:"none",run:"LOCAL"},occurrences:[],classification:{Domain:null,Question:null,Function:null,Evaluation:[],Connection:[]},classificationProvenance:{mode:null,status:"not_run"},status:{lifecycle:"source_locked",editorial:"unclassified",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},readers:{concept:null,argument:null,process:null},truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],fixtureData:{kind:"custom"}};
+      const doc={identity:{id,objectType:"document",version:1,contentHash:hash},title,category:"User-locked local source",locked:true,text,provenance:{mode:"E",origin:"User-supplied local source",classifier:"none",run:"LOCAL"},occurrences:[],classification:{Domain:null,Question:null,Function:null,Evaluation:[],Connection:[]},classificationProvenance:{mode:null,status:"not_run"},status:{lifecycle:"source_locked",editorial:"unclassified",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},readers:{concept:null,argument:null,process:null},truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],fixtureData:{kind:"custom"}};
     return doc;
   }
   function exportRecord(){
@@ -1041,7 +1045,7 @@ const ORBITS_DATA = {
       grades:[],reviews:[]
     };
     const reviews=state.reviewQueue.filter(r=>r.documentId===id);
-    const payload={...record,reviews:[...record.reviews,...reviews]};
+    const payload={...record,argumentLog:doc.argumentLog||[],wordReviews:doc.wordReviews||[],reviews:[...record.reviews,...reviews]};
     const link=document.createElement("a");
     link.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:"application/json"}));
     link.download=id+".orbits.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
@@ -1057,7 +1061,7 @@ const ORBITS_DATA = {
     const lines=coordinates(text);
     const results=record.anchors.map(a=>resolveAnchor(doc,{...a,version:1},lines));
     doc.unresolvedAnchors=results.filter(a=>a.status==="unresolved").length;
-    doc.record=record;
+    doc.record=record;doc.argumentLog=Array.isArray(record.argumentLog)?record.argumentLog:[];doc.wordReviews=Array.isArray(record.wordReviews)?record.wordReviews:[];
     doc.anchorSummary=results.filter(a=>a.status==="resolved").length+" of "+results.length+" anchors resolved";
     state.documents.push(doc);
     for(const result of results) logAnchor(doc,result);
@@ -1166,7 +1170,7 @@ const ORBITS_DATA = {
   });
 
   $("#run-all-btn").addEventListener("click",()=>runAll());
-  $("#record-export").addEventListener("click",exportRecord);
+  $("#report-btn").onclick=()=>window.argumentReport.open(currentDoc(),state);$("#record-export").addEventListener("click",exportRecord);
   $("#export-btn").addEventListener("click",exportState);
   $("#import-btn").addEventListener("click",()=>$("#import-file").click());
   $("#import-file").addEventListener("change",async event=>{const file=event.target.files[0];if(file)await importState(file);event.target.value="";});

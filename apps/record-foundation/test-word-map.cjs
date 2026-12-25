@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+global.window={};
+require('./word-catalog.js');
+require('./word-map.js');
+const {scan}=window.wordMap;
+const terms=new Set(Object.values(window.wordCatalog.senses).flatMap(x=>Object.keys(x.terms)));
+const all=scan({text:[...terms].join('\n')});
+for(const t of terms)assert(t==='\\'?all.symbols.length:all.byTerm.has(t),t);
+const a=scan({text:'😀 Time, choice and time.\n# Heading\n\\ truth'});
+assert.deepEqual(a.tokens.map(x=>x.w),[1,2,3,4,1,1]);
+assert.equal(a.tokens[0].first,3);
+assert(a.tokens[1].ids.size>1);
+assert(a.tokens[4].heading);
+assert.equal(a.symbols.length,1);
+assert.equal(a.tokens.at(-1).line,3);
+console.log(terms.size,'catalog strings checked');
