@@ -20,8 +20,9 @@ export const analysisRuns = sqliteTable("analysis_runs", {
   sourceText: text("source_text").notNull(),
   status: text("status").notNull(),
   currentStage: text("current_stage").notNull(),
+  // Holds only the paper reading until the scan finishes, then the whole record.
   report: text("report", { mode: "json" }).$type<
-    Awaited<ReturnType<typeof makeRecord>>
+    Partial<Awaited<ReturnType<typeof makeRecord>>>
   >(),
   sections: text("sections", { mode: "json" }).$type<OrbitsReport[]>(),
   error: text("error"),

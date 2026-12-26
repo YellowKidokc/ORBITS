@@ -5,6 +5,7 @@ import { Download, FileSearch, GitBranch, Layers3, ListOrdered, LoaderCircle, Or
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
+import { PaperReadingView } from "@/components/PaperReadingView";
 import { ReportView } from "@/components/ReportView";
 import { Start } from "@/components/Start";
 import { RunProgress } from "@/components/RunProgress";
@@ -48,6 +49,7 @@ export default function Home() {
 
   const [section,setSection] = useState(0);
   const sections = selectedId === "example" ? [exampleReport] : selected.data?.sections ?? [];
+  const paper = selectedId === "example" ? undefined : selected.data?.paper ?? undefined;
   const report = sections[section] ?? sections[0] ?? null;
   const runTitle = selectedId === "start" ? "Start here" : selectedId === "example" ? exampleReport.source.title : selected.data?.title || "Loading analysis";
 
@@ -78,7 +80,7 @@ export default function Home() {
 
   async function exportReport() {
     if (!report) return;
-    const blob = new Blob([JSON.stringify(await makeRecord(sections.length ? sections : [report]), null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(await makeRecord(sections.length ? sections : [report], paper), null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -93,7 +95,7 @@ export default function Home() {
   // Record Foundation asks for the record once it is ready, so nothing is saved in between.
   function openWords() {
     if (!report) return;
-    const record = makeRecord(sections.length ? sections : [report]);
+    const record = makeRecord(sections.length ? sections : [report], paper);
     const words = window.open("/words/index.html#from-studio", "_blank");
     if (!words) {
       toast.error("Your browser blocked the new tab", { description: "Allow pop-ups for this site, then try again." });
@@ -130,6 +132,7 @@ export default function Home() {
   }
 
   const navItems = [
+    ...(paper?.map ? [["arguments", ListOrdered, "Arguments"] as const] : []),
     ["verdict", FileSearch, "Verdict"],
     ...(report?.spine ? [["spine", ListOrdered, "13 levels"] as const] : []),
     ["lenses", Layers3, "Lenses"],
@@ -191,8 +194,9 @@ export default function Home() {
           </div>
         </header>
 
+        {paper?.map && <PaperReadingView title={runTitle} paper={paper} />}
         {report && <div style={{padding:"1rem 5%"}}>
-          {sections.length>1 && <label>Section <select value={sections[section]?section:0} onChange={e=>setSection(Number(e.target.value))}>
+          {sections.length>1 && <label>Section <select style={{maxWidth:"100%"}} value={sections[section]?section:0} onChange={e=>setSection(Number(e.target.value))}>
             {sections.map((r,i)=><option key={i} value={i}>{i+1} / {sections.length} · {r.source.text.trim().slice(0,60)}</option>)}
           </select></label>}
           {selected.data?.status==="FAILED" && <p role="alert">Partial analysis · Only finished sections are shown. {selected.data.error}</p>}

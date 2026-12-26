@@ -3,7 +3,8 @@ import { exampleReport } from "../src/data/exampleReport";
 import { makeRecord, splitSections, verifyQuote } from "../contracts/record";
 import { executeAnalysis } from "./ai/run-analysis";
 import { createAnalysisRun, findAnalysisRun, requeueFailedRun } from "./queries/analysis";
-import { SPINE } from "../contracts/spine";
+import { circles, looseEnds, reopens, sharedStatements } from "../contracts/paper";
+import { paperStages } from "./paper-fixture";
 import { createHash } from "node:crypto";
 
 test("sectioning is lossless past the old limit", () => {
@@ -40,25 +41,13 @@ test("DeepSeek wire format through SQLite and full export", async () => {
     { quote: "invented", locator: "there" },
   ];
   const stages = [
-    { suggested_title: "Test", context, claims, axioms: [{ id: "A1", statement: "Words can be exact.", quote: "Exact words" }] },
+    { suggested_title: "Test", context, claims },
     { answers, lenses, events },
     { claims, open_questions },
-    {
-      axioms: [
-        { id: "A1", statement: "Words can be exact.", quote: "changed later" },
-        { id: "A2", statement: "Implied.", quote: "" },
-      ],
-      levels: SPINE.levels.map(level => ({
-        order: level.order,
-        answer: level.label,
-        finding: "Conditional",
-        rests_on: ["A0", "A1"],
-      })),
-    },
     { executive },
   ];
   let calls = 0;
-  let broken = true;
+  let broken = [3, 10];
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url, init) => {
@@ -71,10 +60,11 @@ test("DeepSeek wire format through SQLite and full export", async () => {
         )
       ).toBe(true);
       const system = body.messages[0].content;
-      expect(system).toContain("A0: \"God Is.\"");
-      if (calls % 5) expect(system).toContain("A1: Words can be exact.");
-      const cutOff = broken && calls === 6;
-      if (cutOff) broken = false;
+      // Discovery comes first and is never told to look for an axiom.
+      expect(system.includes("FRAMEWORK. ADOPT IT")).toBe(calls > 0);
+      if (calls >= 5) expect(system).toContain("R1: The judge is the one who suffered.");
+      const cutOff = broken.includes(calls);
+      if (cutOff) broken = broken.filter(n => n !== calls);
       return Response.json({
         id: "response",
         model: body.model,
@@ -86,7 +76,7 @@ test("DeepSeek wire format through SQLite and full export", async () => {
             finish_reason: cutOff ? "length" : "stop",
             message: {
               role: "assistant",
-              content: cutOff ? '{"answers":' : JSON.stringify(stages[calls++ % 5]),
+              content: cutOff ? '{"answers":' : JSON.stringify(calls < 5 ? paperStages[calls++] : stages[(calls++ - 5) % 4]),
             },
           },
         ],
@@ -109,26 +99,45 @@ test("DeepSeek wire format through SQLite and full export", async () => {
     currentStage: "Ready",
   });
   await executeAnalysis("demo");
-  const stopped = await findAnalysisRun("demo");
+  let stopped = await findAnalysisRun("demo");
   expect(stopped?.status).toBe("FAILED");
   expect(stopped?.error).toContain("cut off");
-  expect(stopped?.sections).toHaveLength(1);
-  // Continuing keeps section 1 and repeats only section 2.
+  // The first argument is kept, and only the second is asked for again.
+  expect(stopped?.report?.paper?.readings.map(r => r.argument)).toEqual(["ARG1"]);
   expect(await requeueFailedRun("demo")).toBe(true);
   expect(await requeueFailedRun("demo")).toBe(false);
-  calls = 5;
+  await executeAnalysis("demo");
+  stopped = await findAnalysisRun("demo");
+  expect(stopped?.status).toBe("FAILED");
+  expect(stopped?.sections).toHaveLength(1);
+  // Continuing keeps the paper reading and section 1, and repeats only section 2.
+  expect(await requeueFailedRun("demo")).toBe(true);
+  calls = 9;
   await executeAnalysis("demo");
   const run = await findAnalysisRun("demo");
   expect(run?.status, run?.error ?? "").toBe("COMPLETE");
-  expect(calls).toBe(10);
-  const record = run!.report!;
-  // The axiom found first is kept as first quoted, and A0 is never listed as the paper's.
-  expect(record.reports[1].spine?.axioms).toEqual([
-    { id: "A1", statement: "Words can be exact.", quote: "Exact words", verification: "exact" },
-    { id: "A2", statement: "Implied.", quote: "", verification: "unresolved" },
+  expect(calls).toBe(13);
+  const record = run!.report as Awaited<ReturnType<typeof makeRecord>>;
+  const paper = record.paper!;
+  expect(paper.calls.map(c => c.status)).toEqual(["COMPLETE", "COMPLETE", "COMPLETE", "FAILED", "COMPLETE", "COMPLETE"]);
+  expect(paper.map!.statements.map(s => s.verification)).toEqual(["exact", "none", "none", "none", "none"]);
+  expect(paper.readings[0].levels[0].answers[0].verification).toBe("exact");
+  expect(paper.readings[0].levels[3].answers[0].verification).toBe("unresolved");
+  // One statement, one ID, two roles.
+  expect(sharedStatements(paper).find(s => s.statement.id === "R2")?.uses).toEqual([
+    { argument: "ARG1", role: "conclusion" },
+    { argument: "ARG2", role: "premise" },
   ]);
-  expect(record.reports[1].receipts.checks.find(c => c.id === "framework")?.status).toBe("PASS");
-  expect(record).toEqual(await makeRecord(record.reports));
+  // Removing the first axiom reopens both arguments. Removing the second reopens only its own.
+  expect(reopens(paper, "R1")).toEqual(["ARG1", "ARG2"]);
+  expect(reopens(paper, "ARG2.R1")).toEqual(["ARG2"]);
+  expect(reopens(paper, "R9")).toEqual([]);
+  expect(circles(paper)).toEqual([]);
+  expect(looseEnds(paper)).toEqual([]);
+  const looped = structuredClone(paper);
+  looped.readings[0].uses.push({ statement: "R3", role: "premise", against: "" });
+  expect(circles(looped).sort()).toEqual(["R2", "R3"]);
+  expect(record).toEqual(await makeRecord(record.reports, paper));
   expect(record.cases[0]).toMatchObject({
     bridge: claims[0].bridge,
     rival: claims[0].rival,

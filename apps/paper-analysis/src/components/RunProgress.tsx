@@ -1,12 +1,13 @@
 import { Check, LoaderCircle, Plus, X } from "lucide-react";
 
 const stages = [
-  ["SURVEY", "Source survey", "Context and load-bearing claims"],
-  ["ORBITS", "Six-lens map", "Paper template and story chain"],
-  ["ADVERSARIAL", "Adversarial audit", "Evidence, proof reach, and kill conditions"],
-  ["SPINE", "The 13 levels", "A0 and the paper’s axioms granted, then Foundation to Assessment"],
-  ["SYNTHESIS", "Executive synthesis", "Verdict informed by deterministic checks"],
+  ["DISCOVERY", "Understand the paper", "The discovery questions, before anything is judged"],
+  ["ARGUMENTS", "Find its arguments", "Every statement keeps one ID and its speaker"],
+  ["ARGUMENT", "13 levels for each argument", "Foundation to Assessment, with each axiom tested by removing it"],
+  ["TOGETHER", "All arguments together", "Shared statements, contradictions and circles"],
+  ["SECTIONS", "Section by section", "Claims, six lenses, challenge and verdict"],
 ] as const;
+const starts = ["Whole paper · Understanding", "Whole paper · Finding", "Argument ", "Whole paper · Its arguments", "Section "];
 
 interface RunProgressProps {
   title: string;
@@ -17,8 +18,7 @@ interface RunProgressProps {
 }
 
 export function RunProgress({ title, status, currentStage, error, onNew }: RunProgressProps) {
-  const match = currentStage.match(/(\d) of \d/);
-  const currentIndex = match ? Number(match[1]) - 1 : -1;
+  const currentIndex = starts.findIndex(start => currentStage.startsWith(start));
   const failed = status === "FAILED";
   return (
     <main className="run-progress" id="main-content">

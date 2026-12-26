@@ -1,5 +1,6 @@
 import { atomRegistry, lensCandidates, concepts } from "./atoms";
 import type { OrbitsReport } from "./orbits";
+import type { PaperReading } from "./paper";
 
 export function splitSections(text: string, limit = 16000) {
   if (!Number.isInteger(limit) || limit < 2)
@@ -40,7 +41,7 @@ export async function hashSource(text: string) {
   ).join("");
 }
 
-export async function makeRecord(reports: OrbitsReport[]) {
+export async function makeRecord(reports: OrbitsReport[], paper?: PaperReading) {
   const first = reports[0];
   const text = reports.map(r => r.source.text).join("");
   const lines = text.split("\n");
@@ -142,5 +143,6 @@ export async function makeRecord(reports: OrbitsReport[]) {
     grades: [],
     reviews: [],
     reports,
+    ...(paper ? { paper } : {}),
   };
 }

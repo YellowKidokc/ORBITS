@@ -57,7 +57,8 @@ export const analysisRouter = createRouter({
         sections: (run.report?.reports ?? run.sections ?? []).map(section =>
           reportSchema.parse(section)
         ),
-        report: run.report?.reports[0] ?? null,
+        report: run.report?.reports?.[0] ?? null,
+        paper: run.report?.paper ?? null,
       };
     }),
 
