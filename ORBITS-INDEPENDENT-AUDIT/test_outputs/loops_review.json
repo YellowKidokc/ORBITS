@@ -1,0 +1,174 @@
+{
+ "version": 3,
+ "edition": "Starter",
+ "created": "2026-12-26T01:26:34.844Z",
+ "paper": "The moon is cheese. Therefore grace is conserved.",
+ "args": [
+  {
+   "id": "A1",
+   "start": 0,
+   "end": 49,
+   "title": "Arg 1",
+   "tasks": [
+    {
+     "type": "gap",
+     "question": "No supported mechanical rule covers this full passage. Check the stated conclusion against the evidence.",
+     "quote": "Therefore grace is conserved"
+    }
+   ],
+   "answers": [
+    {
+     "choice": "Supported within scope",
+     "evidence": "x",
+     "reason": "x",
+     "authority": "Reviewer",
+     "event": 0
+    }
+   ],
+   "inspection": {
+    "id": "A1",
+    "notes": [
+     {
+      "type": "fork",
+      "sentence": "The moon is cheese. ",
+      "offset": 0,
+      "start": 9,
+      "end": 11,
+      "word": "is",
+      "hits": [
+       {
+        "word": "is",
+        "roles": [
+         "Identity · Identity, attribution, comparison or membership? (Starter)"
+        ],
+        "start": 9,
+        "end": 11
+       }
+      ]
+     },
+     {
+      "type": "fork",
+      "sentence": "Therefore grace is conserved.",
+      "offset": 20,
+      "start": 20,
+      "end": 29,
+      "word": "Therefore",
+      "hits": [
+       {
+        "word": "therefore",
+        "roles": [
+         "Contrast · Which expectation is qualified? (Starter)"
+        ],
+        "start": 0,
+        "end": 9
+       }
+      ]
+     },
+     {
+      "type": "fork",
+      "sentence": "Therefore grace is conserved.",
+      "offset": 20,
+      "start": 36,
+      "end": 38,
+      "word": "is",
+      "hits": [
+       {
+        "word": "is",
+        "roles": [
+         "Identity · Identity, attribution, comparison or membership? (Starter)"
+        ],
+        "start": 16,
+        "end": 18
+       }
+      ]
+     }
+    ],
+    "targets": [
+     "Therefore grace is conserved"
+    ],
+    "kind": "open",
+    "ok": false,
+    "reason": "No supported mechanical rule covers this full passage. Check the stated conclusion against the evidence.",
+    "coverage": [
+     {
+      "name": "Foundation",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Axiom",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Definition",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Proposition",
+      "status": "Explicit wording located"
+     },
+     {
+      "name": "Dependency",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Derivation",
+      "status": "Unresolved"
+     },
+     {
+      "name": "Evidence",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Support",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Challenge",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Alternative",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Interpretation",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "ORBITS check",
+      "status": "Not mechanically assessed"
+     },
+     {
+      "name": "Assessment",
+      "status": "Not mechanically assessed"
+     }
+    ]
+   }
+  }
+ ],
+ "joint": {
+  "id": "J",
+  "title": "Combined review",
+  "inspection": {
+   "pairs": [],
+   "ok": true,
+   "reason": "One argument. No cross-argument conclusion requested."
+  },
+  "tasks": [],
+  "answers": []
+ },
+ "events": [
+  {
+   "at": "2026-12-26T01:26:34.844Z",
+   "lane": "A1",
+   "index": 0,
+   "action": "decide",
+   "data": {
+    "choice": "Supported within scope",
+    "evidence": "x",
+    "reason": "x",
+    "authority": "Reviewer"
+   }
+  }
+ ]
+}

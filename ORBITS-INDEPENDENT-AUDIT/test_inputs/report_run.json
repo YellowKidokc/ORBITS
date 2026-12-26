@@ -1,0 +1,170 @@
+{
+ "schema": "orbits.run.v0.1",
+ "run_id": "SAMPLE-LAB-001",
+ "status": "sample_data_not_reviewed",
+ "model": {
+  "orbits_base": "working folder grammar",
+  "moral_schema": "v0.1_reconciled",
+  "theological_context": "not_declared",
+  "law_namespace": "none"
+ },
+ "source": {
+  "title": "Drift in the Log · illustrative narrative",
+  "path": "ORBITS_Consolidated_Understanding_and_Run_Guide.md §9",
+  "quotes": [
+   "Dr. Patel finds sensor drift, checks the raw data, discovers a loose connector, tells her co-authors, delays submission, reruns the benchmark, reports the true limits, and adopts a connector check."
+  ],
+  "limitations": [
+   "Sample renderer content only; no primary source or independent run review supplied.",
+   "No mechanical checker was executed by this HTML."
+  ]
+ },
+ "envelope": {
+  "agent": "Dr. Patel",
+  "affected": [
+   "Co-authors",
+   "Future readers"
+  ],
+  "witnesses": [],
+  "time": "Before manuscript submission",
+  "place": "Physics laboratory",
+  "domain": "Research practice",
+  "authority": "Over her own investigation and report, not over co-authors’ choices",
+  "stake": "Validity of the benchmark and honesty of the manuscript"
+ },
+ "lenses": {
+  "O": "COMPARE sensor readings; INVESTIGATE the loose connector; DISCLOSE the problem; RERUN the benchmark.",
+  "R": "Observed drift and raw-data inspection. The readout supports a problem; it does not by itself establish motive or every cause.",
+  "B": "Can investigate and delay submission. Must report honestly to co-authors and readers under the declared research-duty interpretation.",
+  "I": "The earlier drift and original observations remain historical; the applicable scientific standard does not move with preference.",
+  "T": "Unchecked drift → investigated cause → disclosed problem → delayed submission → rerun benchmark → corrected limits.",
+  "S": "A revised manuscript and changed connector-check practice carry forward; the prior drift remains in the record."
+ },
+ "readouts": [
+  {
+   "id": "R1",
+   "observer": "Dr. Patel",
+   "method": "Sensor observation",
+   "supports": "A drift was observed.",
+   "does_not_support": "The cause, motive, or full effect by itself.",
+   "agent_available": "yes"
+  },
+  {
+   "id": "R2",
+   "observer": "Dr. Patel",
+   "method": "Raw-data and connector inspection",
+   "supports": "A loose connector was found.",
+   "does_not_support": "That every anomaly has been explained.",
+   "agent_available": "yes"
+  }
+ ],
+ "prior_state": {
+  "physical": "Sensor drift present",
+  "information": "A warning was available",
+  "capacity": "Investigation and rerun available",
+  "relationship": "Co-authorship obligations active",
+  "standing": "not assessed",
+  "history": "Original readings retained",
+  "orientation": {
+   "status": "not_scored",
+   "roots": {},
+   "evidence": []
+  }
+ },
+ "operations": [
+  {
+   "id": "OP1",
+   "operation": "COMPARE",
+   "target": "Sensor readings",
+   "mechanism": "Raw-data inspection",
+   "status": "completed",
+   "source": "Illustrative narrative"
+  },
+  {
+   "id": "OP2",
+   "operation": "TRANSFORM",
+   "target": "Benchmark dataset",
+   "mechanism": "Rerun after connector correction",
+   "status": "completed",
+   "source": "Illustrative narrative"
+  },
+  {
+   "id": "OP3",
+   "operation": "OUTPUT",
+   "target": "Co-authors and manuscript",
+   "mechanism": "Disclosure and revised limits",
+   "status": "completed",
+   "source": "Illustrative narrative"
+  }
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "kind": "truth_or_lie",
+   "choice": "Disclose the problem",
+   "source_status": "illustrative narrative",
+   "alternatives": "Concealment is a model alternative, not a source event"
+  }
+ ],
+ "transitions": [
+  {
+   "before": "Submission proceeding with drift unresolved",
+   "after": "Submission delayed; benchmark rerun; limits disclosed",
+   "affected": [
+    "Co-authors",
+    "Future readers"
+   ]
+  }
+ ],
+ "resulting_state": {
+  "physical": "Connector check adopted",
+  "information": "True limits reported",
+  "capacity": "Benchmark can be rerun",
+  "disposition": "Not scored",
+  "relationship": "Not inferred",
+  "standing": "Not assessed",
+  "history": "Earlier drift retained",
+  "future_options": "Corrected research practice available"
+ },
+ "invariants": [
+  "The earlier drift remains historical.",
+  "Correction does not erase the original record."
+ ],
+ "formal_witnesses": [],
+ "claims": [
+  {
+   "claim_id": "C1",
+   "source_span": "“finds sensor drift”",
+   "claim_label": "grammar claim",
+   "verdict": "UNKNOWN",
+   "evidence": [
+    "R1"
+   ],
+   "reason": "Illustrative source only; this is not an evidentiary finding about a real event.",
+   "failed_gate": "",
+   "smallest_repair": "Supply the actual source and independent review."
+  },
+  {
+   "claim_id": "C2",
+   "source_span": "“tells her co-authors”",
+   "claim_label": "grammar claim",
+   "verdict": "UNKNOWN",
+   "evidence": [
+    "R2"
+   ],
+   "reason": "Disclosure is represented, but no real-world evidence has been reviewed.",
+   "failed_gate": "",
+   "smallest_repair": "Attach dated source records and preserve any contradictions."
+  }
+ ],
+ "human_queue": [
+  "No real source fidelity review performed.",
+  "No theological or final-standing judgment is made.",
+  "No mechanical validation receipt is attached."
+ ],
+ "verdict": {
+  "run": "UNREVIEWED",
+  "reason": "Sample data demonstrates the run renderer only; it is neither RIGHT nor WRONG as a finished real-world run.",
+  "failed_gates": []
+ }
+}

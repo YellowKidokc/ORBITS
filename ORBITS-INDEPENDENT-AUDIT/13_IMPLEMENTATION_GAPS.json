@@ -1,0 +1,283 @@
+{
+ "status_values": [
+  "VERIFIED",
+  "PARTIAL",
+  "BROKEN",
+  "PLACEHOLDER",
+  "MISSING",
+  "BLOCKED",
+  "UNTESTED"
+ ],
+ "capabilities": [
+  {
+   "id": "G01",
+   "capability": "Guided pages, six chapters, audio, transition",
+   "status": "VERIFIED",
+   "note": "Order, playback and entry to the simulation all confirmed."
+  },
+  {
+   "id": "G02",
+   "capability": "Kimi design and content preserved",
+   "status": "VERIFIED",
+   "note": "Data identical. Six untouched tabs identical in text, plus the One ground page. Changes are additive."
+  },
+  {
+   "id": "G03",
+   "capability": "Permission matrix, 108 combinations",
+   "status": "VERIFIED",
+   "note": "72 / 32 / 4 reproduced from the rules."
+  },
+  {
+   "id": "G04",
+   "capability": "Permission enforcement",
+   "status": "PLACEHOLDER",
+   "note": "Lookup text only. B06."
+  },
+  {
+   "id": "G05",
+   "capability": "Gentle and harsh branches",
+   "status": "PARTIAL",
+   "note": "Texts differ at t4 and t5. State is prose, never a value. A second harsh answer reads the same as the first."
+  },
+  {
+   "id": "G06",
+   "capability": "SPINE order and questions in the editor",
+   "status": "VERIFIED",
+   "note": "13 labels in order; questions match spine.json exactly."
+  },
+  {
+   "id": "G07",
+   "capability": "SPINE examination (reasoning)",
+   "status": "PLACEHOLDER",
+   "note": "A form. Any text, even \"x\" in every box, counts as filled."
+  },
+  {
+   "id": "G08",
+   "capability": "Challenge, Alternative, Interpretation in parallel",
+   "status": "PARTIAL",
+   "note": "Grouped side by side on screen. No parallel state and no reconvening step."
+  },
+  {
+   "id": "G09",
+   "capability": "Top-down and bottom-up",
+   "status": "PLACEHOLDER",
+   "note": "Changes one instruction sentence. The report's Top-down and Bottom-up fields always print \"Unrun\"."
+  },
+  {
+   "id": "G10",
+   "capability": "Circularity, hidden assumption and A0 double-count checks",
+   "status": "PARTIAL",
+   "note": "Restated premises are caught in the P/Q grammar, and variants warns on cycles. Mutual support is certified (B01). A0 \"counted once\" is a fixed label that nothing counts."
+  },
+  {
+   "id": "G11",
+   "capability": "Argument identification",
+   "status": "PARTIAL",
+   "note": "review_loops: marked by hand or one per line. dual_review: connector-word pairs only."
+  },
+  {
+   "id": "G12",
+   "capability": "A 13-level loop per argument, then combined review",
+   "status": "PARTIAL",
+   "note": "review_loops Detailed mode does this with human answers, and the combined review stays locked until local work is done. The default Run mode examines one level at most. dual_review reads a whole paper as one unit."
+  },
+  {
+   "id": "G13",
+   "capability": "7Q forward and reverse",
+   "status": "PARTIAL",
+   "note": "sevenq.py imports a filled workbook and applies its scores. Synthetic tests pass. The real workbook was not available."
+  },
+  {
+   "id": "G14",
+   "capability": "BFP-DG atomization",
+   "status": "MISSING",
+   "note": "Named in documentation only."
+  },
+  {
+   "id": "G15",
+   "capability": "Toulmin",
+   "status": "PLACEHOLDER",
+   "note": "Fields exist in the report and viewer. Nothing fills the report fields."
+  },
+  {
+   "id": "G16",
+   "capability": "ASPIC+",
+   "status": "PLACEHOLDER",
+   "note": "Labels in the report. No attack or defeat computation."
+  },
+  {
+   "id": "G17",
+   "capability": "Carneades",
+   "status": "PLACEHOLDER",
+   "note": "A text form in variants. Its README says no evaluator is implemented."
+  },
+  {
+   "id": "G18",
+   "capability": "Witness Logic",
+   "status": "PLACEHOLDER",
+   "note": "Reference material and prompt guidance."
+  },
+  {
+   "id": "G19",
+   "capability": "Why-Ladder",
+   "status": "PARTIAL",
+   "note": "atlas_review.why checks that fields are present, with an exact-string guard. B25."
+  },
+  {
+   "id": "G20",
+   "capability": "Cross-domain bridge ladder",
+   "status": "PARTIAL",
+   "note": "A checklist. \"x\" as the receipt for every test reaches \"ready for review\"."
+  },
+  {
+   "id": "G21",
+   "capability": "Reverse reconstruction",
+   "status": "PARTIAL",
+   "note": "Real enumeration of minimal sets, over candidates and coverage supplied by a person."
+  },
+  {
+   "id": "G22",
+   "capability": "Convergence analysis",
+   "status": "MISSING",
+   "note": "Independence keys are counted in the pipeline. No convergence test found."
+  },
+  {
+   "id": "G23",
+   "capability": "Formal verification",
+   "status": "PARTIAL",
+   "note": "A real truth-table check for up to 12 single-letter propositions, and same-day clock ordering. No ordinary prose."
+  },
+  {
+   "id": "G24",
+   "capability": "Invariance testing",
+   "status": "PARTIAL",
+   "note": "argument_lab has hand-built formal variants. Nothing tests a paper's own rewording. B16."
+  },
+  {
+   "id": "G25",
+   "capability": "Private lexicon (633 forms)",
+   "status": "BLOCKED",
+   "note": "The registry and workbook are not in the repository."
+  },
+  {
+   "id": "G26",
+   "capability": "Starter lexicon matching",
+   "status": "VERIFIED",
+   "note": "All 22 probe words were found, including \"correlates\", which has only a generic question."
+  },
+  {
+   "id": "G27",
+   "capability": "Stopping when unsupported",
+   "status": "VERIFIED",
+   "note": "review_loops left every ordinary-prose argument open. The exception is B01."
+  },
+  {
+   "id": "G28",
+   "capability": "Two Python readers",
+   "status": "PARTIAL",
+   "note": "Two separate keyword methods run and disagree. Neither reasons. B15, B16."
+  },
+  {
+   "id": "G29",
+   "capability": "Live AI reader",
+   "status": "BLOCKED",
+   "note": "DeepSeek code exists. No key and no paid calls. With a stub, wrong bindings and invented quotes were rejected."
+  },
+  {
+   "id": "G30",
+   "capability": "Shipped AI example",
+   "status": "PLACEHOLDER",
+   "note": "A prepared reading replayed from example.json. The app says so."
+  },
+  {
+   "id": "G31",
+   "capability": "Independence of Python and AI",
+   "status": "VERIFIED",
+   "note": "The AI packet holds the paper, sources and questions only."
+  },
+  {
+   "id": "G32",
+   "capability": "Staggered start",
+   "status": "PARTIAL",
+   "note": "B14."
+  },
+  {
+   "id": "G33",
+   "capability": "Disagreements, separate records, human decisions",
+   "status": "VERIFIED",
+   "note": "SQLite, append-only rulings, and a reason is required."
+  },
+  {
+   "id": "G34",
+   "capability": "The six questions at every level",
+   "status": "PARTIAL",
+   "note": "In-paper, wider evidence, duty, need and quote exist. \"What would change the assessment\" has no field in dual_review."
+  },
+  {
+   "id": "G35",
+   "capability": "Overstatement and understatement",
+   "status": "PARTIAL",
+   "note": "review_loops compares five strengths and keeps \"Different relationship\" separate. The reviewer enters both strengths. Absent from SPINE, dual_review and the report's inputs."
+  },
+  {
+   "id": "G36",
+   "capability": "No single confidence number",
+   "status": "PARTIAL",
+   "note": "Mostly respected. The Research Studio headlines \"mean model confidence\" as one percentage."
+  },
+  {
+   "id": "G37",
+   "capability": "Full revision record (12 properties)",
+   "status": "PARTIAL",
+   "note": "Before, after, time, field and level are kept. Reason, agent, properties preserved, affected claims and revised assessment are not."
+  },
+  {
+   "id": "G38",
+   "capability": "JSON between applications",
+   "status": "PARTIAL",
+   "note": "Only orbits.record.v1 (pipeline and studio) travels. See 08."
+  },
+  {
+   "id": "G39",
+   "capability": "SQL storage",
+   "status": "PARTIAL",
+   "note": "dual_review and the Research Studio. Guided has none; review_loops uses browser storage."
+  },
+  {
+   "id": "G40",
+   "capability": "Consilience Atlas",
+   "status": "BLOCKED",
+   "note": "The original Atlas HTML is not in the repository, so the trail builder could not run. Its Python audit passes its tests. No ORBITS tool exports to it."
+  },
+  {
+   "id": "G41",
+   "capability": "Knowledge graph",
+   "status": "PARTIAL",
+   "note": "variants loads linked records and traces reach and cycles. No live graph database."
+  },
+  {
+   "id": "G42",
+   "capability": "Printing and PDFs",
+   "status": "PARTIAL",
+   "note": "Text survives and pages are numbered up to 280. Structure and history do not. B03, B17, B18, B23."
+  },
+  {
+   "id": "G43",
+   "capability": "Windows installation",
+   "status": "UNTESTED",
+   "note": "No Windows machine. B24."
+  },
+  {
+   "id": "G44",
+   "capability": "Cloudflare packaging",
+   "status": "VERIFIED",
+   "note": "Dry runs pass for review_loops and the argument_lab Worker. Nothing was deployed."
+  },
+  {
+   "id": "G45",
+   "capability": "Research Studio on Cloudflare",
+   "status": "MISSING",
+   "note": "It uses Node SQLite and file access. Its own documentation says a port is needed."
+  }
+ ]
+}

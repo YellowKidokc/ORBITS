@@ -1,0 +1,103 @@
+{
+ "step1": [
+  0,
+  "P1: sha 156710ee04cd · 6 lines · 17 words · 3 sentence spans · sections 1: ['Q01']..['Q01']\nreference points: {\"title\": \"T\", \"first_heading\": [1, \"# T\"], \"last_heading\": [3, \"## Q01\"]}\n",
+  ""
+ ],
+ "step2_cached_no_key": [
+  0,
+  "DONE 1 sections\n",
+  ""
+ ],
+ "step3": [
+  0,
+  "cases 2 {'Asserted (support unverified)': 1, 'Asserted': 1}\nsentence functions {'Assert': 3}\nrows 11\n",
+  ""
+ ],
+ "out_files": [
+  "P1.orbits.json",
+  "P1_anchors.json",
+  "P1_case_board.html",
+  "P1_deepseek.json",
+  "P1_review_template.json",
+  "P1_tag_table.csv",
+  "P1_words.json"
+ ],
+ "record": {
+  "schema": "orbits.record.v1",
+  "cases": [
+   [
+    "Q01.C01",
+    "Asserted (support unverified)"
+   ],
+   [
+    "Q01.C02",
+    "Asserted"
+   ]
+  ],
+  "links": [
+   {
+    "from": "Q01.C02",
+    "to": "Q01.C01",
+    "type": "Supports",
+    "why": "x",
+    "mode": "G",
+    "status": "proposed"
+   },
+   {
+    "from": "Q01.C01",
+    "to": "Q01.C02",
+    "type": "Supports",
+    "why": "loop",
+    "mode": "G",
+    "status": "proposed"
+   }
+  ],
+  "loops": []
+ },
+ "variants_load": {
+  "models": [
+   [
+    "rec",
+    2,
+    2,
+    [
+     "Q01.C01",
+     "Q01.C02"
+    ]
+   ]
+  ],
+  "notices": [
+   "dual_review_export.json · unrecognized model schema",
+   "loops_review.json · unrecognized model schema",
+   "report_sim.json · unrecognized model schema",
+   "report_spine_self.json · unrecognized model schema"
+  ]
+ },
+ "why_god_as_answer": {
+  "level": "grounding",
+  "status": "WHY_UNFINISHED",
+  "research_target": true
+ },
+ "why_god_is_as_answer": {
+  "level": "grounding",
+  "status": "WHY_CLOSED",
+  "research_target": false
+ },
+ "isomorphism_with_word_receipts": {
+  "level": "Isomorphism",
+  "missing": [],
+  "failed": [],
+  "status": "ready for review"
+ },
+ "blind_leak_paraphrase": true,
+ "reconstruct_one_candidate_pool": {
+  "outcome": "UNIQUE",
+  "minimal_sets": [
+   [
+    "1"
+   ]
+  ],
+  "scope": "declared candidate pool only"
+ }
+}

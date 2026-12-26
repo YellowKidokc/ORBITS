@@ -1,0 +1,160 @@
+{
+ "environment": "Linux container, Chromium, Python 3.13, Node 22. No network AI calls.",
+ "shipped_suites": [
+  {
+   "test": "guided/test.py",
+   "result": "pass",
+   "evidence": "exit 0",
+   "note": ""
+  },
+  {
+   "test": "guided/test_paper.py",
+   "result": "pass",
+   "evidence": "exit 0",
+   "note": ""
+  },
+  {
+   "test": "review_loops: 4 Python tests and verify.cjs, clean checkout",
+   "result": "fail",
+   "evidence": "exit 1",
+   "note": "Need git-ignored build output"
+  },
+  {
+   "test": "review_loops: same five after build.py in a scratch copy",
+   "result": "pass",
+   "evidence": "exit 0",
+   "note": ""
+  },
+  {
+   "test": "variants",
+   "result": "pass",
+   "evidence": "5 tests",
+   "note": ""
+  },
+  {
+   "test": "dual_review",
+   "result": "pass",
+   "evidence": "6 tests",
+   "note": ""
+  },
+  {
+   "test": "pipeline: 8 suites",
+   "result": "pass",
+   "evidence": "34 tests",
+   "note": ""
+  },
+  {
+   "test": "argument_lab/verify.py",
+   "result": "pass",
+   "evidence": "exit 0",
+   "note": ""
+  },
+  {
+   "test": "paper-analysis check, lint, test, build",
+   "result": "pass",
+   "evidence": "7 tests",
+   "note": ""
+  },
+  {
+   "test": "atlas-trail/smoke.py",
+   "result": "blocked",
+   "evidence": "",
+   "note": "Private Atlas HTML not available"
+  }
+ ],
+ "note_on_suites": "Browser tests expect /usr/bin/chromium. A link was created in the container to run them unmodified.",
+ "required_cases": [
+  {
+   "test": "SPINE examining itself",
+   "result": "pass with findings",
+   "evidence": "04_SPINE_VERIFICATION.md",
+   "note": ""
+  },
+  {
+   "test": "Gentle versus harsh",
+   "result": "pass",
+   "evidence": "test_outputs/guided_audit.json",
+   "note": "Text only, no state"
+  },
+  {
+   "test": "All versus some",
+   "result": "partial",
+   "evidence": "test_outputs/python_readers.json",
+   "note": "One reader reacted; review_loops leaves both open"
+  },
+  {
+   "test": "Necessary versus sufficient",
+   "result": "partial",
+   "evidence": "test_outputs/python_readers.json",
+   "note": "Label moved because a keyword vanished; direction never evaluated"
+  },
+  {
+   "test": "Equivalent paraphrases",
+   "result": "fail",
+   "evidence": "test_outputs/python_readers.json",
+   "note": "4 of 7 changed"
+  },
+  {
+   "test": "Contradictory evidence",
+   "result": "partial",
+   "evidence": "test_outputs/review_loops_engine.json",
+   "note": "Found in formal input only"
+  },
+  {
+   "test": "Missing evidence",
+   "result": "pass",
+   "evidence": "test_outputs/review_loops_engine.json",
+   "note": "Left open"
+  },
+  {
+   "test": "Multiple independent arguments",
+   "result": "partial",
+   "evidence": "test_outputs/review_loops_engine.json",
+   "note": "Separate loops in review_loops; dual_review merges them"
+  },
+  {
+   "test": "Interdependent arguments",
+   "result": "fail",
+   "evidence": "test_outputs/review_loops_engine.json",
+   "note": "B01"
+  },
+  {
+   "test": "Long research paper",
+   "result": "partial",
+   "evidence": "sample_reports/p100.pdf",
+   "note": "Synthetic text. 204,000 characters scanned in about 0.1 s"
+  },
+  {
+   "test": "Invalid JSON",
+   "result": "partial",
+   "evidence": "test_outputs/guided_audit.json",
+   "note": "Report kit pass; run import B02"
+  },
+  {
+   "test": "Export and reimport",
+   "result": "partial",
+   "evidence": "test_outputs/followup_audit.json",
+   "note": "review_loops pass; SPINE editor fail"
+  },
+  {
+   "test": "Two Fathers, One Saturday",
+   "result": "blocked",
+   "evidence": "",
+   "note": "Source not available"
+  },
+  {
+   "test": "Tangent 9",
+   "result": "blocked",
+   "evidence": "",
+   "note": "Source not available"
+  }
+ ],
+ "rerun": [
+  "cd ORBITS-INDEPENDENT-AUDIT/test_inputs/scripts",
+  "node loops_audit.js",
+  "python3 lab_audit.py",
+  "node guided_audit.js",
+  "python3 pipeline_audit.py",
+  "node followup_audit.js"
+ ]
+}

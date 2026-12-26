@@ -1,0 +1,964 @@
+{
+ "trials": [
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 0",
+   "state": "State 0"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 1",
+   "state": "State 1"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 2",
+   "state": "State 2"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 3",
+   "state": "State 3"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 4",
+   "state": "State 4"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 5",
+   "state": "State 5"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 6",
+   "state": "State 6"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 7",
+   "state": "State 7"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 8",
+   "state": "State 8"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 9",
+   "state": "State 9"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 10",
+   "state": "State 10"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 11",
+   "state": "State 11"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 12",
+   "state": "State 12"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 13",
+   "state": "State 13"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 14",
+   "state": "State 14"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 15",
+   "state": "State 15"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 16",
+   "state": "State 16"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 17",
+   "state": "State 17"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 18",
+   "state": "State 18"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 19",
+   "state": "State 19"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 20",
+   "state": "State 20"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 21",
+   "state": "State 21"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 22",
+   "state": "State 22"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 23",
+   "state": "State 23"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 24",
+   "state": "State 24"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 25",
+   "state": "State 25"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 26",
+   "state": "State 26"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 27",
+   "state": "State 27"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 28",
+   "state": "State 28"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 29",
+   "state": "State 29"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 30",
+   "state": "State 30"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 31",
+   "state": "State 31"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 32",
+   "state": "State 32"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 33",
+   "state": "State 33"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 34",
+   "state": "State 34"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 35",
+   "state": "State 35"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 36",
+   "state": "State 36"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 37",
+   "state": "State 37"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 38",
+   "state": "State 38"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 39",
+   "state": "State 39"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 40",
+   "state": "State 40"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 41",
+   "state": "State 41"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 42",
+   "state": "State 42"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 43",
+   "state": "State 43"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 44",
+   "state": "State 44"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 45",
+   "state": "State 45"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 46",
+   "state": "State 46"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 47",
+   "state": "State 47"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 48",
+   "state": "State 48"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 49",
+   "state": "State 49"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 50",
+   "state": "State 50"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 51",
+   "state": "State 51"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 52",
+   "state": "State 52"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 53",
+   "state": "State 53"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 54",
+   "state": "State 54"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 55",
+   "state": "State 55"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 56",
+   "state": "State 56"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 57",
+   "state": "State 57"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 58",
+   "state": "State 58"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 59",
+   "state": "State 59"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 60",
+   "state": "State 60"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 61",
+   "state": "State 61"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 62",
+   "state": "State 62"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 63",
+   "state": "State 63"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 64",
+   "state": "State 64"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 65",
+   "state": "State 65"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 66",
+   "state": "State 66"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 67",
+   "state": "State 67"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 68",
+   "state": "State 68"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 69",
+   "state": "State 69"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 70",
+   "state": "State 70"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 71",
+   "state": "State 71"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 72",
+   "state": "State 72"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 73",
+   "state": "State 73"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 74",
+   "state": "State 74"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 75",
+   "state": "State 75"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 76",
+   "state": "State 76"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 77",
+   "state": "State 77"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 78",
+   "state": "State 78"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 79",
+   "state": "State 79"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 80",
+   "state": "State 80"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 81",
+   "state": "State 81"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 82",
+   "state": "State 82"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 83",
+   "state": "State 83"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 84",
+   "state": "State 84"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 85",
+   "state": "State 85"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 86",
+   "state": "State 86"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 87",
+   "state": "State 87"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 88",
+   "state": "State 88"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 89",
+   "state": "State 89"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 90",
+   "state": "State 90"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 91",
+   "state": "State 91"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 92",
+   "state": "State 92"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 93",
+   "state": "State 93"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 94",
+   "state": "State 94"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 95",
+   "state": "State 95"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 96",
+   "state": "State 96"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 97",
+   "state": "State 97"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 98",
+   "state": "State 98"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 99",
+   "state": "State 99"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 100",
+   "state": "State 100"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 101",
+   "state": "State 101"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 102",
+   "state": "State 102"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 103",
+   "state": "State 103"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 104",
+   "state": "State 104"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 105",
+   "state": "State 105"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 106",
+   "state": "State 106"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 107",
+   "state": "State 107"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 108",
+   "state": "State 108"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 109",
+   "state": "State 109"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 110",
+   "state": "State 110"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 111",
+   "state": "State 111"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 112",
+   "state": "State 112"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 113",
+   "state": "State 113"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 114",
+   "state": "State 114"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 115",
+   "state": "State 115"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 116",
+   "state": "State 116"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 117",
+   "state": "State 117"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "gentle",
+   "readout": "Readout 118",
+   "state": "State 118"
+  },
+  {
+   "time": "2026-12-26T00:00:00Z",
+   "agent": "Person — Self",
+   "operation": "SELECT",
+   "result": "harsh",
+   "readout": "Readout 119",
+   "state": "State 119"
+  }
+ ]
+}
