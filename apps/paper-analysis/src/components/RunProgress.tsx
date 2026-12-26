@@ -16,17 +16,20 @@ interface RunProgressProps {
   error: string | null;
   onNew: () => void;
   onWords: () => void;
+  onStop: () => void;
+  place: number;
 }
 
-export function RunProgress({ title, status, currentStage, error, onNew, onWords }: RunProgressProps) {
+export function RunProgress({ title, status, currentStage, error, onNew, onWords, onStop, place }: RunProgressProps) {
   const currentIndex = starts.findIndex(start => currentStage.startsWith(start));
   const failed = status === "FAILED";
   return (
     <main className="run-progress" id="main-content">
       <div className="run-progress-kicker">ORBITS · LIVE ANALYSIS</div>
       <h1>{title}</h1>
-      <p className="run-current">{failed ? "The battery stopped without a finished report." : currentStage}</p>
+      <p className="run-current">{failed ? "The battery stopped without a finished report." : place ? `Waiting its turn · number ${place} in the queue` : currentStage}</p>
       <button className="secondary-button" type="button" onClick={onWords}><WholeWord size={17} /> Read it word by word meanwhile</button>
+      {!failed && <button className="secondary-button" type="button" onClick={onStop}><X size={17} /> {status === "STOPPING" ? "Stopping…" : place ? "Take it out of the queue" : "Stop this scan"}</button>}
       <div className="run-stage-list">
         {stages.map(([key, name, detail], index) => {
           const complete = !failed && currentIndex > index;
@@ -50,7 +53,7 @@ export function RunProgress({ title, status, currentStage, error, onNew, onWords
           <button className="primary-button" type="button" onClick={onNew}><Plus size={17} /> Continue the scan</button>
         </div>
       ) : (
-        <p className="run-footnote">The page polls the saved run for real stage updates. No AI call is automatically retried.</p>
+        <p className="run-footnote">The page polls the saved run for real stage updates. No AI call is automatically retried. Papers are scanned one at a time, so you can add another now and it waits its turn.</p>
       )}
     </main>
   );

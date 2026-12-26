@@ -34,7 +34,7 @@
 .history-item small { display: block; margin-top: 4px; color: var(--dim); font: 10px/1.35 "JetBrains Mono", monospace; }
 .history-dot { flex: 0 0 6px; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: var(--dim); }
 .history-dot.complete { background: var(--pass); }
-.history-dot.running, .history-dot.queued { background: var(--gold); }
+.history-dot.running, .history-dot.queued, .history-dot.starting, .history-dot.stopping { background: var(--gold); }
 .history-dot.failed { background: var(--fail); }
 .history-dot.example { background: var(--acc); }
 .history-loading, .history-error { padding: 10px 8px; color: var(--dim); font-size: 12px; }

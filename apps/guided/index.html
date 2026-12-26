@@ -4148,7 +4148,7 @@ function fromScan(c,data){
   c.title=words(data.source.title);c.source_text=text
   const place=spanner(c),span=q=>q&&text.indexOf(q)>=0&&text.indexOf(q)===text.lastIndexOf(q)?place(q):''
   const say=id=>id==='A0'?'A0 “God Is”':(map.statements.find(s=>s.id===id)?.text??'unknown statement')
-  const voice={objection:'an objection, not the author’s belief',quotation:'quoted from someone else',concession:'granted only for the moment'}
+  const voice={objection:'an objection, not the author’s belief',quotation:'quoted from someone else',concession:'granted only for the moment',unclear:'the scan could not tell whose view this is'}
   c.levels.forEach((l,i)=>{
     const parts=paper.readings.map(r=>{
       const v=r.levels[i],a=map.arguments.find(x=>x.id===r.argument)
@@ -4173,7 +4173,7 @@ function fromScan(c,data){
     const r=paper.readings.find(x=>x.argument===a.id),used=(...roles)=>(r?.uses||[]).filter(u=>roles.includes(u.role)),told=n=>(r?.levels[n].answers||[]).map(x=>x.text).join('\n')
     const target=map.statements.find(s=>s.id===a.target)
     return argumentRecord(a.id,(voice[a.standing]?'('+voice[a.standing]+') ':'')+say(a.target),{
-      depends_on:used('foundation','axiom','definition','premise','evidence').map(u=>u.statement+' ('+u.role+'): '+say(u.statement)),
+      depends_on:used('foundation','axiom','definition','premise','evidence','unclear').map(u=>u.statement+' ('+u.role+'): '+say(u.statement)),
       span_ids:[span(target?.verification==='exact'?target.quote:'')].filter(Boolean),
       review_status:r?'AI reading: '+r.levels[12].finding:'Not read',
       toulmin:{data:used('premise','evidence').map(u=>say(u.statement)).join('\n'),warrant:told(5),backing:told(7),qualifier:r?.levels[12].finding??'',exception:''},

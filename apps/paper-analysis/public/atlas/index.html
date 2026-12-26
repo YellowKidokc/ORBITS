@@ -111,9 +111,9 @@ a.crumb{text-decoration:none}.legend .row{color:#a8a296}
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 let W,H,DPR,tx=0,ty=0,scale=1,NODES=[],EDGES=[],byId={},aside=null,ready=false;
-const VOICE={author:'The author’s own position',objection:'An objection, not the author’s belief',quotation:'Quoted from someone else',concession:'Granted only for the moment',reviewer_proposed:'Not stated by the paper. Proposed by the AI'};
-const COL={mark:'#f0a070',own:'#f0a070',series:'#c9a227',paper:'#7ab5e8',argument:'#a78bfa',AXIOM:'#d4af37',FOUNDATION:'#c49a40',CONCLUSION:'#e8e2d6',EVIDENCE:'#e8c547',CHALLENGE:'#f87171',DEFINITION:'#7ab5e8',PREMISE:'#a8a296',ALTERNATIVE:'#c08bd6',INTERPRETATION:'#c08bd6'};
-const ORDER=['AXIOM','CONCLUSION','CHALLENGE','EVIDENCE','DEFINITION','FOUNDATION','PREMISE','INTERPRETATION','ALTERNATIVE'];
+const VOICE={author:'The author’s own position',objection:'An objection, not the author’s belief',quotation:'Quoted from someone else',concession:'Granted only for the moment',reviewer_proposed:'Not stated by the paper. Proposed by the AI',unclear:'The scan could not tell whose view this is'};
+const COL={mark:'#f0a070',own:'#f0a070',series:'#c9a227',paper:'#7ab5e8',argument:'#a78bfa',AXIOM:'#d4af37',FOUNDATION:'#c49a40',CONCLUSION:'#e8e2d6',EVIDENCE:'#e8c547',CHALLENGE:'#f87171',DEFINITION:'#7ab5e8',PREMISE:'#a8a296',ALTERNATIVE:'#c08bd6',INTERPRETATION:'#c08bd6',UNCLEAR:'#8a8478'};
+const ORDER=['AXIOM','CONCLUSION','CHALLENGE','EVIDENCE','DEFINITION','FOUNDATION','PREMISE','INTERPRETATION','ALTERNATIVE','UNCLEAR'];
 const tagColor=t=>COL[t]||COL[t.toLowerCase()]||'#8a8478';
 const nodeColor=n=>n.kind==='statement'?tagColor(ORDER.find(t=>n.tags.includes(t))||'PREMISE'):COL[n.kind]||'#d4af37';
 const nodeR=n=>({series:26,axiom0:20,paper:18,argument:12}[n.kind]||8);

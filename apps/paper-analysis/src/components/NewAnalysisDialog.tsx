@@ -51,7 +51,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
   });
   const start = trpc.analysis.start.useMutation({
     onSuccess: ({ id }) => {
-      toast.success("Analysis queued", { description: "The scan has started." });
+      toast.success("Paper added", { description: "Papers are scanned one at a time. If another is running, this one waits its turn." });
       onStarted(id);
       onOpenChange(false);
       setError("");

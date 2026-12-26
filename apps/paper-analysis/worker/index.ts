@@ -5,6 +5,7 @@ import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { appRouter } from "../api/router";
 import { createContext } from "../api/context";
 import { executeAnalysis } from "../api/ai/run-analysis";
+import { startNext } from "../api/queue";
 import { findAnalysisRun, updateAnalysisRun } from "../api/queries/analysis";
 
 type Env = {
@@ -78,7 +79,7 @@ export class AnalysisWorkflow extends WorkflowEntrypoint<Env, { runId: string }>
         { retries: { limit: 0, delay: 0 }, timeout: "3 hours" },
         async () => {
           // Cloudflare may restart a step. A run that already began is not paid for twice.
-          if ((await findAnalysisRun(runId))?.status !== "QUEUED")
+          if ((await findAnalysisRun(runId))?.status !== "STARTING")
             throw new Error("This run already started.");
           await executeAnalysis(runId);
         }
@@ -95,5 +96,6 @@ export class AnalysisWorkflow extends WorkflowEntrypoint<Env, { runId: string }>
           });
       });
     }
+    await step.do("start the next paper", () => startNext());
   }
 }

@@ -179,6 +179,7 @@ export const apiCallSchema = z.object({
   input_tokens: z.number().int().nonnegative().optional(),
   output_tokens: z.number().int().nonnegative().optional(),
   error: z.string().optional(),
+  adjusted: z.array(z.string()).optional(),
 });
 
 export const deterministicCheckSchema = z.object({

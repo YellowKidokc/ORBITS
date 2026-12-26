@@ -1,7 +1,7 @@
 import { makeRecord } from "@contracts/record";
 import { RecordImport } from "@/components/RecordImport";
 import { useEffect, useState } from "react";
-import { Download, FileSearch, FlaskConical, GitBranch, Layers3, ListOrdered, Network, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
+import { Download, FileSearch, FlaskConical, GitBranch, Layers3, ListOrdered, Network, LoaderCircle, Orbit, Play, Plus, Printer, ReceiptText, Share2, Square, WholeWord } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
@@ -18,6 +18,9 @@ function idFromHash() {
   return window.location.hash === "#example" ? "example" : "start";
 }
 
+const ACTIVE = ["QUEUED", "STARTING", "RUNNING", "STOPPING"];
+const STATE: Record<string, string> = { STARTING: "starting", RUNNING: "scanning", STOPPING: "stopping", FAILED: "stopped", COMPLETE: "complete" };
+
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -26,14 +29,23 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState(idFromHash);
   const [dialogOpen, setDialogOpen] = useState(() => window.location.hash === "#new");
   const utils = trpc.useUtils();
-  const history = trpc.analysis.list.useQuery();
+  const history = trpc.analysis.list.useQuery(undefined, {
+    refetchInterval: query => (query.state.data?.some(run => ACTIVE.includes(run.status)) ? 4000 : false),
+  });
+  const next = trpc.analysis.next.useMutation({ onSettled: () => void utils.analysis.list.invalidate() });
+  const waiting = (history.data ?? []).filter(run => run.status === "QUEUED").sort((a, b) => +a.updatedAt - +b.updatedAt);
+  const standing = waiting.length > 0 && !history.data?.some(run => ACTIVE.includes(run.status) && run.status !== "QUEUED");
+  const { mutate: moveOn } = next;
+  useEffect(() => {
+    if (standing) moveOn();
+  }, [standing, moveOn]);
   const selected = trpc.analysis.byId.useQuery(
     { id: selectedId },
     {
       enabled: selectedId !== "example" && selectedId !== "start",
       refetchInterval: (query) => {
         const status = query.state.data?.status;
-        return status === "RUNNING" || status === "QUEUED" ? 1500 : false;
+        return status && ACTIVE.includes(status) ? 1500 : false;
       },
     },
   );
@@ -45,7 +57,15 @@ export default function Home() {
     },
     onError: (error) => toast.error("Could not continue", { description: error.message }),
   });
-  const running = selected.data?.status === "RUNNING" || selected.data?.status === "QUEUED";
+  const stop = trpc.analysis.stop.useMutation({
+    onSettled: () => {
+      void selected.refetch();
+      void utils.analysis.list.invalidate();
+    },
+    onError: (error) => toast.error("Could not stop", { description: error.message }),
+  });
+  const running = ACTIVE.includes(selected.data?.status ?? "");
+  const place = waiting.findIndex(run => run.id === selectedId) + 1;
 
   const [section,setSection] = useState(0);
   const sections = selectedId === "example" ? [exampleReport] : selected.data?.sections ?? [];
@@ -169,18 +189,19 @@ export default function Home() {
         )}
         <div className="sidebar-history">
           <div className="sidebar-label">Run history <span>{history.data?.length || 0}</span></div>
-          <button type="button" className={selectedId === "example" ? "history-item active" : "history-item"} onClick={() => selectReport("example")}>
-            <span className="history-dot example" />
-            <span><strong>AI agency · worked example</strong><small>Uploaded template</small></span>
-          </button>
           {history.data?.map((run) => (
             <button type="button" key={run.id} className={selectedId === run.id ? "history-item active" : "history-item"} onClick={() => selectReport(run.id)}>
               <span className={`history-dot ${run.status.toLowerCase()}`} />
-              <span><strong>{run.title}</strong><small>{new Date(run.createdAt).toLocaleDateString()} · {run.status.toLowerCase()}</small></span>
+              <span><strong>{run.title}</strong><small>{new Date(run.createdAt).toLocaleDateString()} · {run.status === "QUEUED" ? `waiting, #${waiting.indexOf(run) + 1}` : STATE[run.status] ?? run.status.toLowerCase()}</small></span>
             </button>
           ))}
           {history.isLoading && <div className="history-loading"><LoaderCircle className="spin" size={16} /> Loading saved runs</div>}
           {history.error && <p className="history-error">Saved runs are unavailable: {history.error.message}</p>}
+          <div className="sidebar-label">Sample, not your paper</div>
+          <button type="button" className={selectedId === "example" ? "history-item active" : "history-item"} onClick={() => selectReport("example")}>
+            <span className="history-dot example" />
+            <span><strong>AI agency</strong><small>Built-in example report</small></span>
+          </button>
         </div>
         <div className="sidebar-foot">Persistent workspace<br />Reports remain review-pending</div>
       </aside>
@@ -192,6 +213,8 @@ export default function Home() {
             <span className="desktop-breadcrumb">REPORTS <b>/</b> {runTitle}</span>
           </div>
           <div className="topbar-actions">
+            {running && <button className="topbar-button" type="button" onClick={() => stop.mutate({ id: selectedId })} title="Stop this scan and keep what it finished" aria-label="Stop scan"><Square size={16} /><span>{selected.data?.status === "STOPPING" ? "Stopping…" : place ? "Leave queue" : "Stop"}</span></button>}
+            {selected.data?.status === "FAILED" && <button className="topbar-button" type="button" disabled={resume.isPending} onClick={() => resume.mutate({ id: selectedId })} title="Continue from where it stopped" aria-label="Continue scan"><Play size={16} /><span>Continue</span></button>}
             {report && (
               <>
                 <button className="topbar-button" type="button" onClick={openWords} title="Read this paper word by word" aria-label="Word by word"><WholeWord size={16} /><span>Word by word</span></button>
@@ -211,7 +234,7 @@ export default function Home() {
           </select></label>}
           {selected.data?.status==="FAILED" && <p role="alert">Partial analysis · Only finished sections are shown. {selected.data.error}</p>}
           {selected.data?.status==="FAILED" && <button className="primary-button" type="button" disabled={resume.isPending} onClick={()=>resume.mutate({id:selectedId})}>Continue the scan</button>}
-          {running && <p role="status"><LoaderCircle className="spin" size={14} /> Still scanning · {selected.data?.currentStage}. Finished sections are shown below.</p>}
+          {running && <p role="status"><LoaderCircle className="spin" size={14} /> Still scanning · {selected.data?.currentStage}. Finished sections are shown below. <button className="secondary-button" type="button" onClick={() => stop.mutate({ id: selectedId })}>{selected.data?.status === "STOPPING" ? "Stopping…" : "Stop this scan"}</button></p>}
           <p>G · Model judgments and links are proposals. E · Only exact source matches are quotations. Verification pending.</p>
         </div>}
         {selectedId === "start" && <Start onAnalyze={() => setDialogOpen(true)} onExample={() => selectReport("example")} />}
@@ -223,7 +246,7 @@ export default function Home() {
           <main className="loading-report" id="main-content"><p>{selected.error.message}</p><button className="secondary-button" type="button" onClick={() => selectReport("example")}>Open worked example</button></main>
         )}
         {selectedId !== "example" && selected.data && !report && (
-          <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => resume.mutate({ id: selectedId })} onWords={openWords} />
+          <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => resume.mutate({ id: selectedId })} onWords={openWords} onStop={() => stop.mutate({ id: selectedId })} place={place} />
         )}
         {selectedId !== "example" && report && <ReportView key={report.run_id+section} report={report} />}
         {report && selected.data?.status !== "FAILED" && !running && (

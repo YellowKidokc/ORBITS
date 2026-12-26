@@ -103,6 +103,8 @@ List in uses every statement this argument uses and the role it plays here, by I
 Put a statement missing from the list in new_statements, with an ID starting "${argument.id}.", such as ${argument.id}.R1.`,
         maxTokens: 24000,
       });
+      // A listed statement handed back unchanged is the same record, not a second one.
+      reading.new_statements = reading.new_statements.filter(s => !map.statements.some(m => m.id === s.id && m.text.trim() === s.text.trim()));
       const known = new Set(map.statements.map(s => s.id));
       if (reading.new_statements.some(s => known.has(s.id))) throw Error("Two statements share one ID");
       reading.new_statements = reading.new_statements.map(s => checked(text, s));

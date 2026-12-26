@@ -25,7 +25,7 @@ export const statementSchema = z.object({
   text: z.string().min(1),
   quote,
   speaker: z.string().describe("Who says it."),
-  standing: z.enum(["author", "objection", "quotation", "concession", "reviewer_proposed"]),
+  standing: z.enum(["author", "objection", "quotation", "concession", "reviewer_proposed", "unclear"]),
   verification,
 });
 export const argumentSchema = z.object({
@@ -34,7 +34,7 @@ export const argumentSchema = z.object({
   question: z.string().describe("The question this argument answers."),
   direction: z.enum(["top_down", "bottom_up", "not_stated"]),
   target: z.string().describe("ID of the statement it argues for."),
-  standing: z.enum(["author", "objection", "quotation", "concession"]).describe("Whose argument it is."),
+  standing: z.enum(["author", "objection", "quotation", "concession", "unclear"]).describe("Whose argument it is."),
 });
 export const argumentMapSchema = z.object({
   statements: z.array(statementSchema),
@@ -44,7 +44,7 @@ export const argumentMapSchema = z.object({
 
 export const useSchema = z.object({
   statement: z.string().describe("Statement ID."),
-  role: z.enum(["foundation", "axiom", "definition", "premise", "evidence", "conclusion", "challenge", "alternative", "interpretation"]),
+  role: z.enum(["foundation", "axiom", "definition", "premise", "evidence", "conclusion", "challenge", "alternative", "interpretation", "unclear"]).describe("Use unclear if none of the others fits."),
   against: z.string().describe("For a challenge, the statement ID or step it attacks. Otherwise empty."),
 });
 export const axiomTestSchema = z.object({
@@ -167,6 +167,7 @@ export function looseEnds(paper: PaperReading) {
   const known = new Set(paper.map?.statements.map(s => s.id));
   const text = (s: string) => s.trim();
   return [
+    ...paper.calls.flatMap(c => (c.adjusted ?? []).map(a => `${c.id.split(":").at(-1)}: ${a}`)),
     ...(paper.map?.arguments ?? []).filter(a => !known.has(a.target)).map(a => `${a.id} argues for unknown ${a.target}`),
     ...paper.readings.flatMap(r => [
       ...r.uses.filter(u => !known.has(u.statement) && u.statement !== "A0").map(u => `${r.argument} uses unknown ${u.statement}`),

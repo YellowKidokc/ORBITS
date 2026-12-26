@@ -8,11 +8,12 @@ import {
   findAnalysisRun,
   listAnalysisRuns,
   requeueFailedRun,
+  stopRun,
   saveAnalysisRunOptions,
 } from "./queries/analysis";
 import { createRouter, publicQuery } from "./middleware";
 import { marksOf } from "./ownRouter";
-import { startRun } from "./start-run";
+import { startNext } from "./queue";
 import { listModels } from "./ai/ai-client";
 
 const startInput = z.object({
@@ -73,6 +74,14 @@ export const analysisRouter = createRouter({
       return atlasPaper(run.id, run.title, run.report?.paper, run.sourceText, await marksOf(run.id));
     }),
 
+  stop: publicQuery.input(z.object({ id: z.string().min(1).max(64) })).mutation(async ({ input }) => {
+    if (!(await stopRun(input.id))) throw new TRPCError({ code: "BAD_REQUEST", message: "This scan is not running or waiting." });
+    await startNext();
+  }),
+
+  // Moves the queue on if something left it standing.
+  next: publicQuery.mutation(() => startNext()),
+
   // Picks up a stopped run. Finished sections are kept and not paid for again.
   resume: publicQuery
     .input(z.object({ id: z.string().min(1).max(64) }))
@@ -82,7 +91,7 @@ export const analysisRouter = createRouter({
           code: "BAD_REQUEST",
           message: "Only a stopped run can be continued.",
         });
-      await startRun(input.id);
+      await startNext();
       return { id: input.id };
     }),
 
@@ -110,10 +119,10 @@ export const analysisRouter = createRouter({
       sourceTruncated: input.truncated,
       sourceText: input.text,
       status: "QUEUED",
-      currentStage: "Queued for analysis",
+      currentStage: "Waiting its turn",
     });
     await saveAnalysisRunOptions({ runId: id, modelId: input.modelId });
-    await startRun(id);
+    await startNext();
     return { id };
   }),
 });

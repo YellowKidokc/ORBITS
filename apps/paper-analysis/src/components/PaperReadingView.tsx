@@ -9,6 +9,7 @@ const voice: Record<Statement["standing"], string> = {
   quotation: "Quoted from someone else",
   concession: "Granted only for the moment",
   reviewer_proposed: "Not stated by the paper. Proposed by the AI",
+  unclear: "The scan could not tell whose view this is",
 };
 
 function Quote({ quote, verification }: { quote: string; verification?: string }) {

@@ -5,7 +5,7 @@ import { findAnalysisRun, updateAnalysisRun } from "../api/queries/analysis";
 const MAX_CHARS = 300_000;
 
 // A Worker stops when its reply is sent, so the analysis runs in a workflow.
-export async function startRun(runId: string): Promise<void> {
+export async function launch(runId: string, next: () => Promise<void>): Promise<void> {
   const { ANALYSIS } = env as unknown as { ANALYSIS: Workflow };
   const run = await findAnalysisRun(runId);
   let error = "";
@@ -17,11 +17,13 @@ export async function startRun(runId: string): Promise<void> {
     } catch {
       error = "Cloudflare could not start this run. Nothing was sent to the AI.";
     }
-  if (error)
+  if (error) {
     await updateAnalysisRun(runId, {
       status: "FAILED",
       currentStage: "Analysis not started",
       error,
       completedAt: new Date(),
     });
+    await next();
+  }
 }
