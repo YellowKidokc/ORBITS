@@ -4,7 +4,7 @@ import { atlasPaper } from "../contracts/atlas";
 import type { PaperReading } from "../contracts/paper";
 import { SPINE } from "../contracts/spine";
 import { paperStructure } from "../contracts/structure";
-import { paperStages } from "./paper-fixture";
+import { paperStages, wholeReadings } from "./paper-fixture";
 import { passages } from "../contracts/own";
 import { createAnalysisRun, updateAnalysisRun } from "./queries/analysis";
 import { listOwn } from "./queries/own";
@@ -60,7 +60,8 @@ test("your own axioms: A0 is refused, and a code is never reused", async () => {
 test("the 13 levels download complete, and an upload adds, changes and never doubles", async () => {
   const blank = await api.structure({});
   for (const l of SPINE.levels) expect(blank).toContain(l.question);
-  const [, map, one, two] = paperStages as never[];
+  const [, map] = paperStages as never[];
+  const [one, two] = wholeReadings as never[];
   const file = paperStructure("=Paper", { map, readings: [one, two], model: "", calls: [] } as unknown as PaperReading);
   expect(file.trim().split("\r\n")).toHaveLength(1 + 26);
   expect(file).toContain(`"'=Paper`);

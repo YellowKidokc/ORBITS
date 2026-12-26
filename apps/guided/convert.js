@@ -286,6 +286,18 @@ function fromGraph(c,data){
   c.decision_history=g.rulings.filter(x=>ids.has(x.case)).map(x=>({decision_id:x.id,revision_id:'L'+String(x.level).padStart(2,'0')+' '+LEVEL_NAMES[x.level-1]+' · between '+x.between.join(', '),decision:x.decision,actor:x.reviewer,reason:x.reason,timestamp:x.time}))
 }
 
+// The records asked for beside the 13 levels, each placed at the level it belongs to.
+function stationNotes(r,i,say){
+  const line=(name,x)=>x?.trim()?name+': '+x:''
+  const list={2:(r.definitions||[]).flatMap(d=>['Term: '+d.term+', '+(d.meaning||'not defined'),d.sense==='shifts'&&line('Two senses',d.difference)]),
+    5:r.weakest_step?.step.trim()?[line('Weakest step',r.weakest_step.step),line('Reason',r.weakest_step.why),line('Falls with it',r.weakest_step.falls)]:[],
+    6:(r.evidence||[]).flatMap(e=>['Evidence for: '+say(e.statement),e.kind==='none_offered'?'Source: none offered':line('Source',e.source||e.kind.replace('_',' ')),line('Supports',e.supports),line('Does not support',e.does_not_support)]),
+    8:[...(r.attacks||[]).flatMap(a=>['Objection: '+a.objection,line('Hits',a.step),line('Result',a.result),line('Reply',a.why),line('If it lands',a.falls)]),
+      ...(r.kill_conditions||[]).flatMap(k=>['Claim: '+say(k.statement),'Would prove it wrong: '+(k.would_show_wrong.trim()||'nothing recorded'),'Claimed within: '+(k.boundary.trim()||'not stated')])],
+    12:(r.verdicts||[]).flatMap(v=>['Claim: '+say(v.statement),'Verdict: '+v.result,line('Reason',v.why),line('The paper does support',v.defensible),line('Falls with it',v.falls)])}
+  return list[i]||[]
+}
+
 // A finished Research Studio scan: every argument at every level, your marks, and what the arguments do together.
 function fromScan(c,data){
   const {paper}=data,map=paper.map,text=data.source.text,whole=paper.together
@@ -299,7 +311,7 @@ function fromScan(c,data){
       for(const x of v.answers){const id=x.verification==='exact'?span(x.quote):'';if(id&&!l.record_ids.includes(id))l.record_ids.push(id)}
       return paragraphs([r.argument+' · '+(a?.title||''),...v.answers.map(x=>x.text+(x.by==='reviewer'?' (proposed by the AI, not stated by the paper)':'')+(x.quote?x.verification==='exact'?'\nPaper: “'+x.quote+'”':'\nThe AI gave a quote that is not in the paper word for word.':'')),
         ...(i===1?r.axiom_tests.map(t=>paragraphs(['Tested as an axiom: '+say(t.statement),'Granted without showing it: '+t.granted_without_showing,'Could a reader deny it: '+t.reader_could_deny,'Remove it: '+t.removed_what_fails,t.other_route&&'Another route: '+t.other_route,'Result: '+t.result.replace('_',' ')])):[]),
-        'Finding: '+v.finding,v.open&&'Open: '+v.open])
+        ...stationNotes(r,i,say),'Finding: '+v.finding,v.open&&'Open: '+v.open])
     })
     const mine=(data.marks||[]).filter(m=>m.kind.toLowerCase()===l.level.toLowerCase())
     mine.forEach(m=>{const id=span(m.quote);if(id&&!l.record_ids.includes(id))l.record_ids.push(id)})
@@ -315,13 +327,14 @@ function fromScan(c,data){
   names.forEach((k,i)=>{c.lenses[k]=data.reports.map((r,n)=>{const x=r.lenses.find(y=>y.key==='ORBITS'[i]);return x?one?x.reason:'Section '+(n+1)+': '+x.verdict:''}).filter(Boolean).join('. ')})
   c.arguments=map.arguments.map(a=>{
     const r=paper.readings.find(x=>x.argument===a.id),used=(...roles)=>(r?.uses||[]).filter(u=>roles.includes(u.role)),told=n=>(r?.levels[n].answers||[]).map(x=>x.text).join('\n')
-    const target=map.statements.find(s=>s.id===a.target)
+    const target=map.statements.find(s=>s.id===a.target),kill=r?.kill_conditions?.find(k=>k.statement===a.target)
+    const hit=['landed','undecided','missed'].map(x=>r?.attacks?.find(y=>y.result===x)).find(Boolean)
     return argumentRecord(a.id,(voice[a.standing]?'('+voice[a.standing]+') ':'')+say(a.target),{
       depends_on:used('foundation','axiom','definition','premise','evidence','unclear').map(u=>u.statement+' ('+u.role+'): '+say(u.statement)),
       span_ids:[span(target?.verification==='exact'?target.quote:'')].filter(Boolean),
       review_status:r?'AI reading: '+r.levels[12].finding:'Not read',
-      toulmin:{data:used('premise','evidence').map(u=>say(u.statement)).join('\n'),warrant:told(5),backing:told(7),qualifier:r?.levels[12].finding??'',exception:''},
-      aspic:{target:used('challenge').map(u=>u.against).filter(Boolean).join(', '),attack_type:'',objection:used('challenge').map(u=>say(u.statement)).join('\n'),reply:''}})
+      toulmin:{data:used('premise','evidence').map(u=>say(u.statement)).join('\n'),warrant:told(5),backing:told(7),qualifier:r?.levels[12].finding??'',exception:kill?.would_show_wrong??''},
+      aspic:hit?{target:hit.statement,attack_type:hit.kind==='unclear'?'':hit.kind[0].toUpperCase()+hit.kind.slice(1),objection:hit.objection,reply:hit.why}:{target:used('challenge').map(u=>u.against).filter(Boolean).join(', '),attack_type:'',objection:used('challenge').map(u=>say(u.statement)).join('\n'),reply:''}})
   })
   // Claims from the section reading keep their own numbers, apart from the paper-wide arguments.
   c.arguments.push(...data.cases.map(x=>argumentRecord('CLAIM '+x.id,x.claim,{review_status:'Proposed by the AI, not checked',span_ids:x.support.filter(s=>s.verification==='exact').map(s=>span(s.quote)).filter(Boolean),
@@ -334,6 +347,8 @@ function fromScan(c,data){
   for(const x of map.not_examined)c.unsupported_sections.push('Argument not examined: '+x)
   c.method_reviews=[]
   ran(c,'AI','Read '+paper.readings.length+' arguments through 13 levels and '+data.reports.length+' sections. These are proposals.',paper.model)
+  const fights=paper.readings.filter(r=>r.attacks),hits=fights.flatMap(r=>r.attacks),how=x=>hits.filter(a=>a.result===x).length
+  if(hits.length)ran(c,'Adversary',hits.length+' objections: '+how('landed')+' landed, '+how('missed')+' missed, '+how('undecided')+' undecided.'+(fights.some(r=>r.adversary?.same_reader)?' Argued by the same AI that did the reading, so it is not independent.':''),[...new Set(fights.map(r=>r.adversary?.model).filter(Boolean))].join(', '))
   if(data.marks?.length)ran(c,'Your own reading',data.marks.length+' marked passages.','You')
   c.method_reviews.push({method:'Formal check',status:'Unrun',finding:'',reviewer:''})
 }

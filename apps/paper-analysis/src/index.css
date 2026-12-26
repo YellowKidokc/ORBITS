@@ -173,6 +173,8 @@ code, .section-code, .source-kicker, .detail-label, .sidebar-label {
 .granted li p { margin: .5rem 0; line-height: 1.55; }
 .granted li .spine-finding { display: inline-block; margin: .4rem 0 .4rem .6rem; }
 .granted h4 { margin: 1.4rem 0 .4rem; }
+.stations h3 { margin: 2.2rem 0 .3rem; color: var(--gold); }
+.stations h3:first-child { margin-top: 0; }
 .together p { line-height: 1.6; }
 .spine-levels .by { display: inline; margin-left: .4rem; }
 .unmatched, .still-open b { color: var(--gold) !important; }

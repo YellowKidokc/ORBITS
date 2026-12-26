@@ -2,6 +2,7 @@ import { generateObject, NoObjectGeneratedError } from "ai";
 import { z } from "zod";
 import type { OrbitsReceipts, OrbitsSource } from "@contracts/orbits";
 import { isStopped, markStage, STOPPED } from "../queries/analysis";
+import type { LanguageModel } from "ai";
 import { deepseek } from "./provider";
 import { repairAnswer } from "./repair";
 
@@ -24,7 +25,12 @@ class MisfitError extends Error {}
 // Only an answer that cannot be used is worth asking for again. A refused or timed-out request is not.
 const unusable = (error: unknown) => error instanceof MisfitError || NoObjectGeneratedError.isInstance(error);
 
+const fromSecond = new WeakSet<object>();
 export function friendlyAiError(error: unknown): string {
+  const said = explain(error);
+  return error instanceof Object && fromSecond.has(error) ? said.replaceAll("DeepSeek", "The second AI").replace("Check your key", "Check ADVERSARY_KEY, ADVERSARY_URL and ADVERSARY_MODEL") : said;
+}
+function explain(error: unknown): string {
   if (error instanceof StoppedError) return STOPPED;
   if (!process.env.DEEPSEEK_API_KEY?.trim())
     return "Set DEEPSEEK_API_KEY on the server before starting analysis.";
@@ -64,6 +70,8 @@ type Options<S extends z.ZodType> = {
   rules: string;
   prompt: string;
   maxTokens: number;
+  // Left out, DeepSeek answers.
+  model?: LanguageModel;
   // Says what is wrong with an answer that has the right shape but cannot be used.
   check?: (value: z.infer<S>) => string | undefined;
 };
@@ -104,7 +112,7 @@ async function ask<S extends z.ZodType>(options: Options<S>): Promise<z.infer<S>
   const adjusted: string[] = [];
   try {
     const result = await generateObject({
-      model: deepseek(),
+      model: options.model ?? deepseek(),
       schema,
       system:
         COMMON_RULES +
@@ -129,6 +137,7 @@ async function ask<S extends z.ZodType>(options: Options<S>): Promise<z.infer<S>
     return result.object as z.infer<S>;
   } catch (cause) {
     const error = stop.signal.aborted ? new StoppedError() : cause;
+    if (options.model && error instanceof Object && !stop.signal.aborted) fromSecond.add(error);
     call.status = "FAILED";
     call.duration_ms = Date.now() - started;
     call.error = friendlyAiError(error);

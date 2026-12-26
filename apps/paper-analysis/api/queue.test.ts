@@ -3,7 +3,7 @@ import { expect, test, vi } from "vitest";
 import { looseEnds, argumentReadingSchema, type PaperReading } from "../contracts/paper";
 import { repairAnswer } from "./ai/repair";
 import { readPaper } from "./ai/read-paper";
-import { paperStages } from "./paper-fixture";
+import { paperStages, wholeReadings } from "./paper-fixture";
 import { appRouter } from "./router";
 import { claimNextRun, createAnalysisRun, findAnalysisRun, updateAnalysisRun } from "./queries/analysis";
 
@@ -16,7 +16,7 @@ const add = (id: string, status = "QUEUED") =>
 const status = async (id: string) => (await findAnalysisRun(id))?.status;
 
 test("an unknown label is recorded as unclear with the AI's own word, and other faults still fail", () => {
-  const reading = structuredClone(paperStages[2]) as { uses: { role: string }[]; levels: unknown[] };
+  const reading = structuredClone(wholeReadings[0]) as { uses: { role: string }[]; levels: unknown[] };
   reading.uses[1].role = "assumption";
   reading.uses[2].role = "Challenge";
   const notes: string[] = [];
@@ -72,7 +72,7 @@ test("a scan nothing is working on does not hold up the queue", async () => {
 });
 
 test("harmless slips are repaired and noted, never judged", () => {
-  const reading = structuredClone(paperStages[2]) as unknown as Loose;
+  const reading = structuredClone(wholeReadings[0]) as unknown as Loose;
   delete reading.uses[0].against;
   reading.levels[4].order = "5";
   Object.assign(reading.levels[6], { answers: null, open: "" });
@@ -90,9 +90,9 @@ test("harmless slips are repaired and noted, never judged", () => {
 });
 
 test("an unusable answer is asked for once more, and a reused statement number does not stop the scan", async () => {
-  const again = structuredClone(paperStages[3]) as unknown as Loose;
+  const again = structuredClone(paperStages[6]) as unknown as Loose;
   again.new_statements.push({ ...again.new_statements[0], id: "R1", text: "Another wording." });
-  const replies = [paperStages[0], paperStages[1], paperStages[2], { argument: "ARG2" }, again, paperStages[4]];
+  const replies = [...paperStages.slice(0, 6), { argument: "ARG2" }, again, ...paperStages.slice(7)];
   const prompts: string[] = [];
   vi.stubGlobal("fetch", async (_: unknown, init: RequestInit) => {
     prompts.push(String(init.body));
@@ -101,9 +101,9 @@ test("an unusable answer is asked for once more, and a reused statement number d
   });
   await add("retry", "RUNNING");
   const paper = await readPaper("retry", { title: "T", kind: "paper", locator: "", author: "", published_at: "", accessed_at: "", text: "Text.", truncated: false } as never);
-  expect(prompts).toHaveLength(6);
-  expect(prompts[4]).toContain("AN EARLIER ANSWER COULD NOT BE USED");
-  expect(paper.calls.map(c => c.status)).toEqual(["COMPLETE", "COMPLETE", "COMPLETE", "FAILED", "COMPLETE", "COMPLETE"]);
+  expect(prompts).toHaveLength(12);
+  expect(prompts[7]).toContain("AN EARLIER ANSWER COULD NOT BE USED");
+  expect(paper.calls.map(c => c.status)).toEqual([...Array(6).fill("COMPLETE"), "FAILED", ...Array(5).fill("COMPLETE")]);
   expect(paper.map!.statements.filter(s => s.id === "R1")).toHaveLength(1);
   expect(looseEnds(paper).join()).toContain("Another wording.");
   await updateAnalysisRun("retry", { status: "COMPLETE" });

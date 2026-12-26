@@ -2,7 +2,7 @@ import type { z } from "zod";
 import { NO_REASON } from "@contracts/paper";
 
 // Options that claim nothing, so an unknown label is never turned into a judgment.
-const NEUTRAL = ["unclear", "open", "not_stated", "Unresolved", "UNKNOWN", "Unknown", "other", "reviewer"];
+const NEUTRAL = ["unclear", "open", "undecided", "not_stated", "Unresolved", "UNKNOWN", "Unknown", "other", "reviewer"];
 const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 type Fields = Record<PropertyKey, unknown>;
 

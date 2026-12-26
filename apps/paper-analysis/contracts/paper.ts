@@ -56,12 +56,48 @@ export const axiomTestSchema = z.object({
   other_route: z.string().describe("Another justification that survives its removal, or an empty string."),
   result: z.enum(["required", "not_required", "open"]),
 });
-export const argumentReadingSchema = z.object({
-  argument: z.string(),
-  new_statements: z.array(statementSchema).describe("Only statements missing from the list, numbered on from the last ID."),
-  uses: z.array(useSchema),
-  axiom_tests: z.array(axiomTestSchema),
-  levels: z
+const statement = z.string().describe("Statement ID.");
+const falls = z.string().describe("What else in the paper falls if this does. Empty if nothing.");
+export const definitionSchema = z.object({
+  term: z.string().min(1),
+  meaning: z.string().describe("What the term means in this argument."),
+  quote,
+  sense: z.enum(["one_sense", "shifts", "undefined", "unclear"]).describe("shifts: used in two senses. undefined: needed but never defined."),
+  difference: z.string().describe("For shifts, both senses and where each is used. Otherwise empty."),
+  verification,
+});
+export const evidenceSchema = z.object({
+  statement,
+  kind: z.enum(["witness", "data", "scripture", "formal_check", "earlier_work", "none_offered", "unclear"]),
+  source: z.string().describe("The source the paper names and its place, or empty. Never supply one the paper does not name."),
+  supports: z.string().describe("What it does support."),
+  does_not_support: z.string().describe("What it does not support."),
+});
+export const weakestSchema = z.object({ step: z.string().describe("The single weakest step, or empty if no chain is given."), why: z.string(), falls });
+export const killSchema = z.object({
+  statement,
+  would_show_wrong: z.string().describe("One concrete result that could actually happen. Empty if none can be written."),
+  boundary: z.string().describe("The scope inside which it is claimed. Empty if the paper gives none."),
+});
+export const attackSchema = z.object({
+  statement,
+  objection: z.string().min(1),
+  kind: z.enum(["undermine", "undercut", "rebut", "unclear"]).describe("undermine a premise, undercut a step, or rebut the conclusion."),
+  step: z.string().describe("The exact step it hits."),
+  result: z.enum(["landed", "missed", "undecided"]),
+  why: z.string().describe("Why it landed or missed: the best reply the paper has."),
+  falls,
+});
+export const verdictSchema = z.object({
+  statement,
+  result: z.enum(["held", "broke", "overstated", "undecided"]),
+  why: z.string(),
+  defensible: z.string().describe("For overstated, the strongest wording the paper does support. Otherwise empty."),
+  falls,
+});
+
+const levelsFrom = (first: number, last: number) =>
+  z
     .array(
       z.object({
         order: z.number().int().min(1).max(13),
@@ -70,9 +106,44 @@ export const argumentReadingSchema = z.object({
         open: z.string().describe("What is missing, disputed or inapplicable, and why. Empty if nothing."),
       })
     )
-    .length(13)
-    .refine(levels => levels.every((level, i) => level.order === i + 1), "The 13 levels must be in order")
-    .refine(levels => levels.every(level => level.answers.length || level.open.trim()), NO_REASON),
+    .length(last - first + 1)
+    .refine(levels => levels.every((level, i) => level.order === first + i), `Levels ${first} to ${last} must be in order`)
+    .refine(levels => levels.every(level => level.answers.length || level.open.trim()), NO_REASON);
+const recorded = {
+  new_statements: z.array(statementSchema).describe("Only statements missing from the list."),
+  uses: z.array(useSchema),
+};
+
+// One argument is read in four smaller calls. Each asks for less, and a failed one costs only itself.
+export const groundSchema = z.object({
+  ...recorded,
+  axiom_tests: z.array(axiomTestSchema),
+  definitions: z.array(definitionSchema),
+  levels: levelsFrom(1, 5),
+});
+export const workSchema = z.object({
+  ...recorded,
+  weakest_step: weakestSchema,
+  evidence: z.array(evidenceSchema),
+  kill_conditions: z.array(killSchema),
+  levels: levelsFrom(6, 11),
+});
+export const adversarySchema = z.object({ attacks: z.array(attackSchema).min(1).max(4) });
+export const closingSchema = z.object({ verdicts: z.array(verdictSchema).min(1), levels: levelsFrom(12, 13) });
+
+// A scan made before the calls were split has none of the optional records.
+export const argumentReadingSchema = z.object({
+  argument: z.string(),
+  ...recorded,
+  axiom_tests: z.array(axiomTestSchema),
+  levels: levelsFrom(1, 13),
+  definitions: z.array(definitionSchema).optional(),
+  weakest_step: weakestSchema.optional(),
+  evidence: z.array(evidenceSchema).optional(),
+  kill_conditions: z.array(killSchema).optional(),
+  attacks: z.array(attackSchema).optional(),
+  adversary: z.object({ model: z.string(), same_reader: z.boolean() }).optional(),
+  verdicts: z.array(verdictSchema).optional(),
 });
 export const togetherSchema = z.object({
   roles: z.string().describe("Q14: what role did the main statements actually play?"),
@@ -91,6 +162,8 @@ export type PaperReading = {
   map?: z.infer<typeof argumentMapSchema>;
   readings: ArgumentReading[];
   together?: z.infer<typeof togetherSchema>;
+  // The argument being read now, with the parts already paid for.
+  partial?: Partial<ArgumentReading> & { argument: string };
   model: string;
   calls: z.infer<typeof apiCallSchema>[];
 };
@@ -163,16 +236,39 @@ export function sharedStatements(paper: PaperReading) {
     .filter(row => new Set(row.uses.map(u => u.argument)).size > 1);
 }
 
+// Warnings worked out from the records. The AI is not asked to grade itself.
+export function warnings(paper: PaperReading, reading: ArgumentReading) {
+  const { definitions, evidence, kill_conditions: kills, adversary, verdicts, weakest_step } = reading;
+  if (!kills) return [];
+  const target = paper.map?.arguments.find(a => a.id === reading.argument)?.target ?? "";
+  const roots = new Set(reading.uses.filter(u => u.role === "axiom" || u.role === "foundation").map(u => u.statement));
+  const kill = kills.find(k => k.statement === target);
+  return [
+    ...(definitions ?? []).filter(d => d.sense === "shifts").map(d => `“${d.term}” is used in more than one sense`),
+    ...(definitions ?? []).filter(d => d.sense === "undefined").map(d => `“${d.term}” is needed but never defined`),
+    ...(weakest_step && !weakest_step.step.trim() ? ["No chain of steps to the conclusion was found"] : []),
+    ...(evidence ?? []).filter(e => e.kind === "none_offered").map(e => `${e.statement} has no evidence offered`),
+    ...(kill?.would_show_wrong.trim() ? [] : [`Nothing is recorded that would prove ${target || "the conclusion"} wrong`]),
+    ...kills.filter(k => k.statement !== target && !k.would_show_wrong.trim() && !roots.has(k.statement)).map(k => `Nothing is recorded that would prove ${k.statement} wrong`),
+    ...kills.filter(k => !k.boundary.trim()).map(k => `${k.statement} is claimed without saying where it stops`),
+    ...(verdicts && !verdicts.some(v => v.statement === target) ? [`No verdict was given on ${target || "the conclusion"}`] : []),
+    ...(adversary?.same_reader ? ["The attack was argued by the same AI that did the reading, so it is not independent"] : []),
+  ];
+}
+
 // Names in the reading that point at nothing. They are shown, never silently dropped.
 export function looseEnds(paper: PaperReading) {
   const known = new Set(paper.map?.statements.map(s => s.id));
   const text = (s: string) => s.trim();
   return [
-    ...paper.calls.flatMap(c => (c.adjusted ?? []).map(a => `${c.id.split(":").at(-1)}: ${a}`)),
+    ...paper.calls.flatMap(c => (c.adjusted ?? []).map(a => `${c.id.split("paper:").at(-1)}: ${a}`)),
     ...(paper.map?.arguments ?? []).filter(a => !known.has(a.target)).map(a => `${a.id} argues for unknown ${a.target}`),
     ...paper.readings.flatMap(r => [
       ...r.uses.filter(u => !known.has(u.statement) && u.statement !== "A0").map(u => `${r.argument} uses unknown ${u.statement}`),
       ...r.axiom_tests.filter(t => !known.has(t.statement)).map(t => `${r.argument} tests unknown ${t.statement}`),
+      ...[...(r.evidence ?? []), ...(r.kill_conditions ?? []), ...(r.attacks ?? []), ...(r.verdicts ?? [])]
+        .filter(x => !known.has(x.statement) && x.statement !== "A0")
+        .map(x => `${r.argument} judges unknown ${x.statement}`),
     ]),
     ...(paper.map?.statements ?? [])
       .filter(s => s.id === "A0" || /^["“]?god (is|exists)["”.\s]*$/i.test(text(s.text)))

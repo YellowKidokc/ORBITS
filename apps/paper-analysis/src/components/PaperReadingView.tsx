@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { circles, looseEnds, RECHECK, reopens, sharedStatements, type PaperReading, type Statement } from "@contracts/paper";
+import { circles, looseEnds, RECHECK, reopens, sharedStatements, warnings, type ArgumentReading, type PaperReading, type Statement } from "@contracts/paper";
 import { SPINE } from "@contracts/spine";
 
 const label = (value: string) => value.replaceAll("_", " ").replace(/^\w/, letter => letter.toUpperCase());
@@ -18,6 +18,50 @@ function Quote({ quote, verification }: { quote: string; verification?: string }
     <small>Paper: “{quote}”</small>
   ) : (
     <small className="unmatched">The AI offered a quote that is not in the paper word for word.</small>
+  );
+}
+
+const evidenceKind = { witness: "Witness", data: "Data", scripture: "Scripture", formal_check: "Formal check", earlier_work: "Earlier work", none_offered: "None offered", unclear: "Unclear" };
+const mark = { held: "resolved", broke: "contested", overstated: "contested", undecided: "", landed: "contested", missed: "resolved" };
+
+// The records each call must fill in. An older scan has none of them.
+function Stations({ paper, reading, say }: { paper: PaperReading; reading: ArgumentReading; say: (id: string) => string }) {
+  const { definitions, evidence, weakest_step: weak, kill_conditions: kills, attacks, adversary, verdicts } = reading;
+  if (!kills) return <p className="still-open"><b>Older scan:</b> verdicts, kill conditions and attacks were not asked for when this was read.</p>;
+  const flags = warnings(paper, reading);
+  return (
+    <div className="granted stations">
+      {flags.length > 0 && <><h3>Warnings</h3><ul>{flags.map(f => <li key={f}><b>!</b><div>{f}.</div></li>)}</ul></>}
+      <h3>Verdict on each statement</h3>
+      <ul>{verdicts?.map((v, i) => (
+        <li key={i}><b>{v.statement}</b><div>{say(v.statement)}<span className={`spine-finding ${mark[v.result]}`}>{label(v.result)}</span><p>{v.why}</p>
+          {v.defensible.trim() && <p><b>What the paper does support:</b> {v.defensible}</p>}
+          {v.falls.trim() && <p><b>What falls with it:</b> {v.falls}</p>}</div></li>
+      ))}</ul>
+      <h3>What would prove it wrong</h3>
+      <ul>{kills.map((k, i) => (
+        <li key={i}><b>{k.statement}</b><div>{say(k.statement)}<p>{k.would_show_wrong.trim() || "Nothing recorded."}</p><small>Claimed within: {k.boundary.trim() || "not stated"}</small></div></li>
+      ))}</ul>
+      <h3>The strongest case against it</h3>
+      <small>Argued by {adversary?.model}{adversary?.same_reader ? ", which also did the reading" : ", a different AI from the reader"}.</small>
+      <ul>{attacks?.map((a, i) => (
+        <li key={i}><b>{a.statement}</b><div>{a.objection}<span className={`spine-finding ${mark[a.result]}`}>{label(a.result)}</span>
+          <p><b>{a.kind === "unclear" ? "Step it hits" : `${label(a.kind)}s`}:</b> {a.step}</p><p><b>Reply:</b> {a.why}</p>
+          {a.falls.trim() && <p><b>If it lands:</b> {a.falls}</p>}</div></li>
+      ))}</ul>
+      {weak?.step.trim() && <><h3>Weakest step</h3><p>{weak.step}</p><p>{weak.why}</p>{weak.falls.trim() && <p><b>What falls with it:</b> {weak.falls}</p>}</>}
+      <h3>Evidence</h3>
+      {!evidence?.length && <p>None recorded.</p>}
+      <ul>{evidence?.map((e, i) => (
+        <li key={i}><b>{e.statement}</b><div>{evidenceKind[e.kind]}{e.source.trim() && `: ${e.source}`}
+          {e.supports.trim() && <p><b>Supports:</b> {e.supports}</p>}{e.does_not_support.trim() && <p><b>Does not support:</b> {e.does_not_support}</p>}</div></li>
+      ))}</ul>
+      <h3>Definitions</h3>
+      {!definitions?.length && <p>None recorded.</p>}
+      <ul>{definitions?.map((d, i) => (
+        <li key={i}><b>–</b><div><strong>{d.term}</strong>: {d.meaning || "not defined"}{d.difference.trim() && <p><b>Two senses:</b> {d.difference}</p>}<Quote {...d} /></div></li>
+      ))}</ul>
+    </div>
   );
 }
 
@@ -94,6 +138,7 @@ export function PaperReadingView({ title, paper }: { title: string; paper: Paper
                     </li>
                   ))}
                 </ol>
+                <Stations paper={paper} reading={reading} say={say} />
                 <details className="uses">
                   <summary>Statements used here ({reading.uses.length})</summary>
                   <ul>

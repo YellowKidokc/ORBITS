@@ -1,22 +1,32 @@
 import type { OrbitsSource } from "@contracts/orbits";
 import {
   argumentMapSchema,
-  argumentReadingSchema,
+  adversarySchema,
+  closingSchema,
   DISCOVERY,
   discoverySchema,
+  groundSchema,
   MAX_ARGUMENTS,
   togetherSchema,
+  workSchema,
+  type ArgumentReading,
   type PaperReading,
+  type Statement,
 } from "@contracts/paper";
 import { verifyQuote } from "@contracts/record";
 import { frameworkRules, SPINE } from "@contracts/spine";
 import { findAnalysisRunOptions, updateAnalysisRun } from "../queries/analysis";
 import { listModels } from "./ai-client";
 import { callModel, sourcePacket } from "./call";
+import { adversary } from "./provider";
 
-const LEVELS = SPINE.levels
+const levelTask = (first: number, last: number) => `Answer levels ${first} to ${last} of the 13, in this fixed order, for this argument.
+${SPINE.levels
+  .slice(first - 1, last)
   .map(l => `${l.order}. ${l.label}: ${l.question}\n   Follow-ups to think with: ${l.pilot_probes.join(" ")}`)
-  .join("\n");
+  .join("\n")}
+Several answers to a level are allowed. Mark each as the author's or the reviewer's, and quote the paper where it says so. Keep each answer under 60 words. Where nothing fits, leave answers empty and say in open why it is missing, disputed or inapplicable. Never invent a premise to complete a level.`;
+const newIds = (id: string) => `Put a statement missing from the list in new_statements, with an unused ID starting "${id}.", such as ${id}.R1.`;
 
 const checked = <T extends { quote: string }>(text: string, item: T) => ({
   ...item,
@@ -37,6 +47,7 @@ export async function readPaper(
     calls: [],
   };
   const text = source.text;
+  const quoted = (levels: ArgumentReading["levels"]) => levels.map(l => ({ ...l, answers: l.answers.map(a => checked(text, a)) }));
   // Each finished answer is saved at once, so a stopped scan never pays for it again.
   const save = () => updateAnalysisRun(runId, { report: { paper } });
   const packet = sourcePacket(source);
@@ -85,43 +96,110 @@ Mark a premise the paper needs but never states as reviewer_proposed, with an em
     const { map } = paper;
     for (const [i, argument] of map.arguments.entries()) {
       if (paper.readings.some(r => r.argument === argument.id)) continue;
-      const reading = await callModel({
-        ...base,
-        id: `paper:${argument.id}`,
-        stage: "ARGUMENT",
-        label: `Argument ${i + 1}/${map.arguments.length} · 13 levels · ${argument.title}`,
-        schema: argumentReadingSchema,
-        rules: frameworkRules(),
-        prompt: `${packet}\n\nWHAT WAS UNDERSTOOD\n${JSON.stringify(paper.discovery.answers)}\n\nSTATEMENTS\n${JSON.stringify(map.statements)}\n\nALL ARGUMENTS\n${JSON.stringify(map.arguments)}\n\nTASK — EXAMINE ONLY ${argument.id}
-Answer the 13 levels in this fixed order for this argument.
-${LEVELS}
-Levels 9, 10 and 11 are parallel examinations that meet again at level 12.
-Several answers to a level are allowed. Mark each as the author's or the reviewer's, and quote the paper where it says so. Keep each answer under 60 words. Where nothing fits, leave answers empty and say in open why it is missing, disputed or inapplicable. Never invent a premise to complete a level.
+      const id = argument.id;
+      const part = (paper.partial = paper.partial?.argument === id ? paper.partial : { argument: id });
+      const label = (what: string) => `Argument ${i + 1}/${map.arguments.length} · ${what} · ${argument.title}`;
+      const task = (what: string) =>
+        `${packet}\n\nWHAT WAS UNDERSTOOD\n${JSON.stringify(paper.discovery!.answers)}\n\nALL ARGUMENTS\n${JSON.stringify(map.arguments)}\n\nSTATEMENTS\n${JSON.stringify(map.statements)}\n\nTASK — EXAMINE ONLY ${id}\n${what}`;
+      const rules = frameworkRules();
+
+      if (!part.definitions) {
+        const { new_statements, uses, levels, axiom_tests, definitions } = await callModel({
+          ...base,
+          id: `paper:${id}:ground`,
+          stage: "ARGUMENT",
+          label: label("levels 1–5"),
+          schema: groundSchema,
+          rules,
+          prompt: task(`${levelTask(1, 5)}
 FINDING THE AXIOM. For each statement that might be this argument's axiom, answer: ${SPINE.levels[1].pilot_probes.join(" ")} Then remove it and look for another route to the conclusion. It is required only if the conclusion fails without it. A definition, a repeated phrase or something the paper argues for elsewhere is not an axiom by itself. If you cannot tell, the result is open.
-List in uses every statement this argument uses and the role it plays here, by ID. A challenge names the exact statement or step it attacks. Use A0 only if this argument itself relies on it.
-Put a statement missing from the list in new_statements, with an ID starting "${argument.id}.", such as ${argument.id}.R1.`,
-        maxTokens: 24000,
+DEFINITIONS. List each term the argument turns on, one entry per term. Say whether it keeps one sense, shifts between senses, or is never defined. Do not decide which sense is right.
+List in uses every statement this argument uses and the role it plays here, by ID. Use A0 only if this argument itself relies on it.
+${newIds(id)}`),
+          maxTokens: 16000,
+        });
+        record(new_statements, uses);
+        Object.assign(part, { axiom_tests, definitions: definitions.map(d => checked(text, d)), levels: quoted(levels) });
+        await save();
+      }
+
+      if (!part.kill_conditions) {
+        const { new_statements, uses, levels, weakest_step, evidence, kill_conditions } = await callModel({
+          ...base,
+          id: `paper:${id}:work`,
+          stage: "ARGUMENT",
+          label: label("levels 6–11"),
+          schema: workSchema,
+          rules,
+          prompt: task(`LEVELS 1 TO 5, ALREADY ANSWERED\n${JSON.stringify(part)}\n
+${levelTask(6, 11)}
+Levels 9, 10 and 11 are parallel examinations that meet again at level 12.
+WEAKEST STEP. Name the one step most likely to fail, and what falls with it. If the paper gives no chain of steps, leave step empty.
+EVIDENCE. One entry for each statement that needs support: what is offered, what it does support and what it does not. Use none_offered when the paper offers nothing.
+KILL CONDITIONS. For ${argument.target}, for each statement it needs and for each axiom, write one concrete result that could actually happen and would show it wrong, and the boundary inside which it is claimed. An axiom may have no such result: leave that empty and give its boundary. Never invent one to fill the field.
+List in uses only further uses not yet recorded. A challenge names in against the exact statement or step it attacks.
+${newIds(id)}`),
+          maxTokens: 20000,
+        });
+        record(new_statements, uses);
+        Object.assign(part, { weakest_step, evidence, kill_conditions, levels: [...part.levels!, ...quoted(levels)] });
+        await save();
+      }
+
+      if (!part.attacks) {
+        const second = adversary();
+        const { attacks } = await callModel({
+          ...base,
+          id: `paper:${id}:adversary`,
+          stage: "ARGUMENT",
+          label: label("the case against it"),
+          schema: adversarySchema,
+          rules: rules + "\nIn this pass you argue against the paper. Attack from inside the framework or by showing that a stated premise fails.",
+          prompt: task(`RECORDED SO FAR\n${JSON.stringify(part)}\n
+Make the strongest honest case against this argument: one to four objections, the strongest first. State each as its best defender would, and name the exact statement and step it hits. An objection its own defenders would not accept does not count.
+Then say whether it landed, missed or is undecided, give the best reply the paper has, and say what falls if it lands. A failed attack is not a proof. Do not give an overall verdict.`),
+          maxTokens: 10000,
+          model: second,
+        });
+        Object.assign(part, { attacks, adversary: { model: second?.modelId ?? paper.model, same_reader: !second } });
+        await save();
+      }
+
+      const { verdicts, levels } = await callModel({
+        ...base,
+        id: `paper:${id}:closing`,
+        stage: "ARGUMENT",
+        label: label("levels 12–13"),
+        schema: closingSchema,
+        rules,
+        prompt: task(`RECORDED SO FAR\n${JSON.stringify(part)}\n
+${levelTask(12, 13)}
+VERDICTS. Judge ${argument.target} and each statement this argument needs, one by one: held, broke, overstated or undecided. Weigh every objection above, and do not count a failed objection as proof. For overstated, give the strongest wording the paper does support. Give no score and no average.`),
+        maxTokens: 12000,
       });
+      paper.readings.push({ ...(part as ArgumentReading), verdicts, levels: [...part.levels!, ...quoted(levels)] });
+      delete paper.partial;
+      await save();
+
       // A listed statement handed back is the same record, not a second one. Its first wording stays,
       // and a different wording is kept as a note for a person to check.
-      const known = new Map(map.statements.map(s => [s.id, s.text.trim()]));
-      const receipt = paper.calls.at(-1)!;
-      reading.new_statements = reading.new_statements
-        .filter(s => {
-          const first = known.get(s.id);
-          if (first === undefined) return Boolean(known.set(s.id, s.text.trim()));
-          if (first !== s.text.trim())
-            (receipt.adjusted ??= []).push(`${s.id}: the AI worded this again as “${s.text.trim().slice(0, 200)}”. The first wording is kept`);
-          return false;
-        })
-        .map(s => checked(text, s));
-      map.statements.push(...reading.new_statements);
-      paper.readings.push({
-        ...reading,
-        argument: argument.id,
-        levels: reading.levels.map(l => ({ ...l, answers: l.answers.map(a => checked(text, a)) })),
-      });
-      await save();
+      function record(found: Statement[], uses: ArgumentReading["uses"]) {
+        const known = new Map(map.statements.map(s => [s.id, s.text.trim()]));
+        const receipt = paper.calls.at(-1)!;
+        const added = found
+          .filter(s => {
+            const first = known.get(s.id);
+            if (first === undefined) return Boolean(known.set(s.id, s.text.trim()));
+            if (first !== s.text.trim())
+              (receipt.adjusted ??= []).push(`${s.id}: the AI worded this again as “${s.text.trim().slice(0, 200)}”. The first wording is kept`);
+            return false;
+          })
+          .map(s => checked(text, s));
+        map.statements.push(...added);
+        part.new_statements = [...(part.new_statements ?? []), ...added];
+        const key = (u: ArgumentReading["uses"][number]) => [u.statement, u.role, u.against].join("|");
+        part.uses = [...new Map([...(part.uses ?? []), ...uses].map(u => [key(u), u])).values()];
+      }
     }
 
     if (!paper.together && paper.readings.length) {

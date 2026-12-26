@@ -161,7 +161,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
         <DialogHeader className="analysis-dialog-head">
           <div>
             <DialogTitle>New ORBITS analysis</DialogTitle>
-            <DialogDescription>{text ? `${splitSections(text).length * 4 + 2} to ${splitSections(text).length * 4 + 3 + MAX_ARGUMENTS} planned calls, depending on how many arguments the paper makes.` : "The whole paper first, then each argument, then each section."}</DialogDescription>
+            <DialogDescription>{text ? `${splitSections(text).length * 4 + 2} to ${splitSections(text).length * 4 + 3 + MAX_ARGUMENTS * 4} planned calls, depending on how many arguments the paper makes.` : "The whole paper first, then each argument, then each section."}</DialogDescription>
           </div>
           <button className="icon-button" type="button" aria-label="Close new analysis" onClick={() => onOpenChange(false)}>
             <X size={19} />

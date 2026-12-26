@@ -3,7 +3,7 @@ import { Check, LoaderCircle, Plus, WholeWord, X } from "lucide-react";
 const stages = [
   ["DISCOVERY", "Understand the paper", "The discovery questions, before anything is judged"],
   ["ARGUMENTS", "Find its arguments", "Every statement keeps one ID and its speaker"],
-  ["ARGUMENT", "13 levels for each argument", "Foundation to Assessment, with each axiom tested by removing it"],
+  ["ARGUMENT", "13 levels for each argument", "Four calls each: levels 1–5, levels 6–11, the case against it, levels 12–13"],
   ["TOGETHER", "All arguments together", "Shared statements, contradictions and circles"],
   ["SECTIONS", "Section by section", "Claims, six lenses, challenge and verdict"],
 ] as const;

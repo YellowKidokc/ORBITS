@@ -51,6 +51,18 @@ with sync_playwright() as p:
     second=q.locator('#ARG2 .arg-figure');assert 'under attack' in second.locator('.ground.hit').inner_text().lower()
     assert '<b>Four</b>' in second.locator('.attack').inner_text() and 'No reply recorded' in second.inner_text()
     assert second.locator('.because li').count()==2 and second.locator('.because strong').inner_text()=='point'
+    # Every record the scan asks for is printed at its level, inside its own argument.
+    full=json.loads(json.dumps(paper));full['readings'][1].update(
+        definitions=[{'term':'cost','meaning':'What was paid','quote':'','sense':'shifts','difference':'Pain, then price'}],weakest_step={'step':'Two to three','why':'No rule','falls':''},
+        evidence=[{'statement':'R2','kind':'none_offered','source':'','supports':'','does_not_support':'Fairness'}],kill_conditions=[{'statement':'R3','would_show_wrong':'A counted case','boundary':''}],
+        attacks=[{'statement':'R2','objection':'It could be luck','kind':'undercut','step':'Two to three','result':'landed','why':'None given','falls':'R3'}],adversary={'model':'m','same_reader':True},
+        verdicts=[{'statement':'R3','result':'overstated','why':'Too wide','defensible':'Sometimes three','falls':''}])
+    assert not load({**scan,'reports':[],'paper':full,'source':{**scan['source'],'title':'Four calls'}})[0]
+    q.locator('.path-link[data-view=levels]').click()
+    for n,*want in((3,'Pain, then price'),(6,'Two to three'),(7,'none offered','Fairness'),(9,'It could be luck','landed','A counted case','not stated'),(13,'overstated','Sometimes three')):
+        got=q.locator('.level').nth(n-1).locator('.arg-fold').nth(1).text_content();assert all(w in got for w in want),(n,got)
+    q.locator('.path-link[data-view=arguments]').click();got=q.locator('#ARG2').text_content();assert all(w in got for w in('Undercut','It could be luck','None given','A counted case')),got
+    assert '1 landed' in q.locator('#method-rows').text_content() and 'not independent' in q.locator('#method-rows').text_content()
     assert not errors,errors
     b.close()
 print('Report import passed.')
