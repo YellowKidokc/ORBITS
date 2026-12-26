@@ -1,7 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
-const original = "../record-foundation/index.html";
-test.skipIf(!existsSync(original))("the word-by-word page matches Record Foundation", () => {
-  expect(readFileSync("public/words/index.html", "utf8")).toBe(readFileSync(original, "utf8"));
+// These pages are copies, so the studio can be deployed from its own folder.
+test.each([
+  ["../record-foundation/index.html", "public/words/index.html"],
+  ["../guided/index.html", "public/guide/index.html"],
+])("%s matches the studio's copy", (original, copy) => {
+  if (existsSync(original))
+    expect(readFileSync(copy, "utf8")).toBe(readFileSync(original, "utf8"));
 });

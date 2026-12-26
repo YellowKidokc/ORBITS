@@ -10,7 +10,7 @@ Run `npm run check`, `npm run lint`, `npm test`, and `npm run build`. Use `npm s
 
 ## Word by word
 
-**Word by word** above a finished report opens Record Foundation in a new tab with that paper loaded. The page is a copy of `../record-foundation/index.html` in `public/words`. A test fails if the two differ. Changes made there stay in that tab until exported.
+**Word by word** above a finished report opens Record Foundation in a new tab with that paper loaded. The page is a copy of `../record-foundation/index.html` in `public/words`. The guide at `/guide/` is a copy of `../guided/index.html` in `public/guide`. A test fails if either copy differs. Changes made there stay in that tab until exported.
 
 ## Run on Cloudflare
 

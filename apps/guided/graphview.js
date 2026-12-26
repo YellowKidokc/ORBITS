@@ -206,4 +206,10 @@ if(location.hash==='#graph')nav('graph',false)
   new MutationObserver(mark).observe(row.querySelector('.nav-btn'),{attributes:true,attributeFilter:['class']})
   new MutationObserver(mark).observe(ref,{attributes:true,attributeFilter:['class'],subtree:true})
   mark()
+  // Inside Research Studio these pages are the reading room, so they need a door to the analysis.
+  if(location.pathname.startsWith('/guide/')){
+    const door=document.createElement('a')
+    door.id='toStudio';door.href='/#new';door.textContent='Analyze a paper →'
+    more.before(door)
+  }
 }

@@ -482,6 +482,8 @@ dialog::backdrop{background:#05070bdc;backdrop-filter:blur(4px)}
 #moreNav::after{content:" \25BE"}#moreNav[aria-expanded=true]::after{content:" \25B4"}
 #refNav:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line)}
 @media(max-width:760px){#primary-nav{gap:6px}#primary-nav .nav-btn,#moreNav{padding:8px 11px;font-size:14px;margin-left:0}}
+#toStudio{margin-left:auto;display:flex;align-items:center;border:1px solid var(--gold);border-radius:6px;color:var(--gold);padding:9px 16px;min-height:44px;font:600 15px Inter,sans-serif;text-decoration:none}#toStudio+#moreNav{margin-left:0}
+@media(max-width:760px){#toStudio{margin-left:0;padding:8px 11px;font-size:14px}}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to workbench</a>
@@ -4519,6 +4521,12 @@ if(location.hash==='#graph')nav('graph',false)
   new MutationObserver(mark).observe(row.querySelector('.nav-btn'),{attributes:true,attributeFilter:['class']})
   new MutationObserver(mark).observe(ref,{attributes:true,attributeFilter:['class'],subtree:true})
   mark()
+  // Inside Research Studio these pages are the reading room, so they need a door to the analysis.
+  if(location.pathname.startsWith('/guide/')){
+    const door=document.createElement('a')
+    door.id='toStudio';door.href='/#new';door.textContent='Analyze a paper →'
+    more.before(door)
+  }
 }
 </script></body>
 </html>

@@ -6,13 +6,15 @@ import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
 import { ReportView } from "@/components/ReportView";
+import { Start } from "@/components/Start";
 import { RunProgress } from "@/components/RunProgress";
 import { exampleReport } from "@/data/exampleReport";
 import { trpc } from "@/providers/client";
 
 function idFromHash() {
   const match = window.location.hash.match(/^#run=(.+)$/);
-  return match ? decodeURIComponent(match[1]) : "example";
+  if (match) return decodeURIComponent(match[1]);
+  return window.location.hash === "#example" ? "example" : "start";
 }
 
 function scrollToSection(id: string) {
@@ -21,13 +23,13 @@ function scrollToSection(id: string) {
 
 export default function Home() {
   const [selectedId, setSelectedId] = useState(idFromHash);
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(() => window.location.hash === "#new");
   const utils = trpc.useUtils();
   const history = trpc.analysis.list.useQuery();
   const selected = trpc.analysis.byId.useQuery(
     { id: selectedId },
     {
-      enabled: selectedId !== "example",
+      enabled: selectedId !== "example" && selectedId !== "start",
       refetchInterval: (query) => {
         const status = query.state.data?.status;
         return status === "RUNNING" || status === "QUEUED" ? 1500 : false;
@@ -38,7 +40,7 @@ export default function Home() {
   const [section,setSection] = useState(0);
   const sections = selectedId === "example" ? [exampleReport] : selected.data?.sections ?? [];
   const report = sections[section] ?? sections[0] ?? null;
-  const runTitle = selectedId === "example" ? exampleReport.source.title : selected.data?.title || "Loading analysis";
+  const runTitle = selectedId === "start" ? "Start here" : selectedId === "example" ? exampleReport.source.title : selected.data?.title || "Loading analysis";
 
   useEffect(() => {
     const onHashChange = () => {setSection(0);setSelectedId(idFromHash());};
@@ -55,7 +57,7 @@ export default function Home() {
 
   function selectReport(id: string) {
     setSection(0);setSelectedId(id);
-    window.location.hash = id === "example" ? "example" : `run=${encodeURIComponent(id)}`;
+    window.location.hash = id === "example" || id === "start" ? id : `run=${encodeURIComponent(id)}`;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -130,7 +132,7 @@ export default function Home() {
     <div className="workspace">
       <a className="skip-link" href="#main-content">Skip to report</a>
       <aside className="workspace-sidebar">
-        <button className="brand" type="button" onClick={() => selectReport("example")} aria-label="ORBITS worked example">
+        <button className="brand" type="button" onClick={() => selectReport("start")} aria-label="ORBITS start page">
           <span className="brand-symbol"><Orbit size={25} /></span>
           <span><strong>ORBITS</strong><small>Research Studio</small></span>
         </button>
@@ -186,6 +188,7 @@ export default function Home() {
           {selected.data?.status==="FAILED" && <p role="alert">Partial analysis · Only finished sections are shown. {selected.data.error}</p>}
           <p>G · Model judgments and links are proposals. E · Only exact source matches are quotations. Verification pending.</p>
         </div>}
+        {selectedId === "start" && <Start onAnalyze={() => setDialogOpen(true)} onExample={() => selectReport("example")} />}
         {selectedId === "example" && <ReportView key={exampleReport.run_id} report={exampleReport} />}
         {selectedId !== "example" && selected.isLoading && (
           <main className="loading-report" id="main-content"><LoaderCircle className="spin" size={25} /><p>Opening saved analysis…</p></main>
@@ -197,6 +200,12 @@ export default function Home() {
           <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => setDialogOpen(true)} />
         )}
         {selectedId !== "example" && report && <ReportView key={report.run_id+section} report={report} />}
+        {report && selected.data?.status !== "FAILED" && (
+          <section className="next-step" aria-label="Next step">
+            <div><small>NEXT STEP</small><strong>Go through it word by word</strong><p>Opens this paper in Record Foundation, in a new tab.</p></div>
+            <button className="primary-button" type="button" onClick={openWords}><WholeWord size={17} /> Word by word</button>
+          </section>
+        )}
       </div>
 
       {report && (
