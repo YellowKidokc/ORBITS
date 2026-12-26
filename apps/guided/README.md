@@ -16,7 +16,7 @@ Save HTML keeps a standalone interactive copy. Report JSON creates the integrate
 
 ## Question sets and the shared graph
 
-SPINE has a **Question set** menu. The 13 levels never change. A set changes only what is asked at each level. The three built-in sets are SPINE (the default), the review apps' earlier questions and Kimi's report questions. A fourth, Epistemic draft, awaits David's corrections. Answers to each set are kept apart, so swapping back restores them. **Download this set** gives you a file to edit. Change its id or raise its version, then use **Load a question set**. A file that adds, drops, renames or reorders levels is refused. See [../bits](../bits/README.md).
+SPINE has a **Question set** menu. The 13 levels never change. A set changes only what is asked at each level. The four built-in sets are SPINE (the default), the review apps' earlier questions, Kimi's report questions and Epistemic. Answers to each set are kept apart, so swapping back restores them. **Download this set** gives you a file to edit. Change its id or raise its version, then use **Load a question set**. A file that adds, drops, renames or reorders levels is refused. See [../bits](../bits/README.md).
 
 **Check words** runs the word-by-word bit. It lists the words that can change a claim and a question for each. It judges nothing.
 

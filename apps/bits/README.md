@@ -7,7 +7,7 @@ The 13 SPINE levels are the handle. A bit is what goes in it. `python bits.py` l
 | spine-default | questions | `guided/spine.json` |
 | review-questions | questions | `variants/questions-review.json` |
 | kimi-report | questions | `guided/template.json` |
-| epistemic | questions | `epistemic.json` here. A draft, version 0.1, not yet approved by David |
+| epistemic | questions | `epistemic.json` here. Approved by David on 2026-12-26 |
 | word-by-word | method | `words.json` here |
 
 To add a question set to every app, put its file in this folder and rebuild `guided`. To try one first, use **Load a question set** in SPINE.

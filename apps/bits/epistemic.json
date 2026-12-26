@@ -1,9 +1,9 @@
 {
  "schema": "orbits.bit.v1",
  "id": "epistemic",
- "version": "0.1",
- "name": "Epistemic draft",
- "note": "Asks how each thing is known and how strongly it may be said. A draft for David to correct.",
+ "version": "1",
+ "name": "Epistemic",
+ "note": "Asks how each thing is known and how strongly it may be said.",
  "kind": "questions",
  "levels": [
   {

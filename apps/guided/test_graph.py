@@ -95,6 +95,10 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
     p.set_input_files('#bitFile',upload('b.json',own));p.wait_for_function("document.querySelector('#bitSays').textContent==='My set v1 loaded.'")
     assert p.input_value('textarea[data-field=questions][data-i="0"]')=='Mine?'
 
+    # A set that is no longer built in stays in the menu of a review that used it.
+    p.evaluate("extraBits.length=0;edit(1)");assert p.locator('#bit option:checked').inner_text()=='My set v1'
+    p.select_option('#bit',bits.load()[0]['digest']);assert p.locator('#bit option',has_text='My set v1').count()==1
+
     # Claims, links and circular support.
     p.click('.nav-btn[data-nav=graph]')
     p.click('summary:has-text("Add a paper or claim")')

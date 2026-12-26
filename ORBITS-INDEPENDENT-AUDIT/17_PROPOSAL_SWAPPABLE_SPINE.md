@@ -88,7 +88,7 @@ David confirmed `spine.json` as the default question set on 2026-12-26. The othe
 - **Location:** the graph lives in the guided workbench. SPINE writes to it as you answer. Argument review and Independent review join it when you add their exported files. They do not write to it live.
 - **Extra bit:** word-by-word was added, as a method at the Definition level (question 3).
 - **All sets tried are listed** in the report with their fingerprints (question 4). Someone can still clear the graph and start again.
-- **Epistemic set:** a draft (version 0.1) is loaded for David to correct.
+- **Epistemic set:** version 1, approved by David on 2026-12-26. The questions are the same as in draft 0.1.
 - **Not built:** an ontology set. A bit menu in Argument review. Live writing from the other apps. A link to the real Atlas, which needs its original HTML.
 
 ## Pilot result

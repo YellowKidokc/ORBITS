@@ -231,7 +231,7 @@ function edit(index){
   current.recheck??=spine.levels.map(()=>'')
   const sheet=$('#sheet')
   const home=byId(graph.cases,current.case),paperOf=home&&byId(graph.sources,home.source)
-  sheet.innerHTML=`<div class="split"><label>Question set<select class="select" id="bit">${allBits().filter(b=>b.kind==='questions').map(b=>`<option value="${esc(b.digest)}">${esc(bitName(b))}</option>`).join('')}</select></label>
+  sheet.innerHTML=`<div class="split"><label>Question set<select class="select" id="bit">${setsFor(current).map(b=>`<option value="${esc(b.digest)}">${esc(bitName(b))}</option>`).join('')}</select></label>
   <label>Your name<input class="input" id="reviewer" value="${esc(current.reviewer)}" placeholder="Shown beside each answer"></label></div>
   <p id="bitnote">${esc(current.bit.note||'')} The 13 levels stay the same. Answers to each set are kept separately.</p>
   <div class="actions"><button class="btn small" type="button" id="wordCheck">Check words</button><button class="btn small" type="button" id="loadBit">Load a question set</button><button class="btn small" type="button" id="saveBit">Download this set</button><button class="btn small" type="button" data-nav="graph">See it in the graph →</button><input type="file" id="bitFile" accept=".json" hidden></div><output id="bitSays"></output>
@@ -246,7 +246,7 @@ function edit(index){
   ${order===11?'</div>':''}`).join('')+'<output id="progress"></output><output id="guard"></output>'
   $('#direction').value=current.direction
   $('#bit').value=current.bit.digest
-  $('#bit').onchange=e=>{finish();swapBit(allBits().find(b=>b.digest===e.target.value))}
+  $('#bit').onchange=e=>{finish();swapBit(setsFor(current).find(b=>b.digest===e.target.value))}
   $('#loadBit').onclick=()=>$('#bitFile').click()
   $('#bitFile').onchange=async e=>{
     const file=e.target.files[0];e.target.value=''
@@ -300,6 +300,8 @@ function edit(index){
   }
   progress()
 }
+// Every loaded set, plus any older version this review was answered with.
+const setsFor=d=>[...allBits(),d.bit,...Object.values(d.shelf).map(s=>s.bit)].filter((b,i,all)=>b.kind==='questions'&&all.findIndex(x=>x.digest===b.digest)===i)
 // Put this set's answers away and take out the other set's, blank if it has not been used yet.
 function swapBit(bit){
   const d=current,old=d.bit
