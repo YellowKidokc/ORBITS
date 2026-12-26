@@ -7,12 +7,10 @@ import {
   findAnalysisRun,
   listAnalysisRuns,
   saveAnalysisRunOptions,
-  updateAnalysisRun,
 } from "./queries/analysis";
 import { createRouter, publicQuery } from "./middleware";
-import { executeAnalysis } from "./ai/run-analysis";
+import { startRun } from "./start-run";
 import { listModels } from "./ai/ai-client";
-import { log } from "./lib/logger";
 
 const startInput = z.object({
   title: z.string().trim().min(2).max(240),
@@ -89,19 +87,7 @@ export const analysisRouter = createRouter({
       currentStage: "Queued for analysis",
     });
     await saveAnalysisRunOptions({ runId: id, modelId: input.modelId });
-    void executeAnalysis(id).catch(async error => {
-      const message = error instanceof Error ? error.message : String(error);
-      log.error("ORBITS background run escaped its error boundary", {
-        runId: id,
-        error: message,
-      });
-      await updateAnalysisRun(id, {
-        status: "FAILED",
-        currentStage: "Analysis stopped",
-        error: "The run stopped unexpectedly. No automatic retry was made.",
-        completedAt: new Date(),
-      });
-    });
+    await startRun(id);
     return { id };
   }),
 });

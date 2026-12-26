@@ -1,7 +1,7 @@
 import { makeRecord } from "@contracts/record";
 import { RecordImport } from "@/components/RecordImport";
 import { useEffect, useState } from "react";
-import { Download, FileSearch, GitBranch, Layers3, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2 } from "lucide-react";
+import { Download, FileSearch, GitBranch, Layers3, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
@@ -79,6 +79,23 @@ export default function Home() {
     toast.success("Report exported", { description: "The JSON includes source, analysis, and API receipts." });
   }
 
+  // Record Foundation asks for the record once it is ready, so nothing is saved in between.
+  function openWords() {
+    if (!report) return;
+    const record = makeRecord(sections.length ? sections : [report]);
+    const words = window.open("/words/index.html#from-studio", "_blank");
+    if (!words) {
+      toast.error("Your browser blocked the new tab", { description: "Allow pop-ups for this site, then try again." });
+      return;
+    }
+    const hand = async (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.source !== words || event.data !== "orbits.words.ready") return;
+      window.removeEventListener("message", hand);
+      words.postMessage(await record, window.location.origin);
+    };
+    window.addEventListener("message", hand);
+  }
+
   function printReport() {
     document.querySelectorAll("details").forEach((detail) => detail.setAttribute("open", ""));
     window.print();
@@ -152,6 +169,7 @@ export default function Home() {
           <div className="topbar-actions">
             {report && (
               <>
+                <button className="topbar-button" type="button" onClick={openWords} disabled={selected.data?.status==="FAILED"} title="Read this paper word by word" aria-label="Word by word"><WholeWord size={16} /><span>Word by word</span></button>
                 <button className="topbar-button" type="button" onClick={exportReport} disabled={selected.data?.status==="FAILED"} title="Export JSON" aria-label="Export JSON"><Download size={16} /><span>Export</span></button>
                 <button className="topbar-button" type="button" onClick={printReport} title="Print or save as PDF" aria-label="Print or save as PDF"><Printer size={16} /><span>Print</span></button>
                 <button className="topbar-button" type="button" onClick={shareReport} title="Copy report link" aria-label="Copy report link"><Share2 size={16} /><span>Share</span></button>

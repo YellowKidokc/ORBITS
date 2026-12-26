@@ -7,7 +7,7 @@ export function deepseek() {
   if (!apiKey?.trim()) throw new Error("Missing DEEPSEEK_API_KEY");
   return createOpenAICompatible({
     name: "deepseek",
-    baseURL: "https://api.deepseek.com",
+    baseURL: process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com",
     apiKey,
     supportsStructuredOutputs: false,
   })(modelId);

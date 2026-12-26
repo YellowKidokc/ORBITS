@@ -1180,6 +1180,14 @@ const ORBITS_DATA = {
     parseHash();
     await Promise.all(state.documents.map(async doc=>{doc.identity.contentHash=await sha256(doc.text);}));
     runAll(false);renderAll();
+    // Research Studio opens this page and hands over the finished scan.
+    if(location.hash==="#from-studio"&&window.opener&&location.origin!=="null"){
+      window.addEventListener("message",event=>{
+        if(event.origin!==location.origin||event.source!==window.opener||event.data?.schema!=="orbits.record.v1")return;
+        importRecord(event.data).catch(error=>toast(error.message||"Import failed.","error"));
+      });
+      window.opener.postMessage("orbits.words.ready",location.origin);
+    }
   }
   init().catch(error=>{console.error(error);toast("The local foundation could not initialize.","error");});
 })();
