@@ -44,6 +44,10 @@ with sync_playwright() as p:
     assert q.eval_on_selector_all('.arg-map [data-from]','l=>l.map(e=>[e.dataset.from,e.dataset.to])')==[['ARG1','ARG2']]
     q.locator('[data-map-node=ARG1]').click();assert 'ARG2 must be read again' in q.locator('.map-says').inner_text()
     assert q.locator('#ARG2 .argument-top .arg-no b').inner_text()=='2' and q.locator('.arg-map .arg-no').count()==2 and q.locator('.level .arg-head').count()==26
+    q.locator('.path-link[data-view=levels]').click();q.locator('details.level').nth(5).evaluate('e=>{e.open=true}');fold=q.locator('.level').nth(5)
+    assert not fold.locator('.fold-body').first.is_visible() and fold.locator('.fold-state').first.inner_text().startswith('Conditional')
+    fold.locator('.fold-all').click();assert fold.locator('.fold-body:visible').count()==2;fold.locator('.fold-all').click()
+    q.locator('.path-link[data-view=arguments]').click()
     second=q.locator('#ARG2 .arg-figure');assert 'under attack' in second.locator('.ground.hit').inner_text().lower()
     assert '<b>Four</b>' in second.locator('.attack').inner_text() and 'No reply recorded' in second.inner_text()
     assert second.locator('.because li').count()==2 and second.locator('.because strong').inner_text()=='point'
