@@ -250,7 +250,7 @@ function openPanel(n){
     n.roles.forEach(r=>more.push(el('p','role',`${r.argument}: ${r.role}${r.role==='axiom'&&!n.axiom_of.includes(r.argument)?' (not confirmed by removing it)':''}`)));
   }
   if(n.kind==='mark')more.push(el('p','quote',`Paper: “${n.quote}”`),el('p','role',n.on.length?`You marked words inside ${n.on.join(', ')}.`:'The scan quoted nothing at these words.'));
-  if(n.kind==='own')more.push(el('p','',n.not_proved?'Does not prove: '+n.not_proved:'What it does not prove is not written yet.'),el('p','role',n.rule?`In the simulation: ${n.rule.operator_label} only when ${n.rule.dimension_label} ${n.rule.test} ${n.rule.value}. ${n.on?'Switched on.':'Switched off.'}`:'No simulation rule yet.'));
+  if(n.kind==='own')more.push(el('p','',n.not_proved?'Does not prove: '+n.not_proved:'What it does not prove is not written yet.'),el('p','role',n.rule?`In the simulation: ${n.rule.operator_label} only when ${n.rule.dimension_label} ${n.rule.test} ${n.rule.value}. ${n.rule.suggested?'Suggested by the AI, not approved.':n.on?'Switched on.':'Switched off.'}`:'No simulation rule yet.'));
   $('p-more').replaceChildren(...more);
   const acts=$('p-acts');acts.replaceChildren();
   const act=(label,go,cls)=>{const a=document.createElement(typeof go==='string'?'a':'button');a.className='act '+(cls||'');a.textContent=label;typeof go==='string'?a.href=go:a.onclick=go;acts.append(a);};

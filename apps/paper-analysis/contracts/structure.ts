@@ -3,7 +3,7 @@ import { SPINE } from "./spine";
 import type { OwnAxiom } from "./own";
 
 // The 13 levels as a spreadsheet. The Operator Lab reads the same columns back.
-export const COLUMNS = ["ID", "Hub", "Level", "Level name", "Question", "Name", "Statement", "Does not prove", "Whose", "Source", "Simulation", "Allow this action", "Only when", "Test", "Value"] as const;
+export const COLUMNS = ["ID", "Hub", "Level", "Level name", "Question", "Name", "Statement", "Does not prove", "Whose", "Source", "Simulation", "Allow this action", "Only when", "Test", "Value", "Rule status"] as const;
 type Row = Partial<Record<(typeof COLUMNS)[number], string | number>>;
 
 // A cell that starts like a formula gets a leading apostrophe, so a spreadsheet never runs text from a paper.
@@ -44,7 +44,7 @@ export function ownStructure(list: OwnAxiom[], simulations: Record<string, strin
       .sort((a, b) => a.hub.localeCompare(b.hub) || a.level - b.level)
       .map(a => ({
         ID: a.code, Hub: a.hub, ...level(a.level), Name: a.title, Statement: a.statement, "Does not prove": a.not_proved, Whose: a.origin === "scan" ? "AI proposal" : "Yours", Source: a.source,
-        ...(a.rule ? { Simulation: simulations[a.rule.field] ?? a.rule.field, "Allow this action": a.rule.operator, "Only when": a.rule.dimension, Test: a.rule.test, Value: a.rule.value } : {}),
+        ...(a.rule ? { Simulation: simulations[a.rule.field] ?? a.rule.field, "Allow this action": a.rule.operator, "Only when": a.rule.dimension, Test: a.rule.test, Value: a.rule.value, "Rule status": a.rule.suggested ? `AI suggestion: ${a.rule.suggested}` : "Approved" } : {}),
       }))
   );
 }

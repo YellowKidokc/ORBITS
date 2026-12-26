@@ -73,3 +73,32 @@ test("the 13 levels download complete, and an upload adds, changes and never dou
   expect(await api.importStructure([{ code: last.code, axiom: { ...axiom, statement: "Reworded." } }])).toEqual({ added: 0, changed: 1, repeated: 0 });
   await expect(api.importStructure([{ code: "OWN-999", axiom }])).rejects.toThrow("not in your list");
 });
+
+test("suggested rules arrive off, need approval, and never replace a rule or accept a misfit", async () => {
+  vi.stubEnv("DEEPSEEK_API_KEY", "test");
+  const entry = (statement: string, level = 2) => ({ code: "", axiom: { title: statement, statement, not_proved: "", source: "", hub: "S", level, origin: "scan" as const, rule: null, on: true } });
+  await api.importStructure([entry("One."), entry("Two."), entry("Three."), entry("A rival view.", 10)]);
+  const mine = async () => (await api.axioms()).filter(a => a.hub === "S");
+  const [one, two, three, rival] = (await mine()).map(a => a.code);
+  let asked = "";
+  const rule = { operator: "A", dimension: "debt", test: "is", value: "0", reason: "It says so." };
+  vi.stubGlobal("fetch", async (_: unknown, init: RequestInit) => {
+    asked = String(init.body);
+    const content = JSON.stringify({ rules: [{ entry: one, ...rule }, { entry: two, ...rule, value: 7 }, { entry: rival, ...rule }], no_rule: [{ entry: three, reason: "No condition." }] });
+    return Response.json({ id: "x", object: "chat.completion", created: 1, model: "m", choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content } }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } });
+  });
+  const simulation = { field: "b:grace", name: "Grace", note: "", dimensions: [{ id: "debt", label: "Debt", labels: null, min: 0, max: 1 }], operators: [{ id: "A", label: "Awaken", does: "", guards: [] }] };
+  expect(await api.suggestRules({ hub: "S", simulation })).toEqual({ saved: 1, dropped: 2, none: [{ entry: three, reason: "No condition." }], left: 0 });
+  expect(asked).not.toContain("A rival view.");
+  await api.switchHub({ hub: "S", on: true });
+  const [first] = await mine();
+  expect(first).toMatchObject({ on: false, rule: { value: 0, suggested: "It says so." } });
+  const { id, code, edits, removed, ...axiom } = first;
+  void [code, edits, removed];
+  await expect(api.saveAxiom({ id, axiom: { ...axiom, on: true } })).rejects.toThrow("Approve");
+  await api.saveAxiom({ id, axiom: { ...axiom, on: true, rule: { ...axiom.rule!, suggested: undefined } } });
+  await api.suggestRules({ hub: "S", simulation });
+  expect((await mine())[0]).toMatchObject({ on: true });
+  expect((await mine())[0].rule?.suggested).toBeUndefined();
+  vi.unstubAllGlobals();
+});

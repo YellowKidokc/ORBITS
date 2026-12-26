@@ -360,6 +360,7 @@ input[type="range"] { accent-color: #d4af37; cursor: pointer; }
         <sc-for list="{{ hubs }}" as="hb" hint-placeholder-count="1">
           <details open="{{ hb.open }}" style="border-top: 1px solid oklch(35% .025 85 / .72);">
             <summary style="padding: 14px 0; cursor: pointer; font: 400 20px/1.3 'Cormorant Garamond', Georgia, serif; overflow-wrap: anywhere;">{{ hb.name }}<span style="display: block; color: oklch(68% .018 85); font: 400 10px/1.5 'JetBrains Mono', monospace;">{{ hb.meta }}</span></summary>
+            <div style="margin-bottom: 10px;"><button onClick="{{ hb.suggest }}" disabled="{{ suggesting }}" style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ hb.suggestLabel }}</button><span style="display: block; margin-top: 6px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.6; white-space: pre-line;">{{ hb.note }}</span></div>
             <sc-if value="{{ hb.hasRules }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;"><button onClick="{{ hb.allOn }}" style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">Whole hub on</button><button onClick="{{ hb.allOff }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Whole hub off</button></div></sc-if>
             <sc-for list="{{ hb.levels }}" as="lv" hint-placeholder-count="2">
               <div style="padding: 8px 0 8px 12px; border-left: 1px solid {{ lv.edge }};"><span style="color: {{ lv.color }}; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ lv.label }}</span>
@@ -368,8 +369,8 @@ input[type="range"] { accent-color: #d4af37; cursor: pointer; }
             <span style="color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ ow.code }} · {{ ow.state }}</span>
             <span style="display: block; font: 400 22px/1.2 'Cormorant Garamond', Georgia, serif;">{{ ow.title }}</span>
             <span style="display: block; margin: 5px 0; font-size: 13px; line-height: 1.6;">{{ ow.statement }}</span>
-            <span style="display: block; margin-bottom: 9px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.6;">{{ ow.rule }}</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-if value="{{ ow.hasRule }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ow.toggle }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ ow.toggleLabel }}</button></sc-if><button onClick="{{ ow.edit }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Edit</button><button onClick="{{ ow.remove }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Remove</button></div>
+            <span style="display: block; margin-bottom: 9px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.6; white-space: pre-line;">{{ ow.rule }}</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-if value="{{ ow.isIdea }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ow.approve }}" style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">Approve and switch on</button><button onClick="{{ ow.reject }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Turn down</button></sc-if><sc-if value="{{ ow.hasRule }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ow.toggle }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ ow.toggleLabel }}</button></sc-if><button onClick="{{ ow.edit }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Edit</button><button onClick="{{ ow.remove }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Remove</button></div>
           </div>
                 </sc-for>
               </div>
@@ -714,7 +715,7 @@ class Component extends DCLogic {
       fieldKey:sess.fieldKey || ('b:' + ((this.props && this.props.defaultScenario) || 'grace')), choices:sess.choices || {},
       imported:ls('opLab.imported.v1') || {}, saved:ls('opLab.saved.v1') || [], axioms:ls('opLab.axioms.v1') || null,
       saving:false, nameDraft:'', notice:'', noticeErr:false,
-      own:[], found:[], foundNote:'Looking through your scans…', form:BLANK, levels:[], papers:[], paperId:'', starts:ls('opLab.starts.v1') || {}
+      own:[], found:[], foundNote:'Looking through your scans…', form:BLANK, suggesting:'', hubNotes:{}, levels:[], papers:[], paperId:'', starts:ls('opLab.starts.v1') || {}
     };
   })();
   fileRef = React.createRef();
@@ -783,8 +784,9 @@ class Component extends DCLogic {
         const named = d.type === 'enum' ? Object.entries(d.labels || {}).find(([k, v]) => like(k, x.Value) || like(v, x.Value)) : null, value = num(named ? named[0] : x.Value ?? '');
         if (typeof value !== 'number') return bad(`${d.label} needs a value it can have.`);
         rule = { field:sim[0], operator:op[0], operator_label:op[1].label || op[0], dimension:d.id, dimension_label:d.label, test, value };
+        if (/^ai suggestion/i.test(x['Rule status'] || '')) rule.suggested = x['Rule status'].replace(/^ai suggestion:?\s*/i, '').slice(0, 1000) || 'No reason given.';
       }
-      out.push({ code:x.ID || '', axiom:{ title:(x.Name || x.Statement).slice(0, 80), statement:x.Statement.slice(0, 2000), not_proved:x['Does not prove'] || '', source:(x.Source || '').slice(0, 500), hub:x.Hub || '', level, origin:/^ai/i.test(x.Whose || '') ? 'scan' : 'you', rule, on:true } });
+      out.push({ code:x.ID || '', axiom:{ title:(x.Name || x.Statement).slice(0, 80), statement:x.Statement.slice(0, 2000), not_proved:x['Does not prove'] || '', source:(x.Source || '').slice(0, 500), hub:x.Hub || '', level, origin:/^ai/i.test(x.Whose || '') ? 'scan' : 'you', rule, on:!(rule && rule.suggested) } });
       if (x.Statement.length > 2000) bad('the statement is longer than 2,000 characters.');
     });
     if (errs.length) return this.say('Nothing was brought in.\n' + errs.slice(0, 8).join('\n') + (errs.length > 8 ? `\nand ${errs.length - 8} more.` : ''), true);
@@ -1072,7 +1074,26 @@ class Component extends DCLogic {
     const valueName = r => { const d = (this.rawField(r.field).dimensions || []).find(x => x.id === r.dimension); return d ? fmt(d, r.value) : r.value; };
     const grab = (input, name) => studio('own.structure', input).then(x => download(name, x, 'text/csv')).catch(e => this.say(e.message, true));
     const paperName = slug((st.papers.find(x => x.v === st.paperId) || {}).t);
+    // What one suggestion would do by itself, from the same starting values.
+    const effect = a => {
+      const base = this.getField(a.rule.field, false), op = base.operators[a.rule.operator]; if (!op) return 'That action is not in this simulation.';
+      const g = clone(base), choices = a.rule.field === st.fieldKey ? st.choices : {}; g.operators[a.rule.operator].requires = [...(op.requires || []), guardOf(a)];
+      return runField(g, choices).trace.some(t => !t.allowed && t.fail.boundary === a.code) ? `By itself it would refuse “${op.label || a.rule.operator}” in this run.` : 'By itself it would change nothing in this run.';
+    };
+    const suggest = hub => {
+      if (st.fieldKey.startsWith('s:')) return this.say('A saved run is a fixed copy. Choose another simulation first.', true);
+      const simulation = { field:st.fieldKey, name:f.name, note:(f.note || '').slice(0, 2000), dimensions:usable.map(d => ({ id:d.id, label:d.label, labels:d.type === 'enum' ? d.labels || {} : null, min:d.min ?? 0, max:d.max ?? 1 })),
+        operators:Object.entries(this.rawField(st.fieldKey).operators).map(([id, o]) => ({ id, label:o.label || id, does:(o.say || '').slice(0, 1000), guards:(o.requires || []).map(r => `${r.when} (${r.fail || ''})`.slice(0, 500)) })) };
+      this.setState({ suggesting:hub + '|' });
+      studio('own.suggestRules', { hub, simulation }, true).then(async got => {
+        await this.loadOwn();
+        const note = [`${got.saved} suggested for “${f.name}”.` + (got.dropped ? ` ${got.dropped} did not fit the simulation and were dropped.` : '') + (got.left ? ` ${got.left} entries were not read this time.` : ''), ...got.none.map(n => `${n.entry}: no rule. ${n.reason}`)].join('\n');
+        this.setState({ suggesting:'', hubNotes:Object.assign({}, this.state.hubNotes, { [hub]:note }) });
+        this.say(got.saved ? `${got.saved} rules suggested. All are off until you approve them.` : 'The AI found no honest rule here. The reasons are in the hub.');
+      }).catch(e => { this.setState({ suggesting:'' }); this.say('No rules were suggested: ' + e.message, true); });
+    };
     const make = {
+      suggesting:!!st.suggesting,
       papers:st.papers.length ? st.papers : [{ v:'', t:'No finished scan yet' }], paperId:st.paperId, onPaper:e => this.setState({ paperId:e.target.value }),
       dlPaper:() => st.paperId ? grab({ runId:st.paperId }, paperName + '.13-levels.csv') : this.say('Scan a paper first.', true), dlBlank:() => grab({}, 'blank.13-levels.csv'), dlMine:() => grab({ mine:true }, 'mine.13-levels.csv'),
       bringIn:() => st.paperId ? studio('own.structure', { runId:st.paperId }).then(x => this.importSheet(x)).catch(e => this.say(e.message, true)) : this.say('Scan a paper first.', true),
@@ -1087,14 +1108,16 @@ class Component extends DCLogic {
         dimension:dim ? dim.id : '', onDimension:e => set({ dimension:e.target.value, value:'' }), dimensions:usable.map(d => ({ v:d.id, t:d.label })),
         onTest:type('test'), tests:Object.keys(TESTS).map(v => ({ v, t:v })), value:val, onValue:type('value'), values:dim ? opts(dim) : [], pickValue:!!dim && dim.type === 'enum', typeValue:!!dim && dim.type !== 'enum',
         save:saveAxiom, clear:() => this.setState({ form:BLANK }) },
-      hubs:[...new Set(st.own.map(a => a.hub))].map(hub => { const all = st.own.filter(a => a.hub === hub), rules = all.filter(a => a.rule); return {
-        name:hub || 'On their own', meta:`${all.length} ${all.length === 1 ? 'entry' : 'entries'} · ${rules.filter(a => a.on).length} of ${rules.length} rules on`, open:st.own.length <= 12, hasRules:rules.length > 0,
+      hubs:[...new Set(st.own.map(a => a.hub))].map(hub => { const all = st.own.filter(a => a.hub === hub), rules = all.filter(a => a.rule && !a.rule.suggested), ideas = all.filter(a => a.rule && a.rule.suggested).length; return {
+        name:hub || 'On their own', meta:`${all.length} ${all.length === 1 ? 'entry' : 'entries'} · ${rules.filter(a => a.on).length} of ${rules.length} rules on` + (ideas ? ` · ${ideas} suggested, waiting for you` : ''), suggest:() => suggest(hub), suggestLabel:st.suggesting === hub + '|' ? 'Asking DeepSeek…' : `Suggest rules for “${f.name}” · uses DeepSeek credit`, note:st.hubNotes[hub] || '', open:st.own.length <= 12, hasRules:rules.length > 0,
         allOn:() => write('own.switchHub', { hub, on:true }, 'The whole hub is on.'), allOff:() => write('own.switchHub', { hub, on:false }, 'The whole hub is off.'),
-        levels:st.levels.map(l => { const items = all.filter(a => a.level === l.n); return { label:`${pad(l.n)} ${l.name}${items.length ? '' : ' · empty'}`, color:items.length ? K.gold : K.open, edge:items.length ? K.gold : K.line, items:items.map(a => ({ ...a, state:(a.origin === 'scan' ? 'AI proposal · ' : 'yours · ') + (a.rule ? (a.on ? 'rule on' : 'rule off') : 'no rule'), hasRule:!!a.rule, toggleLabel:a.on ? 'Switch off' : 'Switch on',
-        rule:a.rule ? `${a.rule.operator_label}: only when ${a.rule.dimension_label} ${a.rule.test} ${valueName(a.rule)} · in ${this.rawField(a.rule.field).name}` : 'No rule yet, so it changes nothing in the simulation.',
+        levels:st.levels.map(l => { const items = all.filter(a => a.level === l.n); return { label:`${pad(l.n)} ${l.name}${items.length ? '' : ' · empty'}`, color:items.length ? K.gold : K.open, edge:items.length ? K.gold : K.line, items:items.map(a => ({ ...a, state:(a.origin === 'scan' ? 'AI proposal · ' : 'yours · ') + (a.rule ? (a.rule.suggested ? 'rule suggested by the AI, off' : a.on ? 'rule on' : 'rule off') : 'no rule'), hasRule:!!a.rule && !a.rule.suggested, isIdea:!!(a.rule && a.rule.suggested),
+        approve:() => write('own.saveAxiom', { id:a.id, axiom:Object.assign(strip(a), { rule:Object.assign({}, a.rule, { suggested:undefined }), on:true }) }, `${a.code} is approved and on.`),
+        reject:() => write('own.saveAxiom', { id:a.id, axiom:Object.assign(strip(a), { rule:null, on:true }) }, `${a.code}: the suggestion was turned down.`), toggleLabel:a.on ? 'Switch off' : 'Switch on',
+        rule:a.rule ? `${a.rule.operator_label}: only when ${a.rule.dimension_label} ${a.rule.test} ${valueName(a.rule)} · in ${this.rawField(a.rule.field).name}` + (a.rule.suggested ? `\nWhy: ${a.rule.suggested}\n${effect(a)}` : '') : 'No rule yet, so it changes nothing in the simulation.',
         toggle:() => write('own.saveAxiom', { id:a.id, axiom:Object.assign(strip(a), { on:!a.on }) }, a.on ? `${a.code} is off.` : `${a.code} is on.`),
         remove:() => write('own.removeAxiom', { id:a.id }, `${a.code} removed.`),
-        edit:() => { this.setState({ fieldKey:a.rule ? a.rule.field : st.fieldKey, pos:null, sel:null, form:Object.assign({}, BLANK, strip(a), { id:a.id, useRule:!!a.rule }, a.rule ? { operator:a.rule.operator, dimension:a.rule.dimension, test:a.rule.test, value:String(a.rule.value) } : {}) }); window.scrollTo({ top:0 }); } })) }; }) }; }),
+        edit:() => { this.setState({ fieldKey:a.rule ? a.rule.field : st.fieldKey, pos:null, sel:null, form:Object.assign({}, BLANK, strip(a), { id:a.id, on:a.on || !!(a.rule && a.rule.suggested), useRule:!!a.rule }, a.rule ? { operator:a.rule.operator, dimension:a.rule.dimension, test:a.rule.test, value:String(a.rule.value) } : {}) }); window.scrollTo({ top:0 }); } })) }; }) }; }),
       hubCount:new Set(st.own.map(a => a.hub)).size, ownCount:st.own.length, noOwn:!st.own.length, foundNote:st.foundNote,
       found:st.found.map(x => ({ ...x, use:() => { this.setState({ form:Object.assign({}, BLANK, { title:x.text.slice(0, 80), statement:x.text, source:x.where }) }); window.scrollTo({ top:0 }); } })),
       sims:list.map(x => ({ v:x.key, t:x.savedName || x.f.name })), simKey:st.fieldKey, onSim:e => this.setState({ fieldKey:e.target.value, choices:{}, pos:null, sel:null }),

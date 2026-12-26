@@ -21,7 +21,19 @@ export const ruleSchema = z.object({
   dimension_label: z.string().max(200),
   test: z.enum(["is", "is not", "at least", "at most"]),
   value: z.union([z.number().finite(), z.string().max(200)]),
+  // The AI's reason. While it is here the rule is only a suggestion and cannot be switched on.
+  suggested: z.string().max(1000).optional(),
 });
+// What the AI is told about a simulation. It is description only, never code to run.
+const short = z.string().max(200);
+export const simulationSchema = z.object({
+  field: z.string().min(1).max(120),
+  name: short,
+  note: z.string().max(2000),
+  dimensions: z.array(z.object({ id: short, label: short, labels: z.record(short, short).nullable(), min: z.number(), max: z.number() })).min(1).max(40),
+  operators: z.array(z.object({ id: short, label: short, does: z.string().max(1000), guards: z.array(z.string().max(500)).max(20) })).min(1).max(60),
+});
+export type Simulation = z.infer<typeof simulationSchema>;
 export const axiomSchema = z.object({
   title: z.string().trim().min(2).max(160),
   statement: z
@@ -38,7 +50,7 @@ export const axiomSchema = z.object({
   origin: z.enum(["you", "scan"]),
   rule: ruleSchema.nullable(),
   on: z.boolean(),
-});
+}).refine(a => !(a.on && a.rule?.suggested), "Approve the suggested rule before switching it on.");
 
 export const importSchema = z.array(z.object({ code: z.string().max(20), axiom: axiomSchema })).max(200);
 

@@ -1,7 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { blankStructure, ownStructure, paperStructure } from "@contracts/structure";
-import { axiomSchema, importSchema, markSchema, passages, type Mark, type OwnAxiom } from "@contracts/own";
+import { axiomSchema, importSchema, markSchema, simulationSchema, passages, type Mark, type OwnAxiom } from "@contracts/own";
+import { friendlyAiError } from "./ai/call";
+import { suggestRules } from "./ai/suggest-rules";
 import { findAnalysisRun } from "./queries/analysis";
 import { addOwnAxioms, listOwn, removeOwn, saveOwn } from "./queries/own";
 import { createRouter, publicQuery } from "./middleware";
@@ -83,7 +85,7 @@ export const ownRouter = createRouter({
       if (code && !old) throw new TRPCError({ code: "BAD_REQUEST", message: `${code} is not in your list. Clear its ID to add it as new.` });
       if (old) {
         const before = axiomSchema.parse(old);
-        const after = { ...axiom, on: old.on };
+        const after = { ...axiom, on: old.on && !axiom.rule?.suggested };
         if (JSON.stringify(before) === JSON.stringify(after)) continue;
         await saveOwn("axiom", "", old.id, after);
         changed++;
@@ -96,8 +98,28 @@ export const ownRouter = createRouter({
     await addOwnAxioms(fresh);
     return { added: fresh.length, changed, repeated };
   }),
+  // Suggestions are saved switched off. An entry that has a rule is never touched.
+  suggestRules: publicQuery.input(z.object({ hub: z.string().max(240), simulation: simulationSchema })).mutation(async ({ input }) => {
+    // Challenges and alternatives are not what the argument holds, so they never become its rules.
+    const open = (list: Awaited<ReturnType<typeof axioms>>) => list.filter(a => a.hub === input.hub && !a.rule && a.level !== 9 && a.level !== 10);
+    const waiting = open(await axioms());
+    const entries = waiting.slice(0, 60);
+    if (!entries.length) throw new TRPCError({ code: "BAD_REQUEST", message: "Every entry here already has a rule, or is a challenge or alternative." });
+    const found = await suggestRules(entries, input.simulation).catch(error => {
+      throw new TRPCError({ code: "BAD_GATEWAY", message: friendlyAiError(error) });
+    });
+    const now = open(await axioms());
+    let saved = 0;
+    for (const { entry, rule } of found.rules) {
+      const a = now.find(x => x.code === entry);
+      if (!a) continue;
+      await saveOwn("axiom", "", a.id, { ...axiomSchema.parse(a), rule, on: false });
+      saved++;
+    }
+    return { saved, dropped: found.dropped, none: found.none, left: waiting.length - entries.length };
+  }),
   switchHub: publicQuery.input(z.object({ hub: z.string().max(240), on: z.boolean() })).mutation(async ({ input }) => {
-    for (const a of (await axioms()).filter(a => a.hub === input.hub && a.rule && a.on !== input.on))
+    for (const a of (await axioms()).filter(a => a.hub === input.hub && a.rule && !a.rule.suggested && a.on !== input.on))
       await saveOwn("axiom", "", a.id, { ...axiomSchema.parse(a), on: input.on });
   }),
   removeAxiom: publicQuery.input(z.object({ id })).mutation(({ input }) => removeOwn("axiom", input.id)),
