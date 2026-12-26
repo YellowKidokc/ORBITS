@@ -36,6 +36,10 @@ with sync_playwright() as p:
     paper={'model':'m','calls':[],'map':{'not_examined':[],'statements':[say('R1','One.'),say('R2','Two.'),say('R3','Three.'),say('R4','<b>Four</b>')],'arguments':[arg('ARG1','R2'),arg('ARG2','R3')]},
         'readings':[read('ARG1',[('R1','axiom','')]),read('ARG2',[('R2','premise',''),('R4','challenge','R2')])]}
     assert load({**scan,'reports':[],'paper':paper})==(False,'Old scan')
+    # The cover states the author's end claim, its axioms and the finding from the record. Gaps are named once, in Review.
+    cover=q.locator('#cover').inner_text();assert 'Three.' in cover and 'One.' in cover and 'Holds on its conditions' in cover and 'No person has approved it' in cover,cover
+    assert q.locator('.cover-orbit g.on:not(.lens)').count()==13 and 'open item' in q.locator('#review-open').text_content()
+    q.locator('.path-link[data-view=levels]').click();assert not q.locator('#level-alerts .notice.error').is_visible() and not q.locator('.blank-proposal').first.is_visible()
     q.locator('.path-link[data-view=arguments]').click()
     assert q.eval_on_selector_all('.arg-map [data-from]','l=>l.map(e=>[e.dataset.from,e.dataset.to])')==[['ARG1','ARG2']]
     q.locator('[data-map-node=ARG1]').click();assert 'ARG2 must be read again' in q.locator('.map-says').inner_text()
