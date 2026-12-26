@@ -112,17 +112,17 @@ const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const $=id=>document.getElementById(id);
 let W,H,DPR,tx=0,ty=0,scale=1,NODES=[],EDGES=[],byId={},aside=null,ready=false;
 const VOICE={author:'The author’s own position',objection:'An objection, not the author’s belief',quotation:'Quoted from someone else',concession:'Granted only for the moment',reviewer_proposed:'Not stated by the paper. Proposed by the AI',unclear:'The scan could not tell whose view this is'};
-const COL={mark:'#f0a070',own:'#f0a070',series:'#c9a227',paper:'#7ab5e8',argument:'#a78bfa',AXIOM:'#d4af37',FOUNDATION:'#c49a40',CONCLUSION:'#e8e2d6',EVIDENCE:'#e8c547',CHALLENGE:'#f87171',DEFINITION:'#7ab5e8',PREMISE:'#a8a296',ALTERNATIVE:'#c08bd6',INTERPRETATION:'#c08bd6',UNCLEAR:'#8a8478'};
+const COL={mark:'#f0a070',own:'#f0a070',shared:'#6fc7a8',SHARED:'#6fc7a8',series:'#c9a227',paper:'#7ab5e8',argument:'#a78bfa',AXIOM:'#d4af37',FOUNDATION:'#c49a40',CONCLUSION:'#e8e2d6',EVIDENCE:'#e8c547',CHALLENGE:'#f87171',DEFINITION:'#7ab5e8',PREMISE:'#a8a296',ALTERNATIVE:'#c08bd6',INTERPRETATION:'#c08bd6',UNCLEAR:'#8a8478'};
 const ORDER=['AXIOM','CONCLUSION','CHALLENGE','EVIDENCE','DEFINITION','FOUNDATION','PREMISE','INTERPRETATION','ALTERNATIVE','UNCLEAR'];
 const tagColor=t=>COL[t]||COL[t.toLowerCase()]||'#8a8478';
 const nodeColor=n=>n.kind==='statement'?tagColor(ORDER.find(t=>n.tags.includes(t))||'PREMISE'):COL[n.kind]||'#d4af37';
-const nodeR=n=>({series:26,axiom0:20,paper:18,argument:12}[n.kind]||8);
+const nodeR=n=>({series:26,axiom0:20,paper:18,argument:12,shared:12}[n.kind]||8);
 const small=n=>n.kind==='statement'||n.kind==='mark';
 const seen=n=>small(n)?scale>.38:n.kind==='argument'?scale>.12:true;
 const named=n=>small(n)?scale>.85:n.kind==='argument'?scale>.42:true;
 
 const active=new Set();
-['SERIES','PAPER','ARGUMENT',...ORDER,'YOUR MARK','YOUR AXIOM'].forEach(t=>{
+['SERIES','SHARED','PAPER','ARGUMENT',...ORDER,'YOUR MARK','YOUR AXIOM'].forEach(t=>{
   const b=document.createElement('button');b.className='chip';b.textContent=t;b.setAttribute('aria-pressed','false');
   b.onclick=()=>{active.has(t)?active.delete(t):active.add(t);b.classList.toggle('on');b.setAttribute('aria-pressed',active.has(t));draw();};
   $('filters').appendChild(b);
@@ -131,25 +131,41 @@ const passes=n=>!active.size||n.tags.some(t=>active.has(t));
 const visible=n=>passes(n)&&(active.size?true:seen(n));
 
 // Papers sit on a grid under their series. Arguments circle their paper, statements circle the argument they belong to.
-function build(papers,own){
+function build(papers,own,series){
   const add=n=>{NODES.push(n);byId[n.id]=n;return n;};
-  const hub=add({id:'SERIES-NONE',kind:'series',label:'Not in a series yet',tags:['SERIES'],x:0,y:0,papers:papers.length,desc:'Papers you have scanned. Series cannot be set yet, so they all hang here for now.'});
+  const placed=new Set(),groups=series.map(s=>({s,list:s.papers.filter(id=>!placed.has(id)&&placed.add(id)).map(id=>papers.find(p=>p.id===id)).filter(Boolean)}));
+  const rest=papers.filter(p=>!placed.has(p.id));let top=0;
+  groups.forEach(({s,list})=>{
+    const hub=add({id:s.id,kind:'series',label:s.title,short:s.question,tags:['SERIES'],x:0,y:top,papers:s.papers.length,shared:s.shared.length,declared:s.declared,desc:s.assessment});
+    s.shared.forEach((r,i)=>add({...r,id:s.id+'/'+r.id,short:r.id,series:s.id,kind:'shared',label:r.text,tags:['SHARED',...(r.axiom?['AXIOM']:[])],x:(i%6-(Math.min(6,s.shared.length-6*Math.floor(i/6))-1)/2)*210,y:top+110+Math.floor(i/6)*90,desc:r.text}));
+    top=shelf(list,top+(s.shared.length?110+Math.ceil(s.shared.length/6)*90:0),add);
+    s.papers.forEach(id=>EDGES.push({a:hub.id,b:id,role:'contains'}));
+    s.shared.forEach(r=>{EDGES.push({a:hub.id,b:s.id+'/'+r.id,role:'contains'});r.members.forEach(m=>EDGES.push({a:s.id+'/'+r.id,b:m,role:'same'}));});
+    top+=420;
+  });
+  if(rest.length){const hub=add({id:'SERIES-NONE',kind:'series',label:'Not in a series',tags:['SERIES'],x:0,y:top,papers:rest.length,desc:'Papers you have scanned that are not in a finished series.'});shelf(rest,top,add);rest.forEach(p=>EDGES.push({a:hub.id,b:p.id,role:'contains'}));}
+  finish(papers,own,add);
+}
+// Lays papers out in rows under their hub and returns where the last row ends.
+function shelf(papers,top,add){
   const plans=papers.map(p=>{
     const n=p.arguments.length,ring=n?Math.max(230,n*68):0;
     return{p,ring,size:n?2*(ring+260):420};
   });
   const cols=Math.max(1,Math.ceil(Math.sqrt(papers.length))),rows=[];
   for(let i=0;i<plans.length;i+=cols)rows.push(plans.slice(i,i+cols));
-  let y=160;
+  let y=top+160;
   rows.forEach(row=>{
     const wide=row.reduce((a,x)=>a+x.size,0),tall=Math.max(...row.map(x=>x.size));let x=-wide/2;
     row.forEach(plan=>{place(plan,x+plan.size/2,y+tall/2,add);x+=plan.size;});y+=tall;
   });
+  return y;
+}
+function finish(papers,own,add){
   const uses=papers.flatMap(p=>p.links.filter(l=>l.from==='A0').map(l=>({a:'A0',b:p.id+'/'+l.to,role:l.role})));
   add({id:'A0',kind:'axiom0',label:'A0 · God Is',tags:['FOUNDATION'],x:-240,y:-60,used:uses.map(u=>u.b),desc:'The framework’s one commitment, counted once. God is the reality; this is the statement that admits it. It is shown for context and joined only to arguments that use it.'});
   EDGES.push(...uses);
   own.filter(o=>o.level===2).forEach((o,i)=>add({id:'OWN/'+o.id,kind:'own',short:o.code,label:o.code+' · '+o.title,tags:['YOUR AXIOM'],x:-460-(i%2)*190,y:-60+Math.floor(i/2)*90,desc:o.statement,not_proved:o.not_proved,rule:o.rule,on:o.on,source:o.source}));
-  papers.forEach(p=>EDGES.push({a:hub.id,b:p.id,role:'contains'}));
 }
 function place({p,ring},x,y,add){
   add({...p,kind:'paper',label:p.title,tags:p.mapped?['PAPER']:['PAPER','NOT MAPPED'],x,y,desc:p.mapped?p.assessment:'This scan was made before arguments were mapped. Scan the paper again to see its structure.'});
@@ -227,20 +243,20 @@ cv.addEventListener('dblclick',e=>{const n=pick(e.clientX,e.clientY);n?enter(n):
 $('zin').onclick=()=>zoom(1.25);$('zout').onclick=()=>zoom(1/1.25);$('zreset').onclick=()=>{aside=null;home();};
 function pick(mx,my){let best=null,bd=1e9;NODES.forEach(n=>{if(!visible(n))return;const[x,y]=at(n),d=Math.hypot(mx-x,my-y);if(d<nodeR(n)*Math.sqrt(scale)+9&&d<bd){bd=d;best=n;}});return best;}
 function enter(n){
-  const near=n.kind==='paper'?NODES.filter(m=>m===n||m.run===n.id):n.kind==='argument'?[n,...EDGES.filter(e=>e.a===n.id||e.b===n.id).map(e=>byId[e.a===n.id?e.b:e.a]).filter(m=>m.kind==='statement')]:small(n)||n.kind==='own'?[n]:NODES;
+  const near=n.kind==='shared'?[n,...n.members.map(m=>byId[m]).filter(Boolean)]:n.kind==='paper'?NODES.filter(m=>m===n||m.run===n.id):n.kind==='argument'?[n,...EDGES.filter(e=>e.a===n.id||e.b===n.id).map(e=>byId[e.a===n.id?e.b:e.a]).filter(m=>m.kind==='statement')]:small(n)||n.kind==='own'?[n]:NODES;
   frame(near,small(n)?1.8:1.4);
 }
 const panel=$('panel');
 function closePanel(){panel.classList.remove('open');panel.inert=true;}
 $('closep').onclick=closePanel;
 function openPanel(n){
-  const names={series:'Series hub',axiom0:'Framework · context',paper:'Paper',argument:'Argument',statement:'Statement',mark:'Your mark',own:'Your axiom'};
+  const names={series:'Series hub',shared:'One statement, several papers',axiom0:'Framework · context',paper:'Paper',argument:'Argument',statement:'Statement',mark:'Your mark',own:'Your axiom'};
   $('p-kind').textContent=names[n.kind];$('p-label').textContent=n.label;$('p-id').textContent=n.short||(n.kind==='axiom0'?'A0':'');
   $('p-desc').textContent=n.kind==='statement'?'':n.desc||(n.kind==='mark'?'No note.':'');
   const el=(tag,cls,text)=>{const x=document.createElement(tag);x.className=cls||'';x.textContent=text||'';return x;};
   $('p-tags').replaceChildren(...n.tags.map(t=>{const s=el('span','tag',t),c=tagColor(t);s.style.cssText=`color:${c};border:1px solid ${c}55;background:${c}14`;return s;}));
   const kin=k=>NODES.filter(m=>m.run===n.id&&m.kind===k).length;
-  const rows=n.kind==='series'?[['Papers',n.papers]]:n.kind==='paper'?[['Arguments',kin('argument')],['Statements',kin('statement')]]:n.kind==='argument'?[['Assessment',n.finding]]:n.kind==='axiom0'?[['Used by',n.used.length+' arguments']]:[];
+  const rows=n.kind==='series'?[['Papers',n.papers],...(n.shared===undefined?[]:[['Shared statements',n.shared]])]:n.kind==='shared'?[['Papers using it',n.members.length]]:n.kind==='paper'?[['Arguments',kin('argument')],['Statements',kin('statement')]]:n.kind==='argument'?[['Assessment',n.finding]]:n.kind==='axiom0'?[['Used by',n.used.length+' arguments']]:[];
   $('p-stats').replaceChildren(...rows.map(([k,v])=>{const d=el('div','stat');d.append(el('div','k',k),el('div','v',String(v)));return d;}));
   const more=[];
   if(n.kind==='argument'){more.push(el('p','',VOICE[n.standing]+'.'));const ol=el('ol','levels');n.levels.forEach((l,i)=>{const li=el('li');li.append(el('b','',String(i+1).padStart(2,'0')),el('span','',l.label),el('em','',l.finding));ol.append(li);});more.push(ol);}
@@ -249,6 +265,9 @@ function openPanel(n){
     if(n.quote)more.push(el('p',n.exact?'quote':'warn',n.exact?`Paper: “${n.quote}”`:'The AI offered a quote that is not in the paper word for word.'));
     n.roles.forEach(r=>more.push(el('p','role',`${r.argument}: ${r.role}${r.role==='axiom'&&!n.axiom_of.includes(r.argument)?' (not confirmed by removing it)':''}`)));
   }
+  if(n.kind==='series'&&n.shared!==undefined)more.push(el('p','role',n.declared?'Declared foundation: '+n.declared:'No foundation is declared, so the series axiom stays open.'));
+  if(n.kind==='shared'){more.push(el('p','',n.why));n.members.forEach(m=>{const s=byId[m];if(s)more.push(el('p','role',`${byId[s.run].label} · ${s.roles.map(r=>r.argument+': '+r.role).join(', ')||'no recorded use'}`));});
+    if(n.carried)more.push(el('p','role','One paper argues for it and another builds on it.'));if(n.disputed)more.push(el('p','warn','Used in one paper and challenged in another.'));}
   if(n.kind==='mark')more.push(el('p','quote',`Paper: “${n.quote}”`),el('p','role',n.on.length?`You marked words inside ${n.on.join(', ')}.`:'The scan quoted nothing at these words.'));
   if(n.kind==='own')more.push(el('p','',n.not_proved?'Does not prove: '+n.not_proved:'What it does not prove is not written yet.'),el('p','role',n.rule?`In the simulation: ${n.rule.operator_label} only when ${n.rule.dimension_label} ${n.rule.test} ${n.rule.value}. ${n.rule.suggested?'Suggested by the AI, not approved.':n.on?'Switched on.':'Switched off.'}`:'No simulation rule yet.'));
   $('p-more').replaceChildren(...more);
@@ -256,9 +275,10 @@ function openPanel(n){
   const act=(label,go,cls)=>{const a=document.createElement(typeof go==='string'?'a':'button');a.className='act '+(cls||'');a.textContent=label;typeof go==='string'?a.href=go:a.onclick=go;acts.append(a);};
   if(n.kind!=='series'&&n.kind!=='axiom0')act('Zoom in',()=>enter(n));
   if(n.kind==='own')act('Open it in the Operator Lab','/lab/index.html#view=make','blue');
-  if(n.kind==='statement'){
+  if(n.kind==='series'&&n.shared!==undefined)act('Open the series reading','/#run='+encodeURIComponent(n.id),'blue');
+  if(n.kind==='statement'||n.kind==='shared'){
     act(aside===n?'Put it back':'Set it aside. What reopens?',()=>{aside=aside===n?null:n;openPanel(n);draw();});
-    if(aside===n)more.length,$('p-more').append(el('p','warn',n.reopens.length?`Reopens ${n.reopens.map(id=>byId[id].short).join(', ')}. Reopened means read it again, not refuted.`:'No argument in the recorded links needs it.'));
+    if(aside===n)$('p-more').append(el('p','warn',n.reopens.length?`Reopens ${n.reopens.map(id=>byId[id]).filter(Boolean).map(a=>a.short+(n.kind==='shared'?' in '+byId[a.run].label:'')).join(', ')}. Reopened means read it again, not refuted.`:'No argument in the recorded links needs it.'));
   }
   const run=n.kind==='paper'?n.id:n.run;
   if(run)act('Word by word','/words/index.html?run='+encodeURIComponent(run));
@@ -274,10 +294,13 @@ async function ask(name,input){
   closePanel();
   try{
     say('Loading your papers…');
-    const runs=(await ask('list')).filter(r=>r.status==='COMPLETE'),papers=[];
+    const runs=(await ask('list')).filter(r=>r.status==='COMPLETE'&&r.sourceKind!=='series'),papers=[];
     for(let i=0;i<runs.length;i+=6)papers.push(...await Promise.all(runs.slice(i,i+6).map(r=>ask('atlasPaper',{id:r.id}))));
     if(!papers.length)return say('Nothing is on the map yet. A paper appears here once its scan finishes.',true);
-    build(papers,await ask('own.axioms'));ready=true;$('notice').hidden=true;resize();home();
+    const series=await ask('atlasSeries');
+    // A series can use a paper whose sections are unfinished, or an older scan than the list holds.
+    for(const id of new Set(series.flatMap(s=>s.papers)))if(!papers.some(p=>p.id===id))papers.push(await ask('atlasPaper',{id}));
+    build(papers,await ask('own.axioms'),series);ready=true;$('notice').hidden=true;resize();home();
     const n=byId[new URLSearchParams(location.search).get('focus')];if(n){enter(n);openPanel(n);}
   }catch(error){say('The Atlas could not load your papers ('+error.message+'). Refresh to try again.');}
 })();

@@ -172,7 +172,7 @@ export const metricsSchema = z.object({
 export const apiCallSchema = z.object({
   mode: z.literal("Generate").optional(),
   id: z.string(),
-  stage: z.enum(["SURVEY", "ORBITS", "ADVERSARIAL", "SPINE", "SYNTHESIS", "DISCOVERY", "ARGUMENTS", "ARGUMENT", "TOGETHER"]),
+  stage: z.enum(["SURVEY", "ORBITS", "ADVERSARIAL", "SPINE", "SYNTHESIS", "DISCOVERY", "ARGUMENTS", "ARGUMENT", "TOGETHER", "SERIES"]),
   status: z.enum(["RUNNING", "COMPLETE", "FAILED"]),
   started_at: z.string(),
   duration_ms: z.number().int().nonnegative(),

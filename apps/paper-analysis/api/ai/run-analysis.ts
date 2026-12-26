@@ -31,6 +31,7 @@ import {
 } from "@contracts/record";
 import { callModel, friendlyAiError, sourcePacket } from "./call";
 import { readPaper } from "./read-paper";
+import { executeSeries } from "./read-series";
 import { frameworkRules } from "@contracts/spine";
 
 function checkQuotes(text: string, claims: SurveyOutput["claims"]) {
@@ -42,6 +43,7 @@ function checkQuotes(text: string, claims: SurveyOutput["claims"]) {
 export async function executeAnalysis(runId: string): Promise<void> {
   const run = await findAnalysisRun(runId);
   if (!run) return;
+  if (run.sourceKind === "series") return executeSeries(runId);
   const fullSource: OrbitsSource = {
     title: run.title,
     kind: run.sourceKind as OrbitsSource["kind"],

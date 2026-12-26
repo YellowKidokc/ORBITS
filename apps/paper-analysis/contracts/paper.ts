@@ -102,7 +102,7 @@ export const RECHECK: Record<number, number[]> = {
   11: [11, 12, 13], 12: [12, 13], 13: [13],
 };
 
-const NEEDED = new Set(["foundation", "axiom", "definition", "premise", "evidence"]);
+export const NEEDED = new Set<string>(["foundation", "axiom", "definition", "premise", "evidence"]);
 
 function needs(paper: PaperReading) {
   const targets = new Map(paper.map?.arguments.map(a => [a.id, a.target]));

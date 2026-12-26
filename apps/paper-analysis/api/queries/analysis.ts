@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, lt, notInArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import {
   analysisRunOptions,
   analysisRuns,
@@ -152,4 +152,29 @@ export async function markStage(id: string, currentStage: string): Promise<boole
 export async function isStopped(id: string): Promise<boolean> {
   const rows = await getDb().select({ status: analysisRuns.status }).from(analysisRuns).where(eq(analysisRuns.id, id));
   return ["STOPPING", "FAILED"].includes(rows[0]?.status ?? "");
+}
+
+// Papers whose arguments were read and compared. Their sections may still be unfinished.
+// Cloudflare stores a long report compressed, so SQL cannot look inside it. Those are opened one at a time.
+export async function listReadyPapers() {
+  const rows = await getDb()
+    .select({
+      id: analysisRuns.id,
+      title: analysisRuns.title,
+      createdAt: analysisRuns.createdAt,
+      hash: analysisRuns.sourceContentHash,
+      ready: sql<number | null>`case when json_valid(${analysisRuns.report}) then json_extract(${analysisRuns.report}, '$.paper.together') is not null end`,
+    })
+    .from(analysisRuns)
+    .where(and(ne(analysisRuns.sourceKind, "series"), sql`${analysisRuns.report} is not null`))
+    .orderBy(desc(analysisRuns.createdAt))
+    .limit(100);
+  const found = [];
+  for (const { ready, ...row } of rows)
+    if (ready ?? Boolean((await findAnalysisRun(row.id))?.report?.paper?.together)) found.push(row);
+  return found;
+}
+
+export async function listSeries() {
+  return getDb().select({ id: analysisRuns.id, report: analysisRuns.report }).from(analysisRuns).where(and(eq(analysisRuns.sourceKind, "series"), eq(analysisRuns.status, "COMPLETE"))).orderBy(desc(analysisRuns.createdAt)).limit(20);
 }

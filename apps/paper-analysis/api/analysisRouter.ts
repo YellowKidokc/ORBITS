@@ -2,11 +2,14 @@ import { createHash, randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { atlasPaper } from "@contracts/atlas";
+import { atlasSeries, seriesPlanSchema } from "@contracts/series";
 import { MAX_SOURCE_CHARS, reportSchema } from "@contracts/orbits";
 import {
   createAnalysisRun,
   findAnalysisRun,
   listAnalysisRuns,
+  listReadyPapers,
+  listSeries,
   requeueFailedRun,
   stopRun,
   saveAnalysisRunOptions,
@@ -62,8 +65,28 @@ export const analysisRouter = createRouter({
         ),
         report: run.report?.reports?.[0] ?? null,
         paper: run.report?.paper ?? null,
+        series: run.report?.series ?? null,
       };
     }),
+
+  readyPapers: publicQuery.query(() => listReadyPapers()),
+  atlasSeries: publicQuery.query(async () => (await listSeries()).flatMap(s => (s.report?.series?.whole ? [atlasSeries(s.id, s.report.series)] : []))),
+
+  // A series waits in the same queue as a paper. Its papers are already read, so only their readings are compared.
+  startSeries: publicQuery.input(seriesPlanSchema).mutation(async ({ input }) => {
+    const ready = new Set((await listReadyPapers()).map(p => p.id));
+    if (!input.papers.every(p => ready.has(p)))
+      throw new TRPCError({ code: "BAD_REQUEST", message: "Each paper needs a finished 13-level reading first." });
+    const id = randomUUID();
+    const text = JSON.stringify(input);
+    await createAnalysisRun({
+      id, title: input.title, sourceKind: "series", sourceLocator: `${input.papers.length} saved papers`,
+      sourceContentHash: "sha256:" + createHash("sha256").update(text).digest("hex"), sourceCharCount: text.length, sourceText: text,
+      status: "QUEUED", currentStage: "Waiting its turn",
+    });
+    await startNext();
+    return { id };
+  }),
 
   // One paper at a time, so many long papers never have to fit in memory together.
   atlasPaper: publicQuery

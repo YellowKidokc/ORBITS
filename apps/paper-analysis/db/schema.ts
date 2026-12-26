@@ -2,6 +2,7 @@ import { sqliteTable, integer, text } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";
 import type { makeRecord } from "../contracts/record";
 import type { OrbitsReport } from "@contracts/orbits";
+import type { SeriesReading } from "@contracts/series";
 
 export const analysisRuns = sqliteTable("analysis_runs", {
   id: text("id").primaryKey(),
@@ -22,7 +23,7 @@ export const analysisRuns = sqliteTable("analysis_runs", {
   currentStage: text("current_stage").notNull(),
   // Holds only the paper reading until the scan finishes, then the whole record.
   report: text("report", { mode: "json" }).$type<
-    Partial<Awaited<ReturnType<typeof makeRecord>>>
+    Partial<Awaited<ReturnType<typeof makeRecord>>> & { series?: SeriesReading }
   >(),
   sections: text("sections", { mode: "json" }).$type<OrbitsReport[]>(),
   error: text("error"),

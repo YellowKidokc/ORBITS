@@ -7,6 +7,11 @@ const stages = [
   ["TOGETHER", "All arguments together", "Shared statements, contradictions and circles"],
   ["SECTIONS", "Section by section", "Claims, six lenses, challenge and verdict"],
 ] as const;
+const seriesStages = [
+  ["MATCH", "Match statements across the papers", "Same meaning, scope and qualifiers, or they stay separate"],
+  ["READ", "Read the series as one work", "Shared axioms tested by removing them, then the 13 levels"],
+] as const;
+const seriesStarts = ["Series · Matching", "Series · 13 levels"];
 const starts = ["Whole paper · Understanding", "Whole paper · Finding", "Argument ", "Whole paper · Its arguments", "Section "];
 
 interface RunProgressProps {
@@ -18,20 +23,21 @@ interface RunProgressProps {
   onWords: () => void;
   onStop: () => void;
   place: number;
+  series: boolean;
 }
 
-export function RunProgress({ title, status, currentStage, error, onNew, onWords, onStop, place }: RunProgressProps) {
-  const currentIndex = starts.findIndex(start => currentStage.startsWith(start));
+export function RunProgress({ title, status, currentStage, error, onNew, onWords, onStop, place, series }: RunProgressProps) {
+  const currentIndex = (series ? seriesStarts : starts).findIndex(start => currentStage.startsWith(start));
   const failed = status === "FAILED";
   return (
     <main className="run-progress" id="main-content">
       <div className="run-progress-kicker">ORBITS · LIVE ANALYSIS</div>
       <h1>{title}</h1>
       <p className="run-current">{failed ? "The battery stopped without a finished report." : place ? `Waiting its turn · number ${place} in the queue` : currentStage}</p>
-      <button className="secondary-button" type="button" onClick={onWords}><WholeWord size={17} /> Read it word by word meanwhile</button>
+      {!series && <button className="secondary-button" type="button" onClick={onWords}><WholeWord size={17} /> Read it word by word meanwhile</button>}
       {!failed && <button className="secondary-button" type="button" onClick={onStop}><X size={17} /> {status === "STOPPING" ? "Stopping…" : place ? "Take it out of the queue" : "Stop this scan"}</button>}
       <div className="run-stage-list">
-        {stages.map(([key, name, detail], index) => {
+        {(series ? seriesStages : stages).map(([key, name, detail], index) => {
           const complete = !failed && currentIndex > index;
           const active = !failed && currentIndex === index;
           const stageFailed = failed && currentIndex === index;

@@ -477,3 +477,22 @@
 .atom-suggestions { border-left: 2px solid var(--dim); margin-bottom: 20px; padding: 4px 14px; font-size: 14px; }
 .atom-suggestions summary { cursor: pointer; font-weight: 600; }
 .atom-suggestions p { margin: 10px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+
+.series-form form { display: grid; gap: 20px; max-width: 760px; margin-top: 28px; text-align: left; }
+.series-form form > label { display: grid; gap: 7px; font-weight: 600; }
+.series-form input:not([type="checkbox"]), .series-form textarea, .series-remove select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 400; }
+.series-form small { display: block; color: var(--dim); font-weight: 400; }
+.series-form fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+.series-pick { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+.series-pick input { width: 20px; height: 20px; flex: 0 0 auto; }
+.series-order { display: grid; gap: 8px; padding: 0; list-style: none; }
+.series-order li { display: flex; align-items: center; gap: 12px; }
+.series-order span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.series-order b { color: var(--gold); }
+.series-form .primary-button { justify-self: start; }
+@media print { .series-remove { display: none; } }
+.series-view .granted li { grid-template-columns: 76px minmax(0, 1fr); }
+.series-view .granted li > b { white-space: nowrap; }
+.series-view .granted h3 { margin: 0 0 12px; }
+.series-view .granted ul + h3 { margin-top: 28px; }
+@media print { .skip-link { display: none !important; } }

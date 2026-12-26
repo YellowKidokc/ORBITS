@@ -747,7 +747,7 @@ class Component extends DCLogic {
   persist(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   async loadOwn() { this.setState({ own:await studio('own.axioms') }); }
   async loadFound() {
-    const runs = (await studio('analysis.list')).filter(x => x.status === 'COMPLETE').slice(0, 20), found = [];
+    const runs = (await studio('analysis.list')).filter(x => x.status === 'COMPLETE' && x.sourceKind !== 'series').slice(0, 20), found = [];
     this.setState({ papers:runs.map(x => ({ v:x.id, t:x.title })), paperId:runs[0] ? runs[0].id : '' });
     for (const run of runs) for (const s of (await studio('analysis.atlasPaper', { id:run.id })).statements) if (s.axiom_of.length) found.push({ text:s.text, where:`${run.title} · ${s.id} · needed by ${s.axiom_of.join(', ')}` });
     this.setState({ found, foundNote:found.length ? 'The AI proposed these from your scans: remove one and the named argument fails. Nothing here is yours until you save it.' : 'No scan has found an axiom yet. Scan a paper and what its arguments grant will show here.' });
