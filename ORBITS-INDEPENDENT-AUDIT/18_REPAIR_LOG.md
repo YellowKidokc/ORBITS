@@ -21,7 +21,7 @@ The audit (files 00 to 16) describes commit 6eb79e1 and has not been rewritten. 
 | B15, B16 | Labels fixed, method unchanged | Python says only "Marker found", "No marker" or "Passage match", with no score. A person cannot adopt a word match as a finding. Rewording a sentence can still change which words match. | `test_review.py` |
 | B17 | Fixed | Blank rows are not counted. Empty lenses, methods not run and missing arguments are listed as open. | `test_repairs.py` |
 | B18 | Fixed | Source holds the paper when the record has one, with working source spans. | `test_repairs.py` |
-| B19 | Fixed for accidents | Exports carry a hash of all answers and are checked against the schema. Anyone can recompute the hash, so this is not proof against tampering. `schema.json` gained one optional field, `record_hash`. | `test_repairs.py` |
+| B19 | Fixed for accidents | Exports carry a fingerprint of all answers as the last Change log line and are checked against the schema. Anyone can recompute it, so this is not proof against tampering. `schema.json` is Kimi's original file, and Kimi's own checker accepts the reports. | `test_repairs.py` |
 | B20 | Fixed, coarse | Changing a level sends every later answer back for a recheck. Challenge, Alternative and Interpretation do not reopen each other. A bottom-up draft warns when "God Is" appears early. Links between specific levels are not recorded. | `test_repairs.py` |
 | B21 | Fixed | No page requests fonts from the network. | `test_repairs.py` |
 | B22 | Fixed at 1280 and 1360 | Slightly tighter tabs at laptop widths. Smaller windows still scroll. Needs Kimi's approval. | `test_repairs.py` |
@@ -31,7 +31,7 @@ The audit (files 00 to 16) describes commit 6eb79e1 and has not been rewritten. 
 | B26 | Fixed | Chapter links open their chapter. | `test_repairs.py` |
 
 ## Still not built
-- The swappable bits and the shared graph in file 17. No review app writes to the graph or the Consilience Atlas yet.
+- Live writing from the review apps to the graph, and any link to the real Consilience Atlas. The bits and the graph themselves are built. See file 17.
 - Any automatic reading of prose. A formal check covers short symbolic arguments and clock times. Everything else needs a person or an AI reading.
 - ASPIC+, BFP-DG and convergence analysis.
 

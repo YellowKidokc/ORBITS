@@ -37,3 +37,4 @@ Select a claim, then **Review** and a numbered step. For an individual paper, lo
 Record Toulmin components and the competing arguments, burdens and proof standards used in a Carneades review. The software suggests an editorial action from the recorded statuses. It does not adjudicate the merits or implement a formal Carneades evaluator.
 
 Reviews append to browser storage when available. Export analysis includes all current steps and their earlier reviews for this scenario. Save variant exports the edits only. Switching to a different variant will show a fresh review until you return to the same source, item and edits. A rebuilt file at another location may have separate browser storage. Keep exports private.
+- Shared graph JSON (orbits.graph.v1) loads claims, their current answers and claim links. Replaced answers stay in the file.

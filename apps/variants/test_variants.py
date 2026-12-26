@@ -23,6 +23,19 @@ class VariantTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare(m)
 
+    def test_graph(self):
+        def reading(id, level, **more):
+            return {"id":id,"case":"C","level":level,"bit":"d","reader":"A","answer":id,"status":"",
+                    "depends_on":[],"replaces":None,**more}
+        g = {"schema":"orbits.graph.v1","bits":[{"digest":"d","name":"SPINE","version":"1"}],
+             "cases":[{"id":k,"wordings":[{"text":k}]} for k in "CD"],
+             "links":[{"from":"D","to":"C","type":"Depends on"},{"from":"C","to":"D","type":"Depends on","withdrawn":{"time":"now"}}],
+             "readings":[reading("R1",1),reading("R2",2,depends_on=["R1"]),reading("R3",1,replaces="R1")]}
+        m = prepare(next(models(g,"g")))
+        self.assertEqual({n["id"] for n in m["nodes"]}, {"C","D","R2","R3"})
+        self.assertEqual(set(m["routes"]["R3"]), {"R2","C","D"})
+        self.assertEqual(m["cycles"], [])
+
     def test_checksum_and_render(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)/"inputs"

@@ -1,5 +1,5 @@
 """Saved work, permissions, honest reports and offline import. Run after build.py."""
-import json,os,shutil,sys,tempfile
+import json,os,shutil,subprocess,sys,tempfile
 from pathlib import Path
 import jsonschema
 from playwright.sync_api import sync_playwright
@@ -67,11 +67,16 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
         assert p.is_visible('#formats'),p.inner_text('#ready')
         with p.expect_download() as d:p.click('#kitJSON')
         kit=json.loads(d.value.path().read_text(encoding='utf-8'));jsonschema.validate(kit,schema)
+        # Kimi's own checker verifies every quotation, offset and heading.
+        for f in ('kimi/render.py','kimi/migrate.py','shell.html','schema.json'):shutil.copy(root/f,tmp)
+        (Path(tmp)/'case.json').write_text(json.dumps(kit),encoding='utf-8')
+        r=subprocess.run([sys.executable,'render.py','case.json'],cwd=tmp,capture_output=True,text=True)
+        assert r.returncode==0,r.stderr[-600:]
         with p.context.expect_page() as page:p.click('#previewPaper')
         page.value.wait_for_load_state()
         return kit,page.value
     kit,q=report(saved);c=kit['companion']
-    assert len(c['change_log'])==len(saved['review']['changes']) and len(c['recheck_queue'])==9
+    assert len(c['change_log'])==len(saved['review']['changes'])+1 and len(c['recheck_queue'])==9
     assert '0 wording records' in q.inner_text('#report-vitals') and 'not run' in q.text_content('#unsupported-list')
     def load(value):
         q.click('#import-open');q.fill('#json-text',json.dumps(value));q.click('#json-apply')

@@ -18,3 +18,5 @@
 @media print{.view,.section,.level,.level-body,.level-body>:last-child,main,body{margin-bottom:0!important;padding-bottom:0!important}.view{min-height:0!important}.level-body p{break-inside:auto}}
 .level-body p,.argument dd,#change-list td,#decision-list td{white-space:pre-line}
 @media print{#source-inspector{display:none!important}#source-span-rows .btn,.argument .kv .btn{display:inline!important;border:0;padding:0;background:none;color:inherit;font:inherit}}
+#source-span-rows td:first-child,#source-span-rows td:last-child,#source-span-rows .btn{white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+.kv span{white-space:pre-line}

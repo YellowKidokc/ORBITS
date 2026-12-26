@@ -40,6 +40,8 @@ class Handler(BaseHTTPRequestHandler):
                     with e.connect(db) as con:
                         return self.send([dict(row) for row in con.execute(
                             "SELECT id,title,created,mode FROM runs ORDER BY rowid DESC")])
+                if url.path=="/bits":
+                    return self.send([dict(id=b["id"],name=b["name"],version=b["version"]) for b in e.question_sets()])
                 if url.path=="/data":
                     return self.send(e.snapshot(db,rid))
                 if url.path=="/packet":
@@ -54,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError("Use JSON under 8 MB")
                 data=json.loads(self.rfile.read(size))
                 if url.path=="/start":
-                    rid=e.start(db,data["title"],data["paper"],data["sources"],data["mode"],data["batch"])
+                    rid=e.start(db,data["title"],data["paper"],data["sources"],data["mode"],data["batch"],bit=data.get("bit","spine-default"))
                     return self.send({"id":rid})
                 if url.path=="/rule":
                     e.rule(db,rid,**{k:data[k] for k in ("step","axis","choice","value","reviewer","reason")})

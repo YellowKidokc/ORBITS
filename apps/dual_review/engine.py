@@ -15,7 +15,8 @@ import cues
 import relations
 
 ROOT = Path(__file__).resolve().parent
-sys.path.append(str(ROOT.parent / "variants"))
+sys.path += [str(ROOT.parent / "variants"), str(ROOT.parent / "bits")]
+import bits
 from resolution import RUNGS, EARLIER, PAPER, EXTERNAL, DUTIES, decision
 
 AXES = dict(paper=PAPER, external=EXTERNAL, duty=DUTIES)
@@ -54,6 +55,17 @@ def setup(db):
             con.execute("ALTER TABLE runs ADD COLUMN questions TEXT")
         # Runs made before this column existed answered the earlier wording.
         con.execute("UPDATE runs SET questions=? WHERE questions IS NULL",(json.dumps(EARLIER),))
+        if "bit" not in [row["name"] for row in con.execute("PRAGMA table_info(runs)")]:
+            con.execute("ALTER TABLE runs ADD COLUMN bit TEXT")
+        # Name the question set of older runs where the wording matches one exactly.
+        for bit in question_sets():
+            con.execute("UPDATE runs SET bit=? WHERE bit IS NULL AND questions=?",
+                        (json.dumps(bit), json.dumps(bits.pairs(bit))))
+
+
+def question_sets():
+    """Question sets a review can ask. Method bits run in the workbench."""
+    return [bit for bit in bits.load() if bit["kind"]=="questions"]
 
 
 def recover(db):
@@ -251,7 +263,7 @@ def execute(db, run, provider=live):
         consumer.join()
 
 
-def start(db, title, paper, sources="", mode="manual", batch=2, background=True, provider=live):
+def start(db, title, paper, sources="", mode="manual", batch=2, background=True, provider=live, bit="spine-default"):
     if mode=="example":
         title,paper,sources=(SAMPLE[k] for k in ("title","paper","sources"))
     if mode not in ("example","manual","live") or batch not in (2,3):
@@ -260,14 +272,17 @@ def start(db, title, paper, sources="", mode="manual", batch=2, background=True,
         raise ValueError("No DEEPSEEK_API_KEY. Use independent import instead.")
     if not all(isinstance(v,str) for v in (paper,sources,title)) or not paper.strip():
         raise ValueError("Supply the paper text")
+    # The prepared example was written for the earlier questions.
+    chosen=next((b for b in question_sets() if b["id"]==("review-questions" if mode=="example" else bit)),None)
+    if not chosen:
+        raise ValueError("Unknown question set")
     rid=uuid4().hex
     digest=hashlib.sha256(json.dumps([paper,sources],ensure_ascii=False).encode()).hexdigest()
     origin={"live":MODEL,"manual":"Imported review","example":"Prepared example · ChatGPT"}[mode]
     with connect(db) as con:
-        con.execute("INSERT INTO runs(id,title,paper,sources,digest,mode,provider,batch,questions) VALUES(?,?,?,?,?,?,?,?,?)",
+        con.execute("INSERT INTO runs(id,title,paper,sources,digest,mode,provider,batch,questions,bit) VALUES(?,?,?,?,?,?,?,?,?,?)",
                     (rid,title.strip() or "Untitled",paper,sources,digest,mode,origin,batch,
-                     # The prepared example was written for the earlier questions.
-                     json.dumps(EARLIER if mode=="example" else RUNGS)))
+                     json.dumps(bits.pairs(chosen)),json.dumps(chosen)))
     run=get_run(db,rid)
     if background:
         Thread(target=execute,args=(db,run,provider),daemon=True).start()
@@ -288,6 +303,7 @@ def conflicts(axis, ai, a, b):
 
 def snapshot(db,rid):
     run=get_run(db,rid)
+    run["bit"]=json.loads(run["bit"]) if run["bit"] else None
     rows=[dict(step=i,name=n,question=q,readers={},differences=[],split=[],rulings=[])
           for i,(n,q) in enumerate(asked(run),1)]
     with connect(db) as con:

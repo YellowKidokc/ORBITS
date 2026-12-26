@@ -437,6 +437,7 @@
           placeholder="Leave blank to keep the external review unreviewed"
         ></textarea>
       </label>
+      <label>Question set<select name="bit" id="bit"></select></label>
       <label
         >AI operation<select name="mode">
           <option value="manual">
@@ -654,7 +655,7 @@
         .querySelectorAll("button")
         .forEach((b) => (b.onclick = () => jump(+b.dataset.n)));
       $("question").innerHTML =
-        `<div class="tag gold">Step ${selected} / 13</div><h2>${esc(active.name)}</h2><p>${esc(active.question)}</p>${explain}`;
+        `<div class="tag gold">Step ${selected} / 13 · ${esc(state.run.bit ? state.run.bit.name + " v" + state.run.bit.version : "Question set not recorded")}</div><h2>${esc(active.name)}</h2><p>${esc(active.question)}</p>${explain}`;
       $("readers").innerHTML = lanes
         .map((k, i) => {
           const r = active.readers[k];
@@ -713,7 +714,12 @@
       $("own").hidden = true;
       refresh();
     };
-    $("new").onclick = () => $("paperDialog").showModal();
+    $("new").onclick = async () => {
+      $("bit").replaceChildren(
+        ...(await api("/bits")).map((b) => new Option(b.name + " v" + b.version, b.id)),
+      );
+      $("paperDialog").showModal();
+    };
     $("file").onchange = async () => {
       const f = $("file").files[0];
       if (f) {

@@ -4,9 +4,11 @@ python build.py                      write index.html, reusing the recorded intr
 python build.py --audio              record the introductions again (FFmpeg with flite)
 python build.py --packages FOLDER    also write the Windows and Cloudflare ZIP files
 """
-import argparse, base64, json, re, subprocess, tempfile, zipfile
+import argparse, base64, json, re, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 here=Path(__file__).resolve().parent
+sys.path.append(str(here.parent/'bits'))
+import bits
 args=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
 args.add_argument('--audio',action='store_true')
 args.add_argument('--packages',type=Path)
@@ -52,8 +54,9 @@ if args.audio:
 else:
     audio=json.loads(re.search(r'const recordings=(\[.*?\]), spine=',read('index.html'))[1])
 assert len(audio)==len(read('introductions.txt').splitlines())==6
-js='const recordings='+json.dumps(audio)+', spine='+read('spine.json')+', audit='+read('audit.json')+';\n'
-s=s.replace('</body>','<script>'+js+read('app.js')+'</script></body>')
+js='const recordings='+json.dumps(audio)+', spine='+read('spine.json')+', audit='+read('audit.json')+', BITS='+json.dumps(bits.load(),ensure_ascii=False,separators=(',',':'))+', PILOT='+read('pilot.json')+';\n'
+helpers=read('sha256.js')+read('validate.js')
+s=s.replace('</body>','<script>'+js.replace('</','<\\/')+helpers+read('bits.js')+read('graph.js')+read('app.js')+'</script></body>')
 shell=read('shell.html').replace('</head>','<style>'+css+read('paper.css')+'</style></head>')
 shell=swap(shell,'<textarea class="source-text"','<div id="paper-source"></div><textarea class="source-text"')
 shell=swap(shell,'sourceEl.value=c.source_text;',"sourceEl.value=c.source_text;$('#paper-source').textContent=c.source_text;")
@@ -62,14 +65,13 @@ shell=swap(shell,'<h4>Word, phrase &amp; sentence proposals</h4>${wording}',r"""
 # Blank template rows are not wording records.
 shell=swap(shell,'n+level.wording.length','n+level.wording.filter(w=>w.original||w.proposed||w.reason).length')
 shell=swap(shell,'No unsupported slots recorded.</strong>','No open slots recorded.</strong>')
-helpers=read('sha256.js')+read('validate.js')
 shell=swap(shell,"async function sha256(text){const bytes=new TextEncoder().encode(text);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');}",helpers+'const reportSchema='+json.dumps(json.loads(read('schema.json')),separators=(',',':'))+';\nconst sha256=digestText;')
 shell=swap(shell,"  const c=candidate.companion;if(!c||",r"""  const problems=schemaErrors(candidate,reportSchema,reportSchema);
   if(problems.length)throw new Error(problems.slice(0,4).join('. ')+(problems.length>4?'. '+(problems.length-4)+' more.':'.'));
-  if(candidate.record_hash&&candidate.record_hash!==await recordHash(candidate.companion))throw new Error('The answers or records changed after this file was exported. Remove record_hash to load an intentional edit.');
+  const seal=sealOf(candidate.companion);if(seal&&seal!==await recordHash(candidate.companion))throw new Error('The answers or records changed after this file was exported. Remove the REPORT-FINGERPRINT line from change_log to load an intentional edit.');
   const c=candidate.companion;if(!c||""")
-extra=helpers+'const reportSchemaFor='+json.dumps(json.loads(read('schema.json')),separators=(',',':'))+', reportShell='+json.dumps(shell).replace('<',r'\u003c')+', reportTemplate='+read('template.json')+';\n'
-s=s.replace('</body>','<script>'+extra+read('reports.js')+'</script></body>')
+extra='const reportSchemaFor='+json.dumps(json.loads(read('schema.json')),separators=(',',':'))+', reportShell='+json.dumps(shell).replace('<',r'\u003c')+', reportTemplate='+read('template.json')+';\n'
+s=s.replace('</body>','<script>'+extra+read('reports.js')+read('import.js')+read('graphview.js')+'</script></body>')
 (here/'index.html').write_text(s,encoding='utf-8')
 if args.packages:
     args.packages.mkdir(parents=True,exist_ok=True)

@@ -44,9 +44,17 @@ sim.innerHTML=`<div class="kicker">ORBITS / Simulation</div><h1>One word.<br>Two
 <p id="description"></p><div class="actions"><button class="btn primary" id="testRole">Check permission</button><button class="btn" id="saveTests" disabled>Download history · JSON</button></div>
 <output id="outcome"></output><details><summary>Session history</summary><div id="past"></div></details></div>
 <div class="actions"><button class="btn" data-nav="guided">← Guided orders</button><button class="btn primary" data-nav="spine">Examine SPINE →</button></div>`
-const store={
-  read(key){try{return JSON.parse(localStorage.getItem('orbits-'+key))}catch{return null}},
-  write(key,value){try{localStorage.setItem('orbits-'+key,JSON.stringify(value));return true}catch{return false}}
+// The graph is kept in this browser. Another tab may have added to it, so merge before writing.
+const graph=emptyGraph()
+let graphUnsaved=false
+{
+  const old=store.read('graph-v1')
+  if(old)try{mergeGraph(graph,old)}catch{store.write('graph-unreadable',old)}
+}
+function saveGraph(replace){
+  const disk=replace?null:store.read('graph-v1')
+  if(disk)try{mergeGraph(graph,disk)}catch{}
+  graphUnsaved=!store.write('graph-v1',graph)
 }
 const kept=store.read('simulation-v1')
 const trials=Array.isArray(kept)?kept.filter(t=>t&&[t.agent,t.operation,t.result].every(x=>typeof x==='string')):[]
@@ -58,6 +66,8 @@ function record(row){
   $('#saveTests').disabled=false
   $('#past').insertAdjacentHTML('afterbegin',pastRow(row,trials.length-1))
   store.write('simulation-v1',trials)
+  graph.events.push({id:newId('E'),time:trials.at(-1).time,kind:'Simulation',text:row.agent+' / '+row.operation+' → '+row.result+(row.authority?' · authority stated: '+row.authority:'')})
+  saveGraph()
 }
 $('#saveTests').onclick=()=>exportRun({trials},'ORBITS-simulation')
 // One lookup decides both the matrix panel and the story.
@@ -133,6 +143,7 @@ review.innerHTML=`<div class="kicker">SPINE / ${spine.source}</div><h1>The Found
 <div class="actions"><button class="btn" id="example">Self-review</button><button class="btn" id="own">Your argument</button><button class="btn" id="standard">Original JSON</button><button class="btn" id="openReview">Open saved review</button><button class="btn" id="startOver">Start over</button><input type="file" id="reviewFile" accept=".json" hidden></div>
 <output id="kept" aria-live="polite"></output>
 <div id="sheet"></div><div class="actions"><button class="btn primary" id="saveReview">Download review · JSON</button><button class="btn" data-nav="simulation">Return to simulation</button></div></div>`
+const SAFE=/^[\w.:-]+$/
 const blank=()=>({argument:'',direction:'bottom_up',answers:spine.levels.map(()=>'')})
 const example=JSON.stringify(audit)
 // Returns a clean draft, or says what is wrong with the file.
@@ -146,6 +157,18 @@ function readDraft(data){
   draft.changes=mergeChanges(Array.isArray(d.changes)?d.changes:[])
   draft.recheck=Array.isArray(d.recheck)&&d.recheck.length===13?d.recheck.map(x=>typeof x==='string'?x:''):undefined
   if(!draft.recheck)delete draft.recheck
+  const thirteen=x=>Array.isArray(x)&&x.length===13&&x.every(v=>typeof v==='string')
+  draft.bit=d.bit??defaultBit
+  if(bitProblem(draft.bit)||draft.bit.kind!=='questions')throw Error('This review names a question set that does not fit the 13 levels.')
+  draft.findings=thirteen(d.findings)?d.findings.map(x=>FINDINGS.includes(x)?x:''):spine.levels.map(()=>'')
+  draft.logged=thirteen(d.logged)?d.logged.map(x=>SAFE.test(x)?x:''):spine.levels.map(()=>'')
+  for(const k of ['case','lane'])if(!SAFE.test(d[k]??''))delete draft[k]
+  draft.reviewer=String(d.reviewer??'');draft.note=String(d.note??'')
+  draft.shelf={}
+  for(const s of Object.values(d.shelf||{})){
+    if(bitProblem(s?.bit)||![s.questions,s.answers,s.findings,s.recheck,s.logged].every(thirteen))throw Error('One stored question set in this review is incomplete.')
+    draft.shelf[s.bit.digest]=JSON.parse(JSON.stringify(s))
+  }
   return draft
 }
 // Older files hold one record per keystroke. Join runs where each step continues the last.
@@ -159,41 +182,87 @@ function mergeChanges(list){
   }
   return out
 }
-const drafts=[JSON.parse(example),blank()]
+const drafts=[readDraft(JSON.parse(example)),readDraft(blank())],others={}
 const saved=store.read('spine-v1')
 if(saved)[0,1].forEach(i=>{try{drafts[i]=readDraft(saved.drafts[i])}catch{}})
-let current,editing=null,unsaved=false
+for(const [id,d] of Object.entries(saved?.others||{}))try{others[id]=readDraft(d)}catch{}
+let current,editing=null,finish=()=>{},unsaved=false
 function keep(){
-  unsaved=!store.write('spine-v1',{drafts,shown:drafts.indexOf(current)})
-  $('#kept').textContent=unsaved?'This browser is not keeping your work. Download the JSON before closing.':'Kept in this browser. Download the JSON to move it or back it up.'
+  unsaved=!store.write('spine-v1',{drafts,shown:drafts.indexOf(current),others})
+  $('#kept').textContent=unsaved||graphUnsaved?'This browser is not keeping your work. Download the JSON before closing.':'Kept in this browser. Download the JSON to move it or back it up.'
 }
-addEventListener('beforeunload',e=>{if(unsaved)e.preventDefault()})
+addEventListener('beforeunload',e=>{if(unsaved||graphUnsaved)e.preventDefault()})
 // The browser keeps one copy, so a second tab would overwrite this one.
 addEventListener('storage',e=>{if(e.key==='orbits-spine-v1')$('#kept').textContent='SPINE changed in another tab. Download this version before you reload.'})
+// Send a draft's answers to the graph. Unchanged answers are not logged twice.
+function logDraft(g,d,confirm=-1){
+  const parts=[d,...Object.values(d.shelf||{}).filter(s=>s.bit.digest!==d.bit.digest)]
+  if(!parts.some(p=>p.answers.some(a=>a.trim())||p.logged.some(Boolean)))return
+  const c=byId(g.cases,d.case)||addCase(g,{claim:d.argument,id:d.case})
+  d.case=c.id;d.lane??=newId('W')
+  if(d.argument.trim())reword(g,c,d.argument)
+  for(const p of parts)p.answers.forEach((answer,i)=>{
+    const old=byId(g.readings,p.logged[i]),question=p.questions[i],status=answer.trim()?p.findings[i]:'Withdrawn'
+    const sure=p===d&&i===confirm
+    if(!old&&!answer.trim()||old&&!sure&&old.answer===answer&&old.status===status&&old.question===question)return
+    useBit(g,p.bit)
+    const r=addReading(g,{id:!old&&p.logged[i]||undefined,case:c.id,level:i+1,bit:p.bit.digest,question,edited:question!==questionsOf(p.bit)[i],
+      lane:d.lane,kind:d.kind==='AI'?'AI':'Person',reader:d.reviewer.trim()||'Reviewer not named',answer,status:p.findings[i],direction:d.direction,confirm:sure,reason:sure?'Still holds':d.note})
+    if(r)p.logged[i]=r.id
+  })
+}
+// The untouched worked example stays out of the graph.
+const logAll=confirm=>{for(const d of [drafts[0].changes?.length?drafts[0]:null,drafts[1]])if(d)logDraft(graph,d,d===current?confirm:-1);saveGraph()}
+addEventListener('pagehide',()=>{logAll();keep()})
 const peers=[8,9,10]
 // A changed level sends every later answer back for a fresh look. Peers do not depend on each other.
 function reopen(i){
   current.answers.forEach((a,j)=>{if(j>i&&a.trim()&&!(peers.includes(i)&&peers.includes(j)))current.recheck[j]=spine.levels[i].label+' changed'})
 }
+$('#sheet').addEventListener('focusout',()=>finish())
 function edit(index){
   editing=null
   current=drafts[index]
   const title=$('h2',review.querySelectorAll('.lab')[1])
   title.textContent=index?'Your argument':audit.argument
   title.nextElementSibling.textContent=(index?'Begin with what the participants grant.':'Worked example · '+audit.source+'. This is a draft analysis.')+' Edit any question or answer.'
-  current.questions??=spine.levels.map(l=>l.question)
+  current.questions??=questionsOf(current.bit)
   current.changes??=[]
   current.recheck??=spine.levels.map(()=>'')
   const sheet=$('#sheet')
-  sheet.innerHTML=`<label>Argument<input class="input" id="subject" value="${esc(current.argument)}"></label>
+  const home=byId(graph.cases,current.case),paperOf=home&&byId(graph.sources,home.source)
+  sheet.innerHTML=`<div class="split"><label>Question set<select class="select" id="bit">${allBits().filter(b=>b.kind==='questions').map(b=>`<option value="${esc(b.digest)}">${esc(bitName(b))}</option>`).join('')}</select></label>
+  <label>Your name<input class="input" id="reviewer" value="${esc(current.reviewer)}" placeholder="Shown beside each answer"></label></div>
+  <p id="bitnote">${esc(current.bit.note||'')} The 13 levels stay the same. Answers to each set are kept separately.</p>
+  <div class="actions"><button class="btn small" type="button" id="wordCheck">Check words</button><button class="btn small" type="button" id="loadBit">Load a question set</button><button class="btn small" type="button" id="saveBit">Download this set</button><button class="btn small" type="button" data-nav="graph">See it in the graph →</button><input type="file" id="bitFile" accept=".json" hidden></div><output id="bitSays"></output>
+  ${paperOf?`<p>Paper · ${esc(paperOf.title)}${home.span?.quote?' · “'+esc(home.span.quote)+'”':''}</p>`:''}
+  <label>Argument<input class="input" id="subject" value="${esc(current.argument)}"></label>
   <label>Direction<select class="select" id="direction"><option value="bottom_up">↑ Bottom up</option><option value="top_down">↓ Top down</option></select></label>
   <p id="premise">${spine[current.direction]}</p><br>`+spine.levels.map(({order,label},i)=>`
   ${order===9?'<div class="kicker">Three parallel tests</div><div class="split">':''}
   <details ${i===0?'open':''}><summary><b>${String(order).padStart(2,'0')}</b>　${label}</summary>
   <label>Question<textarea class="input" data-field="questions" data-i="${i}">${esc(current.questions[i])}</textarea></label>
-  <label>Response<textarea class="input" rows="5" data-field="answers" data-i="${i}">${esc(current.answers[i])}</textarea></label><p class="recheck" data-recheck="${i}" hidden><span></span> <button class="btn small" type="button" data-holds="${i}">Still holds</button></p></details>
+  <label>Response<textarea class="input" rows="5" data-field="answers" data-i="${i}">${esc(current.answers[i])}</textarea></label><label>Finding<select class="select" data-field="findings" data-i="${i}"><option value="">Not recorded</option>${FINDINGS.map(f=>`<option${f===current.findings[i]?' selected':''}>${f}</option>`).join('')}</select></label><p class="recheck" data-recheck="${i}" hidden><span></span> <button class="btn small" type="button" data-holds="${i}">Still holds</button></p></details>
   ${order===11?'</div>':''}`).join('')+'<output id="progress"></output><output id="guard"></output>'
   $('#direction').value=current.direction
+  $('#bit').value=current.bit.digest
+  $('#bit').onchange=e=>{finish();swapBit(allBits().find(b=>b.digest===e.target.value))}
+  $('#loadBit').onclick=()=>$('#bitFile').click()
+  $('#bitFile').onchange=async e=>{
+    const file=e.target.files[0];e.target.value=''
+    try{if(file){const bit=await addBit(JSON.parse(await file.text()));if(bit.kind==='questions')swapBit(bit);$('#bitSays').textContent=bitName(bit)+' loaded.'}}
+    catch(err){$('#bitSays').textContent='Could not load this set. '+(err instanceof SyntaxError?'It is not valid JSON.':err.message)}
+  }
+  $('#saveBit').onclick=()=>{const {digest,...bit}=current.bit;exportRun(bit,'ORBITS-bit-'+bit.id)}
+  $('#wordCheck').onclick=()=>{
+    const bit=allBits().findLast(b=>b.method==='words'),d=current
+    if(!d.argument.trim()&&!paperOf){$('#bitSays').textContent='Write the argument first.';return}
+    const c=byId(graph.cases,d.case)||addCase(graph,{claim:d.argument,id:d.case})
+    d.case=c.id;if(d.argument.trim())reword(graph,c,d.argument)
+    const answer=checkWords(graph,c,bit)
+    saveGraph();keep()
+    $('#bitSays').textContent=answer
+  }
   function progress(){
     const gaps=spine.levels.filter((l,i)=>!current.answers[i].trim()||!current.questions[i].trim())
     const again=spine.levels.filter((l,i)=>current.recheck[i])
@@ -203,31 +272,65 @@ function edit(index){
     $('#guard').textContent=early.length?'Bottom up · “God Is” already appears at '+early.map(l=>l.label).join(', ')+'. Check that the conclusion is not being assumed.':''
   }
   sheet.oninput=({target:t})=>{
-    const field=t.dataset.field||({subject:'argument',direction:'direction'})[t.id]
+    const field=t.dataset.field||({subject:'argument',direction:'direction',reviewer:'reviewer'})[t.id]
     if(!field)return
     const obj=t.dataset.field?current[field]:current,key=t.dataset.i??field
     const time=new Date().toISOString(),level=t.dataset.field?Number(key)+1:null
     // One visit to a field is one change, however many keys it takes.
     if(editing&&editing.field===field&&editing.level===level){editing.after=t.value;editing.time=time}
-    else{editing={time,started:time,field,level,before:obj[key],after:t.value};current.changes.push(editing)}
+    else{editing={time,started:time,field,level,before:obj[key],after:t.value,...(level&&{bit:bitName(current.bit)})};current.changes.push(editing)}
     obj[key]=t.value
     if(field==='answers'){current.recheck[key]='';if(t.value.trim()!==editing.before.trim())reopen(Number(key))}
+    if(field==='argument')current.answers.forEach((a,j)=>{if(a.trim())current.recheck[j]='The argument was reworded'})
     $('#premise').textContent=spine[current.direction]
     progress();keep()
   }
-  sheet.onfocusout=()=>{
+  finish=()=>{
     if(!editing)return
     if(editing.before===editing.after)current.changes.splice(current.changes.indexOf(editing),1)
-    editing=null;keep()
+    editing=null;logAll();keep()
   }
   sheet.onclick=e=>{
     const i=e.target.dataset.holds
     if(i===undefined)return
-    current.changes.push({time:new Date().toISOString(),field:'recheck',level:Number(i)+1,before:current.recheck[i],after:'Still holds'})
+    current.changes.push({time:new Date().toISOString(),field:'recheck',level:Number(i)+1,before:current.recheck[i],after:'Still holds',bit:bitName(current.bit)})
     current.recheck[i]=''
+    logAll(Number(i))
     progress();keep()
   }
   progress()
+}
+// Put this set's answers away and take out the other set's, blank if it has not been used yet.
+function swapBit(bit){
+  const d=current,old=d.bit
+  if(!bit||bit.digest===old.digest)return
+  const take=({questions,answers,findings,recheck,logged})=>({questions,answers,findings,recheck,logged})
+  d.shelf[old.digest]={bit:old,...take(d)}
+  const empty=()=>spine.levels.map(()=>'')
+  Object.assign(d,take(d.shelf[bit.digest]||{questions:questionsOf(bit),answers:empty(),findings:empty(),recheck:empty(),logged:empty()}),{bit})
+  delete d.shelf[bit.digest]
+  d.changes.push({time:new Date().toISOString(),field:'bit',level:null,before:bitName(old),after:bitName(bit)})
+  logAll();edit(drafts.indexOf(d));keep()
+}
+function checkWords(g,c,bit){
+  const text=byId(g.sources,c.source)?.text
+  const passage=c.span?.quote||(c.whole?text:claimOf(c))||claimOf(c)
+  const answer=runWords(bit,passage)
+  useBit(g,bit)
+  addReading(g,{case:c.id,level:3,bit:bit.digest,question:bit.levels[0].questions.join('\n'),lane:'words',kind:'Method',reader:'Word finder',answer,status:''})
+  return answer
+}
+// Open a claim from the graph as Your argument. The draft it replaces is kept with its own claim.
+function openClaim(id){
+  logAll()
+  if(drafts[1].case)others[drafts[1].case]=drafts[1]
+  if(drafts[1].case!==id){
+    const d=others[id]||readDraft({...blank(),argument:claimOf(byId(graph.cases,id)),case:id,reviewer:drafts[1].reviewer})
+    d.argument=claimOf(byId(graph.cases,id));drafts[1]=d
+  }
+  delete others[id]
+  edit(1);keep();nav('spine')
+  $('#sheet').scrollIntoView()
 }
 const assumesA0=text=>/\bgod\s+(is|exists)\b/i.test(text)
 $('#openReview').onclick=()=>$('#reviewFile').click()
@@ -235,16 +338,19 @@ $('#reviewFile').onchange=async e=>{
   const file=e.target.files[0]
   try{
     if(!file)return
-    const draft=readDraft(JSON.parse(await file.text())),mine=drafts[1]
+    const data=JSON.parse(await file.text()),inner=data?.review??data
+    for(const x of [inner,...Object.values(inner?.shelf||{})])if(x?.bit)x.bit=await addBit(x.bit)
+    const draft=readDraft(data),mine=drafts[1]
     if((mine.argument.trim()||mine.answers.some(a=>a.trim()))&&!confirm('Replace Your argument with this file? Download the current version first to keep it.'))return
-    drafts[1]=draft;edit(1);keep()
+    logAll();drafts[1]=draft;logAll();edit(1);keep()
   }catch(err){$('#kept').textContent='Could not open this file. '+(err instanceof SyntaxError?'It is not valid JSON.':err.message)}
   finally{e.target.value=''}
 }
 $('#startOver').onclick=()=>{
   const i=drafts.indexOf(current)
-  if(!confirm(i?'Clear Your argument, including its history?':'Restore the original self-review and remove your edits?'))return
-  drafts[i]=i?blank():JSON.parse(example)
+  if(!confirm(i?'Clear Your argument, including its edit history? Answers already in the graph stay there.':'Restore the original self-review and remove your edits?'))return
+  logAll()
+  drafts[i]=readDraft(i?blank():JSON.parse(example))
   edit(i);keep()
 }
 $('#example').onclick=()=>{edit(0);keep()}
@@ -252,3 +358,4 @@ $('#own').onclick=()=>{edit(1);keep()}
 $('#standard').onclick=()=>exportRun(spine,'SPINE')
 $('#saveReview').onclick=()=>exportRun({standard:spine,review:current,verification:'pending'},'SPINE-review')
 edit(saved?.shown===1?1:0)
+if(saved)logAll()

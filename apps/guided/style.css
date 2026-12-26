@@ -25,3 +25,49 @@
 .recheck{color:var(--acc)!important}
 .lab form{margin:12px 0}
 @media(min-width:761px) and (max-width:1420px){.nav-btn{padding-inline:9px;font-size:12.5px}}
+.graph-scroll{overflow-x:auto;margin:16px 0;padding-bottom:8px}
+.graph-says{display:block;min-height:26px;margin:14px 0;color:var(--acc)}
+.graph-form{margin:14px 0}
+.graph-form summary{cursor:pointer;font-weight:600;padding:10px 0}
+.graph-form label{display:block;color:var(--dim);margin-bottom:12px}
+.graph-form .input,.graph-form .select{width:100%;display:block;margin-top:6px}
+#bitSays{white-space:pre-line}
+#graphMap svg{display:block;max-width:none}
+.node rect{fill:var(--panel);stroke:var(--line)}
+.node.source rect{fill:var(--lift);stroke-dasharray:4 3}
+.node text{fill:var(--ink);font:500 13px Inter,sans-serif}
+.node .top{fill:var(--gold);font:500 9.5px "JetBrains Mono",monospace;letter-spacing:.1em}
+.node .note{fill:var(--dim);font-size:11px}
+.node.claim{cursor:pointer}
+.node.warn rect{stroke:var(--amber)}
+.node.warn .note{fill:var(--amber)}
+.node.on rect,.node:focus-visible rect{stroke:var(--acc);stroke-width:2}
+.node:focus-visible{outline:none}
+.edge{fill:none;stroke:var(--dim);stroke-width:1.4}
+.edge.cites{stroke:var(--line)}
+.edge.depends{stroke:var(--acc)}.edge.supports{stroke:var(--green)}.edge.against{stroke:var(--red);stroke-dasharray:5 4}
+.edge-name{fill:var(--dim);font:500 10.5px Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.lanes{border-collapse:collapse;min-width:100%}
+.lanes th,.lanes td{border-top:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;font-size:14px;min-width:210px;max-width:300px}
+.lanes th:first-child{min-width:170px;position:sticky;left:0;background:var(--bg);font-weight:600}
+.lanes thead span,.lanes td em{display:block;color:var(--dim);font-weight:400;font-size:12.5px}
+.lanes i{color:var(--gold);font:500 12px "JetBrains Mono",monospace;margin-right:6px}
+.lanes td button{background:none;border:0;padding:0;text-align:left;width:100%;overflow-wrap:anywhere}
+.lanes td button:hover span,.lanes td button.on span{color:var(--acc)}
+.lanes td b{display:block;font-size:12.5px;color:var(--ink)}
+.lanes td span{color:var(--dim);white-space:pre-line}
+.lanes td em{color:var(--amber);font-style:normal;margin-top:6px}
+.lanes .gap{color:var(--dim);opacity:.7}
+.lanes .differ td,.lanes .differ th{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+.lanes th .btn{display:block;margin-top:8px}
+.reading{border-left:3px solid var(--acc);padding:6px 0 6px 20px;margin:20px 0}
+.reading .asked{font-style:italic;white-space:pre-line}
+.reading .said{color:var(--ink);white-space:pre-line;margin:12px 0}
+.reading dl{display:grid;grid-template-columns:120px 1fr;gap:6px 16px;margin:14px 0;font-size:14px}
+.reading dt{color:var(--dim)}.reading dd{margin:0;overflow-wrap:anywhere}
+.reading details p{white-space:pre-line}
+@media(min-width:761px) and (max-width:1420px){.nav-btn{padding-inline:7px}}
+@media(max-width:760px){.lanes th:first-child{min-width:120px}.lanes th,.lanes td{min-width:190px}.reading dl{grid-template-columns:1fr}}
+.lanes th{border-bottom:0;letter-spacing:0;text-transform:none;font-family:Inter,sans-serif;font-size:14px;color:var(--ink)}
+.reading p{margin:10px 0}
+.lab .reading .said{color:var(--ink)}

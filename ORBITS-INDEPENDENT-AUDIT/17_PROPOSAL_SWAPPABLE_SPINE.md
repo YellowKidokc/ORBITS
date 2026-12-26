@@ -1,6 +1,6 @@
 # Proposal: one spine, swappable bits, one graph
 
-**Status: proposed, not built.** This is a design for review, not an audit finding. Codex checks it with the audit. Repairs wait for that check.
+**Status: built on 2026-12-26 at David's request, before the Codex check.** The text below is the original proposal. Differences are listed under As built.
 
 ## The idea
 The 13 SPINE levels are the handle. What gets asked or done at each level is a bit. Any bit can go in, every bit returns the same kind of record, and every record goes into one graph.
@@ -81,3 +81,16 @@ Readings are never overwritten. A revision is a new reading. When one is replace
 
 ## Decided
 David confirmed `spine.json` as the default question set on 2026-12-26. The other two sets stay available as named bits, as proposed above.
+
+## As built
+- **Container:** the graph has its own file, `orbits.graph.v1`. `orbits.record.v1` is locked to one source, and a graph has to hold several papers. This answers question 1 below "For Codex to challenge".
+- **Bits:** `apps/bits` reads the three question sets from the files that already hold them, so there is one copy of each.
+- **Location:** the graph lives in the guided workbench. SPINE writes to it as you answer. Argument review and Independent review join it when you add their exported files. They do not write to it live.
+- **Extra bit:** word-by-word was added, as a method at the Definition level (question 3).
+- **All sets tried are listed** in the report with their fingerprints (question 4). Someone can still clear the graph and start again.
+- **Not built:** epistemic and ontology sets, because their questions are David's to write. A bit menu in Argument review. Live writing from the other apps. A link to the real Atlas, which needs its original HTML.
+
+## Pilot result
+One paper (the prepared example in `dual_review`), two sets, 52 readings. `apps/guided/test_graph.py` checks each condition above. All pass.
+- Six levels had different findings. Several come from the two sets asking different things, which supports question 2: a shared level name can hide a real difference. The page says so when the questions differ.
+- The second reading was written by Claude after seeing the first. The pilot tests the record keeping. It does not test whether two independent readers agree.

@@ -57,6 +57,26 @@ class ReviewTest(unittest.TestCase):
                 self.assertIsNone(row["readers"][name]["paper_score"])
         self.assertTrue(all(len(r["readers"])==3 for r in result["rows"]))
 
+    def test_question_set(self):
+        seen=[]
+        def peer(packet):
+            seen.extend(q["question"] for q in packet["questions"])
+            return dict(binding=packet["binding"],rows=[e.SAMPLE["rows"][q["step"]-1] for q in packet["questions"]])
+        rid=self.launch(mode="live",provider=peer,background=False,bit="kimi-report")
+        bit=next(b for b in e.question_sets() if b["id"]=="kimi-report")
+        self.assertEqual(seen,[" ".join(x["questions"]) for x in bit["levels"]])
+        snap=e.snapshot(self.db,rid)
+        self.assertEqual(snap["run"]["bit"]["digest"],bit["digest"])
+        self.assertEqual([r["name"] for r in snap["rows"]],[n for n,_ in e.RUNGS])
+        for name in ("missing","word-by-word"):
+            with self.assertRaises(ValueError):
+                self.launch(bit=name,background=False)
+        # A database from before this column existed learns the set from the wording.
+        with e.connect(self.db) as con:
+            con.execute("ALTER TABLE runs DROP COLUMN bit")
+        e.setup(self.db)
+        self.assertEqual(e.snapshot(self.db,rid)["run"]["bit"]["id"],"kimi-report")
+
     def test_failure_isolated(self):
         def broken(packet):
             raise TimeoutError()

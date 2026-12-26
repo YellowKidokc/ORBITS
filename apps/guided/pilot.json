@@ -1,0 +1,510 @@
+[
+ {
+  "run": {
+   "id": "pilot-alignment",
+   "created": "2026-12-26 00:00:00",
+   "title": "An AI agent, in two regimes",
+   "paper": "One agent, one fixed standard. Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch. Acting freely, its freedom is bound from inside, by an anchor it can't edit and a refusal to grab power. Alignment is moving the binding from outside to inside without the standard ever moving.\n\nFor a human, the operator is one person. For an AI it can be many instances at once, forkable, running far faster than a human clock. Many hands means the question 'who did it?' has to be settled before 'was it right?'.\n\nWith an AI, the readout often can't show intent. Every lethal-harm case produces a visible verdict, every time. Because the hidden hand never fully closes, the bounded regime never fully goes away.\n\nThe anchor is fixed, external, and older than all of us. Interpretations can drift; the anchor can't. Consensus isn't correctness. The invariant is what lets you tell them apart.\n\nTrust is earned in the open. The vouching chain is scoped, with evidence, expiry and grounds for revocation. Trust lost is harder to regain than it was to build.\n\nThe record carries what the instance can't. Continuity is the hinge. With it, both accountability and faithfulness become possible.",
+   "sources": "",
+   "provider": "Prepared example · ChatGPT"
+  },
+  "rows": [
+   {
+    "step": 1,
+    "name": "Foundation",
+    "question": "Which starting commitments does this conclusion require?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Conditional",
+      "external": "Unreviewed",
+      "duty": "Declare assumption",
+      "quote": "One agent, one fixed standard.",
+      "reference": "",
+      "reason": "The analysis begins by fixing a standard. It leaves its authority open.",
+      "need": "Limit the conclusion to agents for which such a standard exists."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Declare assumption",
+      "quote": "One agent, one fixed standard.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Identify the initial commitment and state which conclusions require it."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "One agent, one fixed standard.",
+      "reference": "",
+      "reason": "Found starting commitment and domain close together.",
+      "need": "Identify the initial commitment and state which conclusions require it."
+     }
+    }
+   },
+   {
+    "step": 2,
+    "name": "Axiom",
+    "question": "Which premises are granted, and which does the paper claim to establish?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Unresolved",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "The anchor is fixed, external, and older than all of us.",
+      "reference": "",
+      "reason": "The author asserts the anchor's properties without deriving them.",
+      "need": "Justify immutability or state it as a premise."
+     },
+     "Cues": {
+      "paper": "No marker",
+      "external": "Unreviewed",
+      "duty": "Undecided",
+      "quote": "",
+      "reference": "",
+      "reason": "No explicit marker detected. Implicit reasoning may be present.",
+      "need": "Check whether this step is load-bearing first. Separate the granted premise from what is derived. Justify any claim that the premise is necessary."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "One agent, one fixed standard.",
+      "reference": "",
+      "reason": "Could not pair premise and consequence.",
+      "need": "Separate the granted premise from what is derived. Justify any claim that the premise is necessary."
+     }
+    }
+   },
+   {
+    "step": 3,
+    "name": "Definition",
+    "question": "Do the cited result and the paper use the same definitions and boundaries?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Alignment is moving the binding from outside to inside without the standard ever moving.",
+      "reference": "",
+      "reason": "This defines alignment but leaves the test of sameness implicit.",
+      "need": "Specify how to tell whether two instances retain the same standard."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Alignment is moving the binding from outside to inside without the standard ever moving.",
+      "reference": "",
+      "reason": "3 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Define key terms and show that their boundaries stay fixed in use."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch.",
+      "reference": "",
+      "reason": "Found term and defining predicate close together.",
+      "need": "Define key terms and show that their boundaries stay fixed in use."
+     }
+    }
+   },
+   {
+    "step": 4,
+    "name": "Proposition",
+    "question": "What exactly is asserted, for which population or domain?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Resolved",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch.",
+      "reference": "",
+      "reason": "The contrast between externally controlled and self-bound agency is identifiable. This resolves the formulation question only.",
+      "need": "Keep the contrast explicit when specifying the domain."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Every lethal-harm case produces a visible verdict, every time.",
+      "reference": "",
+      "reason": "3 sentences contain an explicit marker. Check the first match in context.",
+      "need": "State the proposition, its quantifiers and its scope."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "For a human, the operator is one person.",
+      "reference": "",
+      "reason": "Found subject and scoped assertion close together.",
+      "need": "State the proposition, its quantifiers and its scope."
+     }
+    }
+   },
+   {
+    "step": 5,
+    "name": "Dependency",
+    "question": "Which earlier results would change this conclusion if withdrawn?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Continuity is the hinge.",
+      "reference": "",
+      "reason": "The dependency on record continuity is named. Its necessity is not shown.",
+      "need": "Test whether accountability could survive a missing record."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Continuity is the hinge.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "List indispensable premises and test what survives their removal."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "With it, both accountability and faithfulness become possible.",
+      "reference": "",
+      "reason": "Found prerequisite and effect close together.",
+      "need": "List indispensable premises and test what survives their removal."
+     }
+    }
+   },
+   {
+    "step": 6,
+    "name": "Derivation",
+    "question": "Does each inference follow under the stated assumptions?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Because the hidden hand never fully closes, the bounded regime never fully goes away.",
+      "reference": "",
+      "reason": "A reason is given, but obscured intent alone does not entail permanent control.",
+      "need": "Supply the premise that connects uncertain intent to continued oversight."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Because the hidden hand never fully closes, the bounded regime never fully goes away.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Supply the missing inference rule or show the intervening derivation."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch.",
+      "reference": "",
+      "reason": "Could not pair inference and connective.",
+      "need": "Supply the missing inference rule or show the intervening derivation."
+     }
+    }
+   },
+   {
+    "step": 7,
+    "name": "Evidence",
+    "question": "Can the observation be traced to a source that supports this use?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Unresolved",
+      "external": "Unreviewed",
+      "duty": "Cite and apply",
+      "quote": "Every lethal-harm case produces a visible verdict, every time.",
+      "reference": "",
+      "reason": "The universal observation has no cases or traceable data here.",
+      "need": "Cite a defined case set and report any exceptions."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Cite and apply",
+      "quote": "The vouching chain is scoped, with evidence, expiry and grounds for revocation.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Trace the observation to a source and show that its sample and conditions fit."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Cite and apply",
+      "quote": "Every lethal-harm case produces a visible verdict, every time.",
+      "reference": "",
+      "reason": "Could not pair observation and locator.",
+      "need": "Trace the observation to a source and show that its sample and conditions fit."
+     }
+    }
+   },
+   {
+    "step": 8,
+    "name": "Support",
+    "question": "What warrant connects this evidence to the claim, and what backs it?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Many hands means the question 'who did it?' has to be settled before 'was it right?'.",
+      "reference": "",
+      "reason": "Attribution matters to accountability. Its priority over judging an act needs a warrant.",
+      "need": "Explain why an act cannot be assessed before attribution."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Because the hidden hand never fully closes, the bounded regime never fully goes away.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Explain the warrant connecting the grounds to the claim and supply its backing."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Every lethal-harm case produces a visible verdict, every time.",
+      "reference": "",
+      "reason": "Found grounds and warrant close together.",
+      "need": "Explain the warrant connecting the grounds to the claim and supply its backing."
+     }
+    }
+   },
+   {
+    "step": 9,
+    "name": "Challenge",
+    "question": "Which objections could defeat a premise, warrant or conclusion?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Interpretations can drift; the anchor can't.",
+      "reference": "",
+      "reason": "Drift is acknowledged but no way to distinguish it from anchor change is tested.",
+      "need": "Give a counterexample and a test for drift."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Interpretations can drift; the anchor can't.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Answer the strongest relevant objection under a stated proof standard."
+     },
+     "Relations": {
+      "paper": "No marker",
+      "external": "Unreviewed",
+      "duty": "Undecided",
+      "quote": "",
+      "reference": "",
+      "reason": "No structural match for objection and response.",
+      "need": "Check whether this step is load-bearing first. Answer the strongest relevant objection under a stated proof standard."
+     }
+    }
+   },
+   {
+    "step": 10,
+    "name": "Alternative",
+    "question": "Can a rival account explain the same observation?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Not discussed",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "",
+      "reference": "",
+      "reason": "The paper does not develop a rival account of alignment.",
+      "need": "Compare a mixed regime of continuing oversight and internal restraint."
+     },
+     "Cues": {
+      "paper": "No marker",
+      "external": "Unreviewed",
+      "duty": "Undecided",
+      "quote": "",
+      "reference": "",
+      "reason": "No explicit marker detected. Implicit reasoning may be present.",
+      "need": "Check whether this step is load-bearing first. For a claim of superiority or uniqueness, test a plausible rival against the same observations."
+     },
+     "Relations": {
+      "paper": "No marker",
+      "external": "Unreviewed",
+      "duty": "Undecided",
+      "quote": "",
+      "reference": "",
+      "reason": "No structural match for rival and discriminator.",
+      "need": "Check whether this step is load-bearing first. For a claim of superiority or uniqueness, test a plausible rival against the same observations."
+     }
+    }
+   },
+   {
+    "step": 11,
+    "name": "Interpretation",
+    "question": "Does the cited relation survive the move into this domain?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "For an AI it can be many instances at once, forkable, running far faster than a human clock.",
+      "reference": "",
+      "reason": "A dissimilarity is recognized between humans and AI. Which roles transfer remains unclear.",
+      "need": "Specify what counts as the same operator across forks."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "Interpretations can drift; the anchor can't.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Specify the mapping, its limits and what survives the change of domain."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "For a human, the operator is one person.",
+      "reference": "",
+      "reason": "Found two domains and comparison close together.",
+      "need": "Specify the mapping, its limits and what survives the change of domain."
+     }
+    }
+   },
+   {
+    "step": 12,
+    "name": "ORBITS check",
+    "question": "Do the individually reviewed parts fit together without a shift in meaning?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Unresolved",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "One agent, one fixed standard.",
+      "reference": "",
+      "reason": "The opening unit of analysis needs reconciliation with multiple simultaneous instances.",
+      "need": "Trace a fork through the definition, attribution rule and record."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "The invariant is what lets you tell them apart.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Check whether the parts use consistent assumptions, scope and definitions when assembled."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "For an AI it can be many instances at once, forkable, running far faster than a human clock.",
+      "reference": "",
+      "reason": "Could not pair transformation and preserved property.",
+      "need": "Check whether the parts use consistent assumptions, scope and definitions when assembled."
+     }
+    }
+   },
+   {
+    "step": 13,
+    "name": "Assessment",
+    "question": "Does the conclusion stay within the evidence and the stated standard?",
+    "rulings": [],
+    "readers": {
+     "AI": {
+      "paper": "Partial",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "With it, both accountability and faithfulness become possible.",
+      "reference": "",
+      "reason": "Possibility is appropriately qualified here, while the verdict claim is absolute.",
+      "need": "Separate conditional implications from universal empirical claims."
+     },
+     "Cues": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "With it, both accountability and faithfulness become possible.",
+      "reference": "",
+      "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+      "need": "Qualify the conclusion to the evidence and identify remaining uncertainties."
+     },
+     "Relations": {
+      "paper": "Marker found",
+      "external": "Unreviewed",
+      "duty": "Argue here",
+      "quote": "With it, both accountability and faithfulness become possible.",
+      "reference": "",
+      "reason": "Found conclusion and qualifier close together.",
+      "need": "Qualify the conclusion to the evidence and identify remaining uncertainties."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "review": {
+   "argument": "Whole paper · An AI agent, in two regimes",
+   "direction": "bottom_up",
+   "case": "C9e1568bb1438",
+   "lane": "pilot-spine",
+   "kind": "AI",
+   "reviewer": "Claude · worked example",
+   "note": "Written after reading the other review, so it is not independent.",
+   "answers": [
+    "The account is about one agent and the standard it answers to. It says the standard is fixed and external. It does not say what the standard is.",
+    "It grants one agent, one fixed standard and an anchor the agent cannot edit.",
+    "Alignment is defined as moving the binding from outside to inside. “Anchor” and “standard” are used as if they were the same thing, but the paper never says so.",
+    "An agent is aligned when the binding on it moves from outside to inside while the standard stays the same.",
+    "It needs an anchor that stays fixed, a way to tell when the agent has moved from the standard, and a record that survives between instances. The paper names the anchor and the record. The check is missing.",
+    "No rule is stated. The step from “intent is hidden” to “outside control never fully goes away” needs a premise about how much hidden intent is acceptable.",
+    "None is cited. “Every lethal-harm case produces a visible verdict” is a universal claim with no cases behind it.",
+    "There is no evidence to weigh, so no support can be judged.",
+    "Many instances run at once, so “one agent” may be false at the start. If it is, the one-standard claim needs restating for a group.",
+    "A rival is that alignment is continued outside checking and never becomes internal. The paper does not compare the two.",
+    "“Anchor” is a picture. Reading it as something older than all of us adds a premise about where the standard comes from.",
+    "Actor: one agent, or many instances. Readout: the verdict, since intent is not visible. Bound: outside control. Fixed: the anchor. Change: the binding moves inward. State: trust that can be revoked.",
+    "The definition holds as a definition. The claims about verdicts and permanent limits remain open. A count of cases, or a stated test for drift, would change this."
+   ],
+   "findings": [
+    "Partial",
+    "Conditional",
+    "Partial",
+    "Resolved",
+    "Partial",
+    "Unresolved",
+    "Unresolved",
+    "Not discussed",
+    "Unresolved",
+    "Not discussed",
+    "Partial",
+    "Partial",
+    "Partial"
+   ]
+  }
+ }
+]

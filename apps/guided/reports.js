@@ -12,7 +12,7 @@ review.after(paper)
 paper.innerHTML=`<div class="kicker">ORBITS / Report kit · 0.2</div><h1>Print report</h1>
 <p class="deck">Choose a record. Open the report and select Print / PDF to print every section. Each level starts on a fresh page.</p>
 <div class="actions"><button class="btn" data-paper="spine">Current SPINE review</button><button class="btn" data-paper="simulation">Simulation history</button><button class="btn" data-paper="run">Current run</button></div>
-<div class="lab"><label>Or load a saved JSON file from SPINE, Simulation, Run review, Argument review or Independent review<input type="file" id="paperFile" accept=".json"></label>
+<div class="lab"><label>Or load a saved JSON file from Graph, SPINE, Simulation, Run review, Argument review or Independent review<input type="file" id="paperFile" accept=".json"></label>
 <output id="ready" aria-live="polite"></output>
 <div class="actions" id="formats" hidden><a class="btn primary" target="_blank" rel="noopener" id="previewPaper">Open report →</a><a class="btn" download="ORBITS-report.html" id="savePaper">Save HTML</a><button class="btn" id="kitJSON">Report JSON</button></div></div>`
 for(const [id,type] of [['saveTests','simulation'],['saveReview','spine']]){
@@ -35,7 +35,7 @@ function outline(value,depth=0){
   if(!rows.length)return pad+'None recorded'
   return rows.map(([k,v])=>v&&typeof v==='object'?pad+k+'\n'+outline(v,depth+1):pad+k+' '+(v===null||v===''?'Not recorded':v)).join('\n')
 }
-const paragraphs=parts=>parts.filter(x=>String(x??'').trim()).join('\n')
+const paragraphs=parts=>parts.filter(x=>x!==false&&String(x??'').trim()).join('\n')
 // Show only what an edit removed and added, with a little surrounding text.
 function editText(before,after){
   const a=[...words(before)],b=[...words(after)]
@@ -76,14 +76,16 @@ function fromSpine(c,data){
   }
   draft=readDraft(draft)
   c.title=draft.argument||'SPINE · Working record'
-  c.source_text=paragraphs(['No paper was attached to this SPINE review.','Argument under review: '+(draft.argument||'Not recorded'),draft.source&&'Origin: '+draft.source])
+  c.source_text=paragraphs(['No paper was attached to this SPINE review.','Question set: '+bitName(draft.bit),draft.reviewer&&'Reviewer: '+draft.reviewer,Object.keys(draft.shelf).length&&'Also answered with: '+Object.values(draft.shelf).map(s=>bitName(s.bit)).join(', ')+'. Print those from the Graph tab.','Argument under review: '+(draft.argument||'Not recorded'),draft.source&&'Origin: '+draft.source])
   c.review.position=spine[draft.direction]
+  c.review.reviewer=draft.reviewer
   c.levels.forEach((l,i)=>{
-    l.answer=draft.answers[i]
+    l.answer=draft.findings[i]&&draft.answers[i].trim()?'Finding: '+draft.findings[i]+'\n'+draft.answers[i]:draft.answers[i]
+    l.questions=questionsOf(draft.bit)[i].split('\n')
     if(draft.questions)l.questions=[draft.questions[i]]
     if(draft.recheck?.[i])requeue(c,i,draft.recheck[i])
   })
-  const names={questions:'Question',answers:'Response',argument:'Argument',direction:'Direction',recheck:'Recheck'}
+  const names={questions:'Question',answers:'Response',argument:'Argument',direction:'Direction',recheck:'Recheck',findings:'Finding',bit:'Question set',reviewer:'Reviewer'}
   c.change_log=draft.changes.map((x,i)=>({
     change_id:'C'+String(i+1).padStart(4,'0'),
     revision_id:x.level?'L'+String(x.level).padStart(2,'0')+' '+spine.levels[x.level-1].label:'Whole review',actor:'',
@@ -214,7 +216,62 @@ function fromDual(c,data){
   else c.method_reviews.push({method:'AI',status:'Unrun',finding:'',reviewer:''})
 }
 
+// One claim or several from the shared graph. Every answer keeps its reader, question set and reading ID.
+function fromGraph(c,data){
+  const g=data,cases=g.only?[byId(g.cases,g.only)]:g.cases
+  checkGraph(g)
+  if(!cases.length||cases.some(x=>!x))throw Error('The graph holds no claims yet.')
+  const several=cases.length>1,sources=g.sources.filter(s=>cases.some(x=>x.source===s.id)),ids=new Set(cases.map(x=>x.id))
+  c.title=several?'Shared graph · '+cases.length+' claims':claimOf(cases[0])
+  // The report checks quotations against one text, so several papers are printed one after another.
+  c.source_text=sources.length?sources.map(s=>(sources.length>1?s.title+'\n':'')+s.text).join('\n\n'):'No paper was attached. The claim'+(several?'s were':' was')+' entered directly.'
+  const place=span=>{
+    if(!span?.quote||span.ambiguous||sources.length!==1)return ''
+    const known=c.spans.find(x=>x.start===span.start&&x.quote===span.quote);if(known)return known.span_id
+    const before=[...c.source_text].slice(0,span.start).join('');let n=1
+    for(let at=c.source_text.indexOf(span.quote);at>=0&&at<before.length;at=c.source_text.indexOf(span.quote,at+span.quote.length))n++
+    const id='S'+String(c.spans.length+1).padStart(3,'0');c.spans.push({span_id:id,quote:span.quote,occurrence:n,start:span.start,end:span.end});return id
+  }
+  const all=g.readings.filter(r=>ids.has(r.case)),now=cases.flatMap(x=>currentReadings(g,x.id)),used=g.bits.filter(b=>all.some(r=>r.bit===b.digest))
+  const set=r=>bitName(bitOf(g,r))+(r.edited?', question edited':'')
+  c.levels.forEach((l,i)=>{
+    const here=now.filter(r=>r.level===i+1&&live(r))
+    const asked=[...new Set(here.map(r=>(used.length>1||r.edited?set(r)+': ':'')+r.question.replaceAll('\n',' ')))]
+    if(asked.length)l.questions=asked
+    l.answer=cases.map(x=>{
+      const mine=here.filter(r=>r.case===x.id)
+      return mine.length?(several?'Claim · '+claimOf(x)+'\n':'')+mine.map(r=>paragraphs([r.reader+' · '+set(r)+' · '+r.id,r.status&&'Finding: '+r.status,r.answer,r.span?.quote&&'Paper: “'+r.span.quote+'”'+(r.span.ambiguous?' (appears more than once)':'')])).join('\n\n'):''
+    }).filter(Boolean).join('\n\n')
+    l.record_ids=here.flatMap(r=>[r.id,place(r.span)]).filter(Boolean)
+    for(const k of ['top_down','bottom_up']){const by=[...new Set(here.filter(r=>r.direction===k).map(r=>r.reader))];if(by.length)l[k]='Answered in this direction by '+by.join(', ')}
+    const again=here.map(r=>[r,staleReason(g,r)]).filter(([,why])=>why)
+    if(again.length)requeue(c,i,again.map(([r,why])=>r.reader+' ('+r.id+'): '+why).join('. '))
+  })
+  c.arguments=cases.map(x=>argumentRecord(x.id,claimOf(x),{span_ids:[place(x.span)].filter(Boolean),
+    review_status:caseReason(g,x.id)||'Proposed',
+    depends_on:activeLinks(g).filter(l=>l.from===x.id||l.to===x.id).map(l=>(l.from===x.id?l.type+' “'+claimOf(byId(g.cases,l.to))+'”':'“'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' this')+(l.reason?'. '+l.reason:''))}))
+  cases.forEach(x=>{const why=caseReason(g,x.id);if(why)c.unsupported_sections.push('Claim “'+claimOf(x)+'”: '+why)})
+  for(const x of cases.flatMap(x=>conflictsOf(g,x.id)))c.unsupported_sections.push('Level '+x.level+' '+LEVEL_NAMES[x.level-1]+(several?' of “'+claimOf(byId(g.cases,x.case))+'”':'')+': findings differ. '+x.readings.map(r=>r.reader+' with '+bitName(bitOf(g,r))+' says '+r.status).join('. ')+(x.ruling?'. Ruled: '+x.ruling.decision+', by '+x.ruling.reviewer:'. No ruling yet'))
+  // The closing page repeats only what the records already say.
+  const told=now.filter(r=>live(r)&&r.status),open=told.filter(r=>['Unresolved','Contested','Not discussed'].includes(r.status))
+  const tell=list=>list.map(r=>(several?claimOf(byId(g.cases,r.case))+' · ':'')+r.reader+': '+r.status).join('. ')
+  c.review.position=tell(told.filter(r=>r.level===13))
+  c.review.unknowns=[...new Set(open.map(r=>r.level))].sort((a,b)=>a-b).map(n=>LEVEL_NAMES[n-1]+': '+[...new Set(open.filter(r=>r.level===n).map(r=>r.status))].join(', ')).join('. ')
+  c.review.reviewer=[...new Set(now.filter(r=>live(r)&&r.kind!=='Method').map(r=>r.reader))].join(', ')
+  // Every set and reader that was tried is listed, including ones whose answers were later replaced.
+  c.method_reviews=used.flatMap(b=>[...new Set(all.filter(r=>r.bit===b.digest).map(r=>r.reader))].map(reader=>{
+    const mine=now.filter(r=>r.bit===b.digest&&r.reader===reader&&live(r))
+    return {method:bitName(b)+' · '+b.digest.slice(0,12),status:'Run',finding:'Answers now standing at '+new Set(mine.map(r=>r.level)).size+' of '+b.levels.length+(b.levels.length===1?' level':' levels')+'.',reviewer:reader}
+  }))
+  const revised=all.filter(r=>r.replaces)
+  c.change_log=[...cases.flatMap(x=>x.wordings.slice(1).map((w,i)=>({change_id:x.id+'-'+(i+2),revision_id:'Claim wording',actor:'',action:editText(x.wordings[i].text,w.text),reason:'',timestamp:words(w.time)}))),
+    ...revised.map(r=>{const was=byId(g.readings,r.replaces);return {change_id:r.id,revision_id:'L'+String(r.level).padStart(2,'0')+' '+LEVEL_NAMES[r.level-1]+' · replaces '+was.id,actor:r.reader,
+      action:paragraphs([was.answer===r.answer?'Answer unchanged':editText(was.answer,r.answer),was.status!==r.status&&'Finding: '+(was.status||'not recorded')+' → '+(r.status||'not recorded')]),reason:r.reason,timestamp:r.time}})]
+  c.decision_history=g.rulings.filter(x=>ids.has(x.case)).map(x=>({decision_id:x.id,revision_id:'L'+String(x.level).padStart(2,'0')+' '+LEVEL_NAMES[x.level-1]+' · between '+x.between.join(', '),decision:x.decision,actor:x.reviewer,reason:x.reason,timestamp:x.time}))
+}
+
 const READERS=[
+  [d=>d?.schema===GRAPH,fromGraph,'Shared graph'],
   [d=>Array.isArray(d?.args)&&typeof d.paper==='string',fromLoops,'Argument review'],
   [d=>d?.run&&Array.isArray(d.rows)&&typeof d.run==='object',fromDual,'Independent review'],
   [d=>Array.isArray(d?.trials),fromTrials,'Simulation'],
@@ -228,7 +285,7 @@ async function prepare(input){
   try{
     const data=JSON.parse(input instanceof File?await input.text():JSON.stringify(input))
     const match=READERS.find(([test])=>test(data))
-    if(!match)throw Error('Choose a SPINE, simulation, run, argument review or independent review JSON export.')
+    if(!match)throw Error('Choose a graph, SPINE, simulation, run, argument review or independent review JSON export.')
     const result=JSON.parse(JSON.stringify(reportTemplate)),c=result.companion
     c.people=[];c.arguments=[];c.spans=[]
     c.levels.forEach((l,i)=>{l.questions=[spine.levels[i].question];l.record_ids=[]})
@@ -238,7 +295,8 @@ async function prepare(input){
     for(const m of c.method_reviews)if(m.status==='Unrun')c.unsupported_sections.push(m.method+': not run')
     if(!c.arguments.length)c.unsupported_sections.push('No separate argument records')
     c.source_hash=await digestText(c.source_text)
-    result.record_hash=await recordHash(c)
+    const edits=c.change_log.length
+    c.change_log.push({change_id:SEAL,revision_id:'Whole report',actor:'Auto',action:(edits?edits+(edits===1?' change is':' changes are')+' listed above.':'No other changes are recorded.')+'\nSHA-256 '+await recordHash(c),reason:'Shows whether the report changed after export. It does not show who made it.',timestamp:new Date().toISOString()})
     if(number!==ticket)return
     const problems=schemaErrors(result,reportSchemaFor,reportSchemaFor)
     if(problems.length)throw Error('This record does not fit the report. '+problems.slice(0,3).join('. '))

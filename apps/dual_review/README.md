@@ -29,3 +29,5 @@ FROM readings ORDER BY run, step, reader;
 ```
 
 Keep the local folder private. The database is plaintext and has no account isolation. The standalone download includes resolution.py and questions-review.json from apps/variants and spine.json from apps/guided. Run `python -m unittest test_review` for offline tests.
+
+New paper has a Question set menu, filled from [../bits](../bits/README.md). The AI answers the chosen questions. The Python word matchers look for the same wording whichever set is chosen. The export records the set and can be added to the Graph page in the guided workbench.

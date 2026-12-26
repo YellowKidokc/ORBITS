@@ -26,4 +26,8 @@ function schemaErrors(value,rule,root,path='report'){
 }
 // Key order does not matter, so other programs can save the file unchanged.
 const sortKeys=v=>Array.isArray(v)?v.map(sortKeys):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sortKeys(v[k])])):v
-const recordHash=companion=>digestText(JSON.stringify(sortKeys(companion)))
+// The fingerprint is the last line of the Change log, so the file stays in Kimi's original format.
+// It covers everything else in the report.
+const SEAL='REPORT-FINGERPRINT'
+const recordHash=companion=>digestText(JSON.stringify(sortKeys({...companion,change_log:companion.change_log.filter(x=>x.change_id!==SEAL)})))
+const sealOf=companion=>companion.change_log.find(x=>x.change_id===SEAL)?.action.match(/[0-9a-f]{64}/)?.[0]

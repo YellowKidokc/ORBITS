@@ -37,6 +37,33 @@ def atlas(data):
                    basis="Atlas arrows, followed from source to target. Arrows can represent order or association.")
 
 
+def graph(data, name):
+    """Claims and their current answers from the workbench graph. Replaced answers stay in the file."""
+    gone = {r["replaces"] for r in data["readings"] if r["replaces"]}
+    now = [r for r in data["readings"] if r["id"] not in gone and r["answer"].strip()]
+    ids = {r["id"] for r in now}
+    after = {r["replaces"]: r["id"] for r in data["readings"] if r["replaces"]}
+    bits = {b["digest"]: b["name"] + " v" + b["version"] for b in data["bits"]}
+
+    def latest(key):
+        while key in after:
+            key = after[key]
+        return key
+    nodes = [item(c["id"], c["wordings"][-1]["text"], "Claim", c["wordings"][-1]["text"]) for c in data["cases"]]
+    nodes += [item(r["id"], f"Level {r['level']} · {r['reader']}", bits.get(r["bit"], "Question set not recorded"),
+                   r["answer"], r["status"]) for r in now]
+    links = []
+    for r in now:
+        links += [[latest(d), r["id"], "relied on"] for d in r["depends_on"] if latest(d) in ids]
+        links.append([r["id"], r["case"], "answers"])
+    for l in data["links"]:
+        if not l.get("withdrawn"):
+            a, b = l["from"], l["to"]
+            links.append([b, a, l["type"]] if l["type"] == "Depends on" else [a, b, l["type"]])
+    return dict(name=name, nodes=nodes, edges=links,
+                basis="Current answers and claim links from the shared graph. Arrows run from what is relied on to what relies on it.")
+
+
 def models(data, name):
     schema = data.get("schema")
     if schema == "orbits.atlas.trail.v1":
@@ -51,6 +78,8 @@ def models(data, name):
             links.append([a,b,e["type"]+" · "+e.get("status","unreviewed")])
         yield dict(name=name, nodes=nodes, edges=links,
                    basis="Case links, including proposals. Dependencies run from premise to dependent.")
+    elif schema == "orbits.graph.v1":
+        yield graph(data, name)
     elif schema == "orbits.7q.v1":
         for side in ("forward", "reverse", "evidence"):
             rows = data[side]["fields"]
