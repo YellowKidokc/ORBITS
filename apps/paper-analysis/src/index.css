@@ -145,3 +145,15 @@ code, .section-code, .source-kicker, .detail-label, .sidebar-label {
 .next-step strong { font-size: 1.2rem; }
 .next-step p { margin: .3rem 0 0; color: var(--dim); }
 @media print { .next-step { display: none; } }
+
+.granted { margin: 1.4rem 0 2rem; padding: 1.4rem 1.6rem; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; background: var(--panel); }
+.granted ul, .spine-levels { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.granted li, .spine-levels > li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .8rem; overflow-wrap: anywhere; }
+.granted b, .spine-levels b { color: var(--gold); }
+.granted small, .spine-levels small { display: block; margin-top: .25rem; color: var(--dim); line-height: 1.5; }
+.spine-levels > li { padding: 1rem 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.spine-levels h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 0; }
+.spine-levels p { margin: .6rem 0 .2rem; line-height: 1.6; }
+.spine-finding { padding: .15rem .6rem; border: 1px solid currentColor; border-radius: 99px; color: var(--acc); font-size: .75rem; font-weight: 600; }
+.spine-finding.resolved { color: var(--pass); }
+.spine-finding.unresolved, .spine-finding.contested { color: var(--gold); }

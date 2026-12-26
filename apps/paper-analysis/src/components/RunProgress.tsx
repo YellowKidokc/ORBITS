@@ -4,6 +4,7 @@ const stages = [
   ["SURVEY", "Source survey", "Context and load-bearing claims"],
   ["ORBITS", "Six-lens map", "Paper template and story chain"],
   ["ADVERSARIAL", "Adversarial audit", "Evidence, proof reach, and kill conditions"],
+  ["SPINE", "The 13 levels", "A0 and the paper’s axioms granted, then Foundation to Assessment"],
   ["SYNTHESIS", "Executive synthesis", "Verdict informed by deterministic checks"],
 ] as const;
 
@@ -16,7 +17,7 @@ interface RunProgressProps {
 }
 
 export function RunProgress({ title, status, currentStage, error, onNew }: RunProgressProps) {
-  const match = currentStage.match(/(\d) of 4/);
+  const match = currentStage.match(/(\d) of \d/);
   const currentIndex = match ? Number(match[1]) - 1 : -1;
   const failed = status === "FAILED";
   return (
@@ -44,7 +45,7 @@ export function RunProgress({ title, status, currentStage, error, onNew }: RunPr
         <div className="run-error" role="alert">
           <strong>Analysis could not finish</strong>
           <p>{error || "The run stopped before a report was produced."}</p>
-          <button className="primary-button" type="button" onClick={onNew}><Plus size={17} /> Start a deliberate retry</button>
+          <button className="primary-button" type="button" onClick={onNew}><Plus size={17} /> Continue the scan</button>
         </div>
       ) : (
         <p className="run-footnote">The page polls the saved run for real stage updates. No AI call is automatically retried.</p>

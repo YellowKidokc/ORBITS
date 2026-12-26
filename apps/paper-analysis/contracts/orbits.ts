@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { axiomSchema, spineReadingSchema } from "./spine";
 
-export const ORBITS_RULE_PACK_VERSION = "2026-12-16.1";
+export const ORBITS_RULE_PACK_VERSION = "2026-12-26.1";
 export const ORBITS_REPORT_SCHEMA = "orbits-report/1.0";
 export const MAX_SOURCE_CHARS = 2_000_000;
 
@@ -171,7 +172,7 @@ export const metricsSchema = z.object({
 export const apiCallSchema = z.object({
   mode: z.literal("Generate").optional(),
   id: z.string(),
-  stage: z.enum(["SURVEY", "ORBITS", "ADVERSARIAL", "SYNTHESIS"]),
+  stage: z.enum(["SURVEY", "ORBITS", "ADVERSARIAL", "SPINE", "SYNTHESIS"]),
   status: z.enum(["RUNNING", "COMPLETE", "FAILED"]),
   started_at: z.string(),
   duration_ms: z.number().int().nonnegative(),
@@ -205,7 +206,9 @@ export const reportSchema = z.object({
     evaluation: z.literal("not_checked"),
   }).optional(),
   schema_version: z.literal(ORBITS_REPORT_SCHEMA),
-  rule_pack_version: z.literal(ORBITS_RULE_PACK_VERSION),
+  // Reports made before the framework was added stay readable.
+  rule_pack_version: z.enum(["2026-12-16.1", ORBITS_RULE_PACK_VERSION]),
+  spine: spineReadingSchema.optional(),
   review_status: z.literal("PENDING"),
   run_id: z.string(),
   interpretation_id: z.string(),
@@ -231,6 +234,7 @@ export const claimSeedSchema = z.object({
 export const surveyOutputSchema = z.object({
   suggested_title: z.string(),
   context: contextSchema,
+  axioms: z.array(axiomSchema).describe("What the paper grants at the start. Never list A0 or a conclusion it argues for."),
   claims: z.array(claimSeedSchema).min(1).max(5),
 });
 

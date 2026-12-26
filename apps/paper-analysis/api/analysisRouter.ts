@@ -6,6 +6,7 @@ import {
   createAnalysisRun,
   findAnalysisRun,
   listAnalysisRuns,
+  requeueFailedRun,
   saveAnalysisRunOptions,
 } from "./queries/analysis";
 import { createRouter, publicQuery } from "./middleware";
@@ -58,6 +59,19 @@ export const analysisRouter = createRouter({
         ),
         report: run.report?.reports[0] ?? null,
       };
+    }),
+
+  // Picks up a stopped run. Finished sections are kept and not paid for again.
+  resume: publicQuery
+    .input(z.object({ id: z.string().min(1).max(64) }))
+    .mutation(async ({ input }) => {
+      if (!(await requeueFailedRun(input.id)))
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Only a stopped run can be continued.",
+        });
+      await startRun(input.id);
+      return { id: input.id };
     }),
 
   start: publicQuery.input(startInput).mutation(async ({ input }) => {

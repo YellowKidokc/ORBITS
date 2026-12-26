@@ -108,6 +108,25 @@ export function runDeterministicChecks(report: OrbitsReport): OrbitsCheck[] {
       : "No single-source claim was promoted to established.",
   });
 
+  if (report.spine) {
+    const ids = report.spine.axioms.map((axiom) => axiom.id);
+    const known = new Set(["A0", ...ids, ...report.claims.map((claim) => claim.id)]);
+    const problems = [
+      ...report.spine.axioms
+        .filter((axiom) => axiom.id === "A0" || /^god (is|exists)\W*$/i.test(axiom.statement.trim()))
+        .map((axiom) => `${axiom.id} counts A0 a second time`),
+      ...ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `${id} is used twice`),
+      ...report.spine.levels.flatMap((level) =>
+        level.rests_on.filter((id) => !known.has(id)).map((id) => `level ${level.order} names unknown ${id}`)),
+    ];
+    checks.push({
+      id: "framework",
+      label: "Framework and 13 levels",
+      status: problems.length ? "WARN" : "PASS",
+      detail: problems.join(" · ") || `A0 granted once, ${ids.length} paper axiom(s) granted, 13 levels answered in order.`,
+    });
+  }
+
   const missingDelta = report.claims.filter(
     (claim) => !claim.evidence_gap.trim() || (!claim.evidence_present.length && !claim.evidence_needed.length),
   );
@@ -121,7 +140,9 @@ export function runDeterministicChecks(report: OrbitsReport): OrbitsCheck[] {
   });
 
   const liveCalls = report.receipts.calls;
-  const expectedStages = ["SURVEY", "ORBITS", "ADVERSARIAL", "SYNTHESIS"] as const;
+  const expectedStages = report.spine
+    ? (["SURVEY", "ORBITS", "ADVERSARIAL", "SPINE", "SYNTHESIS"] as const)
+    : (["SURVEY", "ORBITS", "ADVERSARIAL", "SYNTHESIS"] as const);
   const completedStages = new Set(liveCalls.filter((call) => call.status === "COMPLETE").map((call) => call.stage));
   const completeBattery = liveCalls.length === expectedStages.length
     && liveCalls.every((call) => call.status === "COMPLETE")

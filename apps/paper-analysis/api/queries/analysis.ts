@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import {
   analysisRunOptions,
   analysisRuns,
@@ -86,4 +86,20 @@ export async function updateAnalysisRun(
     .update(analysisRuns)
     .set({ ...data, updatedAt: new Date() })
     .where(eq(analysisRuns.id, id));
+}
+
+// One statement, so two clicks cannot start the same run twice.
+export async function requeueFailedRun(id: string): Promise<boolean> {
+  const rows = await getDb()
+    .update(analysisRuns)
+    .set({
+      status: "QUEUED",
+      currentStage: "Queued to continue",
+      error: null,
+      completedAt: null,
+      updatedAt: new Date(),
+    })
+    .where(and(eq(analysisRuns.id, id), eq(analysisRuns.status, "FAILED")))
+    .returning({ id: analysisRuns.id });
+  return rows.length === 1;
 }

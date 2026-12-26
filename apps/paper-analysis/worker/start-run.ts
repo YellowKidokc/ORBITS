@@ -13,7 +13,7 @@ export async function startRun(runId: string): Promise<void> {
     error = `This paper is over ${MAX_CHARS.toLocaleString("en-US")} characters. Split it and scan each part. Nothing was sent to the AI.`;
   else
     try {
-      await ANALYSIS.create({ id: runId, params: { runId } });
+      await ANALYSIS.create({ id: crypto.randomUUID(), params: { runId } });
     } catch {
       error = "Cloudflare could not start this run. Nothing was sent to the AI.";
     }

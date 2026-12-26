@@ -50,7 +50,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
   });
   const start = trpc.analysis.start.useMutation({
     onSuccess: ({ id }) => {
-      toast.success("Analysis queued", { description: "The four-stage battery has started." });
+      toast.success("Analysis queued", { description: "The five-stage scan has started." });
       onStarted(id);
       onOpenChange(false);
       setError("");
@@ -160,7 +160,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
         <DialogHeader className="analysis-dialog-head">
           <div>
             <DialogTitle>New ORBITS analysis</DialogTitle>
-            <DialogDescription>Four calls per section. {text ? splitSections(text).length * 4 : 0} planned calls.</DialogDescription>
+            <DialogDescription>Five calls per section. {text ? splitSections(text).length * 5 : 0} planned calls.</DialogDescription>
           </div>
           <button className="icon-button" type="button" aria-label="Close new analysis" onClick={() => onOpenChange(false)}>
             <X size={19} />

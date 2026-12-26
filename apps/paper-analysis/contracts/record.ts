@@ -15,17 +15,11 @@ export function splitSections(text: string, limit = 16000) {
     }
     if (block) parts.push(block);
   }
-  // Keep short headings with adjacent material.
+  // Fill each section up to the limit, so the reader sees headings beside their argument.
   const sections: string[] = [];
   for (const part of parts) {
     const last = sections.length - 1;
-    if (
-      last >= 0 &&
-      (/^\s*# [^\n]*\s*$/.test(sections[last]) ||
-        !sections[last].trim() ||
-        !part.trim()) &&
-      sections[last].length + part.length <= limit
-    )
+    if (last >= 0 && sections[last].length + part.length <= limit)
       sections[last] += part;
     else sections.push(part);
   }

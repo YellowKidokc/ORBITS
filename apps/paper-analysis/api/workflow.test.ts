@@ -2,12 +2,17 @@ import { expect, test, vi } from "vitest";
 import { exampleReport } from "../src/data/exampleReport";
 import { makeRecord, splitSections, verifyQuote } from "../contracts/record";
 import { executeAnalysis } from "./ai/run-analysis";
-import { createAnalysisRun, findAnalysisRun } from "./queries/analysis";
+import { createAnalysisRun, findAnalysisRun, requeueFailedRun } from "./queries/analysis";
+import { SPINE } from "../contracts/spine";
 import { createHash } from "node:crypto";
 
 test("sectioning is lossless past the old limit", () => {
   const text = "## A\r\n" + "word ".repeat(30000) + "\n## B\nEnd.";
-  expect(splitSections("## A\nShort.\n## B\nShort.")).toHaveLength(2);
+  expect(splitSections("## A\nShort.\n## B\nShort.")).toHaveLength(1);
+  // A paper with many headings is read in full sections, not one heading at a time.
+  const headed = Array.from({ length: 34 }, (_, i) => `## ${i}\n${"word ".repeat(200)}\n`).join("");
+  expect(splitSections(headed)).toHaveLength(3);
+  expect(splitSections(headed).join("")).toBe(headed);
   const parts = splitSections(text);
   expect(parts.join("")).toBe(text);
   expect(parts.every(p => p.length <= 16000)).toBe(true);
@@ -35,12 +40,25 @@ test("DeepSeek wire format through SQLite and full export", async () => {
     { quote: "invented", locator: "there" },
   ];
   const stages = [
-    { suggested_title: "Test", context, claims },
+    { suggested_title: "Test", context, claims, axioms: [{ id: "A1", statement: "Words can be exact.", quote: "Exact words" }] },
     { answers, lenses, events },
     { claims, open_questions },
+    {
+      axioms: [
+        { id: "A1", statement: "Words can be exact.", quote: "changed later" },
+        { id: "A2", statement: "Implied.", quote: "" },
+      ],
+      levels: SPINE.levels.map(level => ({
+        order: level.order,
+        answer: level.label,
+        finding: "Conditional",
+        rests_on: ["A0", "A1"],
+      })),
+    },
     { executive },
   ];
   let calls = 0;
+  let broken = true;
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url, init) => {
@@ -52,6 +70,11 @@ test("DeepSeek wire format through SQLite and full export", async () => {
           m.content.includes("properties")
         )
       ).toBe(true);
+      const system = body.messages[0].content;
+      expect(system).toContain("A0: \"God Is.\"");
+      if (calls % 5) expect(system).toContain("A1: Words can be exact.");
+      const cutOff = broken && calls === 6;
+      if (cutOff) broken = false;
       return Response.json({
         id: "response",
         model: body.model,
@@ -60,10 +83,10 @@ test("DeepSeek wire format through SQLite and full export", async () => {
         choices: [
           {
             index: 0,
-            finish_reason: "stop",
+            finish_reason: cutOff ? "length" : "stop",
             message: {
               role: "assistant",
-              content: JSON.stringify(stages[calls++ % 4]),
+              content: cutOff ? '{"answers":' : JSON.stringify(stages[calls++ % 5]),
             },
           },
         ],
@@ -72,7 +95,7 @@ test("DeepSeek wire format through SQLite and full export", async () => {
     })
   );
   const text =
-    "## A\n" + "Exact words. ".repeat(15) + "\n## B\nAnother section.";
+    "## A\n" + "Exact words. ".repeat(1220) + "\n## B\nAnother section. " + "More. ".repeat(100);
   const hash = createHash("sha256").update(text).digest("hex");
   await createAnalysisRun({
     id: "demo",
@@ -86,10 +109,25 @@ test("DeepSeek wire format through SQLite and full export", async () => {
     currentStage: "Ready",
   });
   await executeAnalysis("demo");
+  const stopped = await findAnalysisRun("demo");
+  expect(stopped?.status).toBe("FAILED");
+  expect(stopped?.error).toContain("cut off");
+  expect(stopped?.sections).toHaveLength(1);
+  // Continuing keeps section 1 and repeats only section 2.
+  expect(await requeueFailedRun("demo")).toBe(true);
+  expect(await requeueFailedRun("demo")).toBe(false);
+  calls = 5;
+  await executeAnalysis("demo");
   const run = await findAnalysisRun("demo");
   expect(run?.status, run?.error ?? "").toBe("COMPLETE");
-  expect(calls).toBe(8);
+  expect(calls).toBe(10);
   const record = run!.report!;
+  // The axiom found first is kept as first quoted, and A0 is never listed as the paper's.
+  expect(record.reports[1].spine?.axioms).toEqual([
+    { id: "A1", statement: "Words can be exact.", quote: "Exact words", verification: "exact" },
+    { id: "A2", statement: "Implied.", quote: "", verification: "unresolved" },
+  ]);
+  expect(record.reports[1].receipts.checks.find(c => c.id === "framework")?.status).toBe("PASS");
   expect(record).toEqual(await makeRecord(record.reports));
   expect(record.cases[0]).toMatchObject({
     bridge: claims[0].bridge,

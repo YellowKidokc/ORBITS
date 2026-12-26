@@ -1,7 +1,7 @@
 import { makeRecord } from "@contracts/record";
 import { RecordImport } from "@/components/RecordImport";
 import { useEffect, useState } from "react";
-import { Download, FileSearch, GitBranch, Layers3, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
+import { Download, FileSearch, GitBranch, Layers3, ListOrdered, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
@@ -36,6 +36,15 @@ export default function Home() {
       },
     },
   );
+
+  const resume = trpc.analysis.resume.useMutation({
+    onSuccess: () => {
+      void selected.refetch();
+      void utils.analysis.list.invalidate();
+    },
+    onError: (error) => toast.error("Could not continue", { description: error.message }),
+  });
+  const running = selected.data?.status === "RUNNING" || selected.data?.status === "QUEUED";
 
   const [section,setSection] = useState(0);
   const sections = selectedId === "example" ? [exampleReport] : selected.data?.sections ?? [];
@@ -122,6 +131,7 @@ export default function Home() {
 
   const navItems = [
     ["verdict", FileSearch, "Verdict"],
+    ...(report?.spine ? [["spine", ListOrdered, "13 levels"] as const] : []),
     ["lenses", Layers3, "Lenses"],
     ["claims", GitBranch, "Claims"],
     ["story", Orbit, "Story"],
@@ -171,8 +181,8 @@ export default function Home() {
           <div className="topbar-actions">
             {report && (
               <>
-                <button className="topbar-button" type="button" onClick={openWords} disabled={selected.data?.status==="FAILED"} title="Read this paper word by word" aria-label="Word by word"><WholeWord size={16} /><span>Word by word</span></button>
-                <button className="topbar-button" type="button" onClick={exportReport} disabled={selected.data?.status==="FAILED"} title="Export JSON" aria-label="Export JSON"><Download size={16} /><span>Export</span></button>
+                <button className="topbar-button" type="button" onClick={openWords} disabled={selected.data?.status==="FAILED" || running} title="Read this paper word by word" aria-label="Word by word"><WholeWord size={16} /><span>Word by word</span></button>
+                <button className="topbar-button" type="button" onClick={exportReport} disabled={selected.data?.status==="FAILED" || running} title="Export JSON" aria-label="Export JSON"><Download size={16} /><span>Export</span></button>
                 <button className="topbar-button" type="button" onClick={printReport} title="Print or save as PDF" aria-label="Print or save as PDF"><Printer size={16} /><span>Print</span></button>
                 <button className="topbar-button" type="button" onClick={shareReport} title="Copy report link" aria-label="Copy report link"><Share2 size={16} /><span>Share</span></button>
               </>
@@ -186,6 +196,8 @@ export default function Home() {
             {sections.map((r,i)=><option key={i} value={i}>{i+1} / {sections.length} · {r.source.text.trim().slice(0,60)}</option>)}
           </select></label>}
           {selected.data?.status==="FAILED" && <p role="alert">Partial analysis · Only finished sections are shown. {selected.data.error}</p>}
+          {selected.data?.status==="FAILED" && <button className="primary-button" type="button" disabled={resume.isPending} onClick={()=>resume.mutate({id:selectedId})}>Continue the scan</button>}
+          {running && <p role="status"><LoaderCircle className="spin" size={14} /> Still scanning · {selected.data?.currentStage}. Finished sections are shown below.</p>}
           <p>G · Model judgments and links are proposals. E · Only exact source matches are quotations. Verification pending.</p>
         </div>}
         {selectedId === "start" && <Start onAnalyze={() => setDialogOpen(true)} onExample={() => selectReport("example")} />}
@@ -197,10 +209,10 @@ export default function Home() {
           <main className="loading-report" id="main-content"><p>{selected.error.message}</p><button className="secondary-button" type="button" onClick={() => selectReport("example")}>Open worked example</button></main>
         )}
         {selectedId !== "example" && selected.data && !report && (
-          <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => setDialogOpen(true)} />
+          <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => resume.mutate({ id: selectedId })} />
         )}
         {selectedId !== "example" && report && <ReportView key={report.run_id+section} report={report} />}
-        {report && selected.data?.status !== "FAILED" && (
+        {report && selected.data?.status !== "FAILED" && !running && (
           <section className="next-step" aria-label="Next step">
             <div><small>NEXT STEP</small><strong>Go through it word by word</strong><p>Opens this paper in Record Foundation, in a new tab.</p></div>
             <button className="primary-button" type="button" onClick={openWords}><WholeWord size={17} /> Word by word</button>
