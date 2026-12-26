@@ -472,6 +472,8 @@ dialog::backdrop{background:#05070bdc;backdrop-filter:blur(4px)}
 .axioms thead span{display:block;line-height:1.35}
 .edge.supports{stroke-dasharray:1 5;stroke-width:2.5;stroke-linecap:round}
 .map-key{display:flex;gap:24px;flex-wrap:wrap;font-size:13px}.map-key span{display:inline-flex;align-items:center;gap:8px}.map-key .edge{fill:none}
+.edge.rule{stroke:var(--gold,#d9b45b);stroke-dasharray:8 4}
+.way{border:0;padding:0;margin:0 0 16px}.way legend{font-weight:600}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to workbench</a>
@@ -2647,6 +2649,19 @@ function grant(g,c,on,reviewer=''){
   if(twin)throw Error('That is already granted as '+axiomName(g,twin)+'. An axiom counts once.')
   c.granted=[...(c.granted||[]),{on,reviewer,time:new Date().toISOString()}]
 }
+// The method's rule: every other axiom rests on A0. Top-down reads the graph with that rule. Bottom-up
+// reads only what people recorded, so “God Is” stays out unless someone links it. The rule is worked
+// out here and never written into the record, so it cannot pass for something a paper said.
+function grounded(g){
+  if(!axiomsOf(g).length)return g
+  const own=axiomsOf(g).find(isGodIs)||g.cases.find(isGodIs),on=[{on:true,reviewer:'ORBITS rule',time:''}]
+  const root=own?(isAxiom(own)?own:{...own,granted:on}):{id:'A0',byRule:true,wordings:[{text:'God Is',time:''}],source:null,span:null,origin:'',granted:on}
+  const cases=own?g.cases.map(c=>c===own?root:c):[root,...g.cases],out={...g,cases}
+  const said=new Set(activeLinks(g).filter(l=>l.type==='Depends on'&&l.to===root.id).map(l=>l.from))
+  const extra=axiomsOf(g).filter(a=>!isGodIs(a)&&!said.has(a.id)).map(a=>({id:'rule-'+a.id,byRule:true,from:a.id,to:root.id,type:'Depends on',reason:'',saw:snapshotOf(out,root.id)}))
+  return {...out,links:[...g.links,...extra]}
+}
+const rootOf=g=>axiomsOf(g).find(isGodIs)
 // What a claim cannot do without (Depends on), and everything it leans on (Supports as well).
 const needsOf=(g,id)=>reach(g,id,activeLinks(g).filter(l=>l.type==='Depends on').map(l=>[l.from,l.to]))
 // What happens to a claim when some axioms are set aside. This follows declared links only.
@@ -2659,9 +2674,12 @@ function without(g,id,aside){
 function axiomNotes(g){
   const list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),out=[],say=c=>axiomName(g,c)+' “'+claimOf(c)+'”'
   for(const a of list){
-    const under=[...reach(g,a.id)].map(id=>byId(g.cases,id))
+    // Resting on A0 is the rule, so it is not a second justification.
+    const under=[...reach(g,a.id)].map(id=>byId(g.cases,id)).filter(c=>isGodIs(a)||!isGodIs(c))
+    const loop=isGodIs(a)&&under.filter(c=>isAxiom(c)&&!isGodIs(c))
+    if(loop?.length)out.push('The argument for '+say(a)+' uses '+loop.map(say).join(', ')+'. Top-down, those rest on A0, so the argument is circular.')
     if(under.length)out.push(say(a)+' is granted, but it is also said to rest on '+under.map(c=>'“'+claimOf(c)+'”').join(', ')+'. Grant it or argue for it, not both.')
-    if(!others.some(c=>reach(g,c.id).has(a.id)))out.push(say(a)+' has no claim resting on it.')
+    if(!(isGodIs(a)&&list.length>1)&&!others.some(c=>reach(g,c.id).has(a.id)))out.push(say(a)+' has no claim resting on it.')
   }
   for(const l of activeLinks(g).filter(l=>l.type==='Contradicts')){
     const both=[l.from,l.to]
@@ -2785,7 +2803,9 @@ function graphView(g){
     r.depends_on.forEach(id=>edge(r.id,'depends on',id))
     if(r.replaces)edge(r.id,'replaces',r.replaces)
   })
-  activeLinks(g).forEach(l=>edge(l.from,l.type.toLowerCase(),l.to))
+  const top=grounded(g),root=rootOf(top)
+  if(root?.byRule)node(root.id,'claim',claimOf(root),{claim:claimOf(root),axiom:'A0',by_rule:true})
+  activeLinks(top).forEach(l=>edge(l.from,l.byRule?'rests on by rule':l.type.toLowerCase(),l.to))
   conflictsOf(g).forEach(x=>x.readings.forEach((a,i)=>x.readings.slice(i+1).forEach(b=>{if(clash(a,b))edge(a.id,'conflicts with',b.id)})))
   g.rulings.forEach(x=>{node(x.id,'ruling',x.decision,{reviewer:x.reviewer,reason:x.reason,time:x.time});x.between.forEach(id=>edge(x.id,'rules on',id))})
   g.events.forEach(e=>node(e.id,'event',e.text,{time:e.time}))
@@ -4090,7 +4110,7 @@ function fromGraph(c,data){
   })
   c.arguments=cases.map(x=>argumentRecord(x.id,claimOf(x),{span_ids:[place(x.span)].filter(Boolean),
     review_status:caseReason(g,x.id)||(isAxiom(x)?'Granted as axiom '+axiomName(g,x):'Proposed'),
-    depends_on:axiomsOf(g).filter(a=>reach(g,x.id).has(a.id)).map(a=>(needsOf(g,x.id).has(a.id)?'Needs axiom ':'Is supported by axiom ')+axiomName(g,a)+' “'+claimOf(a)+'”').concat(activeLinks(g).filter(l=>l.from===x.id||l.to===x.id).map(l=>(l.from===x.id?l.type+' “'+claimOf(byId(g.cases,l.to))+'”':'“'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' this')+(l.reason?'. '+l.reason:'')))}))
+    depends_on:axiomsOf(g).filter(a=>reach(g,x.id).has(a.id)).map(a=>(needsOf(g,x.id).has(a.id)?'Needs axiom ':'Is supported by axiom ')+axiomName(g,a)+' “'+claimOf(a)+'”').concat((()=>{const t=grounded(g),r=rootOf(t);return r&&r.id!==x.id&&needsOf(t,x.id).has(r.id)&&!reach(g,x.id).has(r.id)?['Needs axiom A0 “God Is” by the ORBITS rule that every axiom rests on it. The paper is not recorded as saying so']:[]})(),activeLinks(g).filter(l=>l.from===x.id||l.to===x.id).map(l=>(l.from===x.id?l.type+' “'+claimOf(byId(g.cases,l.to))+'”':'“'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' this')+(l.reason?'. '+l.reason:'')))}))
   if(several)axiomNotes(g).forEach(x=>c.unsupported_sections.push(x))
   cases.forEach(x=>{const why=caseReason(g,x.id);if(why)c.unsupported_sections.push('Claim “'+claimOf(x)+'”: '+why)})
   for(const x of cases.flatMap(x=>conflictsOf(g,x.id)))c.unsupported_sections.push('Level '+x.level+' '+LEVEL_NAMES[x.level-1]+(several?' of “'+claimOf(byId(g.cases,x.case))+'”':'')+': findings differ. '+x.readings.map(r=>r.reader+' with '+bitName(bitOf(g,r))+' says '+r.status).join('. ')+(x.ruling?'. Ruled: '+x.ruling.decision+', by '+x.ruling.reviewer:'. No ruling yet'))
@@ -4301,6 +4321,7 @@ graphPage.innerHTML=`<div class="kicker">ORBITS / Shared graph</div><h1>Every an
 <div class="lab"><details><summary>Everything logged</summary><div id="graphTrail"></div></details></div>`
 let shownClaim='',shownReading=''
 const aside=new Set()
+let topDown=true
 const says=text=>{$('#graphSays').textContent=text}
 const when=t=>t?String(t).slice(0,16).replace('T',' '):'No time recorded'
 const cut=(t,n)=>[...t].length>n?[...t].slice(0,n-1).join('')+'…':t
@@ -4308,7 +4329,7 @@ const cut=(t,n)=>[...t].length>n?[...t].slice(0,n-1).join('')+'…':t
 // Claims sit to the right of what they lean on. Papers are on the left. Every other column is shifted
 // half a row, so a link that skips a column passes between its boxes.
 function drawMap(){
-  const g=graph,W=230,H=70,GX=90,GY=22
+  const g=topDown?grounded(graph):graph,W=230,H=70,GX=90,GY=22
   if(!g.cases.length){$('#graphMap').innerHTML='<p>No claims yet. Answer a level in SPINE, add saved files or show the worked example.</p>';return}
   const depth=new Map(),lean=leans(g)
   const deep=(id,path=[])=>{
@@ -4331,24 +4352,26 @@ function drawMap(){
     lines.push(`<path class="edge ${kind}" d="${d}" ${label?'marker-end="url(#tip)"':''}><title>${esc(label||'cites')}</title></path>`)
   }
   g.cases.forEach(c=>{if(c.source&&at.has(c.source))line(c.id,c.source,'cites','')})
-  activeLinks(g).forEach(l=>line(l.from,l.to,{'Depends on':'depends','Supports':'supports','Contradicts':'against'}[l.type]||'',l.type.toLowerCase()))
+  activeLinks(g).forEach(l=>line(l.from,l.to,l.byRule?'rule':{'Depends on':'depends','Supports':'supports','Contradicts':'against'}[l.type]||'',l.type.toLowerCase()))
   const box=(id,kind,top,title,note,warn)=>{
     const [x,y]=at.get(id),a=[...title],first=cut(title,30).length<title.length?a.slice(0,30).join('').replace(/\s+\S*$/,''):title,rest=title.slice(first.length).trim()
     return `<g class="node ${kind}${warn?' warn':''}${id===shownClaim?' on':''}" ${kind==='claim'?`tabindex="0" role="button" data-claim="${esc(id)}" aria-label="${esc(title+'. '+note)}"`:''} transform="translate(${x} ${y})"><title>${esc(title)}</title><rect width="${W}" height="${H}" rx="6"/><text class="top" x="12" y="17">${esc(top)}</text><text x="12" y="35">${esc(first)}</text><text x="12" y="50">${esc(cut(rest,30))}</text><text class="note" x="12" y="64">${esc(cut(note,38))}</text></g>`
   }
   const inset=activeLinks(g).some(l=>at.get(l.from)[0]===at.get(l.to)[0])?GX*.6:0,wide=cols*(W+GX)-GX+8+inset,tall=(high+.5)*(H+GY)
   $('#graphMap').innerHTML=`<div class="graph-scroll"><svg width="${wide}" height="${tall}" viewBox="${-inset} 0 ${wide} ${tall}" role="group" aria-label="Map of papers and claims"><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>${lines.join('')}${sources.map(s=>box(s.id,'source','PAPER',s.title,'')).join('')}${g.cases.map(c=>{
-    const why=caseReason(g,c.id),differ=conflictsOf(g,c.id).filter(x=>!x.ruling).length,again=currentReadings(g,c.id).filter(r=>staleReason(g,r)).length,levels=new Set(currentReadings(g,c.id).filter(live).map(r=>r.level)).size
+    if(c.byRule)return box(c.id,'source','AXIOM A0',claimOf(c),'By rule. Not stated by a paper')
+    const why=caseReason(graph,c.id),differ=conflictsOf(g,c.id).filter(x=>!x.ruling).length,again=currentReadings(g,c.id).filter(r=>staleReason(g,r)).length,levels=new Set(currentReadings(g,c.id).filter(live).map(r=>r.level)).size
     return box(c.id,'claim',isAxiom(c)?'AXIOM '+axiomName(g,c):'CLAIM',claimOf(c),[why?(why.startsWith('Circular')?'Circular support':'Recheck claim'):'',differ?differ+' differ':'',again?again+' to recheck':'',levels+' of 13 levels'].filter(Boolean).join(' · '),why||differ||again)
-  }).join('')}</svg></div><p class="map-key">${[['depends','Depends on'],['supports','Supports'],['against','Contradicts']].map(([k,n])=>`<span><svg width="34" height="8" aria-hidden="true"><path class="edge ${k}" d="M0 4H34"/></svg>${n}</span>`).join('')}</p>`
+  }).join('')}</svg></div><p class="map-key">${[['depends','Depends on'],['supports','Supports'],['against','Contradicts'],...(g.links.some(l=>l.byRule)?[['rule','Rests on A0 by rule']]:[])].map(([k,n])=>`<span><svg width="34" height="8" aria-hidden="true"><path class="edge ${k}" d="M0 4H34"/></svg>${n}</span>`).join('')}</p>`
 }
 // Set axioms aside and see which claims go with them.
 function drawAxioms(){
-  const g=graph,list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),view=$('#axiomView')
+  const g=topDown?grounded(graph):graph,list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),view=$('#axiomView')
   for(const id of aside)if(!list.some(a=>a.id===id))aside.delete(id)
   const off=[...aside],name=id=>axiomName(g,byId(g.cases,id)),hit=others.map(c=>[c,without(g,c.id,off)])
   view.innerHTML=`<h2>Axioms</h2><p>An axiom is granted, not shown. A paper may have several. Set one aside to see which claims go with it. This follows the links people recorded. It does not judge whether they are right.</p>
-  ${list.length?`<div class="graph-scroll"><table class="lanes axioms"><thead><tr><th scope="col">Claim</th><th scope="col">${off.length?'Without '+off.map(name).join(' and '):'With every axiom'}</th>${list.map(a=>`<th scope="col"><b>${axiomName(g,a)}</b><span>${esc(claimOf(a))}</span><label class="tick"><input type="checkbox" data-aside="${esc(a.id)}"${aside.has(a.id)?' checked':''}> Set aside</label></th>`).join('')}</tr></thead><tbody>${hit.map(([c,x])=>`<tr class="${x.state==='falls'?'differ':''}"><th scope="row">${esc(claimOf(c))}</th><td>${{falls:'<b>Loses what it needs</b>',weaker:'Loses some support',same:off.length?'Unaffected':'—'}[x.state]}</td>${list.map(a=>`<td>${needsOf(g,c.id).has(a.id)?'<b>Needs it</b>':reach(g,c.id).has(a.id)?'Supported by it':'<span>No link</span>'}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Claims that need it</th><td>${off.length?hit.filter(([,x])=>x.state==='falls').length+' lose what they need':''}</td>${list.map(a=>`<td><b>${others.filter(c=>needsOf(g,c.id).has(a.id)).length} of ${others.length}</b></td>`).join('')}</tr></tbody></table></div>${axiomNotes(g).map(x=>`<p class="recheck">${esc(x)}</p>`).join('')}`:'<p>No axioms granted yet. Open a claim and choose Grant as axiom.</p>'}
+  <fieldset class="way"><legend>Direction</legend><label class="tick"><input type="radio" name="way" value="top"${topDown?' checked':''}> Top-down. Every axiom rests on A0, “God Is”</label><label class="tick"><input type="radio" name="way" value="bottom"${topDown?'':' checked'}> Bottom-up. Only the links people recorded</label></fieldset>
+  ${list.length?`<div class="graph-scroll"><table class="lanes axioms"><thead><tr><th scope="col">Claim</th><th scope="col">${off.length?'Without '+off.map(name).join(' and '):'With every axiom'}</th>${list.map(a=>`<th scope="col"><b>${axiomName(g,a)}</b><span>${esc(claimOf(a))}</span><label class="tick"><input type="checkbox" data-aside="${esc(a.id)}"${aside.has(a.id)?' checked':''}> Set aside</label></th>`).join('')}</tr></thead><tbody>${hit.map(([c,x])=>`<tr class="${x.state==='falls'?'differ':''}"><th scope="row">${esc(claimOf(c))}</th><td>${{falls:'<b>Loses what it needs</b>',weaker:'Loses some support',same:off.length?'Unaffected':'—'}[x.state]}</td>${list.map(a=>`<td>${needsOf(g,c.id).has(a.id)?'<b>Needs it</b>':reach(g,c.id).has(a.id)?'Supported by it':'<span>No link</span>'}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Claims that need it</th><td>${off.length?hit.filter(([,x])=>x.state==='falls').length+' lose what they need':''}</td>${list.map(a=>`<td><b>${others.filter(c=>needsOf(g,c.id).has(a.id)).length} of ${others.length}</b></td>`).join('')}</tr></tbody></table></div>${off.includes(rootOf(g)?.id)&&topDown&&list.length>1?`<p>Without A0, ${list.filter(a=>!isGodIs(a)).map(a=>axiomName(g,a)).join(', ')} lose${list.length===2?'s its':' their'} ground as well.</p>`:''}${axiomNotes(graph).map(x=>`<p class="recheck">${esc(x)}</p>`).join('')}`:'<p>No axioms granted yet. Open a claim and choose Grant as axiom.</p>'}
   <div class="actions"><button class="btn" id="axiomPilot">Show several axioms on one paper</button></div>`
   $('#axiomPilot').onclick=async()=>{try{const text=await addToGraph(AXIOM_PILOT);aside.clear();drawGraph();says(text.startsWith('Already')?text:'Four axioms and five claims added from one paper.')}catch(err){says(err.message)}}
 }
@@ -4433,7 +4456,7 @@ graphPage.addEventListener('click',e=>{
   if(t.dataset.clash){drawClash(Number(t.dataset.clash));$('#readingView').scrollIntoView({block:'nearest'})}
   if(t.dataset.unlink&&confirm('Withdraw this link? It stays in the log.')){byId(graph.links,t.dataset.unlink).withdrawn={time:new Date().toISOString()};saveGraph();drawGraph()}
 })
-graphPage.addEventListener('change',e=>{const id=e.target.dataset.aside;if(!id)return;e.target.checked?aside.add(id):aside.delete(id);drawAxioms();$('[data-aside="'+id+'"]').focus()})
+graphPage.addEventListener('change',e=>{if(e.target.name==='way'){topDown=e.target.value==='top';drawMap();drawAxioms();$('[name=way]:checked').focus();return}const id=e.target.dataset.aside;if(!id)return;e.target.checked?aside.add(id):aside.delete(id);drawAxioms();$('[data-aside="'+id+'"]').focus()})
 graphPage.addEventListener('keydown',e=>{if(e.target.matches('[data-claim]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
 $('#graphAdd').onclick=()=>$('#graphFile').click()
 $('#graphFile').onchange=async e=>{

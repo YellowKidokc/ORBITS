@@ -140,6 +140,14 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
     assert drop('a3')==dict(c1='same',c2='falls',c3='same',c4='same',c5='same')
     assert drop('a4')==dict(c1='same',c2='same',c3='same',c4='falls',c5='falls')
     assert drop('a1','a4')==dict(c1='falls',c2='same',c3='falls',c4='falls',c5='falls')
+    # Top-down, every axiom rests on A0. Bottom-up, only recorded links count. The record itself is unchanged.
+    top=lambda i:r.evaluate("i=>['c1','c2','c3','c4','c5'].map(c=>without(grounded(graph),'CX-'+c,[i]).state)",i)
+    assert top('A0')==['falls']*5 and top('CX-a1')==['falls','same','falls','same','same']
+    assert r.evaluate("graph.cases.some(isGodIs)||graph.links.some(l=>l.byRule)") is False
+    r.check('[data-aside="A0"]');assert r.locator('.axioms tr.differ').count()==5
+    r.check('[name=way][value=bottom]');assert r.locator('.axioms tr.differ').count()==0 and r.locator('[data-aside="A0"]').count()==0
+    r.check('[name=way][value=top]')
+    assert r.evaluate("graphView(graph).edges.filter(e=>e.kind==='rests on by rule'&&e.target==='A0').length")==4
     r.check('[data-aside="CX-a1"]');assert r.locator('.axioms tr.differ').count()==2
     # God Is is A0 and counts once. An axiom argued from a claim is flagged.
     r.click('summary:has-text("Add a paper or claim")')
@@ -147,13 +155,16 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
         r.fill('#claimForm [name=claim]',text);r.check('#claimForm [name=axiom]');r.click('#claimForm button')
     add('God Is.');r.wait_for_function("document.querySelector('#graphSays').textContent==='Granted as A0.'")
     add('God exists');r.wait_for_function("document.querySelector('#graphSays').textContent.includes('counts once')")
-    assert r.evaluate("axiomNotes(graph).some(x=>x.includes('A0')&&x.includes('no claim resting on it'))")
+    assert r.evaluate("rootOf(grounded(graph)).byRule") is None
+    # Arguing for A0 from an axiom that rests on it is a circle.
+    assert r.evaluate("(()=>{const g=JSON.parse(JSON.stringify(graph)),a=rootOf(g);addLink(g,{from:a.id,to:'CX-c3',type:'Depends on',reviewer:'T',reason:'r'});return axiomNotes(g).some(x=>x.includes('circular'))})()")
     r.evaluate("addLink(graph,{from:'CX-a4',to:'CX-c4',type:'Depends on',reviewer:'T',reason:'r'})")
     assert r.evaluate("axiomNotes(graph).some(x=>x.startsWith('A4')&&x.includes('not both'))&&isCircular(graph,'CX-c4')")
     r.evaluate("saveGraph()");was=r.evaluate('graph');r.reload();assert r.evaluate('graph')==was
     r.click('#graphPrint');r.wait_for_selector('#formats:not([hidden])')
     with r.expect_download() as d:r.click('#kitJSON')
     k=json.loads(d.value.path().read_text(encoding='utf-8'));kimi(k)
+    assert any('by the ORBITS rule' in y or 'A0' in y for x in k['companion']['arguments'] for y in x['depends_on'])
     assert sum(x['review_status'].startswith('Granted as axiom') for x in k['companion']['arguments'])>=4
     assert not errors,errors
     # Phone width does not overflow the page.

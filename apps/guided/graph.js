@@ -89,6 +89,19 @@ function grant(g,c,on,reviewer=''){
   if(twin)throw Error('That is already granted as '+axiomName(g,twin)+'. An axiom counts once.')
   c.granted=[...(c.granted||[]),{on,reviewer,time:new Date().toISOString()}]
 }
+// The method's rule: every other axiom rests on A0. Top-down reads the graph with that rule. Bottom-up
+// reads only what people recorded, so “God Is” stays out unless someone links it. The rule is worked
+// out here and never written into the record, so it cannot pass for something a paper said.
+function grounded(g){
+  if(!axiomsOf(g).length)return g
+  const own=axiomsOf(g).find(isGodIs)||g.cases.find(isGodIs),on=[{on:true,reviewer:'ORBITS rule',time:''}]
+  const root=own?(isAxiom(own)?own:{...own,granted:on}):{id:'A0',byRule:true,wordings:[{text:'God Is',time:''}],source:null,span:null,origin:'',granted:on}
+  const cases=own?g.cases.map(c=>c===own?root:c):[root,...g.cases],out={...g,cases}
+  const said=new Set(activeLinks(g).filter(l=>l.type==='Depends on'&&l.to===root.id).map(l=>l.from))
+  const extra=axiomsOf(g).filter(a=>!isGodIs(a)&&!said.has(a.id)).map(a=>({id:'rule-'+a.id,byRule:true,from:a.id,to:root.id,type:'Depends on',reason:'',saw:snapshotOf(out,root.id)}))
+  return {...out,links:[...g.links,...extra]}
+}
+const rootOf=g=>axiomsOf(g).find(isGodIs)
 // What a claim cannot do without (Depends on), and everything it leans on (Supports as well).
 const needsOf=(g,id)=>reach(g,id,activeLinks(g).filter(l=>l.type==='Depends on').map(l=>[l.from,l.to]))
 // What happens to a claim when some axioms are set aside. This follows declared links only.
@@ -101,9 +114,12 @@ function without(g,id,aside){
 function axiomNotes(g){
   const list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),out=[],say=c=>axiomName(g,c)+' “'+claimOf(c)+'”'
   for(const a of list){
-    const under=[...reach(g,a.id)].map(id=>byId(g.cases,id))
+    // Resting on A0 is the rule, so it is not a second justification.
+    const under=[...reach(g,a.id)].map(id=>byId(g.cases,id)).filter(c=>isGodIs(a)||!isGodIs(c))
+    const loop=isGodIs(a)&&under.filter(c=>isAxiom(c)&&!isGodIs(c))
+    if(loop?.length)out.push('The argument for '+say(a)+' uses '+loop.map(say).join(', ')+'. Top-down, those rest on A0, so the argument is circular.')
     if(under.length)out.push(say(a)+' is granted, but it is also said to rest on '+under.map(c=>'“'+claimOf(c)+'”').join(', ')+'. Grant it or argue for it, not both.')
-    if(!others.some(c=>reach(g,c.id).has(a.id)))out.push(say(a)+' has no claim resting on it.')
+    if(!(isGodIs(a)&&list.length>1)&&!others.some(c=>reach(g,c.id).has(a.id)))out.push(say(a)+' has no claim resting on it.')
   }
   for(const l of activeLinks(g).filter(l=>l.type==='Contradicts')){
     const both=[l.from,l.to]
@@ -227,7 +243,9 @@ function graphView(g){
     r.depends_on.forEach(id=>edge(r.id,'depends on',id))
     if(r.replaces)edge(r.id,'replaces',r.replaces)
   })
-  activeLinks(g).forEach(l=>edge(l.from,l.type.toLowerCase(),l.to))
+  const top=grounded(g),root=rootOf(top)
+  if(root?.byRule)node(root.id,'claim',claimOf(root),{claim:claimOf(root),axiom:'A0',by_rule:true})
+  activeLinks(top).forEach(l=>edge(l.from,l.byRule?'rests on by rule':l.type.toLowerCase(),l.to))
   conflictsOf(g).forEach(x=>x.readings.forEach((a,i)=>x.readings.slice(i+1).forEach(b=>{if(clash(a,b))edge(a.id,'conflicts with',b.id)})))
   g.rulings.forEach(x=>{node(x.id,'ruling',x.decision,{reviewer:x.reviewer,reason:x.reason,time:x.time});x.between.forEach(id=>edge(x.id,'rules on',id))})
   g.events.forEach(e=>node(e.id,'event',e.text,{time:e.time}))

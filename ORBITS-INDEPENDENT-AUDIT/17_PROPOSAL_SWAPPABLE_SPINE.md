@@ -102,3 +102,4 @@ Tested 2026-12-26 at David's request. SPINE describes one commitment, A0. The gr
 - Argument review now reads rules such as `G & M -> R` and lists which premises the conclusion needs.
 - Example: four axioms and five claims from the prepared paper. Claude chose the axioms and links.
 - SPINE sheets still have one Axiom level per claim. They do not split it by axiom.
+- **Ruling, David, 2026-12-26:** a paper's other axioms rest on A0. The graph applies this top-down. Bottom-up leaves it out, because that direction keeps God Is out of the reasoning until it is warranted. Reports mark the dependence as the rule's, not the paper's.
