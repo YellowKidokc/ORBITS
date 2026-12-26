@@ -56,7 +56,7 @@ else:
 assert len(audio)==len(read('introductions.txt').splitlines())==6
 js='const recordings='+json.dumps(audio)+', spine='+read('spine.json')+', audit='+read('audit.json')+', BITS='+json.dumps(bits.load(),ensure_ascii=False,separators=(',',':'))+', PILOT='+read('pilot.json')+', AXIOM_PILOT='+read('axioms.json')+';\n'
 helpers=read('sha256.js')+read('validate.js')
-s=s.replace('</body>','<script>'+js.replace('</','<\\/')+helpers+read('bits.js')+read('graph.js')+read('app.js')+'</script></body>')
+s=s.replace('</body>','<script>'+js.replace('</','<\\/')+helpers+read('bits.js')+read('graph.js')+read('convert.js')+read('app.js')+'</script></body>')
 shell=read('shell.html').replace('</head>','<style>'+css+read('paper.css')+'</style></head>')
 shell=swap(shell,'<textarea class="source-text"','<div id="paper-source"></div><textarea class="source-text"')
 shell=swap(shell,'sourceEl.value=c.source_text;',"sourceEl.value=c.source_text;$('#paper-source').textContent=c.source_text;")
@@ -76,6 +76,12 @@ shell=swap(shell,"  const c=candidate.companion;if(!c||",r"""  const problems=sc
   if(problems.length)throw new Error(problems.slice(0,4).join('. ')+(problems.length>4?'. '+(problems.length-4)+' more.':'.'));
   const seal=sealOf(candidate.companion);if(seal&&seal!==await recordHash(candidate.companion))throw new Error('The answers or records changed after this file was exported. Remove the REPORT-FINGERPRINT line from change_log to load an intentional edit.');
   const c=candidate.companion;if(!c||""")
+# The report's own Import button takes files from every ORBITS app, not only Kimi's format.
+converter='const toReport=(()=>{const spine='+read('spine.json')+',BITS='+json.dumps(bits.load(),ensure_ascii=False,separators=(',',':'))+',reportTemplate='+read('template.json')+',reportSchemaFor=reportSchema;\n'+read('bits.js')+read('graph.js')+read('convert.js')+'return toReport})();\n'
+shell=swap(shell,"let jsonMode='export';",converter.replace('</','<\\/')+"let jsonMode='export';")
+shell=swap(shell,"const candidate=JSON.parse($('#json-text').value);",r'''let candidate=JSON.parse($('#json-text').value);if(!/^orbits-(integrated|companion)[/]/.test(candidate?.version)){const made=await toReport(candidate);candidate=made.result;$('#import-label')?.remove();document.head.insertAdjacentHTML('beforeend','<style id="import-label">@page{@bottom-left{content:"ORBITS    /    '+made.label+'"}}</style>');}''')
+shell=swap(shell,"selectedPerson=0;selectionState={start:0,end:0,mode:''};renderAll();loadCarry();closeJson()","window.BLANK=false;$('#blank-style')?.remove();selectedPerson=0;selectionState={start:0,end:0,mode:''};renderAll();loadCarry();closeJson()")
+shell=swap(shell,'Paste an integrated/0.2 envelope or choose a JSON file.','Choose a JSON file saved from any ORBITS app, or paste its text.')
 extra='const reportSchemaFor='+json.dumps(json.loads(read('schema.json')),separators=(',',':'))+', reportShell='+json.dumps(shell).replace('<',r'\u003c')+', blankCss='+json.dumps(read('blank.css'))+', reportTemplate='+read('template.json')+';\n'
 s=s.replace('</body>','<script>'+extra+read('reports.js')+read('import.js')+read('graphview.js')+'</script></body>')
 (here/'index.html').write_text(s,encoding='utf-8')

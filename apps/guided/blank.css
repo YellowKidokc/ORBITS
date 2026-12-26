@@ -4,7 +4,7 @@
 .level-body .direction .unfilled{min-height:42mm}
 .level-body .kv .unfilled{min-height:12mm}
 #paper-source{min-height:120mm;break-inside:avoid;border:1px solid #c9ced8}
-.notice.error{display:none!important}
+main .notice.error{display:none!important}
 .chip,#report-vitals small{display:none!important}
 #source-hash,#overview-open-section{display:none!important}
 .kv span{min-height:9mm;display:block}
@@ -12,3 +12,4 @@
 td .unfilled{min-height:8mm}
 .faculty:last-child{grid-column:1/-1}
 @media print{.eyebrow{break-after:avoid}.section-head{break-inside:avoid!important}}
+@page{@bottom-left{content:"ORBITS    /    Blank template"}}

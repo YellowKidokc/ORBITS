@@ -143,45 +143,7 @@ review.innerHTML=`<div class="kicker">SPINE / ${spine.source}</div><h1>The Found
 <div class="actions"><button class="btn" id="example">Self-review</button><button class="btn" id="own">Your argument</button><button class="btn" id="standard">Original JSON</button><button class="btn" id="openReview">Open saved review</button><button class="btn" id="startOver">Start over</button><input type="file" id="reviewFile" accept=".json" hidden></div>
 <output id="kept" aria-live="polite"></output>
 <div id="sheet"></div><div class="actions"><button class="btn primary" id="saveReview">Download review · JSON</button><button class="btn" data-nav="simulation">Return to simulation</button></div></div>`
-const SAFE=/^[\w.:-]+$/
-const blank=()=>({argument:'',direction:'bottom_up',answers:spine.levels.map(()=>'')})
 const example=JSON.stringify(audit)
-// Returns a clean draft, or says what is wrong with the file.
-function readDraft(data){
-  const d=data?.review??data
-  if(!Array.isArray(d?.answers)||d.answers.length!==13||d.answers.some(a=>typeof a!=='string'))throw Error('Choose a SPINE review with 13 answers.')
-  if(d.questions!==undefined&&(!Array.isArray(d.questions)||d.questions.length!==13||d.questions.some(q=>typeof q!=='string')))throw Error('This review does not hold 13 questions.')
-  if(!['bottom_up','top_down'].includes(d.direction??'bottom_up'))throw Error('Unknown direction.')
-  const draft=JSON.parse(JSON.stringify(d))
-  draft.argument=String(d.argument??'');draft.direction??='bottom_up'
-  draft.changes=mergeChanges(Array.isArray(d.changes)?d.changes:[])
-  draft.recheck=Array.isArray(d.recheck)&&d.recheck.length===13?d.recheck.map(x=>typeof x==='string'?x:''):undefined
-  if(!draft.recheck)delete draft.recheck
-  const thirteen=x=>Array.isArray(x)&&x.length===13&&x.every(v=>typeof v==='string')
-  draft.bit=d.bit??defaultBit
-  if(bitProblem(draft.bit)||draft.bit.kind!=='questions')throw Error('This review names a question set that does not fit the 13 levels.')
-  draft.findings=thirteen(d.findings)?d.findings.map(x=>FINDINGS.includes(x)?x:''):spine.levels.map(()=>'')
-  draft.logged=thirteen(d.logged)?d.logged.map(x=>SAFE.test(x)?x:''):spine.levels.map(()=>'')
-  for(const k of ['case','lane'])if(!SAFE.test(d[k]??''))delete draft[k]
-  draft.reviewer=String(d.reviewer??'');draft.note=String(d.note??'')
-  draft.shelf={}
-  for(const s of Object.values(d.shelf||{})){
-    if(bitProblem(s?.bit)||![s.questions,s.answers,s.findings,s.recheck,s.logged].every(thirteen))throw Error('One stored question set in this review is incomplete.')
-    draft.shelf[s.bit.digest]=JSON.parse(JSON.stringify(s))
-  }
-  return draft
-}
-// Older files hold one record per keystroke. Join runs where each step continues the last.
-function mergeChanges(list){
-  const out=[]
-  for(const c of list){
-    const last=out.at(-1)
-    if(last&&c&&last.field===c.field&&last.level===c.level&&last.after===c.before&&!c.started){
-      last.started??=last.time;last.after=c.after;last.time=c.time;last.joined=(last.joined||1)+1
-    }else out.push({...c})
-  }
-  return out
-}
 const drafts=[readDraft(JSON.parse(example)),readDraft(blank())],others={}
 const saved=store.read('spine-v1')
 if(saved)[0,1].forEach(i=>{try{drafts[i]=readDraft(saved.drafts[i])}catch{}})
@@ -334,7 +296,6 @@ function openClaim(id){
   edit(1);keep();nav('spine')
   $('#sheet').scrollIntoView()
 }
-const assumesA0=text=>/\bgod\s+(is|exists)\b/i.test(text)
 $('#openReview').onclick=()=>$('#reviewFile').click()
 $('#reviewFile').onchange=async e=>{
   const file=e.target.files[0]
