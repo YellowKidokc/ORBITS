@@ -16,7 +16,7 @@ const bitOf=(g,r)=>g.bits.find(b=>b.digest===r.bit)
 
 function addSource(g,{title,text,sha256,time}){
   let s=g.sources.find(x=>x.sha256===sha256)
-  if(!s)g.sources.push(s={id:newId('S'),title:title||'Untitled source',text,sha256,time:time||new Date().toISOString()})
+  if(!s)g.sources.push(s={id:'S'+sha256.slice(0,12),title:title||'Untitled source',text,sha256,time:time||new Date().toISOString()})
   return s
 }
 // origin lets the same claim arrive twice, for example from two reviews of one paper, and stay one node.
@@ -72,11 +72,53 @@ function staleReason(g,r){
   return ''
 }
 
+// A granted claim is an axiom. Granting and taking it back are both kept.
+const isAxiom=c=>!!c.granted?.at(-1)?.on
+const plainText=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+const isGodIs=c=>/^god (is|exists)$/.test(plainText(claimOf(c)))
+// “God Is” is always A0. Others are numbered in the order they were first granted and keep that number.
+function axiomName(g,c){
+  if(isGodIs(c))return 'A0'
+  const order=g.cases.filter(x=>x.granted?.length&&!isGodIs(x)).sort((a,b)=>a.granted[0].time.localeCompare(b.granted[0].time))
+  return 'A'+(order.indexOf(c)+1)
+}
+const axiomsOf=g=>g.cases.filter(isAxiom).sort((a,b)=>axiomName(g,a).localeCompare(axiomName(g,b),'en',{numeric:true}))
+function grant(g,c,on,reviewer=''){
+  if(isAxiom(c)===on)return
+  const twin=on&&axiomsOf(g).find(x=>plainText(claimOf(x))===plainText(claimOf(c))||isGodIs(x)&&isGodIs(c))
+  if(twin)throw Error('That is already granted as '+axiomName(g,twin)+'. An axiom counts once.')
+  c.granted=[...(c.granted||[]),{on,reviewer,time:new Date().toISOString()}]
+}
+// What a claim cannot do without (Depends on), and everything it leans on (Supports as well).
+const needsOf=(g,id)=>reach(g,id,activeLinks(g).filter(l=>l.type==='Depends on').map(l=>[l.from,l.to]))
+// What happens to a claim when some axioms are set aside. This follows declared links only.
+function without(g,id,aside){
+  const needs=needsOf(g,id),all=reach(g,id),lost=aside.filter(a=>needs.has(a))
+  if(lost.length)return {state:'falls',lost}
+  const weaker=aside.filter(a=>all.has(a))
+  return weaker.length?{state:'weaker',lost:weaker}:{state:'same',lost:[]}
+}
+function axiomNotes(g){
+  const list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),out=[],say=c=>axiomName(g,c)+' “'+claimOf(c)+'”'
+  for(const a of list){
+    const under=[...reach(g,a.id)].map(id=>byId(g.cases,id))
+    if(under.length)out.push(say(a)+' is granted, but it is also said to rest on '+under.map(c=>'“'+claimOf(c)+'”').join(', ')+'. Grant it or argue for it, not both.')
+    if(!others.some(c=>reach(g,c.id).has(a.id)))out.push(say(a)+' has no claim resting on it.')
+  }
+  for(const l of activeLinks(g).filter(l=>l.type==='Contradicts')){
+    const both=[l.from,l.to]
+    if(both.every(id=>isAxiom(byId(g.cases,id))))out.push(both.map(id=>say(byId(g.cases,id))).join(' and ')+' are recorded as contradicting each other.')
+    for(const c of g.cases)if(both.every(id=>id===c.id||needsOf(g,c.id).has(id)))out.push('“'+claimOf(c)+'” needs two claims that contradict each other.')
+  }
+  if(list.length)for(const c of others)if(![...reach(g,c.id)].some(id=>isAxiom(byId(g.cases,id))))out.push('“'+claimOf(c)+'” is not linked to any axiom.')
+  return out
+}
+
 const activeLinks=g=>g.links.filter(l=>!l.withdrawn)
 // Both types run from the claim that leans to the claim it leans on.
 const leans=g=>activeLinks(g).flatMap(l=>l.type==='Depends on'?[[l.from,l.to]]:l.type==='Supports'?[[l.to,l.from]]:[])
-function reach(g,start){
-  const seen=new Set(),todo=[start],edges=leans(g)
+function reach(g,start,edges=leans(g)){
+  const seen=new Set(),todo=[start]
   while(todo.length){const at=todo.pop();for(const [a,b] of edges)if(a===at&&!seen.has(b)){seen.add(b);todo.push(b)}}
   return seen
 }
@@ -144,6 +186,7 @@ function checkGraph(g){
   const has=(list,id)=>!!byId(g[list],id),str=(x,...keys)=>keys.every(k=>typeof x[k]==='string')
   for(const s of g.sources)if(!str(s,'title','text','sha256'))throw Error('Source '+s.id+' is incomplete.')
   for(const c of g.cases)if(!Array.isArray(c.wordings)||!c.wordings.length||c.wordings.some(w=>typeof w?.text!=='string')||c.source&&!has('sources',c.source))throw Error('Claim '+c.id+' is incomplete.')
+  for(const c of g.cases)if(c.granted!==undefined&&(!Array.isArray(c.granted)||c.granted.some(x=>typeof x?.on!=='boolean'||typeof x.time!=='string')))throw Error('Claim '+c.id+' has a damaged axiom record.')
   for(const b of g.bits)if(bitProblem(b)||typeof b.digest!=='string')throw Error('A question set in this file does not fit the 13 levels.')
   for(const r of g.readings){
     if(!has('cases',r.case)||!Number.isInteger(r.level)||r.level<1||r.level>13||!str(r,'answer','status','lane','reader','question','time')||!Array.isArray(r.depends_on)||!Number.isInteger(r.wording)
@@ -160,8 +203,10 @@ function mergeGraph(g,other){
   for(const k of LISTS)for(const x of other[k]){
     const mine=k==='bits'?g.bits.find(b=>b.digest===x.digest):byId(g[k],x.id)
     if(!mine)add.push([g[k],x])
-    else if(k==='cases'){if(x.wordings.length>mine.wordings.length)add.push([mine.wordings,...x.wordings.slice(mine.wordings.length)])}
+    else if(k==='cases'){if(x.wordings.length>mine.wordings.length)add.push([mine.wordings,...x.wordings.slice(mine.wordings.length)]);if((x.granted?.length||0)>(mine.granted?.length||0))add.push([mine.granted??=[],...x.granted.slice(mine.granted.length)])}
     else if(k==='links'){if(x.withdrawn&&!mine.withdrawn)add.push([mine,x.withdrawn])}
+    // The same paper may arrive under another title. Its text decides.
+    else if(k==='sources'&&mine.text===x.text)continue
     else if(k!=='bits'&&!same(mine,x))throw Error('This file changes '+x.id+', which is already recorded. Nothing was added.')
   }
   for(const [to,...items] of add)Array.isArray(to)?to.push(...JSON.parse(JSON.stringify(items))):to.withdrawn=items[0]
@@ -173,7 +218,7 @@ function graphView(g){
   const nodes=[],edges=[],node=(id,type,title,more={})=>nodes.push({id,type,title,...more}),edge=(source,kind,target)=>edges.push({source,kind,target})
   g.sources.forEach(s=>node(s.id,'source',s.title,{sha256:s.sha256}))
   g.bits.forEach(b=>node('bit:'+b.digest.slice(0,12),'bit',bitName(b),{digest:b.digest}))
-  g.cases.forEach(c=>{node(c.id,'claim',claimOf(c),{claim:claimOf(c),recheck:caseReason(g,c.id)});if(c.source)edge(c.id,'cites',c.source)})
+  g.cases.forEach(c=>{node(c.id,'claim',claimOf(c),{claim:claimOf(c),axiom:isAxiom(c)?axiomName(g,c):'',recheck:caseReason(g,c.id)});if(c.source)edge(c.id,'cites',c.source)})
   const gone=replacedIds(g)
   g.readings.forEach(r=>{
     node(r.id,'reading',LEVEL_NAMES[r.level-1]+' · '+r.reader,{level:r.level,answer:r.answer,status:r.status,time:r.time,current:!gone.has(r.id),recheck:gone.has(r.id)?'':staleReason(g,r)})

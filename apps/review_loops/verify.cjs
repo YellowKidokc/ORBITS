@@ -41,6 +41,13 @@ for(const f of ['Review.html','public/index.html']){
    const spans=lines.map(title=>{const end=start+title.length,item={title,start,end};start=end+1;return item});
    return m.start(lines.join('\n'),spans,'run');
  }
+ // Several starting premises: which does the conclusion need?
+ const needs=t=>{const x=run(t).args[0].inspection;return x.ok&&x.needs.filter(n=>n.needed).map(n=>n.premise).join()};
+ assert.equal(needs('Premise: G. Premise: M. Premise: G & M -> R. Conclusion: R.'),'G,M,G & M -> R');
+ assert.equal(needs('Premise: G. Premise: M. Premise: G -> R. Conclusion: R.'),'G,G -> R');
+ assert.equal(needs('Premise: G. Premise: M. Premise: G -> R. Premise: M -> R. Conclusion: R.'),'');
+ assert.equal(run('Premise: G. Premise: G & M -> R. Conclusion: R.').args[0].inspection.ok,false);
+ assert.match(run('Premise: G. Premise: M. Premise: G -> R. Premise: M -> !R. Conclusion: R.').args[0].inspection.reason,/premises conflict/);
  const p='Premise: P. Premise: P -> Q. Conclusion: Q.';
  const q='Premise: !P. Premise: !P -> R. Conclusion: R.';
  const t='Same day. Aaron at 12:14. June at 12:15. Conclusion: Aaron before June.';

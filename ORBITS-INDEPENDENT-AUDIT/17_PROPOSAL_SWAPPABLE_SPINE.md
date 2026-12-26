@@ -95,3 +95,10 @@ David confirmed `spine.json` as the default question set on 2026-12-26. The othe
 One paper (the prepared example in `dual_review`), two sets, 52 readings. `apps/guided/test_graph.py` checks each condition above. All pass.
 - Six levels had different findings. Several come from the two sets asking different things, which supports question 2: a shared level name can hide a real difference. The page says so when the questions differ.
 - The second reading was written by Claude after seeing the first. The pilot tests the record keeping. It does not test whether two independent readers agree.
+
+## Several axioms on one paper
+Tested 2026-12-26 at David's request. SPINE describes one commitment, A0. The graph had no way to mark a claim as granted, so several axioms could be written down but not told apart from claims. The Argument review checker accepted several premises but not a rule that needs two of them together.
+- The graph now records granted axioms, numbers them and shows which claims depend on each. `spine.json` is unchanged and A0 is still counted once.
+- Argument review now reads rules such as `G & M -> R` and lists which premises the conclusion needs.
+- Example: four axioms and five claims from the prepared paper. Claude chose the axioms and links.
+- SPINE sheets still have one Axiom level per claim. They do not split it by axiom.

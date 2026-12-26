@@ -28,6 +28,8 @@ SPINE has a **Question set** menu. The 13 levels never change. A set changes onl
 
 Only recorded findings are compared. The page cannot tell whether two pieces of free text disagree. “Relied on” means the earlier levels answered with the same set by the same reader. It does not show that the reasoning used them. Findings from Argument review (Supported, Broken) and the other apps (Resolved, Unresolved) use different words and are not compared with each other.
 
+**Axioms.** A paper may have several. Grant a claim as an axiom and it is numbered A1, A2 and so on. “God Is” is always A0, and the same axiom cannot be granted twice. Set axioms aside to see which claims lose something they depend on and which lose only support. Notes flag an axiom that is also argued for, an axiom nothing rests on, axioms recorded as contradicting each other and claims tied to no axiom. All of this follows the links people recorded. It does not test whether an axiom is true or whether a link is right. **Show several axioms on one paper** loads the example in axioms.json. Claude chose its axioms and links. The paper does not label them.
+
 **Add saved files** accepts graphs, SPINE reviews, Argument reviews, Independent reviews and orbits.record.v1 records. Loading a file twice adds nothing. A file that changes an existing entry is refused. **Print this claim** and **Print every claim** use the Kimi report. **Nodes and edges** exports the source, kind and target shape used by the Atlas trail. Nothing is sent to the Atlas itself.
 
 The graph stays in this browser. Other apps reach it only when you add their files. Download it to keep a copy. It has no login, so names are as typed.

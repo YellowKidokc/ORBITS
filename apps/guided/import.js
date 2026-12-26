@@ -59,7 +59,7 @@ async function loopsToGraph(g,data){
     const start=[...data.paper.slice(0,a.start)].length
     const c=addCase(g,{claim:targets.join(' ')||text.trim()||a.title,source:s.id,span:{quote:text,start,end:start+[...text].length},origin:'passage:'+s.sha256+':'+a.start+'-'+a.end})
     ids[a.id]=c.id
-    if(a.inspection)await add(c,'formal:'+whole.id,6,{kind:'Method',reader:'Formal check',answer:a.inspection.reason,status:''})
+    if(a.inspection)await add(c,'formal:'+whole.id,6,{kind:'Method',reader:'Formal check',answer:paragraphs([a.inspection.reason,a.inspection.needs&&'Needed: '+(a.inspection.needs.filter(n=>n.needed).map(n=>n.premise).join(', ')||'no single premise')+'.']),status:''})
     // Every rung is answered in order. A passage reviewed as a whole is recorded at Derivation.
     const byLevel=new Map()
     a.tasks.forEach((t,i)=>{const x=a.answers[i],n=t.type==='rung'?t.number:t.type==='fork'?3:6;if(x)byLevel.set(n,[...(byLevel.get(n)||[]),x])})

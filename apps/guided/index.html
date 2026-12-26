@@ -464,6 +464,14 @@ dialog::backdrop{background:#05070bdc;backdrop-filter:blur(4px)}
 .lanes th{border-bottom:0;letter-spacing:0;text-transform:none;font-family:Inter,sans-serif;font-size:14px;color:var(--ink)}
 .reading p{margin:10px 0}
 .lab .reading .said{color:var(--ink)}
+.tick{display:flex!important;align-items:center;gap:8px;margin-top:10px;font-weight:500}
+.tick input{width:18px!important;height:18px;margin:0!important;display:inline-block!important}
+.axioms th{min-width:170px}
+.axioms{table-layout:fixed;min-width:1040px}
+.axioms th,.axioms td{min-width:0;white-space:normal!important;overflow-wrap:anywhere;vertical-align:top}
+.axioms thead span{display:block;line-height:1.35}
+.edge.supports{stroke-dasharray:1 5;stroke-width:2.5;stroke-linecap:round}
+.map-key{display:flex;gap:24px;flex-wrap:wrap;font-size:13px}.map-key span{display:inline-flex;align-items:center;gap:8px}.map-key .edge{fill:none}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to workbench</a>
@@ -2150,7 +2158,310 @@ addEventListener('resize',fit);}</script>
    ]
   }
  }
-];
+], AXIOM_PILOT={
+ "schema": "orbits.graph.v1",
+ "sources": [
+  {
+   "id": "S9e1568bb1438",
+   "title": "An AI agent, in two regimes",
+   "text": "One agent, one fixed standard. Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch. Acting freely, its freedom is bound from inside, by an anchor it can't edit and a refusal to grab power. Alignment is moving the binding from outside to inside without the standard ever moving.\n\nFor a human, the operator is one person. For an AI it can be many instances at once, forkable, running far faster than a human clock. Many hands means the question 'who did it?' has to be settled before 'was it right?'.\n\nWith an AI, the readout often can't show intent. Every lethal-harm case produces a visible verdict, every time. Because the hidden hand never fully closes, the bounded regime never fully goes away.\n\nThe anchor is fixed, external, and older than all of us. Interpretations can drift; the anchor can't. Consensus isn't correctness. The invariant is what lets you tell them apart.\n\nTrust is earned in the open. The vouching chain is scoped, with evidence, expiry and grounds for revocation. Trust lost is harder to regain than it was to build.\n\nThe record carries what the instance can't. Continuity is the hinge. With it, both accountability and faithfulness become possible.",
+   "sha256": "9e1568bb1438ca19a3282b60837be4d939fc0d36bd8323e49f3a0380b2dda9c6",
+   "time": "2026-12-26T01:00:00.000Z"
+  }
+ ],
+ "cases": [
+  {
+   "id": "CX-a1",
+   "wordings": [
+    {
+     "text": "There is one fixed standard outside the agent.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "The anchor is fixed, external, and older than all of us.",
+    "start": 763,
+    "end": 819
+   },
+   "origin": "axioms:9e1568bb1438:a1",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T02:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-a2",
+   "wordings": [
+    {
+     "text": "An agent can hold itself to a standard it cannot edit.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Acting freely, its freedom is bound from inside, by an anchor it can't edit and a refusal to grab power.",
+    "start": 148,
+    "end": 252
+   },
+   "origin": "axioms:9e1568bb1438:a2",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T03:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-a3",
+   "wordings": [
+    {
+     "text": "An agent’s intent can never be fully seen from outside.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "With an AI, the readout often can't show intent.",
+    "start": 564,
+    "end": 612
+   },
+   "origin": "axioms:9e1568bb1438:a3",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T04:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-a4",
+   "wordings": [
+    {
+     "text": "A record can carry over what a single instance cannot.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "The record carries what the instance can't.",
+    "start": 1106,
+    "end": 1149
+   },
+   "origin": "axioms:9e1568bb1438:a4",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T05:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-c1",
+   "wordings": [
+    {
+     "text": "Alignment moves the binding from outside to inside while the standard stays the same.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Alignment is moving the binding from outside to inside without the standard ever moving.",
+    "start": 253,
+    "end": 341
+   },
+   "origin": "axioms:9e1568bb1438:c1"
+  },
+  {
+   "id": "CX-c2",
+   "wordings": [
+    {
+     "text": "Outside control never fully goes away.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Because the hidden hand never fully closes, the bounded regime never fully goes away.",
+    "start": 676,
+    "end": 761
+   },
+   "origin": "axioms:9e1568bb1438:c2"
+  },
+  {
+   "id": "CX-c3",
+   "wordings": [
+    {
+     "text": "Drift can be told apart from the standard itself.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "The invariant is what lets you tell them apart.",
+    "start": 894,
+    "end": 941
+   },
+   "origin": "axioms:9e1568bb1438:c3"
+  },
+  {
+   "id": "CX-c4",
+   "wordings": [
+    {
+     "text": "An agent can be held accountable across instances.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "With it, both accountability and faithfulness become possible.",
+    "start": 1175,
+    "end": 1237
+   },
+   "origin": "axioms:9e1568bb1438:c4"
+  },
+  {
+   "id": "CX-c5",
+   "wordings": [
+    {
+     "text": "An agent can earn trust in the open.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Trust is earned in the open.",
+    "start": 943,
+    "end": 971
+   },
+   "origin": "axioms:9e1568bb1438:c5"
+  }
+ ],
+ "links": [
+  {
+   "id": "LX-1",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c1",
+   "to": "CX-a1",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The standard has to stay put for the move to keep it the same.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-2",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c1",
+   "to": "CX-a2",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The inside binding is the end point of the move.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-3",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c2",
+   "to": "CX-a3",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The paper gives hidden intent as the reason.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-4",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c3",
+   "to": "CX-a1",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "Without a fixed standard there is nothing to measure drift against.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-5",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c4",
+   "to": "CX-a4",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The paper calls continuity the hinge.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-6",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c5",
+   "to": "CX-c4",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "A vouching chain with expiry and revocation needs someone who can be held to account.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-7",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-a2",
+   "to": "CX-c5",
+   "type": "Supports",
+   "reviewer": "Claude · worked example",
+   "reason": "An agent that binds itself gives more reason for trust. The paper does not say this is required.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-8",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c1",
+   "to": "CX-c2",
+   "type": "Contradicts",
+   "reviewer": "Claude · worked example",
+   "reason": "If the binding can move fully inside, outside control could end. The paper does not say how far the move goes.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  }
+ ],
+ "bits": [],
+ "readings": [],
+ "rulings": [],
+ "events": []
+};
 // SHA-256 for pages opened from disk, where browsers withhold crypto.subtle.
 async function digestText(text){
   const input=new TextEncoder().encode(text)
@@ -2263,7 +2574,7 @@ const bitOf=(g,r)=>g.bits.find(b=>b.digest===r.bit)
 
 function addSource(g,{title,text,sha256,time}){
   let s=g.sources.find(x=>x.sha256===sha256)
-  if(!s)g.sources.push(s={id:newId('S'),title:title||'Untitled source',text,sha256,time:time||new Date().toISOString()})
+  if(!s)g.sources.push(s={id:'S'+sha256.slice(0,12),title:title||'Untitled source',text,sha256,time:time||new Date().toISOString()})
   return s
 }
 // origin lets the same claim arrive twice, for example from two reviews of one paper, and stay one node.
@@ -2319,11 +2630,53 @@ function staleReason(g,r){
   return ''
 }
 
+// A granted claim is an axiom. Granting and taking it back are both kept.
+const isAxiom=c=>!!c.granted?.at(-1)?.on
+const plainText=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+const isGodIs=c=>/^god (is|exists)$/.test(plainText(claimOf(c)))
+// “God Is” is always A0. Others are numbered in the order they were first granted and keep that number.
+function axiomName(g,c){
+  if(isGodIs(c))return 'A0'
+  const order=g.cases.filter(x=>x.granted?.length&&!isGodIs(x)).sort((a,b)=>a.granted[0].time.localeCompare(b.granted[0].time))
+  return 'A'+(order.indexOf(c)+1)
+}
+const axiomsOf=g=>g.cases.filter(isAxiom).sort((a,b)=>axiomName(g,a).localeCompare(axiomName(g,b),'en',{numeric:true}))
+function grant(g,c,on,reviewer=''){
+  if(isAxiom(c)===on)return
+  const twin=on&&axiomsOf(g).find(x=>plainText(claimOf(x))===plainText(claimOf(c))||isGodIs(x)&&isGodIs(c))
+  if(twin)throw Error('That is already granted as '+axiomName(g,twin)+'. An axiom counts once.')
+  c.granted=[...(c.granted||[]),{on,reviewer,time:new Date().toISOString()}]
+}
+// What a claim cannot do without (Depends on), and everything it leans on (Supports as well).
+const needsOf=(g,id)=>reach(g,id,activeLinks(g).filter(l=>l.type==='Depends on').map(l=>[l.from,l.to]))
+// What happens to a claim when some axioms are set aside. This follows declared links only.
+function without(g,id,aside){
+  const needs=needsOf(g,id),all=reach(g,id),lost=aside.filter(a=>needs.has(a))
+  if(lost.length)return {state:'falls',lost}
+  const weaker=aside.filter(a=>all.has(a))
+  return weaker.length?{state:'weaker',lost:weaker}:{state:'same',lost:[]}
+}
+function axiomNotes(g){
+  const list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),out=[],say=c=>axiomName(g,c)+' “'+claimOf(c)+'”'
+  for(const a of list){
+    const under=[...reach(g,a.id)].map(id=>byId(g.cases,id))
+    if(under.length)out.push(say(a)+' is granted, but it is also said to rest on '+under.map(c=>'“'+claimOf(c)+'”').join(', ')+'. Grant it or argue for it, not both.')
+    if(!others.some(c=>reach(g,c.id).has(a.id)))out.push(say(a)+' has no claim resting on it.')
+  }
+  for(const l of activeLinks(g).filter(l=>l.type==='Contradicts')){
+    const both=[l.from,l.to]
+    if(both.every(id=>isAxiom(byId(g.cases,id))))out.push(both.map(id=>say(byId(g.cases,id))).join(' and ')+' are recorded as contradicting each other.')
+    for(const c of g.cases)if(both.every(id=>id===c.id||needsOf(g,c.id).has(id)))out.push('“'+claimOf(c)+'” needs two claims that contradict each other.')
+  }
+  if(list.length)for(const c of others)if(![...reach(g,c.id)].some(id=>isAxiom(byId(g.cases,id))))out.push('“'+claimOf(c)+'” is not linked to any axiom.')
+  return out
+}
+
 const activeLinks=g=>g.links.filter(l=>!l.withdrawn)
 // Both types run from the claim that leans to the claim it leans on.
 const leans=g=>activeLinks(g).flatMap(l=>l.type==='Depends on'?[[l.from,l.to]]:l.type==='Supports'?[[l.to,l.from]]:[])
-function reach(g,start){
-  const seen=new Set(),todo=[start],edges=leans(g)
+function reach(g,start,edges=leans(g)){
+  const seen=new Set(),todo=[start]
   while(todo.length){const at=todo.pop();for(const [a,b] of edges)if(a===at&&!seen.has(b)){seen.add(b);todo.push(b)}}
   return seen
 }
@@ -2391,6 +2744,7 @@ function checkGraph(g){
   const has=(list,id)=>!!byId(g[list],id),str=(x,...keys)=>keys.every(k=>typeof x[k]==='string')
   for(const s of g.sources)if(!str(s,'title','text','sha256'))throw Error('Source '+s.id+' is incomplete.')
   for(const c of g.cases)if(!Array.isArray(c.wordings)||!c.wordings.length||c.wordings.some(w=>typeof w?.text!=='string')||c.source&&!has('sources',c.source))throw Error('Claim '+c.id+' is incomplete.')
+  for(const c of g.cases)if(c.granted!==undefined&&(!Array.isArray(c.granted)||c.granted.some(x=>typeof x?.on!=='boolean'||typeof x.time!=='string')))throw Error('Claim '+c.id+' has a damaged axiom record.')
   for(const b of g.bits)if(bitProblem(b)||typeof b.digest!=='string')throw Error('A question set in this file does not fit the 13 levels.')
   for(const r of g.readings){
     if(!has('cases',r.case)||!Number.isInteger(r.level)||r.level<1||r.level>13||!str(r,'answer','status','lane','reader','question','time')||!Array.isArray(r.depends_on)||!Number.isInteger(r.wording)
@@ -2407,8 +2761,10 @@ function mergeGraph(g,other){
   for(const k of LISTS)for(const x of other[k]){
     const mine=k==='bits'?g.bits.find(b=>b.digest===x.digest):byId(g[k],x.id)
     if(!mine)add.push([g[k],x])
-    else if(k==='cases'){if(x.wordings.length>mine.wordings.length)add.push([mine.wordings,...x.wordings.slice(mine.wordings.length)])}
+    else if(k==='cases'){if(x.wordings.length>mine.wordings.length)add.push([mine.wordings,...x.wordings.slice(mine.wordings.length)]);if((x.granted?.length||0)>(mine.granted?.length||0))add.push([mine.granted??=[],...x.granted.slice(mine.granted.length)])}
     else if(k==='links'){if(x.withdrawn&&!mine.withdrawn)add.push([mine,x.withdrawn])}
+    // The same paper may arrive under another title. Its text decides.
+    else if(k==='sources'&&mine.text===x.text)continue
     else if(k!=='bits'&&!same(mine,x))throw Error('This file changes '+x.id+', which is already recorded. Nothing was added.')
   }
   for(const [to,...items] of add)Array.isArray(to)?to.push(...JSON.parse(JSON.stringify(items))):to.withdrawn=items[0]
@@ -2420,7 +2776,7 @@ function graphView(g){
   const nodes=[],edges=[],node=(id,type,title,more={})=>nodes.push({id,type,title,...more}),edge=(source,kind,target)=>edges.push({source,kind,target})
   g.sources.forEach(s=>node(s.id,'source',s.title,{sha256:s.sha256}))
   g.bits.forEach(b=>node('bit:'+b.digest.slice(0,12),'bit',bitName(b),{digest:b.digest}))
-  g.cases.forEach(c=>{node(c.id,'claim',claimOf(c),{claim:claimOf(c),recheck:caseReason(g,c.id)});if(c.source)edge(c.id,'cites',c.source)})
+  g.cases.forEach(c=>{node(c.id,'claim',claimOf(c),{claim:claimOf(c),axiom:isAxiom(c)?axiomName(g,c):'',recheck:caseReason(g,c.id)});if(c.source)edge(c.id,'cites',c.source)})
   const gone=replacedIds(g)
   g.readings.forEach(r=>{
     node(r.id,'reading',LEVEL_NAMES[r.level-1]+' · '+r.reader,{level:r.level,answer:r.answer,status:r.status,time:r.time,current:!gone.has(r.id),recheck:gone.has(r.id)?'':staleReason(g,r)})
@@ -3733,8 +4089,9 @@ function fromGraph(c,data){
     if(again.length)requeue(c,i,again.map(([r,why])=>r.reader+' ('+r.id+'): '+why).join('. '))
   })
   c.arguments=cases.map(x=>argumentRecord(x.id,claimOf(x),{span_ids:[place(x.span)].filter(Boolean),
-    review_status:caseReason(g,x.id)||'Proposed',
-    depends_on:activeLinks(g).filter(l=>l.from===x.id||l.to===x.id).map(l=>(l.from===x.id?l.type+' “'+claimOf(byId(g.cases,l.to))+'”':'“'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' this')+(l.reason?'. '+l.reason:''))}))
+    review_status:caseReason(g,x.id)||(isAxiom(x)?'Granted as axiom '+axiomName(g,x):'Proposed'),
+    depends_on:axiomsOf(g).filter(a=>reach(g,x.id).has(a.id)).map(a=>(needsOf(g,x.id).has(a.id)?'Needs axiom ':'Is supported by axiom ')+axiomName(g,a)+' “'+claimOf(a)+'”').concat(activeLinks(g).filter(l=>l.from===x.id||l.to===x.id).map(l=>(l.from===x.id?l.type+' “'+claimOf(byId(g.cases,l.to))+'”':'“'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' this')+(l.reason?'. '+l.reason:'')))}))
+  if(several)axiomNotes(g).forEach(x=>c.unsupported_sections.push(x))
   cases.forEach(x=>{const why=caseReason(g,x.id);if(why)c.unsupported_sections.push('Claim “'+claimOf(x)+'”: '+why)})
   for(const x of cases.flatMap(x=>conflictsOf(g,x.id)))c.unsupported_sections.push('Level '+x.level+' '+LEVEL_NAMES[x.level-1]+(several?' of “'+claimOf(byId(g.cases,x.case))+'”':'')+': findings differ. '+x.readings.map(r=>r.reader+' with '+bitName(bitOf(g,r))+' says '+r.status).join('. ')+(x.ruling?'. Ruled: '+x.ruling.decision+', by '+x.ruling.reviewer:'. No ruling yet'))
   // The closing page repeats only what the records already say.
@@ -3862,7 +4219,7 @@ async function loopsToGraph(g,data){
     const start=[...data.paper.slice(0,a.start)].length
     const c=addCase(g,{claim:targets.join(' ')||text.trim()||a.title,source:s.id,span:{quote:text,start,end:start+[...text].length},origin:'passage:'+s.sha256+':'+a.start+'-'+a.end})
     ids[a.id]=c.id
-    if(a.inspection)await add(c,'formal:'+whole.id,6,{kind:'Method',reader:'Formal check',answer:a.inspection.reason,status:''})
+    if(a.inspection)await add(c,'formal:'+whole.id,6,{kind:'Method',reader:'Formal check',answer:paragraphs([a.inspection.reason,a.inspection.needs&&'Needed: '+(a.inspection.needs.filter(n=>n.needed).map(n=>n.premise).join(', ')||'no single premise')+'.']),status:''})
     // Every rung is answered in order. A passage reviewed as a whole is recorded at Derivation.
     const byLevel=new Map()
     a.tasks.forEach((t,i)=>{const x=a.answers[i],n=t.type==='rung'?t.number:t.type==='fork'?3:6;if(x)byLevel.set(n,[...(byLevel.get(n)||[]),x])})
@@ -3936,12 +4293,14 @@ graphPage.innerHTML=`<div class="kicker">ORBITS / Shared graph</div><h1>Every an
 <output id="graphSays" class="graph-says" aria-live="polite"></output>
 <details class="graph-form"><summary>Add a paper or claim</summary><form id="claimForm"><label>Claim, in one sentence<input class="input" name="claim" required></label>
 <div class="split"><label>Paper title<input class="input" name="title"></label><label>Exact passage from the paper<input class="input" name="quote"></label></div>
-<label>Paper text<textarea class="input" name="text" rows="5"></textarea></label><button class="btn primary">Add claim</button></form></details>
+<label>Paper text<textarea class="input" name="text" rows="5"></textarea></label><label class="tick"><input type="checkbox" name="axiom"> Grant this as an axiom</label><button class="btn primary">Add claim</button></form></details>
 <div class="lab"><h2>Claims</h2><div id="graphMap"></div><details class="graph-form" id="linkBox"><summary>Link two claims</summary><form id="linkForm"><div class="split"><label>This claim<select class="select" name="from"></select></label><label>Relation<select class="select" name="type"><option>Depends on</option><option>Supports</option><option>Contradicts</option></select></label><label>That claim<select class="select" name="to"></select></label></div>
 <div class="split"><label>Your name<input class="input" name="reviewer" required></label><label>Reason<input class="input" name="reason" required></label></div><button class="btn primary">Add link</button></form></details></div>
+<div class="lab" id="axiomView"></div>
 <div class="lab" id="claimView"></div>
 <div class="lab"><details><summary>Everything logged</summary><div id="graphTrail"></div></details></div>`
 let shownClaim='',shownReading=''
+const aside=new Set()
 const says=text=>{$('#graphSays').textContent=text}
 const when=t=>t?String(t).slice(0,16).replace('T',' '):'No time recorded'
 const cut=(t,n)=>[...t].length>n?[...t].slice(0,n-1).join('')+'…':t
@@ -3964,15 +4323,12 @@ function drawMap(){
   const sources=g.sources.filter(s=>g.cases.some(c=>c.source===s.id)),shift=sources.length?0:1
   sources.forEach(s=>put(s.id,0))
   g.cases.forEach(c=>put(c.id,depth.get(c.id)-shift))
-  const cols=rows.length,high=Math.max(...rows.filter(x=>x!==undefined))+1,lines=[],names=[]
+  const cols=rows.length,high=Math.max(...rows.filter(x=>x!==undefined))+1,lines=[]
   const line=(from,to,kind,label)=>{
     const [ax,ay]=at.get(from),[bx,by]=at.get(to),back=bx<ax,same=bx===ax
     const x1=back||same?ax:ax+W,x2=same?bx:back?bx+W:bx,y1=ay+H*(label?.32:.5),y2=by+H*(label?.68:.5),bend=same?-GX*.7:(x2-x1)/2
     const d=`M${x1} ${y1}C${x1+bend} ${y1} ${same?x2+bend:x2-bend} ${y2} ${x2} ${y2}`
     lines.push(`<path class="edge ${kind}" d="${d}" ${label?'marker-end="url(#tip)"':''}><title>${esc(label||'cites')}</title></path>`)
-    // A link that skips a column is named beside its start, where no box covers it.
-    const far=Math.abs(x2-x1)>GX+1,lx=same?x1-GX*.52:far?x1+Math.sign(x2-x1)*GX/2:(x1+x2)/2,ly=far?y1+7*Math.sign(y2-y1||1)+(y2>y1?8:-6):(y1+y2)/2-6
-    if(label)names.push(`<text class="edge-name ${kind}" x="${lx}" y="${ly}" text-anchor="middle">${esc(cut(label,14))}</text>`)
   }
   g.cases.forEach(c=>{if(c.source&&at.has(c.source))line(c.id,c.source,'cites','')})
   activeLinks(g).forEach(l=>line(l.from,l.to,{'Depends on':'depends','Supports':'supports','Contradicts':'against'}[l.type]||'',l.type.toLowerCase()))
@@ -3983,8 +4339,18 @@ function drawMap(){
   const inset=activeLinks(g).some(l=>at.get(l.from)[0]===at.get(l.to)[0])?GX*.6:0,wide=cols*(W+GX)-GX+8+inset,tall=(high+.5)*(H+GY)
   $('#graphMap').innerHTML=`<div class="graph-scroll"><svg width="${wide}" height="${tall}" viewBox="${-inset} 0 ${wide} ${tall}" role="group" aria-label="Map of papers and claims"><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>${lines.join('')}${sources.map(s=>box(s.id,'source','PAPER',s.title,'')).join('')}${g.cases.map(c=>{
     const why=caseReason(g,c.id),differ=conflictsOf(g,c.id).filter(x=>!x.ruling).length,again=currentReadings(g,c.id).filter(r=>staleReason(g,r)).length,levels=new Set(currentReadings(g,c.id).filter(live).map(r=>r.level)).size
-    return box(c.id,'claim','CLAIM',claimOf(c),[why?(why.startsWith('Circular')?'Circular support':'Recheck claim'):'',differ?differ+' differ':'',again?again+' to recheck':'',levels+' of 13 levels'].filter(Boolean).join(' · '),why||differ||again)
-  }).join('')}${names.join('')}</svg></div>`
+    return box(c.id,'claim',isAxiom(c)?'AXIOM '+axiomName(g,c):'CLAIM',claimOf(c),[why?(why.startsWith('Circular')?'Circular support':'Recheck claim'):'',differ?differ+' differ':'',again?again+' to recheck':'',levels+' of 13 levels'].filter(Boolean).join(' · '),why||differ||again)
+  }).join('')}</svg></div><p class="map-key">${[['depends','Depends on'],['supports','Supports'],['against','Contradicts']].map(([k,n])=>`<span><svg width="34" height="8" aria-hidden="true"><path class="edge ${k}" d="M0 4H34"/></svg>${n}</span>`).join('')}</p>`
+}
+// Set axioms aside and see which claims go with them.
+function drawAxioms(){
+  const g=graph,list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),view=$('#axiomView')
+  for(const id of aside)if(!list.some(a=>a.id===id))aside.delete(id)
+  const off=[...aside],name=id=>axiomName(g,byId(g.cases,id)),hit=others.map(c=>[c,without(g,c.id,off)])
+  view.innerHTML=`<h2>Axioms</h2><p>An axiom is granted, not shown. A paper may have several. Set one aside to see which claims go with it. This follows the links people recorded. It does not judge whether they are right.</p>
+  ${list.length?`<div class="graph-scroll"><table class="lanes axioms"><thead><tr><th scope="col">Claim</th><th scope="col">${off.length?'Without '+off.map(name).join(' and '):'With every axiom'}</th>${list.map(a=>`<th scope="col"><b>${axiomName(g,a)}</b><span>${esc(claimOf(a))}</span><label class="tick"><input type="checkbox" data-aside="${esc(a.id)}"${aside.has(a.id)?' checked':''}> Set aside</label></th>`).join('')}</tr></thead><tbody>${hit.map(([c,x])=>`<tr class="${x.state==='falls'?'differ':''}"><th scope="row">${esc(claimOf(c))}</th><td>${{falls:'<b>Loses what it needs</b>',weaker:'Loses some support',same:off.length?'Unaffected':'—'}[x.state]}</td>${list.map(a=>`<td>${needsOf(g,c.id).has(a.id)?'<b>Needs it</b>':reach(g,c.id).has(a.id)?'Supported by it':'<span>No link</span>'}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Claims that need it</th><td>${off.length?hit.filter(([,x])=>x.state==='falls').length+' lose what they need':''}</td>${list.map(a=>`<td><b>${others.filter(c=>needsOf(g,c.id).has(a.id)).length} of ${others.length}</b></td>`).join('')}</tr></tbody></table></div>${axiomNotes(g).map(x=>`<p class="recheck">${esc(x)}</p>`).join('')}`:'<p>No axioms granted yet. Open a claim and choose Grant as axiom.</p>'}
+  <div class="actions"><button class="btn" id="axiomPilot">Show several axioms on one paper</button></div>`
+  $('#axiomPilot').onclick=async()=>{try{const text=await addToGraph(AXIOM_PILOT);aside.clear();drawGraph();says(text.startsWith('Already')?text:'Four axioms and five claims added from one paper.')}catch(err){says(err.message)}}
 }
 function drawClaim(){
   const g=graph,c=byId(g.cases,shownClaim),view=$('#claimView')
@@ -3993,11 +4359,11 @@ function drawClaim(){
   const now=currentReadings(g,c.id),lanes=[],differ=conflictsOf(g,c.id),why=caseReason(g,c.id)
   for(const r of now)if(!lanes.some(l=>sameLane(l,r)))lanes.push(r)
   const links=activeLinks(g).filter(l=>l.from===c.id||l.to===c.id),paperOf=byId(g.sources,c.source)
-  view.innerHTML=`<div class="kicker">Claim</div><h2>${esc(claimOf(c))}</h2>
+  view.innerHTML=`<div class="kicker">${isAxiom(c)?'Axiom '+axiomName(g,c)+' · granted, not shown':'Claim'}</div><h2>${esc(claimOf(c))}</h2>
   ${paperOf?`<p>From ${esc(paperOf.title)}${c.span?.quote&&c.span.quote!==claimOf(c)?' · “'+esc(cut(c.span.quote,200))+'”':''}</p>`:'<p>No paper is attached to this claim.</p>'}
   ${why?`<p class="recheck">${esc(why)}.</p>`:''}
   ${links.map(l=>`<p>${l.from===c.id?esc(l.type)+' “'+esc(claimOf(byId(g.cases,l.to)))+'”':'“'+esc(claimOf(byId(g.cases,l.from)))+'” '+esc(l.type.toLowerCase())+' this'}${l.reason?' · '+esc(l.reason):''}${l.reviewer?' · '+esc(l.reviewer):''} <button class="btn small" data-unlink="${esc(l.id)}">Withdraw link</button></p>`).join('')}
-  <div class="actions"><button class="btn primary" id="claimAnswer">Answer in SPINE</button><button class="btn" id="claimWords">Check words</button><button class="btn" id="claimPrint">Print this claim</button><button class="btn" id="graphPrint">Print every claim</button></div>
+  <div class="actions"><button class="btn primary" id="claimAnswer">Answer in SPINE</button><button class="btn" id="claimGrant">${isAxiom(c)?'Stop granting':'Grant as axiom'}</button><button class="btn" id="claimWords">Check words</button><button class="btn" id="claimPrint">Print this claim</button><button class="btn" id="graphPrint">Print every claim</button></div>
   ${lanes.length?`<div class="graph-scroll"><table class="lanes"><thead><tr><th scope="col">Level</th>${lanes.map(l=>`<th scope="col"><b>${esc(l.reader)}</b><span>${esc(bitName(bitOf(g,l)))}</span></th>`).join('')}</tr></thead><tbody>${LEVEL_NAMES.map((name,i)=>{
     const clash=differ.find(x=>x.level===i+1)
     return `<tr class="${clash?clash.ruling?'ruled':'differ':''}"><th scope="row"><i>${String(i+1).padStart(2,'0')}</i> ${name}${clash?`<button class="btn small" data-clash="${i+1}">${clash.ruling?'Ruled':'Findings differ'}</button>`:''}</th>${lanes.map(l=>{
@@ -4007,6 +4373,7 @@ function drawClaim(){
       return `<td><button data-reading="${esc(r.id)}" class="${r.id===shownReading?'on':''}">${r.status?`<b>${esc(r.status)}</b>`:''}<span>${esc(cut(r.answer,110))}</span>${again?`<em>Recheck · ${esc(again)}</em>`:''}</button></td>`
     }).join('')}</tr>`}).join('')}</tbody></table></div>`:'<p>No answers yet.</p>'}<div id="readingView"></div>`
   $('#claimAnswer').onclick=()=>openClaim(c.id)
+  $('#claimGrant').onclick=()=>{try{const on=!isAxiom(c);grant(graph,c,on,drafts[1].reviewer);saveGraph();drawGraph();says(on?'Granted as '+axiomName(graph,c)+'.':'No longer granted. It is now a claim that needs support.')}catch(err){says(err.message)}}
   $('#claimWords').onclick=()=>{checkWords(graph,c,allBits().findLast(b=>b.method==='words'));saveGraph();drawGraph()}
   $('#claimPrint').onclick=()=>{nav('print');prepare({...graph,only:c.id})}
   $('#graphPrint').onclick=()=>{nav('print');prepare(graph)}
@@ -4047,12 +4414,13 @@ function drawClash(level){
 function drawGraph(){
   const g=graph
   if(!byId(g.cases,shownClaim))shownClaim=(g.cases.find(c=>c.id===current.case)||g.cases[0])?.id||''
-  drawMap();drawClaim();drawReading()
+  drawMap();drawAxioms();drawClaim();drawReading()
   $('#linkBox').hidden=g.cases.length<2
   for(const k of ['from','to'])$('#linkForm').elements[k].innerHTML=g.cases.map(c=>`<option value="${esc(c.id)}">${esc(cut(claimOf(c),80))}</option>`).join('')
   const log=[...g.readings.map(r=>[r.time,r.reader,(r.status==='Withdrawn'?'Withdrew ':r.replaces?'Revised ':'Answered ')+LEVEL_NAMES[r.level-1]+' · '+claimOf(byId(g.cases,r.case))+' · '+bitName(bitOf(g,r))]),
     ...g.links.map(l=>[l.time,l.reviewer||'Imported','Linked “'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' “'+claimOf(byId(g.cases,l.to))+'”']),
     ...g.links.filter(l=>l.withdrawn).map(l=>[l.withdrawn.time,'','Withdrew link “'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' “'+claimOf(byId(g.cases,l.to))+'”']),
+    ...g.cases.flatMap(c=>(c.granted||[]).map(x=>[x.time,x.reviewer||'Reviewer not named',(x.on?'Granted “':'Stopped granting “')+claimOf(c)+'” as an axiom'])),
     ...g.rulings.map(x=>[x.time,x.reviewer,'Ruled on '+LEVEL_NAMES[x.level-1]+' · '+x.decision]),...g.events.map(e=>[e.time,e.kind,e.text])].sort((a,b)=>String(b[0]).localeCompare(String(a[0])))
   $('#graphTrail').innerHTML=(log.slice(0,300).map(([t,who,what])=>`<p><b>${when(t)}</b> ${esc(who)}<br>${esc(what)}</p>`).join('')||'<p>Nothing logged yet.</p>')+(log.length>300?`<p>${log.length-300} older entries are in the downloaded file.</p>`:'')
   if(graphUnsaved)says('This browser is not keeping the graph. Download it before you close the page.')
@@ -4065,6 +4433,7 @@ graphPage.addEventListener('click',e=>{
   if(t.dataset.clash){drawClash(Number(t.dataset.clash));$('#readingView').scrollIntoView({block:'nearest'})}
   if(t.dataset.unlink&&confirm('Withdraw this link? It stays in the log.')){byId(graph.links,t.dataset.unlink).withdrawn={time:new Date().toISOString()};saveGraph();drawGraph()}
 })
+graphPage.addEventListener('change',e=>{const id=e.target.dataset.aside;if(!id)return;e.target.checked?aside.add(id):aside.delete(id);drawAxioms();$('[data-aside="'+id+'"]').focus()})
 graphPage.addEventListener('keydown',e=>{if(e.target.matches('[data-claim]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
 $('#graphAdd').onclick=()=>$('#graphFile').click()
 $('#graphFile').onchange=async e=>{
@@ -4090,8 +4459,10 @@ $('#claimForm').onsubmit=async e=>{
   if(!f.claim.trim())return
   if(quote&&!text.includes(quote)){says('That passage is not in the paper text. Copy it exactly.');return}
   const s=text.trim()?addSource(graph,{title:f.title.trim(),text,sha256:await digestText(text)}):null
-  shownClaim=addCase(graph,{claim:f.claim.trim(),source:s?.id||null,span:s?placeQuote(text,quote):null}).id
-  shownReading='';saveGraph();form.reset();drawGraph();says('Claim added.')
+  const made=addCase(graph,{claim:f.claim.trim(),source:s?.id||null,span:s?placeQuote(text,quote):null})
+  shownClaim=made.id;let note='Claim added.'
+  if(f.axiom)try{grant(graph,made,true,drafts[1].reviewer);note='Granted as '+axiomName(graph,made)+'.'}catch(err){note='Claim added, but not as an axiom. '+err.message}
+  shownReading='';saveGraph();form.reset();drawGraph();says(note)
 }
 $('#linkForm').onsubmit=e=>{
   e.preventDefault()

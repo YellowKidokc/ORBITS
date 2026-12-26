@@ -8,12 +8,14 @@ graphPage.innerHTML=`<div class="kicker">ORBITS / Shared graph</div><h1>Every an
 <output id="graphSays" class="graph-says" aria-live="polite"></output>
 <details class="graph-form"><summary>Add a paper or claim</summary><form id="claimForm"><label>Claim, in one sentence<input class="input" name="claim" required></label>
 <div class="split"><label>Paper title<input class="input" name="title"></label><label>Exact passage from the paper<input class="input" name="quote"></label></div>
-<label>Paper text<textarea class="input" name="text" rows="5"></textarea></label><button class="btn primary">Add claim</button></form></details>
+<label>Paper text<textarea class="input" name="text" rows="5"></textarea></label><label class="tick"><input type="checkbox" name="axiom"> Grant this as an axiom</label><button class="btn primary">Add claim</button></form></details>
 <div class="lab"><h2>Claims</h2><div id="graphMap"></div><details class="graph-form" id="linkBox"><summary>Link two claims</summary><form id="linkForm"><div class="split"><label>This claim<select class="select" name="from"></select></label><label>Relation<select class="select" name="type"><option>Depends on</option><option>Supports</option><option>Contradicts</option></select></label><label>That claim<select class="select" name="to"></select></label></div>
 <div class="split"><label>Your name<input class="input" name="reviewer" required></label><label>Reason<input class="input" name="reason" required></label></div><button class="btn primary">Add link</button></form></details></div>
+<div class="lab" id="axiomView"></div>
 <div class="lab" id="claimView"></div>
 <div class="lab"><details><summary>Everything logged</summary><div id="graphTrail"></div></details></div>`
 let shownClaim='',shownReading=''
+const aside=new Set()
 const says=text=>{$('#graphSays').textContent=text}
 const when=t=>t?String(t).slice(0,16).replace('T',' '):'No time recorded'
 const cut=(t,n)=>[...t].length>n?[...t].slice(0,n-1).join('')+'…':t
@@ -36,15 +38,12 @@ function drawMap(){
   const sources=g.sources.filter(s=>g.cases.some(c=>c.source===s.id)),shift=sources.length?0:1
   sources.forEach(s=>put(s.id,0))
   g.cases.forEach(c=>put(c.id,depth.get(c.id)-shift))
-  const cols=rows.length,high=Math.max(...rows.filter(x=>x!==undefined))+1,lines=[],names=[]
+  const cols=rows.length,high=Math.max(...rows.filter(x=>x!==undefined))+1,lines=[]
   const line=(from,to,kind,label)=>{
     const [ax,ay]=at.get(from),[bx,by]=at.get(to),back=bx<ax,same=bx===ax
     const x1=back||same?ax:ax+W,x2=same?bx:back?bx+W:bx,y1=ay+H*(label?.32:.5),y2=by+H*(label?.68:.5),bend=same?-GX*.7:(x2-x1)/2
     const d=`M${x1} ${y1}C${x1+bend} ${y1} ${same?x2+bend:x2-bend} ${y2} ${x2} ${y2}`
     lines.push(`<path class="edge ${kind}" d="${d}" ${label?'marker-end="url(#tip)"':''}><title>${esc(label||'cites')}</title></path>`)
-    // A link that skips a column is named beside its start, where no box covers it.
-    const far=Math.abs(x2-x1)>GX+1,lx=same?x1-GX*.52:far?x1+Math.sign(x2-x1)*GX/2:(x1+x2)/2,ly=far?y1+7*Math.sign(y2-y1||1)+(y2>y1?8:-6):(y1+y2)/2-6
-    if(label)names.push(`<text class="edge-name ${kind}" x="${lx}" y="${ly}" text-anchor="middle">${esc(cut(label,14))}</text>`)
   }
   g.cases.forEach(c=>{if(c.source&&at.has(c.source))line(c.id,c.source,'cites','')})
   activeLinks(g).forEach(l=>line(l.from,l.to,{'Depends on':'depends','Supports':'supports','Contradicts':'against'}[l.type]||'',l.type.toLowerCase()))
@@ -55,8 +54,18 @@ function drawMap(){
   const inset=activeLinks(g).some(l=>at.get(l.from)[0]===at.get(l.to)[0])?GX*.6:0,wide=cols*(W+GX)-GX+8+inset,tall=(high+.5)*(H+GY)
   $('#graphMap').innerHTML=`<div class="graph-scroll"><svg width="${wide}" height="${tall}" viewBox="${-inset} 0 ${wide} ${tall}" role="group" aria-label="Map of papers and claims"><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>${lines.join('')}${sources.map(s=>box(s.id,'source','PAPER',s.title,'')).join('')}${g.cases.map(c=>{
     const why=caseReason(g,c.id),differ=conflictsOf(g,c.id).filter(x=>!x.ruling).length,again=currentReadings(g,c.id).filter(r=>staleReason(g,r)).length,levels=new Set(currentReadings(g,c.id).filter(live).map(r=>r.level)).size
-    return box(c.id,'claim','CLAIM',claimOf(c),[why?(why.startsWith('Circular')?'Circular support':'Recheck claim'):'',differ?differ+' differ':'',again?again+' to recheck':'',levels+' of 13 levels'].filter(Boolean).join(' · '),why||differ||again)
-  }).join('')}${names.join('')}</svg></div>`
+    return box(c.id,'claim',isAxiom(c)?'AXIOM '+axiomName(g,c):'CLAIM',claimOf(c),[why?(why.startsWith('Circular')?'Circular support':'Recheck claim'):'',differ?differ+' differ':'',again?again+' to recheck':'',levels+' of 13 levels'].filter(Boolean).join(' · '),why||differ||again)
+  }).join('')}</svg></div><p class="map-key">${[['depends','Depends on'],['supports','Supports'],['against','Contradicts']].map(([k,n])=>`<span><svg width="34" height="8" aria-hidden="true"><path class="edge ${k}" d="M0 4H34"/></svg>${n}</span>`).join('')}</p>`
+}
+// Set axioms aside and see which claims go with them.
+function drawAxioms(){
+  const g=graph,list=axiomsOf(g),others=g.cases.filter(c=>!isAxiom(c)),view=$('#axiomView')
+  for(const id of aside)if(!list.some(a=>a.id===id))aside.delete(id)
+  const off=[...aside],name=id=>axiomName(g,byId(g.cases,id)),hit=others.map(c=>[c,without(g,c.id,off)])
+  view.innerHTML=`<h2>Axioms</h2><p>An axiom is granted, not shown. A paper may have several. Set one aside to see which claims go with it. This follows the links people recorded. It does not judge whether they are right.</p>
+  ${list.length?`<div class="graph-scroll"><table class="lanes axioms"><thead><tr><th scope="col">Claim</th><th scope="col">${off.length?'Without '+off.map(name).join(' and '):'With every axiom'}</th>${list.map(a=>`<th scope="col"><b>${axiomName(g,a)}</b><span>${esc(claimOf(a))}</span><label class="tick"><input type="checkbox" data-aside="${esc(a.id)}"${aside.has(a.id)?' checked':''}> Set aside</label></th>`).join('')}</tr></thead><tbody>${hit.map(([c,x])=>`<tr class="${x.state==='falls'?'differ':''}"><th scope="row">${esc(claimOf(c))}</th><td>${{falls:'<b>Loses what it needs</b>',weaker:'Loses some support',same:off.length?'Unaffected':'—'}[x.state]}</td>${list.map(a=>`<td>${needsOf(g,c.id).has(a.id)?'<b>Needs it</b>':reach(g,c.id).has(a.id)?'Supported by it':'<span>No link</span>'}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Claims that need it</th><td>${off.length?hit.filter(([,x])=>x.state==='falls').length+' lose what they need':''}</td>${list.map(a=>`<td><b>${others.filter(c=>needsOf(g,c.id).has(a.id)).length} of ${others.length}</b></td>`).join('')}</tr></tbody></table></div>${axiomNotes(g).map(x=>`<p class="recheck">${esc(x)}</p>`).join('')}`:'<p>No axioms granted yet. Open a claim and choose Grant as axiom.</p>'}
+  <div class="actions"><button class="btn" id="axiomPilot">Show several axioms on one paper</button></div>`
+  $('#axiomPilot').onclick=async()=>{try{const text=await addToGraph(AXIOM_PILOT);aside.clear();drawGraph();says(text.startsWith('Already')?text:'Four axioms and five claims added from one paper.')}catch(err){says(err.message)}}
 }
 function drawClaim(){
   const g=graph,c=byId(g.cases,shownClaim),view=$('#claimView')
@@ -65,11 +74,11 @@ function drawClaim(){
   const now=currentReadings(g,c.id),lanes=[],differ=conflictsOf(g,c.id),why=caseReason(g,c.id)
   for(const r of now)if(!lanes.some(l=>sameLane(l,r)))lanes.push(r)
   const links=activeLinks(g).filter(l=>l.from===c.id||l.to===c.id),paperOf=byId(g.sources,c.source)
-  view.innerHTML=`<div class="kicker">Claim</div><h2>${esc(claimOf(c))}</h2>
+  view.innerHTML=`<div class="kicker">${isAxiom(c)?'Axiom '+axiomName(g,c)+' · granted, not shown':'Claim'}</div><h2>${esc(claimOf(c))}</h2>
   ${paperOf?`<p>From ${esc(paperOf.title)}${c.span?.quote&&c.span.quote!==claimOf(c)?' · “'+esc(cut(c.span.quote,200))+'”':''}</p>`:'<p>No paper is attached to this claim.</p>'}
   ${why?`<p class="recheck">${esc(why)}.</p>`:''}
   ${links.map(l=>`<p>${l.from===c.id?esc(l.type)+' “'+esc(claimOf(byId(g.cases,l.to)))+'”':'“'+esc(claimOf(byId(g.cases,l.from)))+'” '+esc(l.type.toLowerCase())+' this'}${l.reason?' · '+esc(l.reason):''}${l.reviewer?' · '+esc(l.reviewer):''} <button class="btn small" data-unlink="${esc(l.id)}">Withdraw link</button></p>`).join('')}
-  <div class="actions"><button class="btn primary" id="claimAnswer">Answer in SPINE</button><button class="btn" id="claimWords">Check words</button><button class="btn" id="claimPrint">Print this claim</button><button class="btn" id="graphPrint">Print every claim</button></div>
+  <div class="actions"><button class="btn primary" id="claimAnswer">Answer in SPINE</button><button class="btn" id="claimGrant">${isAxiom(c)?'Stop granting':'Grant as axiom'}</button><button class="btn" id="claimWords">Check words</button><button class="btn" id="claimPrint">Print this claim</button><button class="btn" id="graphPrint">Print every claim</button></div>
   ${lanes.length?`<div class="graph-scroll"><table class="lanes"><thead><tr><th scope="col">Level</th>${lanes.map(l=>`<th scope="col"><b>${esc(l.reader)}</b><span>${esc(bitName(bitOf(g,l)))}</span></th>`).join('')}</tr></thead><tbody>${LEVEL_NAMES.map((name,i)=>{
     const clash=differ.find(x=>x.level===i+1)
     return `<tr class="${clash?clash.ruling?'ruled':'differ':''}"><th scope="row"><i>${String(i+1).padStart(2,'0')}</i> ${name}${clash?`<button class="btn small" data-clash="${i+1}">${clash.ruling?'Ruled':'Findings differ'}</button>`:''}</th>${lanes.map(l=>{
@@ -79,6 +88,7 @@ function drawClaim(){
       return `<td><button data-reading="${esc(r.id)}" class="${r.id===shownReading?'on':''}">${r.status?`<b>${esc(r.status)}</b>`:''}<span>${esc(cut(r.answer,110))}</span>${again?`<em>Recheck · ${esc(again)}</em>`:''}</button></td>`
     }).join('')}</tr>`}).join('')}</tbody></table></div>`:'<p>No answers yet.</p>'}<div id="readingView"></div>`
   $('#claimAnswer').onclick=()=>openClaim(c.id)
+  $('#claimGrant').onclick=()=>{try{const on=!isAxiom(c);grant(graph,c,on,drafts[1].reviewer);saveGraph();drawGraph();says(on?'Granted as '+axiomName(graph,c)+'.':'No longer granted. It is now a claim that needs support.')}catch(err){says(err.message)}}
   $('#claimWords').onclick=()=>{checkWords(graph,c,allBits().findLast(b=>b.method==='words'));saveGraph();drawGraph()}
   $('#claimPrint').onclick=()=>{nav('print');prepare({...graph,only:c.id})}
   $('#graphPrint').onclick=()=>{nav('print');prepare(graph)}
@@ -119,12 +129,13 @@ function drawClash(level){
 function drawGraph(){
   const g=graph
   if(!byId(g.cases,shownClaim))shownClaim=(g.cases.find(c=>c.id===current.case)||g.cases[0])?.id||''
-  drawMap();drawClaim();drawReading()
+  drawMap();drawAxioms();drawClaim();drawReading()
   $('#linkBox').hidden=g.cases.length<2
   for(const k of ['from','to'])$('#linkForm').elements[k].innerHTML=g.cases.map(c=>`<option value="${esc(c.id)}">${esc(cut(claimOf(c),80))}</option>`).join('')
   const log=[...g.readings.map(r=>[r.time,r.reader,(r.status==='Withdrawn'?'Withdrew ':r.replaces?'Revised ':'Answered ')+LEVEL_NAMES[r.level-1]+' · '+claimOf(byId(g.cases,r.case))+' · '+bitName(bitOf(g,r))]),
     ...g.links.map(l=>[l.time,l.reviewer||'Imported','Linked “'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' “'+claimOf(byId(g.cases,l.to))+'”']),
     ...g.links.filter(l=>l.withdrawn).map(l=>[l.withdrawn.time,'','Withdrew link “'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' “'+claimOf(byId(g.cases,l.to))+'”']),
+    ...g.cases.flatMap(c=>(c.granted||[]).map(x=>[x.time,x.reviewer||'Reviewer not named',(x.on?'Granted “':'Stopped granting “')+claimOf(c)+'” as an axiom'])),
     ...g.rulings.map(x=>[x.time,x.reviewer,'Ruled on '+LEVEL_NAMES[x.level-1]+' · '+x.decision]),...g.events.map(e=>[e.time,e.kind,e.text])].sort((a,b)=>String(b[0]).localeCompare(String(a[0])))
   $('#graphTrail').innerHTML=(log.slice(0,300).map(([t,who,what])=>`<p><b>${when(t)}</b> ${esc(who)}<br>${esc(what)}</p>`).join('')||'<p>Nothing logged yet.</p>')+(log.length>300?`<p>${log.length-300} older entries are in the downloaded file.</p>`:'')
   if(graphUnsaved)says('This browser is not keeping the graph. Download it before you close the page.')
@@ -137,6 +148,7 @@ graphPage.addEventListener('click',e=>{
   if(t.dataset.clash){drawClash(Number(t.dataset.clash));$('#readingView').scrollIntoView({block:'nearest'})}
   if(t.dataset.unlink&&confirm('Withdraw this link? It stays in the log.')){byId(graph.links,t.dataset.unlink).withdrawn={time:new Date().toISOString()};saveGraph();drawGraph()}
 })
+graphPage.addEventListener('change',e=>{const id=e.target.dataset.aside;if(!id)return;e.target.checked?aside.add(id):aside.delete(id);drawAxioms();$('[data-aside="'+id+'"]').focus()})
 graphPage.addEventListener('keydown',e=>{if(e.target.matches('[data-claim]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
 $('#graphAdd').onclick=()=>$('#graphFile').click()
 $('#graphFile').onchange=async e=>{
@@ -162,8 +174,10 @@ $('#claimForm').onsubmit=async e=>{
   if(!f.claim.trim())return
   if(quote&&!text.includes(quote)){says('That passage is not in the paper text. Copy it exactly.');return}
   const s=text.trim()?addSource(graph,{title:f.title.trim(),text,sha256:await digestText(text)}):null
-  shownClaim=addCase(graph,{claim:f.claim.trim(),source:s?.id||null,span:s?placeQuote(text,quote):null}).id
-  shownReading='';saveGraph();form.reset();drawGraph();says('Claim added.')
+  const made=addCase(graph,{claim:f.claim.trim(),source:s?.id||null,span:s?placeQuote(text,quote):null})
+  shownClaim=made.id;let note='Claim added.'
+  if(f.axiom)try{grant(graph,made,true,drafts[1].reviewer);note='Granted as '+axiomName(graph,made)+'.'}catch(err){note='Claim added, but not as an axiom. '+err.message}
+  shownReading='';saveGraph();form.reset();drawGraph();says(note)
 }
 $('#linkForm').onsubmit=e=>{
   e.preventDefault()

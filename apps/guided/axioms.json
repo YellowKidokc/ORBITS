@@ -1,0 +1,304 @@
+{
+ "schema": "orbits.graph.v1",
+ "sources": [
+  {
+   "id": "S9e1568bb1438",
+   "title": "An AI agent, in two regimes",
+   "text": "One agent, one fixed standard. Under authority, its freedom is bound from outside: someone commands, someone answers, and a human holds the switch. Acting freely, its freedom is bound from inside, by an anchor it can't edit and a refusal to grab power. Alignment is moving the binding from outside to inside without the standard ever moving.\n\nFor a human, the operator is one person. For an AI it can be many instances at once, forkable, running far faster than a human clock. Many hands means the question 'who did it?' has to be settled before 'was it right?'.\n\nWith an AI, the readout often can't show intent. Every lethal-harm case produces a visible verdict, every time. Because the hidden hand never fully closes, the bounded regime never fully goes away.\n\nThe anchor is fixed, external, and older than all of us. Interpretations can drift; the anchor can't. Consensus isn't correctness. The invariant is what lets you tell them apart.\n\nTrust is earned in the open. The vouching chain is scoped, with evidence, expiry and grounds for revocation. Trust lost is harder to regain than it was to build.\n\nThe record carries what the instance can't. Continuity is the hinge. With it, both accountability and faithfulness become possible.",
+   "sha256": "9e1568bb1438ca19a3282b60837be4d939fc0d36bd8323e49f3a0380b2dda9c6",
+   "time": "2026-12-26T01:00:00.000Z"
+  }
+ ],
+ "cases": [
+  {
+   "id": "CX-a1",
+   "wordings": [
+    {
+     "text": "There is one fixed standard outside the agent.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "The anchor is fixed, external, and older than all of us.",
+    "start": 763,
+    "end": 819
+   },
+   "origin": "axioms:9e1568bb1438:a1",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T02:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-a2",
+   "wordings": [
+    {
+     "text": "An agent can hold itself to a standard it cannot edit.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Acting freely, its freedom is bound from inside, by an anchor it can't edit and a refusal to grab power.",
+    "start": 148,
+    "end": 252
+   },
+   "origin": "axioms:9e1568bb1438:a2",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T03:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-a3",
+   "wordings": [
+    {
+     "text": "An agent’s intent can never be fully seen from outside.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "With an AI, the readout often can't show intent.",
+    "start": 564,
+    "end": 612
+   },
+   "origin": "axioms:9e1568bb1438:a3",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T04:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-a4",
+   "wordings": [
+    {
+     "text": "A record can carry over what a single instance cannot.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "The record carries what the instance can't.",
+    "start": 1106,
+    "end": 1149
+   },
+   "origin": "axioms:9e1568bb1438:a4",
+   "granted": [
+    {
+     "on": true,
+     "reviewer": "Claude · worked example",
+     "time": "2026-12-26T05:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "CX-c1",
+   "wordings": [
+    {
+     "text": "Alignment moves the binding from outside to inside while the standard stays the same.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Alignment is moving the binding from outside to inside without the standard ever moving.",
+    "start": 253,
+    "end": 341
+   },
+   "origin": "axioms:9e1568bb1438:c1"
+  },
+  {
+   "id": "CX-c2",
+   "wordings": [
+    {
+     "text": "Outside control never fully goes away.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Because the hidden hand never fully closes, the bounded regime never fully goes away.",
+    "start": 676,
+    "end": 761
+   },
+   "origin": "axioms:9e1568bb1438:c2"
+  },
+  {
+   "id": "CX-c3",
+   "wordings": [
+    {
+     "text": "Drift can be told apart from the standard itself.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "The invariant is what lets you tell them apart.",
+    "start": 894,
+    "end": 941
+   },
+   "origin": "axioms:9e1568bb1438:c3"
+  },
+  {
+   "id": "CX-c4",
+   "wordings": [
+    {
+     "text": "An agent can be held accountable across instances.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "With it, both accountability and faithfulness become possible.",
+    "start": 1175,
+    "end": 1237
+   },
+   "origin": "axioms:9e1568bb1438:c4"
+  },
+  {
+   "id": "CX-c5",
+   "wordings": [
+    {
+     "text": "An agent can earn trust in the open.",
+     "time": "2026-12-26T01:00:00.000Z"
+    }
+   ],
+   "source": "S9e1568bb1438",
+   "span": {
+    "quote": "Trust is earned in the open.",
+    "start": 943,
+    "end": 971
+   },
+   "origin": "axioms:9e1568bb1438:c5"
+  }
+ ],
+ "links": [
+  {
+   "id": "LX-1",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c1",
+   "to": "CX-a1",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The standard has to stay put for the move to keep it the same.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-2",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c1",
+   "to": "CX-a2",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The inside binding is the end point of the move.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-3",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c2",
+   "to": "CX-a3",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The paper gives hidden intent as the reason.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-4",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c3",
+   "to": "CX-a1",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "Without a fixed standard there is nothing to measure drift against.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-5",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c4",
+   "to": "CX-a4",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "The paper calls continuity the hinge.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-6",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c5",
+   "to": "CX-c4",
+   "type": "Depends on",
+   "reviewer": "Claude · worked example",
+   "reason": "A vouching chain with expiry and revocation needs someone who can be held to account.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-7",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-a2",
+   "to": "CX-c5",
+   "type": "Supports",
+   "reviewer": "Claude · worked example",
+   "reason": "An agent that binds itself gives more reason for trust. The paper does not say this is required.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  },
+  {
+   "id": "LX-8",
+   "time": "2026-12-26T06:00:00.000Z",
+   "from": "CX-c1",
+   "to": "CX-c2",
+   "type": "Contradicts",
+   "reviewer": "Claude · worked example",
+   "reason": "If the binding can move fully inside, outside control could end. The paper does not say how far the move goes.",
+   "status": "Proposed",
+   "saw": {
+    "wording": 0,
+    "answers": {}
+   }
+  }
+ ],
+ "bits": [],
+ "readings": [],
+ "rulings": [],
+ "events": []
+}

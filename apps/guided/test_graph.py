@@ -128,6 +128,34 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
     assert 'Circular support' in q.evaluate("graph.readings.find(r=>r.level===12).answer")
     record=dict(schema='orbits.record.v1',run_id='X',source=dict(title='T',text='A. B.'),cases=[dict(id='A',claim='A'),dict(id='B',claim='B')],links=[{'from':'A','to':'B','type':'depends_on'}])
     q.set_input_files('#graphFile',upload('x.json',record));q.wait_for_function("graph.links.some(l=>l.type==='Depends on')")
+    # Several axioms on one paper, beside the first example on the same paper.
+    r=b.new_context(accept_downloads=True).new_page();r.on('pageerror',lambda e:errors.append(str(e)));r.on('dialog',lambda d:d.accept())
+    r.goto((root/'index.html').as_uri()+'#graph')
+    r.click('#axiomPilot');r.wait_for_function("graph.links.length===8");r.click('#graphPilot');r.wait_for_function("graph.readings.length===52")
+    assert r.evaluate('graph.sources.length')==1
+    assert r.evaluate('axiomsOf(graph).map(a=>axiomName(graph,a))')==['A1','A2','A3','A4']
+    drop=lambda *ids:r.evaluate("ids=>Object.fromEntries(['c1','c2','c3','c4','c5'].map(c=>[c,without(graph,'CX-'+c,ids.map(i=>'CX-'+i)).state]))",list(ids))
+    assert drop('a1')==dict(c1='falls',c2='same',c3='falls',c4='same',c5='same')
+    assert drop('a2')==dict(c1='falls',c2='same',c3='same',c4='same',c5='weaker')
+    assert drop('a3')==dict(c1='same',c2='falls',c3='same',c4='same',c5='same')
+    assert drop('a4')==dict(c1='same',c2='same',c3='same',c4='falls',c5='falls')
+    assert drop('a1','a4')==dict(c1='falls',c2='same',c3='falls',c4='falls',c5='falls')
+    r.check('[data-aside="CX-a1"]');assert r.locator('.axioms tr.differ').count()==2
+    # God Is is A0 and counts once. An axiom argued from a claim is flagged.
+    r.click('summary:has-text("Add a paper or claim")')
+    def add(text):
+        r.fill('#claimForm [name=claim]',text);r.check('#claimForm [name=axiom]');r.click('#claimForm button')
+    add('God Is.');r.wait_for_function("document.querySelector('#graphSays').textContent==='Granted as A0.'")
+    add('God exists');r.wait_for_function("document.querySelector('#graphSays').textContent.includes('counts once')")
+    assert r.evaluate("axiomNotes(graph).some(x=>x.includes('A0')&&x.includes('no claim resting on it'))")
+    r.evaluate("addLink(graph,{from:'CX-a4',to:'CX-c4',type:'Depends on',reviewer:'T',reason:'r'})")
+    assert r.evaluate("axiomNotes(graph).some(x=>x.startsWith('A4')&&x.includes('not both'))&&isCircular(graph,'CX-c4')")
+    r.evaluate("saveGraph()");was=r.evaluate('graph');r.reload();assert r.evaluate('graph')==was
+    r.click('#graphPrint');r.wait_for_selector('#formats:not([hidden])')
+    with r.expect_download() as d:r.click('#kitJSON')
+    k=json.loads(d.value.path().read_text(encoding='utf-8'));kimi(k)
+    assert sum(x['review_status'].startswith('Granted as axiom') for x in k['companion']['arguments'])>=4
+    assert not errors,errors
     # Phone width does not overflow the page.
     q.set_viewport_size(dict(width=390,height=800));q.evaluate("drawGraph()");assert q.evaluate('document.documentElement.scrollWidth')<=390
     assert not errors,errors

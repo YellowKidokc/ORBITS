@@ -7,6 +7,7 @@ The following controlled examples complete automatically, one per run.
 
     Same day. Aaron at 12:14. June at 12:15. Conclusion: Aaron before June.
     Premise: P. Premise: P -> Q. Conclusion: Q.
+    Premise: G. Premise: M. Premise: G & M -> R. Conclusion: R.
 
 The first grammar accepts a shared day with event names consisting of single identifiers, 24-hour HH:MM and before or after. The second uses up to 12 distinct uppercase single-letter propositions, ! for negation and -> for material implication. Every valuation is tested. Use a consistent clock, event identity, day and symbol meaning across arguments. Only the consequence under these assumptions is checked. One conclusion per block. No support for unrestricted automatic prose interpretation.
 

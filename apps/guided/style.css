@@ -71,3 +71,11 @@
 .lanes th{border-bottom:0;letter-spacing:0;text-transform:none;font-family:Inter,sans-serif;font-size:14px;color:var(--ink)}
 .reading p{margin:10px 0}
 .lab .reading .said{color:var(--ink)}
+.tick{display:flex!important;align-items:center;gap:8px;margin-top:10px;font-weight:500}
+.tick input{width:18px!important;height:18px;margin:0!important;display:inline-block!important}
+.axioms th{min-width:170px}
+.axioms{table-layout:fixed;min-width:1040px}
+.axioms th,.axioms td{min-width:0;white-space:normal!important;overflow-wrap:anywhere;vertical-align:top}
+.axioms thead span{display:block;line-height:1.35}
+.edge.supports{stroke-dasharray:1 5;stroke-width:2.5;stroke-linecap:round}
+.map-key{display:flex;gap:24px;flex-wrap:wrap;font-size:13px}.map-key span{display:inline-flex;align-items:center;gap:8px}.map-key .edge{fill:none}

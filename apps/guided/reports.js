@@ -248,8 +248,9 @@ function fromGraph(c,data){
     if(again.length)requeue(c,i,again.map(([r,why])=>r.reader+' ('+r.id+'): '+why).join('. '))
   })
   c.arguments=cases.map(x=>argumentRecord(x.id,claimOf(x),{span_ids:[place(x.span)].filter(Boolean),
-    review_status:caseReason(g,x.id)||'Proposed',
-    depends_on:activeLinks(g).filter(l=>l.from===x.id||l.to===x.id).map(l=>(l.from===x.id?l.type+' “'+claimOf(byId(g.cases,l.to))+'”':'“'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' this')+(l.reason?'. '+l.reason:''))}))
+    review_status:caseReason(g,x.id)||(isAxiom(x)?'Granted as axiom '+axiomName(g,x):'Proposed'),
+    depends_on:axiomsOf(g).filter(a=>reach(g,x.id).has(a.id)).map(a=>(needsOf(g,x.id).has(a.id)?'Needs axiom ':'Is supported by axiom ')+axiomName(g,a)+' “'+claimOf(a)+'”').concat(activeLinks(g).filter(l=>l.from===x.id||l.to===x.id).map(l=>(l.from===x.id?l.type+' “'+claimOf(byId(g.cases,l.to))+'”':'“'+claimOf(byId(g.cases,l.from))+'” '+l.type.toLowerCase()+' this')+(l.reason?'. '+l.reason:'')))}))
+  if(several)axiomNotes(g).forEach(x=>c.unsupported_sections.push(x))
   cases.forEach(x=>{const why=caseReason(g,x.id);if(why)c.unsupported_sections.push('Claim “'+claimOf(x)+'”: '+why)})
   for(const x of cases.flatMap(x=>conflictsOf(g,x.id)))c.unsupported_sections.push('Level '+x.level+' '+LEVEL_NAMES[x.level-1]+(several?' of “'+claimOf(byId(g.cases,x.case))+'”':'')+': findings differ. '+x.readings.map(r=>r.reader+' with '+bitName(bitOf(g,r))+' says '+r.status).join('. ')+(x.ruling?'. Ruled: '+x.ruling.decision+', by '+x.ruling.reviewer:'. No ruling yet'))
   // The closing page repeats only what the records already say.

@@ -448,7 +448,7 @@ function inspectRun(paper,args,steps,scan){
    for(let n=0;n<2**vars.length;n++){
      const model=Object.fromEntries(vars.map((k,i)=>[k,Boolean(n&(1<<i))]));
      const atom=x=>x.startsWith('!')?!model[x[1]]:model[x];
-     const valid=x=>{const [a,b]=x.split(' -> ');return b===undefined?atom(a):!atom(a)||atom(b)};
+     const valid=x=>{const [a,b]=x.split(' -> ');return b===undefined?atom(a):!a.split(' & ').every(atom)||atom(b)};
      if(!lines.every(valid))continue;
      models++;
      if(!counter&&!targets.every(valid))counter=model;
@@ -476,11 +476,13 @@ function inspectRun(paper,args,steps,scan){
    const notes=scan(text);
    const row={id:a.id,notes,targets,kind:'open',ok:false,reason:targets.length?'No supported mechanical rule covers this full passage. Check the stated conclusion against the evidence.':'No explicit conclusion identified. Mark its wording or document why none is required.'};
    // Only a fully matched block, with premises first, is eligible.
-   const logic=lines.map(x=>x.match(/^(Premise|Conclusion): (!?[A-Z](?: -> !?[A-Z])?)$/));
+   const logic=lines.map(x=>x.match(/^(Premise|Conclusion): (!?[A-Z](?:(?: & !?[A-Z])* -> !?[A-Z])?)$/));
    const clocks=lines.slice(1).map(x=>x.match(/^([A-Za-z][A-Za-z0-9_-]*) at ((?:[01]\d|2[0-3]):[0-5]\d)$/)||x.match(/^Conclusion: ([A-Za-z][A-Za-z0-9_-]*) (before|after) ([A-Za-z][A-Za-z0-9_-]*)$/));
    if(logic.length>1&&logic.every(Boolean)&&logic[0][1]==='Premise'&&logic.at(-1)[1]==='Conclusion'&&logic.slice(0,-1).every(m=>m[1]==='Premise')){
      row.kind='boolean';row.facts=logic.slice(0,-1).map(m=>m[2]);row.tests=[logic.at(-1)[2]];
      Object.assign(row,prove(row.facts,row.tests));
+     // Take each premise away in turn. One the conclusion survives without is not needed.
+     if(row.ok)row.needs=row.facts.map((f,i)=>({premise:f,needed:!prove(row.facts.filter((x,j)=>j!==i),row.tests).ok}));
      if(row.facts.includes(row.tests[0]))Object.assign(row,{ok:false,reason:'The conclusion repeats a premise. No independent justification has been checked.'});
    }else if(lines[0]==='Same day'&&clocks.length>=2&&clocks.at(-1)?.length===4&&clocks.slice(0,-1).every(m=>m?.length===3)){
      row.kind='clock';row.facts=clocks.slice(0,-1).map(m=>m.slice(1));row.tests=[clocks.at(-1).slice(1)];
@@ -636,9 +638,11 @@ function machine(config) {
    const asked=saved.version===2?saved.joint.tasks.filter(t=>t.type==='joint'):[];
    const steps=[config.steps,...(config.earlierSteps||[])].find(set=>asked.every((t,i)=>t.q===set[i]?.[1]))||config.steps;
    const s=start(saved.paper,saved.args,saved.version===3?"run":"guided",steps);s.created=saved.created;
+   // Reviews saved before the needs list existed remain valid.
+   const checked=x=>JSON.stringify({...x,needs:undefined});
    for(const a of [...s.args,s.joint]){
     const old=lane(saved,a.id);
-    if(saved.version===3&&JSON.stringify(old.inspection)!==JSON.stringify(a.inspection))throw Error('Changed input or check. Start a fresh run.');
+    if(saved.version===3&&checked(old.inspection)!==checked(a.inspection))throw Error('Changed input or check. Start a fresh run.');
     if(JSON.stringify(old.tasks)!==JSON.stringify(a.tasks))throw Error('Different rules or sentence boundaries. Preserve this file and review it in the original version.');
    }
    for(const e of saved.events){record(s,e.lane,e.action,e.data);s.events.at(-1).at=e.at}
@@ -939,7 +943,7 @@ function runNotes(a,s){
  const rows=a===s.joint?s.args:[a];
  return '<section><h2>Automatic checks</h2>'+rows.map(x=>{
  const r=x.inspection;
- return '<details><summary>'+x.id+' · '+esc(x.answers[0]?.choice||r.kind)+' · '+r.notes.length+' word notes</summary><p>'+esc(r.reason)+'</p>'+
+ return '<details><summary>'+x.id+' · '+esc(x.answers[0]?.choice||r.kind)+' · '+r.notes.length+' word notes</summary><p>'+esc(r.reason)+'</p>'+(r.needs?'<p>'+esc('Needed · '+(r.needs.filter(n=>n.needed).map(n=>n.premise).join(', ')||'No single premise. More than one route works')+(r.needs.some(n=>!n.needed)?'. Each of these can be removed on its own · '+r.needs.filter(n=>!n.needed).map(n=>n.premise).join(', '):''))+'</p>':'')+
  '<pre>'+esc(s.paper.slice(x.start,x.end))+'</pre>'+r.notes.map(n=>'<p><b>'+esc(n.word)+'</b> · '+esc(n.sentence)+'</p>').join('')+
  '<details><summary>Coverage of the 13 rungs</summary>'+r.coverage.map(c=>'<p>'+esc(c.name+' · '+c.status)+'</p>').join('')+'</details></details>'
  }).join('')+(a===s.joint&&a.inspection.pairs.length?'<details><summary>Shared wording by pair</summary>'+a.inspection.pairs.map(pair=>'<p><b>'+esc(pair.left+' × '+pair.right)+'</b> · '+esc(pair.sharedTriggers.join(', ')||'No shared expressions')+'</p>').join('')+'</details>':'')+'</section>'

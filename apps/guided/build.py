@@ -54,7 +54,7 @@ if args.audio:
 else:
     audio=json.loads(re.search(r'const recordings=(\[.*?\]), spine=',read('index.html'))[1])
 assert len(audio)==len(read('introductions.txt').splitlines())==6
-js='const recordings='+json.dumps(audio)+', spine='+read('spine.json')+', audit='+read('audit.json')+', BITS='+json.dumps(bits.load(),ensure_ascii=False,separators=(',',':'))+', PILOT='+read('pilot.json')+';\n'
+js='const recordings='+json.dumps(audio)+', spine='+read('spine.json')+', audit='+read('audit.json')+', BITS='+json.dumps(bits.load(),ensure_ascii=False,separators=(',',':'))+', PILOT='+read('pilot.json')+', AXIOM_PILOT='+read('axioms.json')+';\n'
 helpers=read('sha256.js')+read('validate.js')
 s=s.replace('</body>','<script>'+js.replace('</','<\\/')+helpers+read('bits.js')+read('graph.js')+read('app.js')+'</script></body>')
 shell=read('shell.html').replace('</head>','<style>'+css+read('paper.css')+'</style></head>')
