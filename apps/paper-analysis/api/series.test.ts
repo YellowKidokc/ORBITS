@@ -45,12 +45,12 @@ test("a series runs through the queue, stays open without a declared axiom, and 
   const plan = { title: "The Character of God", question: "Can the judge be trusted?", declared: "", papers: ["r1", "r2", "r3"] };
   await expect(api.startSeries({ ...plan, papers: ["r1", "nope"] })).rejects.toThrow("finished 13-level");
   let calls = 0;
-  let cut = true;
+  let cut = 2;
   const asked: string[] = [];
   vi.stubGlobal("fetch", async (_: unknown, init: RequestInit) => {
     asked.push(String(init.body));
-    const stop = calls === 1 && cut;
-    if (stop) cut = false;
+    const stop = calls === 1 && cut > 0;
+    if (stop) cut--;
     const content = stop ? '{"levels":' : JSON.stringify(seriesAnswers[calls++]);
     return Response.json({ id: "x", object: "chat.completion", created: 1, model: "m", choices: [{ index: 0, finish_reason: stop ? "length" : "stop", message: { role: "assistant", content } }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } });
   });
@@ -59,8 +59,8 @@ test("a series runs through the queue, stays open without a declared axiom, and 
   expect((await api.byId({ id })).series?.shared).toHaveLength(2);
   await api.resume({ id });
   await vi.waitFor(async () => expect((await findAnalysisRun(id))?.status).toBe("COMPLETE"));
-  expect(asked).toHaveLength(3);
-  expect(asked[2]).toContain("declares no foundation");
+  expect(asked).toHaveLength(4);
+  expect(asked[3]).toContain("declares no foundation");
   const series = (await api.byId({ id })).series!;
   expect(series.reading?.candidate.statement).toBe("");
   expect(series.reading?.levels[6]).toMatchObject({ answers: [], open: "No outside record is offered." });

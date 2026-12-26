@@ -3,6 +3,7 @@ import { SPINE, spineFindingSchema } from "./spine";
 import type { apiCallSchema } from "./orbits";
 
 export const MAX_ARGUMENTS = 8;
+export const NO_REASON = "A level with no answer must say why";
 
 // Q14 asks what role an expression played, so it is asked last, once the arguments are read.
 export const DISCOVERY = Object.entries(SPINE.discovery).filter(([id]) => id !== "Q14");
@@ -71,7 +72,7 @@ export const argumentReadingSchema = z.object({
     )
     .length(13)
     .refine(levels => levels.every((level, i) => level.order === i + 1), "The 13 levels must be in order")
-    .refine(levels => levels.every(level => level.answers.length || level.open.trim()), "A level with no answer must say why"),
+    .refine(levels => levels.every(level => level.answers.length || level.open.trim()), NO_REASON),
 });
 export const togetherSchema = z.object({
   roles: z.string().describe("Q14: what role did the main statements actually play?"),

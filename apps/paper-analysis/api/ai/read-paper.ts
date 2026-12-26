@@ -72,13 +72,12 @@ List every statement those arguments use, once each. The same meaning, scope and
 Keep the author's position apart from objections, quotations and temporary concessions. A question or accusation the author raises to answer is an objection, not the author's belief.
 Mark a premise the paper needs but never states as reviewer_proposed, with an empty quote. Never list A0 as a statement.`,
         maxTokens: 20000,
+        check: m =>
+          new Set(m.statements.map(s => s.id)).size !== m.statements.length || new Set(m.arguments.map(a => a.id)).size !== m.arguments.length
+            ? "two entries share one ID"
+            : undefined,
       });
       map.statements = map.statements.map(s => checked(text, s));
-      if (
-        new Set(map.statements.map(s => s.id)).size !== map.statements.length ||
-        new Set(map.arguments.map(a => a.id)).size !== map.arguments.length
-      )
-        throw Error("Two entries share one ID");
       paper.map = map;
       await save();
     }
@@ -103,11 +102,19 @@ List in uses every statement this argument uses and the role it plays here, by I
 Put a statement missing from the list in new_statements, with an ID starting "${argument.id}.", such as ${argument.id}.R1.`,
         maxTokens: 24000,
       });
-      // A listed statement handed back unchanged is the same record, not a second one.
-      reading.new_statements = reading.new_statements.filter(s => !map.statements.some(m => m.id === s.id && m.text.trim() === s.text.trim()));
-      const known = new Set(map.statements.map(s => s.id));
-      if (reading.new_statements.some(s => known.has(s.id))) throw Error("Two statements share one ID");
-      reading.new_statements = reading.new_statements.map(s => checked(text, s));
+      // A listed statement handed back is the same record, not a second one. Its first wording stays,
+      // and a different wording is kept as a note for a person to check.
+      const known = new Map(map.statements.map(s => [s.id, s.text.trim()]));
+      const receipt = paper.calls.at(-1)!;
+      reading.new_statements = reading.new_statements
+        .filter(s => {
+          const first = known.get(s.id);
+          if (first === undefined) return Boolean(known.set(s.id, s.text.trim()));
+          if (first !== s.text.trim())
+            (receipt.adjusted ??= []).push(`${s.id}: the AI worded this again as “${s.text.trim().slice(0, 200)}”. The first wording is kept`);
+          return false;
+        })
+        .map(s => checked(text, s));
       map.statements.push(...reading.new_statements);
       paper.readings.push({
         ...reading,

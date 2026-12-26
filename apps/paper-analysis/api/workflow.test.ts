@@ -48,7 +48,8 @@ test("DeepSeek wire format through SQLite and full export", async () => {
     { executive },
   ];
   let calls = 0;
-  let broken = [3, 10];
+  // Cut off twice, so the second try fails too and the scan stops.
+  const broken = [3, 3, 10, 10];
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url, init) => {
@@ -65,7 +66,7 @@ test("DeepSeek wire format through SQLite and full export", async () => {
       expect(system.includes("FRAMEWORK. ADOPT IT")).toBe(calls > 0);
       if (calls >= 5) expect(system).toContain("R1: The judge is the one who suffered.");
       const cutOff = broken.includes(calls);
-      if (cutOff) broken = broken.filter(n => n !== calls);
+      if (cutOff) broken.splice(broken.indexOf(calls), 1);
       return Response.json({
         id: "response",
         model: body.model,
@@ -120,7 +121,7 @@ test("DeepSeek wire format through SQLite and full export", async () => {
   expect(calls).toBe(13);
   const record = run!.report as Awaited<ReturnType<typeof makeRecord>>;
   const paper = record.paper!;
-  expect(paper.calls.map(c => c.status)).toEqual(["COMPLETE", "COMPLETE", "COMPLETE", "FAILED", "COMPLETE", "COMPLETE"]);
+  expect(paper.calls.map(c => c.status)).toEqual(["COMPLETE", "COMPLETE", "COMPLETE", "FAILED", "FAILED", "COMPLETE", "COMPLETE"]);
   expect(paper.map!.statements.map(s => s.verification)).toEqual(["exact", "none", "none", "none", "none"]);
   expect(paper.readings[0].levels[0].answers[0].verification).toBe("exact");
   expect(paper.readings[0].levels[3].answers[0].verification).toBe("unresolved");

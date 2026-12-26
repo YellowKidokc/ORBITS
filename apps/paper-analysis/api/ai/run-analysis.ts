@@ -114,7 +114,8 @@ export async function executeAnalysis(runId: string): Promise<void> {
         label: string,
         schema: S,
         prompt: string,
-        maxTokens: number
+        maxTokens: number,
+        check?: (value: z.infer<S>) => string | undefined
       ) =>
         callModel({
           runId,
@@ -126,6 +127,7 @@ export async function executeAnalysis(runId: string): Promise<void> {
           rules: frameworkRules(granted) + placeInPaper,
           prompt,
           maxTokens,
+          check,
         });
 
       const survey: SurveyOutput = await callStage(
@@ -150,17 +152,16 @@ export async function executeAnalysis(runId: string): Promise<void> {
         "3 of 4 · Adversarial evidence and proof audit",
         adversarialOutputSchema,
         `${sourcePacket(source)}\n\nCURRENT CLAIMS\n${JSON.stringify(survey.claims)}\n\nORBITS LENSES\n${JSON.stringify(orbits.lenses)}\n\nTASK 3 — ADVERSARIAL AUDIT\nFor each claim fill bridge (the extra premise connecting observation to conclusion), rival (strongest alternative), and discriminator (what could tell them apart). Use null for genuine gaps. Distinguish an admitted foundation and its predictions from independently gathered findings. Separate a necessary ground, a personal mind and identification with Christ. Do not count compatibility as independent confirmation. For each quote propose its role relative to this exact claim. A citation can establish attribution while leaving the inference open. A limitation cannot serve as direct support for the conclusion it limits. Expand the claim seeds into complete dossiers, then try to break each claim beside the source, not beside a straw man. Preserve every claim ID. Keep each prose field under 45 words and each list to its schema limit; substantive beats exhaustive. Check exact quotations, evidence-to-proof reach, proof-to-claim overreach, hidden assumptions, counterevidence, kill conditions, and dependency chains. Strengthen the dossiers rather than flattening them into scores. KEEP only what the source actually carries; FIX repairable wording; DEMOTE overreach; CUT claims that should not remain. Use contradicted only when supplied evidence actually contradicts the claim. Do not silently harmonize tensions; put them in open_questions.`,
-        24000
+        24000,
+        ({ claims }) => {
+          const ids = new Set(claims.map(c => c.id));
+          return ids.size !== claims.length || ids.size !== survey.claims.length || survey.claims.some(c => !ids.has(c.id))
+            ? `it must return exactly these claim IDs, once each: ${survey.claims.map(c => c.id).join(", ")}`
+            : undefined;
+        }
       );
 
       checkQuotes(text, adversarial.claims);
-      const ids = new Set(adversarial.claims.map(c => c.id));
-      if (
-        ids.size !== adversarial.claims.length ||
-        ids.size !== survey.claims.length ||
-        survey.claims.some(c => !ids.has(c.id))
-      )
-        throw Error("Claim ID mismatch");
       const placeholderExecutive = {
         verdict: "",
         summary: "",
