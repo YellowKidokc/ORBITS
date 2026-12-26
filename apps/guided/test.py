@@ -67,6 +67,7 @@ for width in [1360,390]:
  p.click('#example')
  assert p.input_value('#direction')=='bottom_up'
  for tab in p.locator('.nav-btn').all():
+  if not tab.is_visible():p.click('#moreNav')
   tab.click()
   assert p.is_visible('#view-'+tab.get_attribute('data-nav'))
  assert not errors,errors

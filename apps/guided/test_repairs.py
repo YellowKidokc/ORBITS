@@ -50,7 +50,7 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
       r.permissions[k]=was;return seen}""")
     assert blocked==[True,True]
     # A failed import leaves the loaded run alone.
-    p.click('.nav-btn[data-nav=run]');before=p.evaluate('RUN.run_id')
+    p.click('#moreNav');p.click('.nav-btn[data-nav=run]');assert p.is_visible('#refNav');before=p.evaluate('RUN.run_id')
     p.set_input_files('#run-file',upload('junk.json',{'run_id':'JUNK','claims':'text'}))
     p.wait_for_function("document.querySelector('#run-error').textContent.includes('failed')")
     assert p.evaluate('RUN.run_id')==before

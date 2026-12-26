@@ -128,6 +128,12 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as tmp:
     assert 'Circular support' in q.evaluate("graph.readings.find(r=>r.level===12).answer")
     record=dict(schema='orbits.record.v1',run_id='X',source=dict(title='T',text='A. B.'),cases=[dict(id='A',claim='A'),dict(id='B',claim='B')],links=[{'from':'A','to':'B','type':'depends_on'}])
     q.set_input_files('#graphFile',upload('x.json',record));q.wait_for_function("graph.links.some(l=>l.type==='Depends on')")
+    # The first page leads to every working page, on a phone too.
+    m=b.new_page(viewport=dict(width=390,height=844));m.goto((root/'index.html').as_uri())
+    assert all(m.locator(f'#primary-nav [data-nav={v}]').bounding_box()['x']+m.locator(f'#primary-nav [data-nav={v}]').bounding_box()['width']<=390 for v in ['guided','simulation','spine','graph','print'])
+    assert m.is_hidden('#refNav');m.click('.nav-btn[data-nav=spine]');assert m.is_visible('#view-spine')
+    m.click('.nav-btn[data-nav=graph]');assert m.is_visible('#view-graph');m.close()
+
     # Several axioms on one paper, beside the first example on the same paper.
     r=b.new_context(accept_downloads=True).new_page();r.on('pageerror',lambda e:errors.append(str(e)));r.on('dialog',lambda d:d.accept())
     r.goto((root/'index.html').as_uri()+'#graph')

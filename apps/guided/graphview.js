@@ -191,3 +191,19 @@ $('#linkForm').onsubmit=e=>{
 const navBefore=nav
 nav=function(view,...rest){if(view==='graph'){logAll();drawGraph()}return navBefore(view,...rest)}
 if(location.hash==='#graph')nav('graph',false)
+
+// The working pages stay in view. The reference pages from the original workbench sit behind one button.
+{
+  const row=$('#primary-nav'),main=['guided','simulation','spine','graph','print'],ref=document.createElement('div'),more=document.createElement('button')
+  ref.id='refNav';ref.className='shell';ref.hidden=true;ref.setAttribute('role','group');ref.setAttribute('aria-label','Reference pages')
+  more.id='moreNav';more.type='button';more.textContent='Reference';more.setAttribute('aria-controls','refNav')
+  for(const b of [...row.querySelectorAll('.nav-btn')])if(!main.includes(b.dataset.nav))ref.append(b)
+  row.append(more);row.after(ref)
+  const show=open=>{ref.hidden=!open;more.setAttribute('aria-expanded',open)}
+  more.onclick=()=>show(ref.hidden)
+  // A reference page keeps its row open, so the current page is always marked.
+  const mark=()=>{const on=!!ref.querySelector('.nav-btn.on');more.classList.toggle('on',on);show(on)}
+  new MutationObserver(mark).observe(row.querySelector('.nav-btn'),{attributes:true,attributeFilter:['class']})
+  new MutationObserver(mark).observe(ref,{attributes:true,attributeFilter:['class'],subtree:true})
+  mark()
+}

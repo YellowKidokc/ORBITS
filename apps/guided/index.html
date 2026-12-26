@@ -474,6 +474,14 @@ dialog::backdrop{background:#05070bdc;backdrop-filter:blur(4px)}
 .map-key{display:flex;gap:24px;flex-wrap:wrap;font-size:13px}.map-key span{display:inline-flex;align-items:center;gap:8px}.map-key .edge{fill:none}
 .edge.rule{stroke:var(--gold,#d9b45b);stroke-dasharray:8 4}
 .way{border:0;padding:0;margin:0 0 16px}.way legend{font-weight:600}
+#primary-nav{flex-wrap:wrap;gap:8px;overflow:visible;padding-block:4px 12px}
+#primary-nav .nav-btn,#moreNav{flex:0 0 auto;border:1px solid var(--line);border-radius:6px;background:var(--lift);color:var(--ink);padding:9px 16px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
+#primary-nav .nav-btn:hover,#moreNav:hover{border-color:var(--gold)}
+#primary-nav .nav-btn.on{background:var(--gold);border-color:var(--gold);color:#0b0d12}
+#moreNav{margin-left:auto;color:var(--dim)}#moreNav.on{color:var(--gold);border-color:var(--gold)}
+#moreNav::after{content:" \25BE"}#moreNav[aria-expanded=true]::after{content:" \25B4"}
+#refNav:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line)}
+@media(max-width:760px){#primary-nav{gap:6px}#primary-nav .nav-btn,#moreNav{padding:8px 11px;font-size:14px;margin-left:0}}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to workbench</a>
@@ -4496,5 +4504,21 @@ $('#linkForm').onsubmit=e=>{
 const navBefore=nav
 nav=function(view,...rest){if(view==='graph'){logAll();drawGraph()}return navBefore(view,...rest)}
 if(location.hash==='#graph')nav('graph',false)
+
+// The working pages stay in view. The reference pages from the original workbench sit behind one button.
+{
+  const row=$('#primary-nav'),main=['guided','simulation','spine','graph','print'],ref=document.createElement('div'),more=document.createElement('button')
+  ref.id='refNav';ref.className='shell';ref.hidden=true;ref.setAttribute('role','group');ref.setAttribute('aria-label','Reference pages')
+  more.id='moreNav';more.type='button';more.textContent='Reference';more.setAttribute('aria-controls','refNav')
+  for(const b of [...row.querySelectorAll('.nav-btn')])if(!main.includes(b.dataset.nav))ref.append(b)
+  row.append(more);row.after(ref)
+  const show=open=>{ref.hidden=!open;more.setAttribute('aria-expanded',open)}
+  more.onclick=()=>show(ref.hidden)
+  // A reference page keeps its row open, so the current page is always marked.
+  const mark=()=>{const on=!!ref.querySelector('.nav-btn.on');more.classList.toggle('on',on);show(on)}
+  new MutationObserver(mark).observe(row.querySelector('.nav-btn'),{attributes:true,attributeFilter:['class']})
+  new MutationObserver(mark).observe(ref,{attributes:true,attributeFilter:['class'],subtree:true})
+  mark()
+}
 </script></body>
 </html>
