@@ -22,3 +22,6 @@
 #view-spine details p{margin-bottom:12px}
 .lab small{color:var(--dim)}
 @media(max-width:760px){.lab .actions{flex-wrap:wrap}}
+.recheck{color:var(--acc)!important}
+.lab form{margin:12px 0}
+@media(min-width:761px) and (max-width:1420px){.nav-btn{padding-inline:9px;font-size:12.5px}}

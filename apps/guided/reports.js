@@ -12,7 +12,7 @@ review.after(paper)
 paper.innerHTML=`<div class="kicker">ORBITS / Report kit · 0.2</div><h1>Print report</h1>
 <p class="deck">Choose a record. Open the report and select Print / PDF to print every section. Each level starts on a fresh page.</p>
 <div class="actions"><button class="btn" data-paper="spine">Current SPINE review</button><button class="btn" data-paper="simulation">Simulation history</button><button class="btn" data-paper="run">Current run</button></div>
-<div class="lab"><label>Or load a saved SPINE, simulation or run JSON file<input type="file" id="paperFile" accept=".json"></label>
+<div class="lab"><label>Or load a saved JSON file from SPINE, Simulation, Run review, Argument review or Independent review<input type="file" id="paperFile" accept=".json"></label>
 <output id="ready" aria-live="polite"></output>
 <div class="actions" id="formats" hidden><a class="btn primary" target="_blank" rel="noopener" id="previewPaper">Open report →</a><a class="btn" download="ORBITS-report.html" id="savePaper">Save HTML</a><button class="btn" id="kitJSON">Report JSON</button></div></div>`
 for(const [id,type] of [['saveTests','simulation'],['saveReview','spine']]){
@@ -25,56 +25,230 @@ renderRun=function(){
 }
 renderRun()
 let ticket=0
+const words=value=>typeof value==='string'?value:JSON.stringify(value)??''
+// Nested records become indented lines, so nothing prints as raw JSON.
+function outline(value,depth=0){
+  const pad='  '.repeat(depth)
+  if(value===null||value===undefined||value==='')return pad+'Not recorded'
+  if(typeof value!=='object')return pad+String(value)
+  const rows=Array.isArray(value)?value.map((v,i)=>[String(i+1)+'.',v]):Object.entries(value).map(([k,v])=>[k.replaceAll('_',' ')+':',v])
+  if(!rows.length)return pad+'None recorded'
+  return rows.map(([k,v])=>v&&typeof v==='object'?pad+k+'\n'+outline(v,depth+1):pad+k+' '+(v===null||v===''?'Not recorded':v)).join('\n')
+}
+const paragraphs=parts=>parts.filter(x=>String(x??'').trim()).join('\n')
+// Show only what an edit removed and added, with a little surrounding text.
+function editText(before,after){
+  const a=[...words(before)],b=[...words(after)]
+  let x=0,y=0
+  while(x<a.length&&x<b.length&&a[x]===b[x])x++
+  while(y<a.length-x&&y<b.length-x&&a[a.length-1-y]===b[b.length-1-y])y++
+  const cut=a.slice(x,a.length-y).join(''),put=b.slice(x,b.length-y).join(''),near=a.slice(Math.max(0,x-24),x).join('')
+  return paragraphs([near&&'After “'+(x>24?'…':'')+near+'”',cut&&'Removed “'+cut+'”',put&&'Added “'+put+'”'])||'No change in wording'
+}
+// Collects source spans. Offsets count code points, as the report format requires.
+function spanner(c){
+  return (quote,near)=>{
+    if(!quote)return ''
+    const found=[]
+    for(let at=c.source_text.indexOf(quote);at>=0;at=c.source_text.indexOf(quote,at+quote.length))found.push(at)
+    if(!found.length)return ''
+    const n=Math.max(0,near===undefined?0:found.indexOf(near)),known=c.spans.find(s=>s.quote===quote&&s.occurrence===n+1)
+    if(near!==undefined&&!found.includes(near))return ''
+    if(known)return known.span_id
+    const start=[...c.source_text.slice(0,found[n])].length,id='S'+String(c.spans.length+1).padStart(3,'0')
+    c.spans.push({span_id:id,quote,occurrence:n+1,start,end:start+[...quote].length})
+    return id
+  }
+}
+const argumentRecord=(id,claim,more={})=>({argument_id:id,claim,depends_on:[],span_ids:[],review_status:'Proposed',
+  toulmin:{data:'',warrant:'',backing:'',qualifier:'',exception:''},aspic:{target:'',attack_type:'',objection:'',reply:''},...more})
+const ran=(c,method,finding,reviewer='')=>c.method_reviews.push({method,status:'Run',finding,reviewer})
+const requeue=(c,i,reason)=>{
+  c.levels[i].recheck_status='Paused'
+  c.recheck_queue.push({queue_id:'Q'+String(c.recheck_queue.length+1).padStart(3,'0'),level_id:c.levels[i].level_id,reason,status:'Open'})
+}
+
+function fromSpine(c,data){
+  let draft=data?.review??data
+  if(Array.isArray(data?.levels)){
+    if(data.levels.length!==13||data.levels.some((l,i)=>l.order!==i+1||l.label!==spine.levels[i].label||typeof l.question!=='string'))throw Error('Expected the 13 ordered SPINE levels.')
+    draft={questions:data.levels.map(l=>l.question),answers:Array(13).fill(''),argument:'SPINE · Blank record'}
+  }
+  draft=readDraft(draft)
+  c.title=draft.argument||'SPINE · Working record'
+  c.source_text=paragraphs(['No paper was attached to this SPINE review.','Argument under review: '+(draft.argument||'Not recorded'),draft.source&&'Origin: '+draft.source])
+  c.review.position=spine[draft.direction]
+  c.levels.forEach((l,i)=>{
+    l.answer=draft.answers[i]
+    if(draft.questions)l.questions=[draft.questions[i]]
+    if(draft.recheck?.[i])requeue(c,i,draft.recheck[i])
+  })
+  const names={questions:'Question',answers:'Response',argument:'Argument',direction:'Direction',recheck:'Recheck'}
+  c.change_log=draft.changes.map((x,i)=>({
+    change_id:'C'+String(i+1).padStart(4,'0'),
+    revision_id:x.level?'L'+String(x.level).padStart(2,'0')+' '+spine.levels[x.level-1].label:'Whole review',actor:'',
+    action:(names[x.field]||words(x.field))+'\n'+editText(x.before,x.after)+(x.joined?'\n'+x.joined+' keystroke records joined':''),
+    reason:'',timestamp:words(x.time)}))
+  if(draft.direction==='bottom_up'){
+    const early=spine.levels.filter((l,i)=>i<12&&assumesA0(draft.answers[i])).map(l=>l.label)
+    if(early.length)c.unsupported_sections.push('Bottom-up review: “God Is” already appears at '+early.join(', ')+'. Check that the conclusion is not assumed')
+  }
+}
+
+function fromTrials(c,data){
+  if(!data.trials.length)throw Error('Complete a choice or check a permission first.')
+  c.title='Simulation · '+data.trials.length+' recorded actions'
+  c.source_text='No paper was attached. This report records actions in the ORBITS simulation, which follows the working model’s own rules.'
+  c.levels[6].answer=data.trials.map((t,i)=>{
+    if(![t.agent,t.operation,t.result].every(x=>typeof x==='string'))throw Error('Incomplete simulation entry.')
+    return paragraphs([String(i+1)+'. '+t.agent+' / '+t.operation+' → '+t.result,t.authority&&'Stated authority: '+t.authority,t.time,t.readout,t.state])
+  }).join('\n\n')
+  c.review.unknowns='Model outcomes only. Independent assessment pending.'
+}
+
+function fromRun(c,data){
+  c.title=String(data.source?.title||data.run_id)
+  const paper=typeof data.source?.text==='string'&&data.source.text
+  c.source_text=paper||paragraphs(['The full paper text was not included in this run.',outline(data.source)])
+  const span=spanner(c)
+  Object.keys(c.lenses).forEach((k,i)=>{const v=data.lenses?.['ORBITS'[i]];if(typeof v==='string')c.lenses[k]=v})
+  const claims=data.claims??data.cases??[]
+  if(!Array.isArray(claims))throw Error('The claims in this run are not a list.')
+  const rows=new Map((data.rows||[]).map(r=>[r.id,r.text]))
+  c.arguments=claims.map((x,i)=>{
+    const id=String(x.claim_id||x.id||'C-'+(i+1)),support=x.support||[]
+    const quotes=support.map(s=>s.quote).filter(q=>typeof q==='string')
+    return argumentRecord(id,words(x.claim||x.claim_label||x.label||id),{
+      depends_on:(data.links||[]).filter(l=>/depends/i.test(l.type)?l.from===id:l.to===id).map(l=>String(/depends/i.test(l.type)?l.to:l.from)+' ('+l.type+', '+(l.status||'unreviewed')+')'),
+      span_ids:paper?quotes.map(q=>span(q)).filter(Boolean):[],
+      review_status:words(x.verdict||x.assessment?.standing||'Proposed'),
+      toulmin:{data:support.map(s=>s.quote||paragraphs([s.label,...(s.sentences||[]).map(k=>rows.get(k))])).join('\n')||(x.evidence?outline(x.evidence):''),warrant:words(x.bridge??''),backing:'',qualifier:'',exception:''},
+      aspic:{target:'',attack_type:'',objection:x.rival?words(x.rival):'',reply:''}})
+  })
+  const used=['schema','run_id','source','lenses','claims','cases','readouts','verdict','rows','anchors','reference_points','links']
+  const rest=Object.fromEntries(Object.entries(data).filter(([k,v])=>!used.includes(k)&&v!==null&&(typeof v!=='object'||Object.keys(v).length)))
+  for(const [index,value] of [[3,claims],[4,data.links],[6,data.readouts],[11,rest],[12,data.verdict]])
+    if(value&&Object.keys(value).length)c.levels[index].answer=outline(value)
+  const run=words(data.verdict?.run??'')
+  c.review.position=run?'Run verdict: '+run:''
+}
+
+// Review loops: each marked argument is examined alone, then all together.
+function fromLoops(c,data){
+  if(data.args.some(a=>!Array.isArray(a.answers)||!Array.isArray(a.tasks)||typeof data.paper!=='string'))throw Error('This review loop file is incomplete.')
+  c.title='Argument review · '+data.args.length+(data.args.length===1?' argument':' arguments')
+  c.source_text=data.paper
+  const span=spanner(c),run=data.version===3,parts=c.levels.map(()=>[])
+  const told=x=>paragraphs([x.choice&&'Decision: '+x.choice,x.variance&&'Wording against evidence: '+x.variance,x.assertion&&'Assertion: '+x.assertion,x.asserted&&'Asserted as: '+x.asserted,x.justified&&'Justified as: '+x.justified,x.evidence&&'Evidence: '+x.evidence,x.a&&'Reading A: '+x.a+' ('+(x.effectA||'')+')',x.b&&'Reading B: '+x.b+' ('+(x.effectB||'')+')',x.reason&&'Reason: '+x.reason])
+  const pairs=(data.joint?.tasks||[]).map((t,i)=>[t,data.joint.answers[i]]).filter(([t])=>t.type==='pair')
+  for(const a of data.args){
+    const passage=data.paper.slice(a.start,a.end),check=a.inspection,name=a.id+' · '+a.title
+    const targets=check?.targets||[],decided=a.answers.length===a.tasks.length
+    c.arguments.push(argumentRecord(a.id,targets.map(t=>t.replace(/^Conclusion:\s*/i,'')).join(' ')||a.title,{
+      span_ids:[span(passage,a.start)].filter(Boolean),
+      depends_on:pairs.filter(([t,x])=>x?.choice==='Depends on'&&[t.left,t.right].includes(a.id)).map(([t])=>t.left+' × '+t.right+' (see decision for direction)'),
+      review_status:check?.ok?'Rule checked under stated inputs':run?(a.answers[0]?'Reviewer: '+a.answers[0].choice:'Open'):decided?'Examined':'Open · '+a.answers.length+' of '+a.tasks.length,
+      toulmin:{data:check?.kind==='boolean'?check.facts.join('\n'):check?.kind==='clock'?check.facts.map(f=>f.join(' at ')).join('\n'):'',warrant:check?.ok?check.reason:'',backing:'',qualifier:'',exception:''},
+      aspic:{target:check?.counter?'Inference':'',attack_type:check?.counter?'Counterexample':'',objection:check?.counter?Object.entries(check.counter).map(([k,v])=>k+' = '+v).join(' · '):'',reply:''}}))
+    if(run){
+      if(targets.length)parts[3].push(name+'\n'+targets.join('\n'))
+      parts[5].push(paragraphs([name,check.reason,...a.answers.map(told)]))
+      if(!decided)requeue(c,5,a.id+': '+check.reason)
+    }
+    a.tasks.forEach((t,i)=>{
+      const x=a.answers[i]
+      if(t.type==='rung'){c.levels[t.number-1].questions=[t.q];if(x)parts[t.number-1].push(name+'\n'+told(x))}
+      if(t.type==='fork'&&x)parts[2].push(name+' · “'+t.word+'”\n'+told(x))
+    })
+    if(!run&&!decided)c.unsupported_sections.push(a.id+': '+(a.tasks.length-a.answers.length)+' checks still open')
+  }
+  const j=data.joint
+  if(j?.inspection){
+    parts[11].push(paragraphs(['Combined review',j.inspection.reason,...j.answers.map(told)]))
+    if(j.answers.length<j.tasks.length)requeue(c,11,'Combined review: '+j.inspection.reason)
+  }else j?.tasks.forEach((t,i)=>{
+    const x=j.answers[i]
+    if(x)parts[t.type==='pair'?11:t.number-1].push('Combined review'+(t.type==='pair'?' · '+t.left+' × '+t.right:'')+'\n'+told(x))
+  })
+  if(j&&!j.inspection&&j.answers.length<j.tasks.length)c.unsupported_sections.push('Combined review: '+(j.tasks.length-j.answers.length)+' checks still open')
+  c.levels.forEach((l,i)=>l.answer=parts[i].join('\n\n'))
+  c.method_reviews=[]
+  const formal=data.args.filter(a=>['boolean','clock'].includes(a.inspection?.kind))
+  if(formal.length)ran(c,'Formal check',formal.map(a=>a.id+': '+a.inspection.reason).join('\n'))
+  c.method_reviews.push({method:'Formal check of prose',status:'Unrun',finding:'',reviewer:''},{method:'AI',status:'Unrun',finding:'',reviewer:''})
+  c.decision_history=(data.events||[]).map((e,i)=>({decision_id:'D'+String(i+1).padStart(4,'0'),revision_id:e.lane+' · check '+(e.index+1),decision:e.action==='hold'?'Held open':e.action==='reopen'?'Reopened':words(e.data?.choice??e.action),actor:'',reason:words(e.data?.reason??''),timestamp:words(e.at)}))
+}
+
+// Independent review: two word matchers, one AI reading, and a person's rulings.
+function fromDual(c,data){
+  if(data.rows.length!==13||typeof data.run.paper!=='string')throw Error('This independent review file is incomplete.')
+  const {run,rows}=data,span=spanner(c)
+  c.title=words(run.title);c.source_text=run.paper
+  const readers=['Cues','Relations','AI'],labels={Cues:'Python A · word match',Relations:'Python B · word match',AI:'AI · '+words(run.provider)},axes={paper:'In paper',external:'Wider evidence',duty:'Paper’s duty'}
+  rows.forEach((r,i)=>{
+    const l=c.levels[i],rulings=r.rulings||[]
+    l.questions=[words(r.question)]
+    const latest=Object.entries(axes).map(([k,name])=>[name,rulings.filter(x=>x.axis===k).at(-1)]).filter(([,x])=>x)
+    l.answer=[
+      latest.length?'Reviewer decision\n'+latest.map(([name,x])=>name+': '+x.value+' ('+x.reviewer+'). '+x.reason).join('\n'):'No reviewer decision yet. The readings below are proposals.',
+      ...readers.map(k=>{
+        const x=r.readers?.[k];if(!x)return labels[k]+'\nNo reading recorded'
+        if(x.error)return labels[k]+'\nFailed: '+x.error
+        // Files exported before the labels changed still carry assessment words.
+        const seen=k==='AI'||/^(Marker found|No marker)$/.test(x.paper)?x.paper:/^(Not discussed|Unreviewed)$/.test(x.paper)?'No marker':'Marker found'
+        const outside=k==='AI'||x.external!=='Partial'?x.external:'Passage match'
+        const id=x.quote?span(x.quote):''
+        if(id&&!l.record_ids.includes(id))l.record_ids.push(id)
+        return paragraphs([labels[k],'In paper: '+seen+' · Wider evidence: '+outside+' · Duty: '+x.duty,x.quote&&'Paper: “'+x.quote+'”',x.reference&&'Outside: “'+x.reference+'”',x.reason,x.need&&'Still needed: '+x.need])
+      })].join('\n\n')
+    if(!rulings.some(x=>x.choice!=='Defer'))requeue(c,i,'No reviewer decision')
+    if(r.differences?.length)c.unsupported_sections.push(l.level_id+' '+l.level+': the AI reading conflicts with the word matches on '+r.differences.map(k=>axes[k].toLowerCase()).join(', '))
+    rulings.forEach(x=>c.decision_history.push({decision_id:'D'+String(x.id).padStart(4,'0'),revision_id:l.level_id+' '+l.level+' · '+axes[x.axis],decision:words(x.value)+' via '+x.choice,actor:words(x.reviewer),reason:words(x.reason),timestamp:words(x.created)}))
+  })
+  c.arguments=(data.links||[]).map((x,i)=>argumentRecord('ARG-'+String(i+1).padStart(3,'0'),x.claim,{review_status:'Proposed from the wording “'+x.kind+'”, line '+x.line,span_ids:[span(x.claim)].filter(Boolean),toulmin:{data:x.premise,warrant:'',backing:'',qualifier:'',exception:''}}))
+  if(run.sources)c.levels[6].answer+='\n\nOutside excerpts supplied\n'+run.sources
+  c.method_reviews=[]
+  ran(c,'Python','Two word matchers ran on 13 levels. They locate wording and assess nothing.')
+  const ai=rows.filter(r=>r.readers?.AI&&!r.readers.AI.error).length
+  if(ai)ran(c,'AI','Readings for '+ai+' of 13 levels. These are proposals.',words(run.provider))
+  else c.method_reviews.push({method:'AI',status:'Unrun',finding:'',reviewer:''})
+}
+
+const READERS=[
+  [d=>Array.isArray(d?.args)&&typeof d.paper==='string',fromLoops,'Argument review'],
+  [d=>d?.run&&Array.isArray(d.rows)&&typeof d.run==='object',fromDual,'Independent review'],
+  [d=>Array.isArray(d?.trials),fromTrials,'Simulation'],
+  [d=>Array.isArray((d?.review??d)?.answers)||Array.isArray(d?.levels),fromSpine,'SPINE'],
+  [d=>typeof d?.run_id==='string'&&d.run_id,fromRun,'Run review'],
+]
 async function prepare(input){
   const number=++ticket
   $('#formats').hidden=true
   $('#ready').textContent='Preparing report…'
   try{
     const data=JSON.parse(input instanceof File?await input.text():JSON.stringify(input))
+    const match=READERS.find(([test])=>test(data))
+    if(!match)throw Error('Choose a SPINE, simulation, run, argument review or independent review JSON export.')
     const result=JSON.parse(JSON.stringify(reportTemplate)),c=result.companion
-    c.people=[];c.arguments=[]
-    c.source_text=JSON.stringify(data,null,2)
+    c.people=[];c.arguments=[];c.spans=[]
     c.levels.forEach((l,i)=>{l.questions=[spine.levels[i].question];l.record_ids=[]})
-    const draft=data?.review??data
-    if(Array.isArray(draft?.answers)||Array.isArray(data?.levels)){
-      if(data.levels) {
-        if(data.levels.length!==13||data.levels.some((l,i)=>l.order!==i+1||l.label!==spine.levels[i].label||typeof l.question!=='string'))throw Error('Expected the 13 ordered SPINE levels.')
-        draft.questions=data.levels.map(l=>l.question)
-        draft.answers=Array(13).fill('')
-      }
-      if(draft.answers.length!==13||draft.answers.some(a=>typeof a!=='string')||
-        (draft.questions&&(!Array.isArray(draft.questions)||draft.questions.length!==13||draft.questions.some(q=>typeof q!=='string'))))throw Error('Expected 13 SPINE answers and questions.')
-      c.title=String(draft.argument||'SPINE · Working record')
-      c.review.position=spine[['bottom_up','top_down'].includes(draft.direction)?draft.direction:'']||''
-      c.levels.forEach((l,i)=>{
-        l.answer=draft.answers[i]
-        if(draft.questions)l.questions=[draft.questions[i]]
-      })
-    }else if(Array.isArray(data?.trials)){
-      if(!data.trials.length)throw Error('Complete a choice or check a permission first.')
-      c.title='Simulation · '+data.trials.length+' recorded actions'
-      c.levels[6].answer=data.trials.map((t,i)=>{
-        if(![t.agent,t.operation,t.result].every(x=>typeof x==='string'))throw Error('Incomplete simulation entry.')
-        return [String(i+1)+'. '+t.agent+' / '+t.operation+' → '+t.result,t.time,t.readout,t.state].filter(Boolean).join('\n')
-      }).join('\n\n')
-      c.review.unknowns='Model outcomes only. Independent assessment pending.'
-    }else if(typeof data?.run_id==='string'&&data.run_id){
-      c.title=String(data.source?.title||data.run_id)
-      Object.keys(c.lenses).forEach((k,i)=>{const v=data.lenses?.['ORBITS'[i]];if(typeof v==='string')c.lenses[k]=v})
-      for(const [index,value] of [[3,data.claims??data.cases],[6,data.readouts],[11,data.lenses],[12,data.verdict]]){
-        if(value&&Object.keys(value).length)c.levels[index].answer=JSON.stringify(value,null,2)
-      }
-    }else throw Error('Choose a SPINE, simulation or ORBITS run JSON export.')
-    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c.source_text))
+    match[1](c,data)
+    // Say plainly what this record does not contain.
+    for(const [name,value] of Object.entries(c.lenses))if(!value.trim())c.unsupported_sections.push('Lens '+name+': not recorded')
+    for(const m of c.method_reviews)if(m.status==='Unrun')c.unsupported_sections.push(m.method+': not run')
+    if(!c.arguments.length)c.unsupported_sections.push('No separate argument records')
+    c.source_hash=await digestText(c.source_text)
+    result.record_hash=await recordHash(c)
     if(number!==ticket)return
-    c.source_hash=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')
-    const html=reportShell.replace('__ORBITS_PAYLOAD__',()=>JSON.stringify(result).replaceAll('<','\\u003c'))
+    const problems=schemaErrors(result,reportSchemaFor,reportSchemaFor)
+    if(problems.length)throw Error('This record does not fit the report. '+problems.slice(0,3).join('. '))
+    const html=reportShell.replace('__ORBITS_PAYLOAD__',()=>JSON.stringify(result).replaceAll('<','\\u003c')).replace('ORBITS    /    SPINE','ORBITS    /    '+match[2])
     const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
     $('#previewPaper').href=$('#savePaper').href=url
     $('#kitJSON').onclick=()=>exportRun(result,'ORBITS-report')
-    $('#ready').textContent=c.title+' · 13 levels · Full input included in Source. Missing answers remain open.'
+    $('#ready').textContent=c.title+' · 13 levels · '+c.unsupported_sections.length+' open notes. Missing answers remain open.'
     $('#formats').hidden=false
-  }catch(e){if(number===ticket)$('#ready').textContent=e.message}
+  }catch(e){if(number===ticket)$('#ready').textContent=e instanceof SyntaxError?'This file is not valid JSON.':e.message}
 }
 $('#paperFile').onchange=e=>{if(e.target.files[0])prepare(e.target.files[0]);e.target.value=''}
 document.addEventListener('click',e=>{

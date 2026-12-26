@@ -1,5 +1,7 @@
 # ORBITS independent audit: summary
 
+> This summary describes commit 6eb79e1, before repairs. See `18_REPAIR_LOG.md` for what has changed since.
+
 Commit `6eb79e1`. No application code was changed. No paid API calls were made and nothing was deployed.
 
 **Verdict.** ORBITS today is a well-made set of explanatory pages, forms and record-keeping tools. It is not yet one connected system, and it does not analyze a paper's reasoning by itself. The Kimi design is intact. The path from analysis to printed report is broken in the middle.
