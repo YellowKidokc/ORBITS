@@ -1,0 +1,111 @@
+{
+ "schema": "orbits.bit.v1",
+ "id": "epistemic",
+ "version": "0.1",
+ "name": "Epistemic draft",
+ "note": "Asks how each thing is known and how strongly it may be said. A draft for David to correct.",
+ "kind": "questions",
+ "levels": [
+  {
+   "order": 1,
+   "label": "Foundation",
+   "questions": [
+    "What must already be real for anyone to know this at all?",
+    "Is that reality itself in question here, or only our knowledge of it?"
+   ]
+  },
+  {
+   "order": 2,
+   "label": "Axiom",
+   "questions": [
+    "What is granted without being shown, and does the paper say so openly?",
+    "Is any starting commitment counted more than once, or brought back later as if it were a finding?"
+   ]
+  },
+  {
+   "order": 3,
+   "label": "Definition",
+   "questions": [
+    "How would a reader know whether something falls under each key term?",
+    "Does any term change meaning between where it is defined and where it is used?"
+   ]
+  },
+  {
+   "order": 4,
+   "label": "Proposition",
+   "questions": [
+    "What exactly is claimed to be known, and how strongly: possible, likely, shown or necessary?"
+   ]
+  },
+  {
+   "order": 5,
+   "label": "Dependency",
+   "questions": [
+    "What would a person have to know first in order to know this?",
+    "Which of those things are known, and which are only assumed?"
+   ]
+  },
+  {
+   "order": 6,
+   "label": "Derivation",
+   "questions": [
+    "Does each step carry the strength of the one before it, or does the wording grow stronger along the way?"
+   ]
+  },
+  {
+   "order": 7,
+   "label": "Evidence",
+   "questions": [
+    "How did each piece of evidence reach us: observed, measured, reported, remembered or inferred?",
+    "Could anyone else check it?"
+   ]
+  },
+  {
+   "order": 8,
+   "label": "Support",
+   "questions": [
+    "How strong a claim does this evidence permit?",
+    "Do the sources stand on their own, or do they trace back to one origin?"
+   ]
+  },
+  {
+   "order": 9,
+   "label": "Challenge",
+   "questions": [
+    "If this were false, how would we find out?",
+    "Has anyone looked there?"
+   ]
+  },
+  {
+   "order": 10,
+   "label": "Alternative",
+   "questions": [
+    "Would the same evidence look the same if a rival account were true?"
+   ]
+  },
+  {
+   "order": 11,
+   "label": "Interpretation",
+   "questions": [
+    "Where does the account move from what was found to what it means?",
+    "Is that step marked as interpretation?"
+   ]
+  },
+  {
+   "order": 12,
+   "label": "ORBITS check",
+   "questions": [
+    "Who is the knower, what could they actually read out, and what lies beyond their reach?",
+    "What stayed fixed while belief changed?"
+   ]
+  },
+  {
+   "order": 13,
+   "label": "Assessment",
+   "questions": [
+    "Is the claim stated more strongly than its support allows, less strongly, or about right?",
+    "What remains unknown, and what would change the judgment?"
+   ]
+  }
+ ]
+}
