@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, FileSearch } from "lucide-react";
 const steps = [
   ["Scan", "Paste, upload or link a paper. The AI finds each argument, takes it through your 13 levels, then examines them together."],
   ["Word by word", "Open the finished scan and go through your exact text, with every word kept in place."],
+  ["Atlas", "See every paper, argument and statement on one map. Set a statement aside and watch what reopens."],
 ] as const;
 
 export function Start({ onAnalyze, onExample }: { onAnalyze: () => void; onExample: () => void }) {

@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { atlasPaper } from "@contracts/atlas";
 import { MAX_SOURCE_CHARS, reportSchema } from "@contracts/orbits";
 import {
   createAnalysisRun,
@@ -60,6 +61,15 @@ export const analysisRouter = createRouter({
         report: run.report?.reports?.[0] ?? null,
         paper: run.report?.paper ?? null,
       };
+    }),
+
+  // One paper at a time, so many long papers never have to fit in memory together.
+  atlasPaper: publicQuery
+    .input(z.object({ id: z.string().min(1).max(64) }))
+    .query(async ({ input }) => {
+      const run = await findAnalysisRun(input.id);
+      if (!run) throw new TRPCError({ code: "NOT_FOUND", message: "Analysis run not found." });
+      return atlasPaper(run.id, run.title, run.report?.paper);
     }),
 
   // Picks up a stopped run. Finished sections are kept and not paid for again.

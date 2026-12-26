@@ -1,7 +1,7 @@
 import { makeRecord } from "@contracts/record";
 import { RecordImport } from "@/components/RecordImport";
 import { useEffect, useState } from "react";
-import { Download, FileSearch, GitBranch, Layers3, ListOrdered, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
+import { Download, FileSearch, GitBranch, Layers3, ListOrdered, Network, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
@@ -150,6 +150,7 @@ export default function Home() {
           <span><strong>ORBITS</strong><small>Research Studio</small></span>
         </button>
         <button className="primary-button new-analysis" type="button" onClick={() => setDialogOpen(true)}><Plus size={17} /> New analysis</button>
+        <a className="secondary-button atlas-link" href="/atlas/index.html"><Network size={16} /> Consilience Atlas</a>
         <RecordImport/>
         {report && (
           <nav className="sidebar-nav" aria-label="Report sections">
@@ -220,6 +221,7 @@ export default function Home() {
           <section className="next-step" aria-label="Next step">
             <div><small>NEXT STEP</small><strong>Go through it word by word</strong><p>Opens this paper in Record Foundation, in a new tab.</p></div>
             <button className="primary-button" type="button" onClick={openWords}><WholeWord size={17} /> Word by word</button>
+            {paper?.map && <a className="secondary-button" href={`/atlas/index.html?focus=${encodeURIComponent(selectedId)}`}><Network size={17} /> See it on the Atlas</a>}
           </section>
         )}
       </div>

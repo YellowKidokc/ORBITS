@@ -178,3 +178,4 @@ code, .section-code, .source-kicker, .detail-label, .sidebar-label {
 .unmatched, .still-open b { color: var(--gold) !important; }
 @media (max-width: 760px) { .argument { padding: 0 .9rem; } .argument > summary { grid-template-columns: 3.2rem 1fr; } .argument > summary em { grid-column: 2; } }
 .mobile-bottom-nav { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.atlas-link, .next-step a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; }

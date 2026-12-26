@@ -3,6 +3,7 @@ import { exampleReport } from "../src/data/exampleReport";
 import { makeRecord, splitSections, verifyQuote } from "../contracts/record";
 import { executeAnalysis } from "./ai/run-analysis";
 import { createAnalysisRun, findAnalysisRun, requeueFailedRun } from "./queries/analysis";
+import { atlasPaper } from "../contracts/atlas";
 import { circles, looseEnds, reopens, sharedStatements } from "../contracts/paper";
 import { paperStages } from "./paper-fixture";
 import { createHash } from "node:crypto";
@@ -134,6 +135,13 @@ test("DeepSeek wire format through SQLite and full export", async () => {
   expect(reopens(paper, "R9")).toEqual([]);
   expect(circles(paper)).toEqual([]);
   expect(looseEnds(paper)).toEqual([]);
+  // The Atlas gets the same links, and nothing that was not recorded.
+  const atlas = atlasPaper("demo", "Paper", paper);
+  expect(atlas.links).toContainEqual({ from: "ARG1", to: "R2", role: "conclusion" });
+  expect(atlas.links).toContainEqual({ from: "R2", to: "ARG2", role: "premise" });
+  expect(atlas.links.some(l => l.from === "A0")).toBe(false);
+  expect(atlas.statements.find(s => s.id === "R1")).toMatchObject({ axiom_of: ["ARG1"], reopens: ["ARG1", "ARG2"], exact: true });
+  expect(atlasPaper("old", "Old scan", undefined).mapped).toBe(false);
   const looped = structuredClone(paper);
   looped.readings[0].uses.push({ statement: "R3", role: "premise", against: "" });
   expect(circles(looped).sort()).toEqual(["R2", "R3"]);
