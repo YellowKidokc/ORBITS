@@ -122,6 +122,14 @@ def bridge(entry):
                 status="failed" if failed else "unfinished" if missing else "ready for review")
 
 
+def restates(reason, question):
+    """Naming A0 or repeating the question gives no reason."""
+    plain = " ".join(re.sub(r"[^\w\s]", " ", reason.casefold()).split())
+    asked = " ".join(re.sub(r"[^\w\s]", " ", question.casefold()).split())
+    return plain in ("", asked) or re.fullmatch(
+        r"(because )?(a0 )?(god|god is|god exists|a0)", plain) is not None
+
+
 def why(entry):
     level = entry["level"]
     if level not in WHYS:
@@ -131,7 +139,7 @@ def why(entry):
     if entry.get("break"):
         status = "WHY_BROKEN"
     elif (license in LICENSES[:-1] and reason and entry.get("non_circular_reviewed") is True
-          and reason.casefold() not in ("god", entry.get("question", "").strip().casefold())
+          and not restates(reason, entry.get("question", ""))
           and (license != "theological ground" or
                (entry.get("role") and entry.get("remaining")))):
         status = "WHY_CLOSED"

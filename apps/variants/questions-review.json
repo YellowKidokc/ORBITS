@@ -1,0 +1,71 @@
+{
+  "id": "review",
+  "note": "Questions the review apps used before spine.json became the default. Kept so earlier records keep the questions they answered.",
+  "levels": [
+    {
+      "order": 1,
+      "label": "Foundation",
+      "question": "Which starting commitments does this conclusion require?"
+    },
+    {
+      "order": 2,
+      "label": "Axiom",
+      "question": "Which premises are granted, and which does the paper claim to establish?"
+    },
+    {
+      "order": 3,
+      "label": "Definition",
+      "question": "Do the cited result and the paper use the same definitions and boundaries?"
+    },
+    {
+      "order": 4,
+      "label": "Proposition",
+      "question": "What exactly is asserted, for which population or domain?"
+    },
+    {
+      "order": 5,
+      "label": "Dependency",
+      "question": "Which earlier results would change this conclusion if withdrawn?"
+    },
+    {
+      "order": 6,
+      "label": "Derivation",
+      "question": "Does each inference follow under the stated assumptions?"
+    },
+    {
+      "order": 7,
+      "label": "Evidence",
+      "question": "Can the observation be traced to a source that supports this use?"
+    },
+    {
+      "order": 8,
+      "label": "Support",
+      "question": "What warrant connects this evidence to the claim, and what backs it?"
+    },
+    {
+      "order": 9,
+      "label": "Challenge",
+      "question": "Which objections could defeat a premise, warrant or conclusion?"
+    },
+    {
+      "order": 10,
+      "label": "Alternative",
+      "question": "Can a rival account explain the same observation?"
+    },
+    {
+      "order": 11,
+      "label": "Interpretation",
+      "question": "Does the cited relation survive the move into this domain?"
+    },
+    {
+      "order": 12,
+      "label": "ORBITS check",
+      "question": "Do the individually reviewed parts fit together without a shift in meaning?"
+    },
+    {
+      "order": 13,
+      "label": "Assessment",
+      "question": "Does the conclusion stay within the evidence and the stated standard?"
+    }
+  ]
+}

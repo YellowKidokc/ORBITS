@@ -60,5 +60,21 @@ for(const f of ['Review.html','public/index.html']){
    assert(!m.done(s.args[0]));
    assert.deepEqual(m.replay(s),s);
  }
+ // Mutual support, direct and through a contrapositive, never passes.
+ for(const pair of [[p,'Premise: Q. Premise: Q -> P. Conclusion: P.'],
+   ['Premise: A -> B. Premise: B -> C. Conclusion: A -> C.','Premise: !C -> !A. Premise: C -> B. Conclusion: A -> B.']]){
+   s=run(...pair);
+   assert(s.args.every(m.done)&&m.current(s,'J').type==='gap');
+   assert.deepEqual(s.joint.inspection.circular,['A1','A2']);
+   assert.throws(()=>m.record(s,'J','decide',{...decision}),/only support each other/);
+   assert.deepEqual(m.replay(s),s);
+ }
+ // A chain that borrows a proved conclusion is sound.
+ s=run(p,'Premise: Q. Premise: Q -> R. Conclusion: R.');
+ assert(m.done(s.joint)&&s.joint.inspection.ok);
+ // A detailed review saved under the earlier questions still opens.
+ const before=machine({...config,steps:config.earlierSteps[0],earlierSteps:[]});
+ const saved=before.start(p,[{title:'Old',start:0,end:p.length}]);
+ assert.deepEqual(m.replay(JSON.parse(JSON.stringify(saved))),saved);
  console.log('Automatic gates passed')
 }

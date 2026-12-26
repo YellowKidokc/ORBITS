@@ -673,7 +673,7 @@ $('#run-file').addEventListener('change',async e=>{const file=e.target.files[0];
     const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
     if(hash!==parsed.reference_points?.sha256||!Array.isArray(parsed.cases))throw Error("Invalid record or source hash mismatch.");
   }
-  RUN=parsed;renderRun();toast(`Loaded ${parsed.run_id}`)}catch(err){const box=$('#run-error');if(box)box.textContent='Import failed: '+err.message;else{renderRun();$('#run-error').textContent='Import failed: '+err.message}toast('Import failed')}finally{e.target.value=''}});
+  const before=RUN;RUN=parsed;try{renderRun()}catch(e){RUN=before;renderRun();throw e}toast(`Loaded ${parsed.run_id}`)}catch(err){const box=$('#run-error');if(box)box.textContent='Import failed: '+err.message;else{renderRun();$('#run-error').textContent='Import failed: '+err.message}toast('Import failed')}finally{e.target.value=''}});
 window.addEventListener('popstate',()=>nav(location.hash.slice(1)||'overview',false));
 
 renderOverview();renderGeneral();renderMoral();renderMap();renderClassifications();renderVocabulary();updateVocabModeControls();renderRun();

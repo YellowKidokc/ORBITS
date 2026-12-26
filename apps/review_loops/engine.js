@@ -61,7 +61,17 @@ function inspectRun(paper,args,steps,scan){
  const joint={pairs,ok:false,reason:'Check dependencies and possible conflicts across the reviewed arguments. A local decision alone cannot establish joint consistency.'};
  const facts=result.flatMap(x=>x.facts||[]),tests=result.flatMap(x=>x.tests||[]);
  if(result.length===1)Object.assign(joint,{ok:true,reason:'One argument. No cross-argument conclusion requested.'});
- else if(result.every(x=>x.ok&&x.kind==='boolean'))Object.assign(joint,prove(facts,tests));
+ else if(result.every(x=>x.ok&&x.kind==='boolean')){
+   Object.assign(joint,prove(facts,tests));
+   // A premise that another argument concludes is borrowed. Every conclusion must
+   // still follow once borrowed premises are set aside, or the support is circular.
+   if(joint.ok){
+     const same=(a,b)=>a===b||(prove([a],[b]).ok&&prove([b],[a]).ok);
+     const grounds=result.flatMap(x=>x.facts.filter(f=>!result.some(y=>y!==x&&same(f,y.tests[0]))));
+     const circular=result.filter(x=>!prove(grounds,x.tests).ok).map(x=>x.id);
+     if(circular.length)Object.assign(joint,{ok:false,circular,reason:'Circular support between '+circular.join(', ')+'. Each conclusion rests on a premise that another of these arguments was meant to establish. Supply independent grounds.'});
+   }
+ }
  else if(result.every(x=>x.ok&&x.kind==='clock'))Object.assign(joint,checkTimes(facts,tests));
  return {inspection:joint,tasks:joint.ok?[]:[gap(joint.reason,'Combined review')]};
 }
@@ -98,13 +108,13 @@ function machine(config) {
    }
    return forks;
  }
- const stepTasks=(joint=false)=>config.steps.map(([name,q],i)=>({type:joint?'joint':'rung',name,number:i+1,q}));
- function start(paper,spans,mode='guided'){
+ const stepTasks=(joint,steps)=>steps.map(([name,q],i)=>({type:joint?'joint':'rung',name,number:i+1,q}));
+ function start(paper,spans,mode='guided',steps=config.steps){
    if(!paper.trim()||!spans.length)throw Error('Mark at least one argument.');
    const args=spans.map(({start,end,title},i)=>{
      if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end>paper.length||end<=start||!paper.slice(start,end).trim()||!title.trim())throw Error('Check argument spans and titles.');
      const text=paper.slice(start,end);
-     return {id:'A'+(i+1),start,end,title,tasks:mode==='run'?[]:[...scan(text),...stepTasks()],answers:[]};
+     return {id:'A'+(i+1),start,end,title,tasks:mode==='run'?[]:[...scan(text),...stepTasks(false,steps)],answers:[]};
    });
    if(mode==='run'){
      const review=inspectRun(paper,args,config.steps,scan);
@@ -114,7 +124,7 @@ function machine(config) {
    const tasks=[];
    for(const a of args)for(const b of args.slice(args.indexOf(a)+1))tasks.push({type:'pair',left:a.id,right:b.id});
    return {version:2,edition:config.edition,created:new Date().toISOString(),paper,args,
-     joint:{id:'J',title:'Combined review',tasks:[...tasks,...stepTasks(true)],answers:[]},events:[]};
+     joint:{id:'J',title:'Combined review',tasks:[...tasks,...stepTasks(true,steps)],answers:[]},events:[]};
  }
  const done=a=>a.answers.length===a.tasks.length;
  function lane(s,id){return [...s.args,s.joint].find(a=>a.id===id)}
@@ -169,6 +179,7 @@ function machine(config) {
      if(action==='decide'){
        if(task.type==='gap'){
          if(!['Supported within scope','Rejected','No conclusion required'].includes(data.choice)||!data.evidence?.trim())throw Error('Cite your basis and choose a decision, or leave the gap open.');
+         if(data.choice==='Supported within scope'&&a.inspection.circular)throw Error('These arguments only support each other. Reject the combined result or start a new run with independent grounds.');
          if(data.choice==='Supported within scope'&&(a.inspection.counter||a.inspection.models===0||a.inspection.reason.startsWith('Conflicting times')||a.inspection.reason.startsWith('The stated order conflicts')))throw Error('A counterexample or contradiction remains. Reject the inference or start a new run with corrected inputs.');
          if(id==='J'&&data.choice==='Supported within scope'&&s.args.some(x=>x.answers.some(v=>v.choice==='Rejected')))throw Error('Resolve rejected premises before accepting the combined result.');
          data.authority='Reviewer';
@@ -183,7 +194,10 @@ function machine(config) {
  }
  function replay(saved){
    if(![2,3].includes(saved.version)||saved.edition!==config.edition)throw Error('Use the original edition and version. Version 1 files require the previous app.');
-   const s=start(saved.paper,saved.args,saved.version===3?"run":"guided");s.created=saved.created;
+   // Reviews saved under an earlier question set reopen with the questions they answered.
+   const asked=saved.version===2?saved.joint.tasks.filter(t=>t.type==='joint'):[];
+   const steps=[config.steps,...(config.earlierSteps||[])].find(set=>asked.every((t,i)=>t.q===set[i]?.[1]))||config.steps;
+   const s=start(saved.paper,saved.args,saved.version===3?"run":"guided",steps);s.created=saved.created;
    for(const a of [...s.args,s.joint]){
     const old=lane(saved,a.id);
     if(saved.version===3&&JSON.stringify(old.inspection)!==JSON.stringify(a.inspection))throw Error('Changed input or check. Start a fresh run.');

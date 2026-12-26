@@ -1,4 +1,7 @@
-"""Check A: explicit rhetorical markers in individual sentences."""
+"""Check A: explicit rhetorical markers in individual sentences.
+
+The engine reports these as "Marker found" or "No marker". They never settle a level.
+"""
 import re
 
 # A direct statement can establish a definition or the presence of an assertion.

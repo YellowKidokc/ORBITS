@@ -1,11 +1,12 @@
 """Run with python3 smoke.py path/to/built.html and Playwright Chromium."""
+import os,shutil
 import json
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path="/usr/bin/chromium")
+    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
     errors = []
 
     def load(html):

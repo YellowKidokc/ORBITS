@@ -1,21 +1,25 @@
 """Reviewer decisions describe scope and burden. They never update Case standing."""
 from itertools import product
+import json
+from pathlib import Path
 
-RUNGS = [
-    ("Foundation", "Which starting commitments does this conclusion require?"),
-    ("Axiom", "Which premises are granted, and which does the paper claim to establish?"),
-    ("Definition", "Do the cited result and the paper use the same definitions and boundaries?"),
-    ("Proposition", "What exactly is asserted, for which population or domain?"),
-    ("Dependency", "Which earlier results would change this conclusion if withdrawn?"),
-    ("Derivation", "Does each inference follow under the stated assumptions?"),
-    ("Evidence", "Can the observation be traced to a source that supports this use?"),
-    ("Support", "What warrant connects this evidence to the claim, and what backs it?"),
-    ("Challenge", "Which objections could defeat a premise, warrant or conclusion?"),
-    ("Alternative", "Can a rival account explain the same observation?"),
-    ("Interpretation", "Does the cited relation survive the move into this domain?"),
-    ("ORBITS check", "Do the individually reviewed parts fit together without a shift in meaning?"),
-    ("Assessment", "Does the conclusion stay within the evidence and the stated standard?"),
-]
+HERE = Path(__file__).resolve().parent
+
+
+def questions(*paths):
+    """Load 13 ordered questions. The first file that exists is used."""
+    path = next(p for p in paths if p.exists())
+    levels = json.loads(path.read_text(encoding="utf8"))["levels"]
+    if [level["order"] for level in levels] != list(range(1, 14)):
+        raise ValueError("Expected 13 ordered levels in " + path.name)
+    return [(level["label"], level["question"]) for level in levels]
+
+
+# The locked SPINE file is the default. A standalone package may carry a copy beside this file.
+RUNGS = questions(HERE.parent / "guided" / "spine.json", HERE / "spine.json")
+# The earlier wording, for records that were answered against it.
+EARLIER = questions(HERE / "questions-review.json")
+assert [name for name, _ in RUNGS] == [name for name, _ in EARLIER]
 PAPER = ["Unreviewed", "Resolved", "Partial", "Unresolved", "Not discussed", "Contested", "Conditional", "Outside scope"]
 EXTERNAL = ["Unreviewed", "Resolved", "Partial", "Unresolved", "Contested", "Not applicable"]
 DUTIES = ["Undecided", "Argue here", "Cite and apply", "Declare assumption", "Outside scope"]

@@ -79,5 +79,7 @@ class ReviewTest(unittest.TestCase):
         item.update(reason="Proposed sustaining relation", role="sustains existence",
                     remaining="Does the proposed ground exist?")
         self.assertEqual(why(item)["status"], "WHY_CLOSED")
+        for empty in ("God", "God Is", "Because God is.", "A0"):
+            self.assertEqual(why({**item, "reason": empty})["status"], "WHY_UNFINISHED")
         item["break"] = "circularity"
         self.assertEqual(why(item)["status"], "WHY_BROKEN")

@@ -12,7 +12,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url=urlsplit(self.path)
         if url.path=='/':
-            payload=(ROOT/'Review.html').read_bytes()
+            payload=next(p for p in (ROOT/'Review.html',ROOT/'public'/'index.html') if p.exists()).read_bytes()
             mime='text/html'
         elif url.path=='/arguments':
             q=parse_qs(url.query).get('q',[''])[0].strip().casefold()

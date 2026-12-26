@@ -52,6 +52,12 @@ class ResolutionTests(unittest.TestCase):
         self.assertEqual(decision("Resolved", "Resolved", "Cite and apply"), "Duty met")
         self.assertEqual(decision("Resolved", "Contested", "Argue here"), "Address challenge")
 
+    def test_questions_come_from_spine(self):
+        from resolution import RUNGS, EARLIER
+        spine = json.loads((HERE.parent/"guided"/"spine.json").read_text(encoding="utf8"))["levels"]
+        self.assertEqual(RUNGS, [(x["label"], x["question"]) for x in spine])
+        self.assertEqual([a for a, _ in RUNGS], [a for a, _ in EARLIER])
+
     def test_conditional_and_scope(self):
         from resolution import decision, policy
         self.assertEqual(len(policy()["rungs"]), 13)

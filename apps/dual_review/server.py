@@ -80,6 +80,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def serve(db,port,open_browser):
     e.setup(db)
+    e.recover(db)
     with e.connect(db) as con:
         if not con.execute("SELECT 1 FROM runs LIMIT 1").fetchone():
             e.start(db,"","",mode="example",background=False)

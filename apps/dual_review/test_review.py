@@ -50,8 +50,11 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual([len(x["questions"]) for x in packets],[2]*6+[1])
         self.assertEqual(set(packets[0]),{"paper","outside_excerpts","questions","instructions","binding","allowed"})
         self.assertEqual([q["step"] for x in packets for q in x["questions"]],list(range(1,14)))
-        self.assertEqual(result["rows"][0]["differences"],["paper"])
-        self.assertEqual(result["rows"][3]["split"],["paper"])
+        self.assertEqual([q["question"] for x in packets for q in x["questions"]],[q for _,q in e.RUNGS])
+        for row in result["rows"]:
+            for name in e.PYTHON:
+                self.assertIn(row["readers"][name]["paper"],(e.FOUND,e.ABSENT))
+                self.assertIsNone(row["readers"][name]["paper_score"])
         self.assertTrue(all(len(r["readers"])==3 for r in result["rows"]))
 
     def test_failure_isolated(self):
@@ -83,10 +86,13 @@ class ReviewTest(unittest.TestCase):
 
     def test_rulings(self):
         rid=self.launch(mode="example",background=False)
-        for choice in ["Cues","AI","Defer","Own"]:
+        with self.assertRaisesRegex(ValueError,"not a finding"):
+            e.rule(self.db,rid,1,"paper","Cues","","Editor","review note")
+        e.rule(self.db,rid,1,"duty","Cues","","Editor","review note")
+        for choice in ["AI","Defer","Own"]:
             e.rule(self.db,rid,1,"paper",choice,"Partial","Editor","review note")
         row=e.snapshot(self.db,rid)["rows"][0]
-        self.assertEqual([x["value"] for x in row["rulings"]],["Partial","Conditional","Deferred","Partial"])
+        self.assertEqual([x["value"] for x in row["rulings"] if x["axis"]=="paper"],["Conditional","Deferred","Partial"])
         with e.connect(self.db) as con:
             self.assertEqual(con.execute("SELECT count(*) FROM readings").fetchone()[0],39)
             self.assertEqual(con.execute("SELECT count(*) FROM readings WHERE external_score IS NOT NULL").fetchone()[0],0)
@@ -96,9 +102,39 @@ class ReviewTest(unittest.TestCase):
         rid=e.start(self.db,"T",paper,"Study 1. "+paper,background=False)
         s=e.snapshot(self.db,rid)
         self.assertEqual(s["links"][0]["premise"],"light travels through glass")
-        self.assertEqual(s["rows"][5]["readers"]["Cues"]["external_score"],1)
+        self.assertEqual(s["rows"][5]["readers"]["Cues"]["external"],e.PASSAGE)
+        self.assertIsNone(s["rows"][5]["readers"]["Cues"]["external_score"])
         self.assertTrue(e.anchor("xx","x")["ambiguous"])
         self.assertEqual(e.argument_links("A. B."),[])
+
+    def test_nonsense_is_never_resolved(self):
+        paper="We define blorp as the moving zorb. We claim every zorb is a blorp. Therefore the moon is evidence [1]."
+        s=e.snapshot(self.db,e.start(self.db,"T",paper,background=False))
+        labels={r["readers"][k]["paper"] for r in s["rows"] for k in e.PYTHON}
+        self.assertLessEqual(labels,{e.FOUND,e.ABSENT})
+
+    def test_interrupted_work_is_reported(self):
+        rid=self.launch(background=False)
+        with e.connect(self.db) as con:
+            con.execute("UPDATE jobs SET state='running' WHERE first=1")
+        e.recover(self.db)
+        states=[j["state"] for j in e.snapshot(self.db,rid)["jobs"]]
+        self.assertEqual(states[0],"interrupted")
+        self.assertEqual(set(states[1:]),{"awaiting import"})
+
+    def test_earlier_database_keeps_its_questions_and_rows(self):
+        rid=self.launch(background=False)
+        old=json.dumps(dict(paper="Resolved",external="Partial",duty="Argue here",quote="",reference="",
+                            reason="r",need="n",step=1,paper_score=2,external_score=1))
+        with e.connect(self.db) as con:
+            con.execute("ALTER TABLE runs DROP COLUMN questions")
+            con.execute("UPDATE readings SET result=? WHERE step=1 AND reader='Cues'",(old,))
+        e.setup(self.db)
+        row=e.snapshot(self.db,rid)["rows"][0]
+        self.assertEqual(row["question"],e.EARLIER[0][1])
+        self.assertEqual((row["readers"]["Cues"]["paper"],row["readers"]["Cues"]["paper_score"]),(e.FOUND,None))
+        with e.connect(self.db) as con:
+            self.assertEqual(con.execute("SELECT result FROM readings WHERE step=1 AND reader='Cues'").fetchone()[0],old)
 
     @patch.dict("os.environ",{"DEEPSEEK_API_KEY":"test"})
     @patch("urllib.request.urlopen")
