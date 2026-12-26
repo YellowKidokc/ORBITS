@@ -64,6 +64,12 @@ shell=swap(shell,'<button class="btn" id="export-open"','<button class="btn" onc
 shell=swap(shell,'<h4>Word, phrase &amp; sentence proposals</h4>${wording}',r"""<div class="${level.wording.some(w=>w.original||w.proposed||w.reason)?'' : 'blank-proposal'}"><h4>Word, phrase &amp; sentence proposals</h4>${wording}</div>""")
 # Blank template rows are not wording records.
 shell=swap(shell,'n+level.wording.length','n+level.wording.filter(w=>w.original||w.proposed||w.reason).length')
+# A group with nothing in it says so once, by name. A partly filled group still shows every blank.
+shell=swap(shell,"const dl=(entries)=>`<dl>","const dl=(entries)=>entries.every(([,value])=>!String(value??'').trim())?`<p class=\"none-recorded\">Not recorded: ${entries.map(([key])=>esc(key.toLowerCase())).join(', ')}.</p>`:`<dl>")
+shell=swap(shell,"`${argument.argument_id}: Toulmin warrant missing`","`Toulmin warrant missing for “${argument.claim||argument.argument_id}”`")
+# The full list of open slots prints in Review. Earlier pages show the first six and the count.
+shell=swap(shell,"$('#level-alerts').innerHTML=openNotices()","$('#level-alerts').innerHTML=openNotices(6)")
+shell=swap(shell,"$('#argument-alerts').innerHTML=openNotices()","$('#argument-alerts').innerHTML=openNotices(6)")
 shell=swap(shell,'No unsupported slots recorded.</strong>','No open slots recorded.</strong>')
 shell=swap(shell,"async function sha256(text){const bytes=new TextEncoder().encode(text);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');}",helpers+'const reportSchema='+json.dumps(json.loads(read('schema.json')),separators=(',',':'))+';\nconst sha256=digestText;')
 shell=swap(shell,"  const c=candidate.companion;if(!c||",r"""  const problems=schemaErrors(candidate,reportSchema,reportSchema);
