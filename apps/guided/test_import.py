@@ -43,6 +43,7 @@ with sync_playwright() as p:
     q.locator('.path-link[data-view=arguments]').click()
     assert q.eval_on_selector_all('.arg-map [data-from]','l=>l.map(e=>[e.dataset.from,e.dataset.to])')==[['ARG1','ARG2']]
     q.locator('[data-map-node=ARG1]').click();assert 'ARG2 must be read again' in q.locator('.map-says').inner_text()
+    assert q.locator('#ARG2 .argument-top .arg-no b').inner_text()=='2' and q.locator('.arg-map .arg-no').count()==2 and q.locator('.level .arg-head').count()==26
     second=q.locator('#ARG2 .arg-figure');assert 'under attack' in second.locator('.ground.hit').inner_text().lower()
     assert '<b>Four</b>' in second.locator('.attack').inner_text() and 'No reply recorded' in second.inner_text()
     assert second.locator('.because li').count()==2 and second.locator('.because strong').inner_text()=='point'

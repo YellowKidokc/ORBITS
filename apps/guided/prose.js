@@ -1,6 +1,9 @@
 // Saved answers are plain text. This shows their structure: headings, bullets, labels and quotations.
 // It changes how the words look, never which words are there.
 const inlineText=t=>esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+)`/g,'<code>$1</code>')
+// An argument's number is set large wherever it appears: the base its reasoning stands on.
+const bigId=id=>{const m=String(id).match(/^(ARG|CLAIM)\s*(\d[\w.-]*)$/);return m?`<span class="arg-no${m[2].length>2?' long':''}"><small>${m[1]}</small><b>${esc(m[2])}</b></span>`:''}
+const headLine=t=>{const m=t.match(/^((?:ARG|CLAIM)\s*\d[\w.-]*) · (.+)$/);return m&&bigId(m[1])?`<h5 class="arg-head">${bigId(m[1])}<span>${m[2]===m[1]?'':inlineText(m[2])}</span></h5>`:`<h5>${inlineText(t)}</h5>`}
 const LABEL=/^([A-Z][\p{L}’' -]{1,38}):\s+(\S[\s\S]*)$/u
 function prose(value,fallback){
   const text=String(value??'').trim();if(!text)return shown('',fallback)
@@ -20,7 +23,7 @@ function prose(value,fallback){
       if(x.k==='li'||(x.k==='text'&&plain>1)){open('ul');out.push(`<li${pad}>${inlineText(x.t)}</li>`)}
       else if(x.k==='num'){open('ol');out.push(`<li value="${x.n}"${pad}>${inlineText(x.t)}</li>`)}
       else if(x.k==='quote'){const q=`<blockquote><b>${esc(x.l)}</b> ${inlineText(x.t)}</blockquote>`;if(list&&out.at(-1).endsWith('</li>'))out[out.length-1]=out.at(-1).slice(0,-5)+q+'</li>';else{close();out.push(q)}}
-      else{close();out.push(x.k==='head'?`<h5>${inlineText(x.t)}</h5>`:x.k==='label'?`<p class="labelled${x.deep?' deep-'+x.deep:''}"><b>${esc(x.l)}</b> ${inlineText(x.t)}</p>`:`<p>${inlineText(x.t)}</p>`)}
+      else{close();out.push(x.k==='head'?headLine(x.t):x.k==='label'?`<p class="labelled${x.deep?' deep-'+x.deep:''}"><b>${esc(x.l)}</b> ${inlineText(x.t)}</p>`:`<p>${inlineText(x.t)}</p>`)}
     }
     close();return '<div class="prose-block">'+out.join('')+'</div>'
   }).join('')+'</div>'

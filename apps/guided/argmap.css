@@ -39,3 +39,14 @@
 @media screen{.level-answer-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.level[open] .level-answer-preview{display:none}}
 .review-item .prose{font-size:15px}.review-item .prose b{display:inline}
 @media print{.argument-top{break-after:avoid!important;break-inside:avoid}.arg-figure{break-inside:avoid;break-before:avoid}.on-screen{display:none}}
+/* Argument numbers: the oversized base of each argument */
+.arg-no{display:inline-flex;flex-direction:column;color:var(--blue);line-height:1}.arg-no small{font:600 11px "Cascadia Mono",Consolas,monospace;letter-spacing:.14em}.arg-no b{font-family:"Inter Tight","Segoe UI",sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.8}
+.argument-top{position:relative;align-items:flex-end;padding-bottom:16px;border-bottom:6px solid var(--blue);margin-bottom:24px}.argument-top .argument-title{flex:1;min-width:0}.argument-top .btn{align-self:flex-start}
+.argument-top .arg-no{flex:none;min-width:130px}.argument-top .arg-no small{font-size:14px;margin-bottom:14px}.argument-top .arg-no b{font-size:clamp(120px,14vw,196px)}.argument-top .arg-no.long b{font-size:clamp(48px,5.4vw,76px)}
+.argument h3{font-size:28px;font-weight:600;line-height:1.18}
+.prose h5.arg-head{display:flex;align-items:flex-end;gap:16px;margin:6px 0 14px;padding-bottom:9px;border-bottom:3px solid var(--blue);font-size:20px}.arg-head>span:last-child{flex:1}.arg-head .arg-no b{font-size:78px}.arg-head .arg-no small{margin-bottom:7px}.arg-head .arg-no.long b{font-size:36px}
+.map-box{position:relative}.map-box .arg-no{position:absolute;left:11px;bottom:10px}.map-box .arg-no small{font-size:9px;margin:0 0 5px;color:var(--blue)}.map-box .arg-no b{font:700 58px/.8 "Inter Tight","Segoe UI",sans-serif;letter-spacing:-.05em}.map-box .arg-no.long{position:static}.map-box .arg-no.long b{font-size:22px}
+.map-box:has(.arg-no:not(.long)){padding-left:64px}.map-box .map-top:empty{display:none}
+@media screen and (max-width:820px){.argument-top{flex-wrap:wrap}.argument-top .btn{position:absolute;right:0;top:0}.argument-top .argument-title{flex-basis:100%}.argument-top .arg-no b{font-size:120px}}
+@media print{.argument-top{padding-bottom:4mm;border-bottom-width:1.6mm;margin-bottom:4mm}.argument-top .arg-no{min-width:27mm}.argument-top .arg-no b{font-size:88pt}.argument-top .arg-no.long b{font-size:36pt}.argument h3{font-size:16pt}.prose h5.arg-head{font-size:13pt;border-bottom-width:.8mm;margin:2mm 0 3mm}.arg-head .arg-no b{font-size:42pt}.arg-head .arg-no.long b{font-size:20pt}.arg-no,.argument-top,.arg-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.prose h5.arg-head,.arg-no{break-inside:avoid!important}.argument-top .arg-no b{font-size:72pt}.argument-top .arg-no small{margin-bottom:2mm}.argument{padding:4mm 0!important}}

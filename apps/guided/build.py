@@ -77,6 +77,7 @@ shell=swap(shell,"  const c=candidate.companion;if(!c||",r"""  const problems=sc
   const seal=sealOf(candidate.companion);if(seal&&seal!==await recordHash(candidate.companion))throw new Error('The answers or records changed after this file was exported. Remove the REPORT-FINGERPRINT line from change_log to load an intentional edit.');
   const c=candidate.companion;if(!c||""")
 shell=swap(shell,"No argument records supplied. No inference is added by the shell.');\n}","No argument records supplied. No inference is added by the shell.');\n  drawArguments();\n}\n"+read('prose.js')+read('argmap.js')+read('cover.js'))
+shell=swap(shell,'<div class="argument-top"><div><h3>','<div class="argument-top">${bigId(argument.argument_id)}<div class="argument-title"><h3>')
 shell=swap(shell,"'Standalone demo'","'Standalone report'")
 shell=shell.replace('unsupported slot','open item')
 shell=swap(shell,'renderTraceability(); renderReview();\n}','renderTraceability(); renderReview(); tidyReport(); drawCover();\n}')
