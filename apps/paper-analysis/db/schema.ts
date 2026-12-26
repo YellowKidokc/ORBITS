@@ -2,6 +2,7 @@ import { sqliteTable, integer, text } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";
 import type { makeRecord } from "../contracts/record";
 import type { OrbitsReport } from "@contracts/orbits";
+import type { SeriesReading } from "@contracts/series";
 
 export const analysisRuns = sqliteTable("analysis_runs", {
   id: text("id").primaryKey(),
@@ -20,8 +21,9 @@ export const analysisRuns = sqliteTable("analysis_runs", {
   sourceText: text("source_text").notNull(),
   status: text("status").notNull(),
   currentStage: text("current_stage").notNull(),
+  // Holds only the paper reading until the scan finishes, then the whole record.
   report: text("report", { mode: "json" }).$type<
-    Awaited<ReturnType<typeof makeRecord>>
+    Partial<Awaited<ReturnType<typeof makeRecord>>> & { series?: SeriesReading }
   >(),
   sections: text("sections", { mode: "json" }).$type<OrbitsReport[]>(),
   error: text("error"),
@@ -43,6 +45,18 @@ export const analysisRunOptions = sqliteTable("analysis_run_options", {
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
     .default(sql`(unixepoch()*1000)`)
     .notNull(),
+});
+
+// Your own marks and axioms. Kept apart from the scan, so a scan can never overwrite them.
+export const ownRecords = sqliteTable("own_records", {
+  id: text("id").primaryKey(),
+  kind: text("kind").notNull(),
+  runId: text("run_id").notNull(),
+  body: text("body", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  history: text("history", { mode: "json" }).$type<{ body: Record<string, unknown>; until: string }[]>().notNull(),
+  removed: integer("removed", { mode: "boolean" }).notNull().default(false),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
 });
 
 export type AnalysisRun = typeof analysisRuns.$inferSelect;

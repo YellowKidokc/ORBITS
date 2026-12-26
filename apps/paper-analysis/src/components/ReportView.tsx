@@ -4,6 +4,7 @@ import { ArrowRight, Check, ChevronDown, CircleAlert, FileText, Info, X } from "
 import { ORBITS_META, type LensKey, type OrbitsReport } from "@contracts/orbits";
 import { ClaimDossier } from "./ClaimDossier";
 import { OrbitNavigator } from "./OrbitNavigator";
+import { SpineReading } from "./SpineReading";
 import { StoryChain } from "./StoryChain";
 
 type ClaimFilter = "ALL" | "WORK" | "KEEP" | "CONTRADICTED";
@@ -83,6 +84,8 @@ export function ReportView({ report }: { report: OrbitsReport }) {
           <ol>{report.executive.editorial_actions.map((action, index) => <li key={`${index}-${action}`}>{action}</li>)}</ol>
         </div>
       </section>
+
+      {report.spine && <SpineReading reading={report.spine} />}
 
       <section className="report-section" id="lenses">
         <div className="section-heading">

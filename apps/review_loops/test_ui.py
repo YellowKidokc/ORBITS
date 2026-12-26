@@ -1,9 +1,10 @@
+import os,shutil
 from playwright.sync_api import sync_playwright
 from desktop import ThreadingHTTPServer,Handler,ROOT
 from threading import Thread
 with ThreadingHTTPServer(('127.0.0.1',0),Handler) as srv, sync_playwright() as pw:
     Thread(target=srv.serve_forever,daemon=True).start()
-    b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+    b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
     for mobile in [False,True]:
         p=b.new_page(viewport={'width':390 if mobile else 1240,'height':850})
         errors=[]

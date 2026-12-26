@@ -1,0 +1,907 @@
+{
+ "run": {
+  "id": "81139eb6700543d895880c1aeac9d6b6",
+  "created": "2026-12-26 01:26:35",
+  "title": "t",
+  "paper": "All systems passed. Therefore the design is safe. However one was untested.",
+  "sources": "",
+  "digest": "b1031dac830fc655d65d37016845c2691b6b448ed3145227f58a815ad9355551",
+  "mode": "live",
+  "provider": "deepseek-chat",
+  "batch": 3
+ },
+ "rows": [
+  {
+   "step": 1,
+   "name": "Foundation",
+   "question": "Which starting commitments does this conclusion require?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 1,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Check whether this step is load-bearing first. Identify the initial commitment and state which conclusions require it.",
+     "step": 1,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for starting commitment and domain.",
+     "need": "Check whether this step is load-bearing first. Identify the initial commitment and state which conclusions require it.",
+     "step": 1,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper",
+    "duty"
+   ],
+   "split": [
+    "paper"
+   ],
+   "rulings": [
+    {
+     "id": 1,
+     "run": "81139eb6700543d895880c1aeac9d6b6",
+     "step": 1,
+     "axis": "paper",
+     "choice": "AI",
+     "value": "Unresolved",
+     "reviewer": "Auditor",
+     "reason": "agree",
+     "created": "2026-12-26 01:26:35"
+    },
+    {
+     "id": 2,
+     "run": "81139eb6700543d895880c1aeac9d6b6",
+     "step": 1,
+     "axis": "paper",
+     "choice": "Own",
+     "value": "Partial",
+     "reviewer": "Auditor",
+     "reason": "changed mind",
+     "created": "2026-12-26 01:26:35"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "name": "Axiom",
+   "question": "Which premises are granted, and which does the paper claim to establish?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 2,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Check whether this step is load-bearing first. Separate the granted premise from what is derived. Justify any claim that the premise is necessary.",
+     "step": 2,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for premise and consequence.",
+     "need": "Check whether this step is load-bearing first. Separate the granted premise from what is derived. Justify any claim that the premise is necessary.",
+     "step": 2,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper",
+    "duty"
+   ],
+   "split": [
+    "paper"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 3,
+   "name": "Definition",
+   "question": "Do the cited result and the paper use the same definitions and boundaries?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 3,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Check whether this step is load-bearing first. Define key terms and show that their boundaries stay fixed in use.",
+     "step": 3,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    },
+    "Relations": {
+     "paper": "Partial",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "Therefore the design is safe.",
+     "reference": "",
+     "reason": "Found term and defining predicate close together.",
+     "need": "Define key terms and show that their boundaries stay fixed in use.",
+     "step": 3,
+     "paper_score": 1,
+     "external_score": null,
+     "location": {
+      "line": 1,
+      "start": 20,
+      "end": 49
+     },
+     "outside_location": null,
+     "action": "Supply argument"
+    }
+   },
+   "differences": [
+    "paper"
+   ],
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 4,
+   "name": "Proposition",
+   "question": "What exactly is asserted, for which population or domain?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 4,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Partial",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "All systems passed.",
+     "reference": "",
+     "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+     "need": "State the proposition, its quantifiers and its scope.",
+     "step": 4,
+     "paper_score": 1,
+     "external_score": null,
+     "location": {
+      "line": 1,
+      "start": 0,
+      "end": 19
+     },
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Relations": {
+     "paper": "Partial",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "All systems passed.",
+     "reference": "",
+     "reason": "Found subject and scoped assertion close together.",
+     "need": "State the proposition, its quantifiers and its scope.",
+     "step": 4,
+     "paper_score": 1,
+     "external_score": null,
+     "location": {
+      "line": 1,
+      "start": 0,
+      "end": 19
+     },
+     "outside_location": null,
+     "action": "Supply argument",
+     "second": "Therefore the design is safe.",
+     "second_location": {
+      "line": 1,
+      "start": 20,
+      "end": 49
+     }
+    }
+   },
+   "differences": [
+    "paper"
+   ],
+   "split": [],
+   "rulings": []
+  },
+  {
+   "step": 5,
+   "name": "Dependency",
+   "question": "Which earlier results would change this conclusion if withdrawn?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 5,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Check whether this step is load-bearing first. List indispensable premises and test what survives their removal.",
+     "step": 5,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for prerequisite and effect.",
+     "need": "Check whether this step is load-bearing first. List indispensable premises and test what survives their removal.",
+     "step": 5,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper",
+    "duty"
+   ],
+   "split": [
+    "paper"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 6,
+   "name": "Derivation",
+   "question": "Does each inference follow under the stated assumptions?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 6,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Partial",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "Therefore the design is safe.",
+     "reference": "",
+     "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+     "need": "Supply the missing inference rule or show the intervening derivation.",
+     "step": 6,
+     "paper_score": 1,
+     "external_score": null,
+     "location": {
+      "line": 1,
+      "start": 20,
+      "end": 49
+     },
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for inference and connective.",
+     "need": "Check whether this step is load-bearing first. Supply the missing inference rule or show the intervening derivation.",
+     "step": 6,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper"
+   ],
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 7,
+   "name": "Evidence",
+   "question": "Can the observation be traced to a source that supports this use?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 7,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Cite and apply",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Trace the observation to a source and show that its sample and conditions fit.",
+     "step": 7,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Check source"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Cite and apply",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for observation and locator.",
+     "need": "Trace the observation to a source and show that its sample and conditions fit.",
+     "step": 7,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Review paper"
+    }
+   },
+   "differences": [
+    "paper",
+    "duty"
+   ],
+   "split": [
+    "paper"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 8,
+   "name": "Support",
+   "question": "What warrant connects this evidence to the claim, and what backs it?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 8,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Explain the warrant connecting the grounds to the claim and supply its backing.",
+     "step": 8,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for grounds and warrant.",
+     "need": "Check whether this step is load-bearing first. Explain the warrant connecting the grounds to the claim and supply its backing.",
+     "step": 8,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper"
+   ],
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 9,
+   "name": "Challenge",
+   "question": "Which objections could defeat a premise, warrant or conclusion?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 9,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Partial",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "However one was untested.",
+     "reference": "",
+     "reason": "1 sentences contain an explicit marker. Check the first match in context.",
+     "need": "Answer the strongest relevant objection under a stated proof standard.",
+     "step": 9,
+     "paper_score": 1,
+     "external_score": null,
+     "location": {
+      "line": 1,
+      "start": 50,
+      "end": 75
+     },
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for objection and response.",
+     "need": "Check whether this step is load-bearing first. Answer the strongest relevant objection under a stated proof standard.",
+     "step": 9,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper"
+   ],
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 10,
+   "name": "Alternative",
+   "question": "Can a rival account explain the same observation?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 10,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Check whether this step is load-bearing first. For a claim of superiority or uniqueness, test a plausible rival against the same observations.",
+     "step": 10,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for rival and discriminator.",
+     "need": "Check whether this step is load-bearing first. For a claim of superiority or uniqueness, test a plausible rival against the same observations.",
+     "step": 10,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper",
+    "duty"
+   ],
+   "split": [
+    "paper"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 11,
+   "name": "Interpretation",
+   "question": "Does the cited relation survive the move into this domain?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 11,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Check whether this step is load-bearing first. Specify the mapping, its limits and what survives the change of domain.",
+     "step": 11,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for two domains and comparison.",
+     "need": "Check whether this step is load-bearing first. Specify the mapping, its limits and what survives the change of domain.",
+     "step": 11,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper",
+    "duty"
+   ],
+   "split": [
+    "paper"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 12,
+   "name": "ORBITS check",
+   "question": "Do the individually reviewed parts fit together without a shift in meaning?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 12,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Check whether the parts use consistent assumptions, scope and definitions when assembled.",
+     "step": 12,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Relations": {
+     "paper": "Unreviewed",
+     "external": "Unreviewed",
+     "duty": "Undecided",
+     "quote": "",
+     "reference": "",
+     "reason": "No structural match for transformation and preserved property.",
+     "need": "Check whether this step is load-bearing first. Check whether the parts use consistent assumptions, scope and definitions when assembled.",
+     "step": 12,
+     "paper_score": null,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Set burden"
+    }
+   },
+   "differences": [
+    "paper"
+   ],
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "rulings": []
+  },
+  {
+   "step": 13,
+   "name": "Assessment",
+   "question": "Does the conclusion stay within the evidence and the stated standard?",
+   "readers": {
+    "AI": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "fake",
+     "need": "x",
+     "step": 13,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Cues": {
+     "paper": "Not discussed",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "",
+     "reference": "",
+     "reason": "No explicit marker detected. Implicit reasoning may be present.",
+     "need": "Qualify the conclusion to the evidence and identify remaining uncertainties.",
+     "step": 13,
+     "paper_score": 0,
+     "external_score": null,
+     "location": null,
+     "outside_location": null,
+     "action": "Supply argument"
+    },
+    "Relations": {
+     "paper": "Unresolved",
+     "external": "Unreviewed",
+     "duty": "Argue here",
+     "quote": "Therefore the design is safe.",
+     "reference": "",
+     "reason": "Could not pair conclusion and qualifier.",
+     "need": "Qualify the conclusion to the evidence and identify remaining uncertainties.",
+     "step": 13,
+     "paper_score": 0,
+     "external_score": null,
+     "location": {
+      "line": 1,
+      "start": 20,
+      "end": 49
+     },
+     "outside_location": null,
+     "action": "Supply argument"
+    }
+   },
+   "differences": [],
+   "split": [
+    "paper"
+   ],
+   "rulings": []
+  }
+ ],
+ "jobs": [
+  {
+   "run": "81139eb6700543d895880c1aeac9d6b6",
+   "first": 1,
+   "last": 3,
+   "state": "complete",
+   "error": null
+  },
+  {
+   "run": "81139eb6700543d895880c1aeac9d6b6",
+   "first": 4,
+   "last": 6,
+   "state": "complete",
+   "error": null
+  },
+  {
+   "run": "81139eb6700543d895880c1aeac9d6b6",
+   "first": 7,
+   "last": 9,
+   "state": "complete",
+   "error": null
+  },
+  {
+   "run": "81139eb6700543d895880c1aeac9d6b6",
+   "first": 10,
+   "last": 12,
+   "state": "complete",
+   "error": null
+  },
+  {
+   "run": "81139eb6700543d895880c1aeac9d6b6",
+   "first": 13,
+   "last": 13,
+   "state": "complete",
+   "error": null
+  }
+ ],
+ "axes": {
+  "paper": [
+   "Unreviewed",
+   "Resolved",
+   "Partial",
+   "Unresolved",
+   "Not discussed",
+   "Contested",
+   "Conditional",
+   "Outside scope"
+  ],
+  "external": [
+   "Unreviewed",
+   "Resolved",
+   "Partial",
+   "Unresolved",
+   "Contested",
+   "Not applicable"
+  ],
+  "duty": [
+   "Undecided",
+   "Argue here",
+   "Cite and apply",
+   "Declare assumption",
+   "Outside scope"
+  ]
+ },
+ "links": []
+}

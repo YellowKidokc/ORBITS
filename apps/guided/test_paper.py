@@ -1,8 +1,9 @@
+import os,shutil
 from playwright.sync_api import sync_playwright
 import json,jsonschema
 from pathlib import Path
 pw=sync_playwright().start()
-b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
 p=b.new_page(reduced_motion='reduce')
 p.set_default_timeout(4500)
 errors=[]

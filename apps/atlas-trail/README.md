@@ -7,7 +7,7 @@ python3 build.py "Consilience Atlas - the map.html" annotated.html
 python3 smoke.py annotated.html
 ```
 
-The optional browser test uses Python Playwright and Chromium at /usr/bin/chromium.
+The optional browser test uses Python Playwright and Chromium. Set CHROMIUM if the browser is not on the path.
 
 Select a node or a spine line and choose **Mark / record**. Mark a span in the current wording, enter a proposed revision or leave it unchanged. Click individual words in the comparison to flag them. **Substantial** flags the whole entry. Enter the reason, reviewer and source. Use **Follow up** to correct or revisit an entry. The next draft starts with the last saved wording. The original map and its assessments remain unchanged.
 

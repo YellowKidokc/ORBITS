@@ -1,0 +1,168 @@
+{
+  "source": "Axiom / 00_ARGUMENT_ORDER_v1",
+  "order_fixed": true,
+  "questions_editable": true,
+  "foundation": "God",
+  "axiom_A0": "God Is",
+  "commitments": 1,
+  "levels": [
+    {
+      "order": 1,
+      "label": "Foundation",
+      "question": "What reality or ground is this account about?",
+      "pilot_probes": [
+        "What has to exist for the events to be possible?",
+        "What is the least we must grant to describe them?",
+        "What different starting point also works?"
+      ]
+    },
+    {
+      "order": 2,
+      "label": "Axiom",
+      "question": "What does this argument explicitly grant at the start?",
+      "pilot_probes": [
+        "What does the account take for granted without showing it?",
+        "Could a reader deny it while accepting the events?",
+        "Remove it. Which conclusion fails?"
+      ]
+    },
+    {
+      "order": 3,
+      "label": "Definition",
+      "question": "What does each essential term mean here?",
+      "pilot_probes": [
+        "Which words carry more than one possible meaning?",
+        "What would count as a different use here?",
+        "Substitute the rival meaning. Does the result change?"
+      ]
+    },
+    {
+      "order": 4,
+      "label": "Proposition",
+      "question": "What exactly is asserted in one sentence?",
+      "pilot_probes": [
+        "What is the smallest claim the words support?",
+        "Who makes it and how far does it extend?",
+        "Can you split it without losing anything?"
+      ]
+    },
+    {
+      "order": 5,
+      "label": "Dependency",
+      "question": "Which earlier claims, sources and assumptions does it require?",
+      "pilot_probes": [
+        "What else must hold for this claim to stand?",
+        "Which one could be removed without loss?",
+        "Are there substitute routes to the same result?"
+      ]
+    },
+    {
+      "order": 6,
+      "label": "Derivation",
+      "question": "By what rule does each step follow, and with what force?",
+      "pilot_probes": [
+        "How do you get from the stated facts to that conclusion?",
+        "Could the same facts hold while the conclusion fails?",
+        "What missing condition would close that gap?"
+      ]
+    },
+    {
+      "order": 7,
+      "label": "Evidence",
+      "question": "What observation, record, testimony or formal check bears on it?",
+      "pilot_probes": [
+        "What exact passage bears on the question?",
+        "Who could have known that and how?",
+        "Is it a separate witness or another telling of one report?"
+      ]
+    },
+    {
+      "order": 8,
+      "label": "Support",
+      "question": "Why does that evidence count for this claim, and how independent is it?",
+      "pilot_probes": [
+        "Why does this observation favor the proposed reading?",
+        "Would its closest rival also predict it?",
+        "What changes if the observation is removed?"
+      ]
+    },
+    {
+      "order": 9,
+      "label": "Challenge",
+      "question": "What could undermine a premise, undercut a step or rebut the conclusion?",
+      "pilot_probes": [
+        "What is the strongest reason to doubt the reading?",
+        "Which exact statement or step would it weaken?",
+        "What would answer it fairly?"
+      ]
+    },
+    {
+      "order": 10,
+      "label": "Alternative",
+      "question": "Which rival accounts still fit?",
+      "pilot_probes": [
+        "What different account fits the same observations?",
+        "What would distinguish them?",
+        "Could both be true in different respects?"
+      ]
+    },
+    {
+      "order": 11,
+      "label": "Interpretation",
+      "question": "What further meaning is being proposed, and what extra premise does it need?",
+      "pilot_probes": [
+        "What meaning does a reader supply beyond the words?",
+        "Where does the source end and that reading begin?",
+        "Which other reading costs fewer assumptions?"
+      ]
+    },
+    {
+      "order": 12,
+      "label": "ORBITS check",
+      "question": "Who or what acts, what can be read out, what bounds it, what stays fixed, what changes, and what state results?",
+      "pilot_probes": [
+        "Across the cases what changes and what stays fixed?",
+        "What disappears when the event is recorded or retold?",
+        "Swap labels and check whether the same rule still applies."
+      ]
+    },
+    {
+      "order": 13,
+      "label": "Assessment",
+      "question": "What holds, what remains open, what broke or was overstated, and what would change the judgment?",
+      "pilot_probes": [
+        "What can we still say after the objections?",
+        "Where must we withhold judgment?",
+        "What new information would reopen the answer?"
+      ]
+    }
+  ],
+  "top_down": "Start by granting “God Is.” Ask what follows, and name every extra assumption.",
+  "bottom_up": "Start with what the other person grants. Keep “God Is” out until the climb reaches it.",
+  "discovery": {
+    "Q0": "What exactly was said before analysis?",
+    "Q1": "What is being picked out?",
+    "Q2": "What makes it this rather than not-this?",
+    "Q3": "What is required for the expression to be formulated, coherent, instantiated, known, or true?",
+    "Q4": "What may vary while the referent remains the same, and what change destroys identity?",
+    "Q5": "What can it do, undergo, receive, produce, combine with, preserve, change, or forbid?",
+    "Q6": "What connects one valid state to another?",
+    "Q7": "What limits the possibilities?",
+    "Q8": "What follows if the expression is granted?",
+    "Q9": "In what forms can the structure be represented?",
+    "Q10": "What does each representation preserve, lose, add, merge, or distort?",
+    "Q11": "What would reality, the model, or the historical record look like if the claim were true?",
+    "Q12": "What would reality look like if the claim were false or a rival were true?",
+    "Q13": "What evidence or proof can distinguish the live possibilities?",
+    "Q14": "What role did the expression actually play after analysis?",
+    "B0": "What content is actually observed, experienced, encoded, or reported?",
+    "B1": "What pattern repeats across the cases?",
+    "B2": "What remains invariant across those repetitions?",
+    "B3": "What operation or transformation preserves the invariant?",
+    "B4": "What constraints are required for that operation?",
+    "B5": "What dependencies are required by those constraints?",
+    "B6": "What minimal structure could supply those dependencies?",
+    "B7": "What candidate ground classes could supply that structure?",
+    "B8": "What competing ground classes remain live?"
+  }
+}

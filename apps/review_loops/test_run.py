@@ -1,7 +1,8 @@
+import os,shutil
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+    b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
     for f in ['Review.html','public/index.html']:
         p=b.new_page()
         p.set_default_timeout(2200)

@@ -1,3 +1,4 @@
+import { MAX_ARGUMENTS } from "@contracts/paper";
 import { splitSections } from "@contracts/record";
 import { useRef, useState } from "react";
 import { FileText, Globe2, LoaderCircle, Upload, X } from "lucide-react";
@@ -50,7 +51,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
   });
   const start = trpc.analysis.start.useMutation({
     onSuccess: ({ id }) => {
-      toast.success("Analysis queued", { description: "The four-stage battery has started." });
+      toast.success("Paper added", { description: "Papers are scanned one at a time. If another is running, this one waits its turn." });
       onStarted(id);
       onOpenChange(false);
       setError("");
@@ -160,7 +161,7 @@ export function NewAnalysisDialog({ open, onOpenChange, onStarted }: NewAnalysis
         <DialogHeader className="analysis-dialog-head">
           <div>
             <DialogTitle>New ORBITS analysis</DialogTitle>
-            <DialogDescription>Four calls per section. {text ? splitSections(text).length * 4 : 0} planned calls.</DialogDescription>
+            <DialogDescription>{text ? `${splitSections(text).length * 4 + 2} to ${splitSections(text).length * 4 + 3 + MAX_ARGUMENTS * 4} planned calls, depending on how many arguments the paper makes.` : "The whole paper first, then each argument, then each section."}</DialogDescription>
           </div>
           <button className="icon-button" type="button" aria-label="Close new analysis" onClick={() => onOpenChange(false)}>
             <X size={19} />

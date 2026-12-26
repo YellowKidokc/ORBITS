@@ -1,18 +1,23 @@
 import { createHash, randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { atlasPaper } from "@contracts/atlas";
+import { atlasSeries, seriesPlanSchema } from "@contracts/series";
 import { MAX_SOURCE_CHARS, reportSchema } from "@contracts/orbits";
 import {
   createAnalysisRun,
   findAnalysisRun,
   listAnalysisRuns,
+  listReadyPapers,
+  listSeries,
+  requeueFailedRun,
+  stopRun,
   saveAnalysisRunOptions,
-  updateAnalysisRun,
 } from "./queries/analysis";
 import { createRouter, publicQuery } from "./middleware";
-import { executeAnalysis } from "./ai/run-analysis";
+import { marksOf } from "./ownRouter";
+import { startNext } from "./queue";
 import { listModels } from "./ai/ai-client";
-import { log } from "./lib/logger";
 
 const startInput = z.object({
   title: z.string().trim().min(2).max(240),
@@ -58,8 +63,59 @@ export const analysisRouter = createRouter({
         sections: (run.report?.reports ?? run.sections ?? []).map(section =>
           reportSchema.parse(section)
         ),
-        report: run.report?.reports[0] ?? null,
+        report: run.report?.reports?.[0] ?? null,
+        paper: run.report?.paper ?? null,
+        series: run.report?.series ?? null,
       };
+    }),
+
+  readyPapers: publicQuery.query(() => listReadyPapers()),
+  atlasSeries: publicQuery.query(async () => (await listSeries()).flatMap(s => (s.report?.series?.whole ? [atlasSeries(s.id, s.report.series)] : []))),
+
+  // A series waits in the same queue as a paper. Its papers are already read, so only their readings are compared.
+  startSeries: publicQuery.input(seriesPlanSchema).mutation(async ({ input }) => {
+    const ready = new Set((await listReadyPapers()).map(p => p.id));
+    if (!input.papers.every(p => ready.has(p)))
+      throw new TRPCError({ code: "BAD_REQUEST", message: "Each paper needs a finished 13-level reading first." });
+    const id = randomUUID();
+    const text = JSON.stringify(input);
+    await createAnalysisRun({
+      id, title: input.title, sourceKind: "series", sourceLocator: `${input.papers.length} saved papers`,
+      sourceContentHash: "sha256:" + createHash("sha256").update(text).digest("hex"), sourceCharCount: text.length, sourceText: text,
+      status: "QUEUED", currentStage: "Waiting its turn",
+    });
+    await startNext();
+    return { id };
+  }),
+
+  // One paper at a time, so many long papers never have to fit in memory together.
+  atlasPaper: publicQuery
+    .input(z.object({ id: z.string().min(1).max(64) }))
+    .query(async ({ input }) => {
+      const run = await findAnalysisRun(input.id);
+      if (!run) throw new TRPCError({ code: "NOT_FOUND", message: "Analysis run not found." });
+      return atlasPaper(run.id, run.title, run.report?.paper, run.sourceText, await marksOf(run.id));
+    }),
+
+  stop: publicQuery.input(z.object({ id: z.string().min(1).max(64) })).mutation(async ({ input }) => {
+    if (!(await stopRun(input.id))) throw new TRPCError({ code: "BAD_REQUEST", message: "This scan is not running or waiting." });
+    await startNext();
+  }),
+
+  // Moves the queue on if something left it standing.
+  next: publicQuery.mutation(() => startNext()),
+
+  // Picks up a stopped run. Finished sections are kept and not paid for again.
+  resume: publicQuery
+    .input(z.object({ id: z.string().min(1).max(64) }))
+    .mutation(async ({ input }) => {
+      if (!(await requeueFailedRun(input.id)))
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Only a stopped run can be continued.",
+        });
+      await startNext();
+      return { id: input.id };
     }),
 
   start: publicQuery.input(startInput).mutation(async ({ input }) => {
@@ -86,22 +142,10 @@ export const analysisRouter = createRouter({
       sourceTruncated: input.truncated,
       sourceText: input.text,
       status: "QUEUED",
-      currentStage: "Queued for analysis",
+      currentStage: "Waiting its turn",
     });
     await saveAnalysisRunOptions({ runId: id, modelId: input.modelId });
-    void executeAnalysis(id).catch(async error => {
-      const message = error instanceof Error ? error.message : String(error);
-      log.error("ORBITS background run escaped its error boundary", {
-        runId: id,
-        error: message,
-      });
-      await updateAnalysisRun(id, {
-        status: "FAILED",
-        currentStage: "Analysis stopped",
-        error: "The run stopped unexpectedly. No automatic retry was made.",
-        completedAt: new Date(),
-      });
-    });
+    await startNext();
     return { id };
   }),
 });

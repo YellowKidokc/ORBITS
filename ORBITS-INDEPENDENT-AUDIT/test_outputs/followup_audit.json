@@ -1,0 +1,209 @@
+{
+ "shell_import_http": {
+  "secure": true,
+  "roundtrip": "accepted",
+  "changedSource": "Import blocked. Source hash mismatch; the immutable source or hash changed.",
+  "changedAnswer": "accepted",
+  "deletedAnswer": "Import blocked. Cannot read properties of undefined (reading 'trim')",
+  "afterDeleted": 2632
+ },
+ "shell_import_file": {
+  "secure": false,
+  "roundtrip": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "changedSource": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "changedAnswer": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "deletedAnswer": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "afterDeleted": 2571
+ },
+ "saved_html_from_disk": {
+  "secure": true,
+  "title": "SPINE examines its own order · ORBITS Integrated Report",
+  "external": 0,
+  "import": "accepted"
+ },
+ "gating": {
+  "None/SETTLE": [
+   "None / SETTLE → Prohibited by the model",
+   "story state unchanged"
+  ],
+  "Adversary/AUTHORIZE": [
+   "Adversary / AUTHORIZE → Prohibited by the model",
+   "story state unchanged"
+  ],
+  "Artificial intelligence/SELECT": [
+   "Artificial intelligence / SELECT → Held · authority required",
+   "story state unchanged"
+  ],
+  "Person — Self/SELECT": [
+   "Person — Self / SELECT → Permitted within scope",
+   "story state unchanged"
+  ],
+  "choiceUsesMatrix": false,
+  "matrixEditIgnored": {
+   "buttonsWhenSelectProhibited": 2,
+   "advancedTo": "T4 / R · READOUT\nThe"
+  }
+ },
+ "ground_iframe": {
+  "identical": true,
+  "len": [
+   27386,
+   27386
+  ],
+  "loadsGoogleFonts": true
+ },
+ "failed_import_corrupts": {
+  "message": "Import failed: claims.map is not a function",
+  "screenHeading": [
+   "SAMPLE-LAB-001"
+  ],
+  "exported": "JUNK"
+ },
+ "feed_guided_run": {
+  "spine_review": {
+   "changed": true,
+   "newText": "Import failed: Missing required run_id. Load the blank run to see the working shape. / Import failed",
+   "errs": []
+  },
+  "inputs": [
+   "paperFile|.json",
+   "run-file|application/json,.json"
+  ],
+  "report_kit": {
+   "changed": true,
+   "newText": "Import failed: Missing required run_id. Load the blank run to see the working shape. / Import failed",
+   "errs": []
+  },
+  "review_loops": {
+   "changed": true,
+   "newText": "Import failed: Missing required run_id. Load the blank run to see the working shape. / Import failed",
+   "errs": []
+  },
+  "dual_review": {
+   "changed": true,
+   "newText": "Import failed: Missing required run_id. Load the blank run to see the working shape. / Import failed",
+   "errs": []
+  },
+  "simulation": {
+   "changed": true,
+   "newText": "Import failed: Missing required run_id. Load the blank run to see the working shape. / Import failed",
+   "errs": []
+  },
+  "pipeline_record": {
+   "changed": true,
+   "newText": "P1 / G · proposed / orbits.record.v1 / —",
+   "errs": []
+  }
+ },
+ "feed_record_foundation": {
+  "spine_review": {
+   "changed": true,
+   "newText": "This is not an ORBITS foundation v1 export.",
+   "errs": []
+  },
+  "inputs": [
+   "import-file|application/json,.json"
+  ],
+  "report_kit": {
+   "changed": true,
+   "newText": "This is not an ORBITS foundation v1 export.",
+   "errs": []
+  },
+  "review_loops": {
+   "changed": true,
+   "newText": "This is not an ORBITS foundation v1 export.",
+   "errs": []
+  },
+  "dual_review": {
+   "changed": true,
+   "newText": "This is not an ORBITS foundation v1 export.",
+   "errs": []
+  },
+  "simulation": {
+   "changed": true,
+   "newText": "This is not an ORBITS foundation v1 export.",
+   "errs": []
+  },
+  "pipeline_record": {
+   "changed": true,
+   "newText": "T / P1 / LOCKED / USER-LOCKED LOCAL SOURCE",
+   "errs": []
+  }
+ },
+ "feed_workbench_blue": {
+  "spine_review": {
+   "changed": true,
+   "newText": "Import failed",
+   "errs": []
+  },
+  "inputs": [
+   "run-file|application/json,.json"
+  ],
+  "report_kit": {
+   "changed": true,
+   "newText": "Import failed",
+   "errs": []
+  },
+  "review_loops": {
+   "changed": true,
+   "newText": "Import failed",
+   "errs": []
+  },
+  "dual_review": {
+   "changed": true,
+   "newText": "Import failed",
+   "errs": []
+  },
+  "simulation": {
+   "changed": true,
+   "newText": "Import failed",
+   "errs": []
+  },
+  "pipeline_record": {
+   "changed": true,
+   "newText": "Loaded P1",
+   "errs": []
+  }
+ },
+ "feed_review_loops": {
+  "spine_review": {
+   "changed": true,
+   "newText": "Could not open review. Use the original edition and version. Version 1 files require the previous app.",
+   "errs": []
+  },
+  "inputs": [
+   "open|.json",
+   "loadLex|.json",
+   "textfile|.txt,.md"
+  ],
+  "report_kit": {
+   "changed": true,
+   "newText": "Could not open review. Use the original edition and version. Version 1 files require the previous app.",
+   "errs": []
+  },
+  "review_loops": {
+   "changed": true,
+   "newText": "REVIEW WORKBENCH   /   RUN TO A GAP / Combined review / REVIEW QUEUE / A1 · Arg 1",
+   "errs": []
+  },
+  "dual_review": {
+   "changed": true,
+   "newText": "Could not open review. Use the original edition and version. Version 1 files require the previous app.",
+   "errs": []
+  },
+  "simulation": {
+   "changed": true,
+   "newText": "Could not open review. Use the original edition and version. Version 1 files require the previous app.",
+   "errs": []
+  },
+  "pipeline_record": {
+   "changed": true,
+   "newText": "Could not open review. Use the original edition and version. Version 1 files require the previous app.",
+   "errs": []
+  }
+ },
+ "review_loops_ui": {
+  "resumed": true,
+  "errs": []
+ }
+}

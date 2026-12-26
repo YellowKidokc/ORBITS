@@ -7,6 +7,7 @@ The following controlled examples complete automatically, one per run.
 
     Same day. Aaron at 12:14. June at 12:15. Conclusion: Aaron before June.
     Premise: P. Premise: P -> Q. Conclusion: Q.
+    Premise: G. Premise: M. Premise: G & M -> R. Conclusion: R.
 
 The first grammar accepts a shared day with event names consisting of single identifiers, 24-hour HH:MM and before or after. The second uses up to 12 distinct uppercase single-letter propositions, ! for negation and -> for material implication. Every valuation is tested. Use a consistent clock, event identity, day and symbol meaning across arguments. Only the consequence under these assumptions is checked. One conclusion per block. No support for unrestricted automatic prose interpretation.
 
@@ -38,6 +39,6 @@ The separate Cloudflare upload ZIP contains only index.html. In the Cloudflare d
 
 The full edition indexes 633 distinct literal forms. Matches use case-insensitive Unicode boundaries and group overlaps, keeping every underlying hit. Offsets use JavaScript UTF-16 code units with exclusive ends. Sentence segmentation uses Intl.Segmenter. Abbreviations, partial selections, missing vocabulary, and idioms need human checks. No inferred meaning, source authority, assignment of argument boundaries, or adjudication. The scanner precomputes positions, while judgments are gated one at a time. This is a review tool, not a secure audit database.
 
-In the repository run python build.py to rebuild both editions from the sibling argument_lab registry and variants questions. Run python test_run.py for the default mode. Run node verify.cjs for transitions and python test_ui.py in the development environment with Playwright and Chromium for both viewport tests. The packaged desktop.py uses the supplied adjacent corpus.json. The Windows launcher scripts are supplied for use on Windows. Development checks ran on Linux.
+Review.html and Lexicon.json are private build outputs and are not in the repository. In a fresh clone run `python build.py` first. Until then desktop.py serves the starter edition. The build uses the sibling argument_lab registry when present and the 13 questions from guided/spine.json. Without that registry the public page keeps its pinned lexicon digest. Reviews saved with the earlier questions reopen with those questions. The browser tests need Playwright and Chromium. Set CHROMIUM if the browser is not on the path. Run python test_run.py for the default mode. Run node verify.cjs for transitions and python test_ui.py in the development environment with Playwright and Chromium for both viewport tests. The packaged desktop.py uses the supplied adjacent corpus.json. The Windows launcher scripts are supplied for use on Windows. Development checks ran on Linux.
 
 Local API data from Andreas Peldszus and Manfred Stede, An annotated corpus of argumentative microtexts (2015). English XML reorganized into JSON, indexed and annotated. Corpus and adaptations CC BY-NC-SA 4.0, noncommercial. See Corpus-LICENSE.txt and https://github.com/peldszus/arg-microtexts . The public app excludes the corpus and the private workbook.

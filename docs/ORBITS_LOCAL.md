@@ -36,10 +36,7 @@ The locked copy stays under locked/. The JSON record, board and CSV go under out
 Deployment requires separate approval. No cloud resources are provisioned by the app.
 
 * Static Pages projects can use apps/record-foundation and apps/workbench-blue as standalone directories. Publish only approved public material. Keep private boards and exports off public Pages.
-* For the studio, work in apps/paper-analysis. Build with Node 24 and npm ci followed by npm run build. The Pages configuration in wrangler.toml selects dist/public. The front end expects /api/trpc and /api/log on the same origin.
-* Before exposing the API, put authentication and per-user access checks in front of storage and paid calls. Port the Hono handlers to a Worker, swap node:sqlite for Drizzle D1, replace filesystem logging, and isolate Node-specific PDF and URL ingestion. The Node bundle cannot run unchanged on Workers.
-* Create a separate ORBITS D1 database. Use db/sqlite/0000_initial.sql as the initial schema for a fresh database. Keep large source text and reports in private R2 and put object references in D1 before storing large documents. The commented bindings show the intended names. No changes to logos-reader are required.
-* Store DEEPSEEK_API_KEY as a Worker secret. Use Queues or Workflows for long analyses with durable section checkpoints and duplicate billing protection. Validate with synthetic papers in a private staging environment first.
+* The studio runs as a Worker with D1, a Workflow for each scan and a password on every request. See apps/paper-analysis/README.md. Validate with a public or synthetic paper first.
 
 ## Review the inference
 

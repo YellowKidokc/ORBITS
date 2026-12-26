@@ -197,7 +197,7 @@ const LEVELS = ['Foundation','Axiom','Definition','Proposition','Dependency','De
 const LENS_QUESTIONS = {Operator:'Who or what acts?',Readout:'What is observed or measured?',Boundary:'Where does the claim stop?',Invariant:'What must remain fixed?',Transition:'What changes, and when?',State:'What condition results?'};
 const FRUITS = ['Love','Joy','Peace','Patience','Kindness','Goodness','Faithfulness','Gentleness','Self-control'];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const shown = (value, fallback = 'Not recorded') => String(value ?? '').trim() ? esc(value) : `<span style="color:var(--dim)">${esc(fallback)}</span>`;
+const shown = (value, fallback = 'Not recorded') => String(value ?? '').trim() ? esc(value) : `<span class="unfilled" style="color:var(--dim)">${esc(fallback)}</span>`;
 const statusClass = value => ({Accepted:'green',Clear:'green',Run:'green',Preserved:'green',Proposed:'blue',Pending:'blue',Paused:'amber',Unrun:'',Blocked:'red',Open:'amber',Disagreed:'red',Broadened:'amber',Changed:'red',Ambiguous:'amber',Rejected:'red'}[value] || '');
 const chip = (value, extra = '') => `<span class="chip ${extra || statusClass(value)}">${esc(value || 'Unrecorded')}</span>`;
 const clone = value => JSON.parse(JSON.stringify(value));

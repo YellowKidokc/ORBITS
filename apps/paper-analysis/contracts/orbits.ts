@@ -1,6 +1,7 @@
 import { z } from "zod";
+import { spineReadingSchema } from "./spine";
 
-export const ORBITS_RULE_PACK_VERSION = "2026-12-16.1";
+export const ORBITS_RULE_PACK_VERSION = "2026-12-26.2";
 export const ORBITS_REPORT_SCHEMA = "orbits-report/1.0";
 export const MAX_SOURCE_CHARS = 2_000_000;
 
@@ -171,13 +172,14 @@ export const metricsSchema = z.object({
 export const apiCallSchema = z.object({
   mode: z.literal("Generate").optional(),
   id: z.string(),
-  stage: z.enum(["SURVEY", "ORBITS", "ADVERSARIAL", "SYNTHESIS"]),
+  stage: z.enum(["SURVEY", "ORBITS", "ADVERSARIAL", "SPINE", "SYNTHESIS", "DISCOVERY", "ARGUMENTS", "ARGUMENT", "TOGETHER", "SERIES"]),
   status: z.enum(["RUNNING", "COMPLETE", "FAILED"]),
   started_at: z.string(),
   duration_ms: z.number().int().nonnegative(),
   input_tokens: z.number().int().nonnegative().optional(),
   output_tokens: z.number().int().nonnegative().optional(),
   error: z.string().optional(),
+  adjusted: z.array(z.string()).optional(),
 });
 
 export const deterministicCheckSchema = z.object({
@@ -205,7 +207,9 @@ export const reportSchema = z.object({
     evaluation: z.literal("not_checked"),
   }).optional(),
   schema_version: z.literal(ORBITS_REPORT_SCHEMA),
-  rule_pack_version: z.literal(ORBITS_RULE_PACK_VERSION),
+  // Reports made before the framework was added stay readable.
+  rule_pack_version: z.enum(["2026-12-16.1", "2026-12-26.1", ORBITS_RULE_PACK_VERSION]),
+  spine: spineReadingSchema.optional(),
   review_status: z.literal("PENDING"),
   run_id: z.string(),
   interpretation_id: z.string(),

@@ -1,8 +1,9 @@
 """Browser test of private lexicon load, pauses and variance decisions."""
+import hashlib,os,shutil
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/chromium')
+    b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
     p=b.new_page()
     p.set_default_timeout(2500)
     errors=[]
@@ -11,8 +12,21 @@ with sync_playwright() as pw:
     requests=[]
     def serve(route):
         requests.append(route.request.url)
-        route.fulfill(path=Path('public/index.html'))
+        route.fulfill(body=page,content_type='text/html; charset=utf-8')
+    # A clone without the private registry builds a different lexicon. The page must
+    # refuse a lexicon that does not match its pin and accept one that does.
+    pin=Path('lexicon.sha256').read_text().strip()
+    local=hashlib.sha256(Path('Lexicon.json').read_bytes()).hexdigest()
+    page=Path('public/index.html').read_text(encoding='utf8')
+    assert pin in page
+    page=page.replace(pin,'0'*64)
     p.route('**/*',serve)
+    p.goto('https://orbits.example.org/')
+    p.click('#dictionary summary')
+    p.set_input_files('#loadLex','Lexicon.json')
+    p.wait_for_function("document.querySelector('#alert').textContent")
+    assert 'Full' not in p.inner_text('#edition')
+    page=page.replace('0'*64,local)
     p.goto('https://orbits.example.org/')
     p.click('#dictionary summary')
     p.set_input_files('#loadLex','Lexicon.json')

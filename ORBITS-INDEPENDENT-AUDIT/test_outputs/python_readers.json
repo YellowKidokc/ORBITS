@@ -1,0 +1,873 @@
+{
+ "meaning_changed_but_reading": {
+  "all/some": {
+   "before": "All systems passed the test.",
+   "after": "Some systems passed the test.",
+   "label_changes": {
+    "Cues": [
+     "4:Partial->Not discussed"
+    ],
+    "Relations": []
+   },
+   "detected": true
+  },
+  "must/may": {
+   "before": "The valve must close.",
+   "after": "The valve may close.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "detected": false
+  },
+  "necessary/sufficient": {
+   "before": "Oxygen is necessary for fire.",
+   "after": "Oxygen is sufficient for fire.",
+   "label_changes": {
+    "Cues": [
+     "5:Partial->Not discussed"
+    ],
+    "Relations": []
+   },
+   "detected": true
+  },
+  "before/after": {
+   "before": "Aaron arrived before June.",
+   "after": "Aaron arrived after June.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "detected": false
+  },
+  "proves/suggests": {
+   "before": "The data proves the claim.",
+   "after": "The data suggests the claim.",
+   "label_changes": {
+    "Cues": [
+     "8:Not discussed->Partial",
+     "13:Not discussed->Partial"
+    ],
+    "Relations": [
+     "13:Unreviewed->Unresolved"
+    ]
+   },
+   "detected": true
+  },
+  "causes/correlates": {
+   "before": "Smoking causes cancer.",
+   "after": "Smoking correlates with cancer.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "detected": false
+  },
+  "is/resembles": {
+   "before": "Grace is a force.",
+   "after": "Grace resembles a force.",
+   "label_changes": {
+    "Cues": [
+     "3:Partial->Not discussed"
+    ],
+    "Relations": [
+     "3:Partial->Unreviewed"
+    ]
+   },
+   "detected": true
+  },
+  "only": {
+   "before": "Only Mary left.",
+   "after": "Mary left.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "detected": false
+  },
+  "unless": {
+   "before": "The alarm sounds unless power fails.",
+   "after": "The alarm sounds if power fails.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": [
+     "5:Unreviewed->Unresolved",
+     "6:Unreviewed->Unresolved"
+    ]
+   },
+   "detected": true
+  },
+  "except": {
+   "before": "All samples except one passed.",
+   "after": "All samples passed.",
+   "label_changes": {
+    "Cues": [
+     "9:Partial->Not discussed"
+    ],
+    "Relations": []
+   },
+   "detected": true
+  },
+  "never": {
+   "before": "The seal never leaks.",
+   "after": "The seal leaks.",
+   "label_changes": {
+    "Cues": [
+     "4:Partial->Not discussed"
+    ],
+    "Relations": []
+   },
+   "detected": true
+  },
+  "not": {
+   "before": "The premise is not true.",
+   "after": "The premise is true.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "detected": false
+  }
+ },
+ "meaning_same_but_reading": {
+  "active/passive": {
+   "before": "The committee rejected the proposal because the data was incomplete.",
+   "after": "The proposal was rejected by the committee because the data was incomplete.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "invariant": true
+  },
+  "because/since": {
+   "before": "The road is wet because it rained.",
+   "after": "The road is wet, since it rained.",
+   "label_changes": {
+    "Cues": [
+     "6:Partial->Not discussed",
+     "8:Partial->Not discussed"
+    ],
+    "Relations": []
+   },
+   "invariant": false
+  },
+  "therefore/so": {
+   "before": "It rained. Therefore the road is wet.",
+   "after": "It rained. So the road is wet.",
+   "label_changes": {
+    "Cues": [
+     "6:Partial->Not discussed"
+    ],
+    "Relations": [
+     "13:Unresolved->Unreviewed"
+    ]
+   },
+   "invariant": false
+  },
+  "synonym": {
+   "before": "We assume the clock is accurate.",
+   "after": "We take the clock to be accurate.",
+   "label_changes": {
+    "Cues": [
+     "2:Conditional->Not discussed"
+    ],
+    "Relations": [
+     "1:Unresolved->Unreviewed",
+     "2:Unresolved->Unreviewed",
+     "3:Partial->Unreviewed"
+    ]
+   },
+   "invariant": false
+  },
+  "contrapositive": {
+   "before": "If it rains, the road is wet.",
+   "after": "If the road is not wet, it does not rain.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "invariant": true
+  },
+  "all/every": {
+   "before": "All samples passed.",
+   "after": "Every sample passed.",
+   "label_changes": {
+    "Cues": [],
+    "Relations": []
+   },
+   "invariant": true
+  },
+  "only if": {
+   "before": "The alarm sounds only if the door is open.",
+   "after": "If the alarm sounds, then the door is open.",
+   "label_changes": {
+    "Cues": [
+     "5:Partial->Not discussed"
+    ],
+    "Relations": [
+     "5:Unresolved->Partial",
+     "6:Unresolved->Partial"
+    ]
+   },
+   "invariant": false
+  }
+ },
+ "nonsense": {
+  "text": "We define blorp as the moving zorb. We claim every zorb is a blorp. Therefore the moon is evidence [1]. Because of data, however, an alternative rival predicts the same invariant drift. In conclusion it is possible.",
+  "Cues": [
+   "Not discussed",
+   "Not discussed",
+   "Resolved",
+   "Resolved",
+   "Not discussed",
+   "Partial",
+   "Partial",
+   "Partial",
+   "Partial",
+   "Partial",
+   "Not discussed",
+   "Partial",
+   "Partial"
+  ],
+  "Relations": [
+   "Unreviewed",
+   "Unreviewed",
+   "Partial",
+   "Resolved",
+   "Unreviewed",
+   "Unresolved",
+   "Partial",
+   "Partial",
+   "Unreviewed",
+   "Partial",
+   "Unreviewed",
+   "Partial",
+   "Partial"
+  ]
+ },
+ "negation": {
+  "text": "We do not claim that anyone is guilty. No evidence was collected. It has not been observed.",
+  "Cues": [
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Partial",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed"
+  ],
+  "Relations": [
+   "Unreviewed",
+   "Unreviewed",
+   "Unresolved",
+   "Partial",
+   "Unreviewed",
+   "Unreviewed",
+   "Unresolved",
+   "Unresolved",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed"
+  ]
+ },
+ "valid_syllogism_no_markers": {
+  "text": "Socrates is a man. Each man is mortal. Socrates is mortal.",
+  "Cues": [
+   "Not discussed",
+   "Not discussed",
+   "Partial",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed"
+  ],
+  "Relations": [
+   "Unreviewed",
+   "Unreviewed",
+   "Partial",
+   "Resolved",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed"
+  ]
+ },
+ "invalid_conversion": {
+  "text": "Premise: every cat is a dog. Therefore every dog is a cat.",
+  "Cues": [
+   "Not discussed",
+   "Partial",
+   "Partial",
+   "Partial",
+   "Not discussed",
+   "Partial",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed",
+   "Not discussed"
+  ],
+  "Relations": [
+   "Unreviewed",
+   "Unreviewed",
+   "Partial",
+   "Resolved",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unreviewed",
+   "Unresolved"
+  ]
+ },
+ "stagger_batch2": [
+  {
+   "steps": [
+    1,
+    2
+   ],
+   "python_done_through": 12,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    3,
+    4
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    5,
+    6
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    7,
+    8
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    9,
+    10
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    11,
+    12
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    13
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  }
+ ],
+ "stagger_batch3": [
+  {
+   "steps": [
+    1,
+    2,
+    3
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    4,
+    5,
+    6
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    7,
+    8,
+    9
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    10,
+    11,
+    12
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  },
+  {
+   "steps": [
+    13
+   ],
+   "python_done_through": 13,
+   "keys": [
+    "allowed",
+    "binding",
+    "instructions",
+    "outside_excerpts",
+    "paper",
+    "questions"
+   ],
+   "leak": false
+  }
+ ],
+ "disagreements": [
+  {
+   "step": 1,
+   "split": [
+    "paper"
+   ],
+   "ai_differs": [
+    "paper",
+    "duty"
+   ]
+  },
+  {
+   "step": 2,
+   "split": [
+    "paper"
+   ],
+   "ai_differs": [
+    "paper",
+    "duty"
+   ]
+  },
+  {
+   "step": 3,
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "ai_differs": [
+    "paper"
+   ]
+  },
+  {
+   "step": 4,
+   "split": [],
+   "ai_differs": [
+    "paper"
+   ]
+  },
+  {
+   "step": 5,
+   "split": [
+    "paper"
+   ],
+   "ai_differs": [
+    "paper",
+    "duty"
+   ]
+  },
+  {
+   "step": 6,
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "ai_differs": [
+    "paper"
+   ]
+  },
+  {
+   "step": 7,
+   "split": [
+    "paper"
+   ],
+   "ai_differs": [
+    "paper",
+    "duty"
+   ]
+  },
+  {
+   "step": 8,
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "ai_differs": [
+    "paper"
+   ]
+  },
+  {
+   "step": 9,
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "ai_differs": [
+    "paper"
+   ]
+  },
+  {
+   "step": 10,
+   "split": [
+    "paper"
+   ],
+   "ai_differs": [
+    "paper",
+    "duty"
+   ]
+  },
+  {
+   "step": 11,
+   "split": [
+    "paper"
+   ],
+   "ai_differs": [
+    "paper",
+    "duty"
+   ]
+  },
+  {
+   "step": 12,
+   "split": [
+    "paper",
+    "duty"
+   ],
+   "ai_differs": [
+    "paper"
+   ]
+  },
+  {
+   "step": 13,
+   "split": [
+    "paper"
+   ],
+   "ai_differs": []
+  }
+ ],
+ "ruling_without_reason": "Choose a step and axis, then provide reviewer and reason",
+ "rulings_append_only": [
+  [
+   "AI",
+   "Unresolved"
+  ],
+  [
+   "Own",
+   "Partial"
+  ]
+ ],
+ "reopened_db_persists": 3,
+ "interrupted_job_after_restart": [
+  {
+   "run": "731643889f5b483e8c6975b77a87dc11",
+   "first": 1,
+   "last": 2,
+   "state": "running",
+   "error": null
+  }
+ ],
+ "bad_ai_response": [
+  "This response belongs to a different input",
+  "This response belongs to a different input"
+ ],
+ "invented_quote": [
+  "Unmatched quotation",
+  "Unmatched quotation"
+ ],
+ "live_no_key": "No DEEPSEEK_API_KEY. Use independent import instead.",
+ "multi_argument": {
+  "rows": 13,
+  "links": [
+   {
+    "line": 1,
+    "premise": "cats are animals.",
+    "claim": "We claim every cat is mortal",
+    "kind": "because"
+   },
+   {
+    "line": 3,
+    "premise": "the beam cracked.",
+    "claim": "We claim the bridge is unsafe",
+    "kind": "because"
+   }
+  ],
+  "prop_quote": "We claim every cat is mortal because cats are animals."
+ },
+ "tables": [
+  "runs",
+  "readings",
+  "jobs",
+  "rulings"
+ ],
+ "question_sets": [
+  {
+   "level": "Foundation",
+   "spine": "What reality or ground is this account about?",
+   "review_tools": "Which starting commitments does this conclusion require?",
+   "kimi_template": [
+    "What has to exist for the events to be possible?",
+    "What is the least we must grant to describe them?",
+    "What different starting point also works?"
+   ]
+  },
+  {
+   "level": "Axiom",
+   "spine": "What does this argument explicitly grant at the start?",
+   "review_tools": "Which premises are granted, and which does the paper claim to establish?",
+   "kimi_template": [
+    "What does the account take for granted without showing it?",
+    "Could a reader deny it while accepting the events?",
+    "Remove it. Which conclusion fails?"
+   ]
+  },
+  {
+   "level": "Definition",
+   "spine": "What does each essential term mean here?",
+   "review_tools": "Do the cited result and the paper use the same definitions and boundaries?",
+   "kimi_template": [
+    "Which words carry more than one possible meaning?",
+    "What would count as a different use here?",
+    "Substitute the rival meaning. Does the result change?"
+   ]
+  },
+  {
+   "level": "Proposition",
+   "spine": "What exactly is asserted in one sentence?",
+   "review_tools": "What exactly is asserted, for which population or domain?",
+   "kimi_template": [
+    "What is the smallest claim the words support?",
+    "Who makes it and how far does it extend?",
+    "Can you split it without losing anything?"
+   ]
+  },
+  {
+   "level": "Dependency",
+   "spine": "Which earlier claims, sources and assumptions does it require?",
+   "review_tools": "Which earlier results would change this conclusion if withdrawn?",
+   "kimi_template": [
+    "What else must hold for this claim to stand?",
+    "Which one could be removed without loss?",
+    "Are there substitute routes to the same result?"
+   ]
+  },
+  {
+   "level": "Derivation",
+   "spine": "By what rule does each step follow, and with what force?",
+   "review_tools": "Does each inference follow under the stated assumptions?",
+   "kimi_template": [
+    "How do you get from the stated facts to that conclusion?",
+    "Could the same facts hold while the conclusion fails?",
+    "What missing condition would close that gap?"
+   ]
+  },
+  {
+   "level": "Evidence",
+   "spine": "What observation, record, testimony or formal check bears on it?",
+   "review_tools": "Can the observation be traced to a source that supports this use?",
+   "kimi_template": [
+    "What exact passage bears on the question?",
+    "Who could have known that and how?",
+    "Is it a separate witness or another telling of one report?"
+   ]
+  },
+  {
+   "level": "Support",
+   "spine": "Why does that evidence count for this claim, and how independent is it?",
+   "review_tools": "What warrant connects this evidence to the claim, and what backs it?",
+   "kimi_template": [
+    "Why does this observation favor the proposed reading?",
+    "Would its closest rival also predict it?",
+    "What changes if the observation is removed?"
+   ]
+  },
+  {
+   "level": "Challenge",
+   "spine": "What could undermine a premise, undercut a step or rebut the conclusion?",
+   "review_tools": "Which objections could defeat a premise, warrant or conclusion?",
+   "kimi_template": [
+    "What is the strongest reason to doubt the reading?",
+    "Which exact statement or step would it weaken?",
+    "What would answer it fairly?"
+   ]
+  },
+  {
+   "level": "Alternative",
+   "spine": "Which rival accounts still fit?",
+   "review_tools": "Can a rival account explain the same observation?",
+   "kimi_template": [
+    "What different account fits the same observations?",
+    "What would distinguish them?",
+    "Could both be true in different respects?"
+   ]
+  },
+  {
+   "level": "Interpretation",
+   "spine": "What further meaning is being proposed, and what extra premise does it need?",
+   "review_tools": "Does the cited relation survive the move into this domain?",
+   "kimi_template": [
+    "What meaning does a reader supply beyond the words?",
+    "Where does the source end and that reading begin?",
+    "Which other reading costs fewer assumptions?"
+   ]
+  },
+  {
+   "level": "ORBITS check",
+   "spine": "Who or what acts, what can be read out, what bounds it, what stays fixed, what changes, and what state results?",
+   "review_tools": "Do the individually reviewed parts fit together without a shift in meaning?",
+   "kimi_template": [
+    "Across the cases what changes and what stays fixed?",
+    "What disappears when the event is recorded or retold?",
+    "Swap labels and check whether the same rule still applies."
+   ]
+  },
+  {
+   "level": "Assessment",
+   "spine": "What holds, what remains open, what broke or was overstated, and what would change the judgment?",
+   "review_tools": "Does the conclusion stay within the evidence and the stated standard?",
+   "kimi_template": [
+    "What can we still say after the objections?",
+    "Where must we withhold judgment?",
+    "What new information would reopen the answer?"
+   ]
+  }
+ ],
+ "questions_identical_spine_vs_review_tools": 0,
+ "label_match": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ]
+}

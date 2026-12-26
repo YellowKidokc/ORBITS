@@ -358,8 +358,9 @@
     </div>
     <p class="muted">
       A · Python cues &nbsp; B · Python relations &nbsp; AI · Separate reader.
-      Scores measure coverage only. 2 resolved, 1 partial, 0 unresolved or
-      absent. Other labels remain unscored.
+      A and B only match words. “Marker found” means the wording is present, not
+      that the level is answered. AI scores measure coverage only. 2 resolved, 1
+      partial, 0 unresolved or absent. Other labels remain unscored.
     </p>
     <div class="grid">
       <section id="matrix" class="card">
@@ -436,6 +437,7 @@
           placeholder="Leave blank to keep the external review unreviewed"
         ></textarea>
       </label>
+      <label>Question set<select name="bit" id="bit"></select></label>
       <label
         >AI operation<select name="mode">
           <option value="manual">
@@ -595,15 +597,21 @@
       drawMap();
       const active = rows[selected - 1];
       const missing = (n) =>
-        jobs.find((j) => j.first <= n && n <= j.last)?.state === "failed"
-          ? "Failed"
-          : "Pending";
+        ({ failed: "Failed", interrupted: "Interrupted" })[
+          jobs.find((j) => j.first <= n && n <= j.last)?.state
+        ] || "Pending";
       const rulings = (row, axis) =>
         row.rulings.filter((r) => r.axis === axis).at(-1);
       const explain = axes
         .map((axis, i) => {
           const [a, b, ai] = lanes.map((k) => active.readers[k]?.[axis]);
           if (!a || !b || !ai || (a === b && a === ai)) return "";
+          if (axis !== "duty")
+            return active.differences.includes(axis)
+              ? `<p class="gold">${labels[i]} · AI reading conflicts with both word matches</p>`
+              : a !== b
+                ? `<p class="gold">${labels[i]} · Python A and B differ</p>`
+                : "";
           const detail =
             ai === a
               ? "AI matches A"
@@ -647,7 +655,7 @@
         .querySelectorAll("button")
         .forEach((b) => (b.onclick = () => jump(+b.dataset.n)));
       $("question").innerHTML =
-        `<div class="tag gold">Step ${selected} / 13</div><h2>${esc(active.name)}</h2><p>${esc(active.question)}</p>${explain}`;
+        `<div class="tag gold">Step ${selected} / 13 · ${esc(state.run.bit ? state.run.bit.name + " v" + state.run.bit.version : "Question set not recorded")}</div><h2>${esc(active.name)}</h2><p>${esc(active.question)}</p>${explain}`;
       $("readers").innerHTML = lanes
         .map((k, i) => {
           const r = active.readers[k];
@@ -659,7 +667,7 @@
             text
               ? `<blockquote><small>${kind} · ${loc?.ambiguous ? "Repeated passage" : "line " + loc?.line}</small><br>${esc(text)}</blockquote>`
               : "";
-          return `<article><b class="teal">${["Python A · Cues", "Python B · Relations", "AI · " + esc(run.provider)][i]}</b>
+          return `<article><b class="teal">${["Python A · Cues (word match)", "Python B · Relations (word match)", "AI · " + esc(run.provider)][i]}</b>
  <p>${esc(r.paper)} in paper · ${esc(r.external)} externally</p>
  ${quote(r.quote, r.location, "Paper")}${quote(r.second, r.second_location, "Related passage")}${quote(r.reference, r.outside_location, "Outside match")}
  <p>${esc(r.reason)}</p><b class="gold">${esc(r.duty)} · ${esc(r.action)}</b><p>${esc(r.need)}</p></article>`;
@@ -683,6 +691,7 @@
       if (id !== $("run").value) return;
       state = next;
       draw();
+      $("axis").onchange();
       if (
         state.jobs.at(-1)?.last !== 13 ||
         state.jobs.some((j) => ["running", "queued"].includes(j.state))
@@ -705,7 +714,12 @@
       $("own").hidden = true;
       refresh();
     };
-    $("new").onclick = () => $("paperDialog").showModal();
+    $("new").onclick = async () => {
+      $("bit").replaceChildren(
+        ...(await api("/bits")).map((b) => new Option(b.name + " v" + b.version, b.id)),
+      );
+      $("paperDialog").showModal();
+    };
     $("file").onchange = async () => {
       const f = $("file").files[0];
       if (f) {
@@ -778,6 +792,10 @@
         draw();
       };
     $("choice").onchange = $("axis").onchange = () => {
+      const python = $("axis").value === "duty";
+      for (const o of $("choice").options)
+        if (["Cues", "Relations"].includes(o.value)) o.disabled = !python;
+      if ($("choice").selectedOptions[0].disabled) $("choice").value = "Defer";
       $("own").hidden = $("choice").value !== "Own";
       $("value").replaceChildren(
         ...state.axes[$("axis").value].map((v) => new Option(v, v)),

@@ -10,6 +10,10 @@ function connect() {
     const migration = readFileSync("db/sqlite/0000_initial.sql", "utf8");
     db.exec("BEGIN IMMEDIATE;" + migration + "; PRAGMA user_version=1; COMMIT");
   }
+  // Runs execute inside this process, so any still open belong to a stopped server.
+  db.exec(`UPDATE analysis_runs SET status='FAILED', current_stage='Analysis interrupted',
+    error='The server stopped before this run finished. Start it again.',
+    completed_at=unixepoch()*1000 WHERE status IN ('QUEUED','RUNNING')`);
   return drizzle(async (sql, params, method) => {
     const stmt = db.prepare(sql);
     if (method === "run") {

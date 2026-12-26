@@ -52,3 +52,5 @@ build/
 # Test coverage
 .nyc_output/
 *.sqlite-*
+.dev.vars
+.wrangler

@@ -1,14 +1,33 @@
 name = "orbits-studio"
+main = "worker/index.ts"
 compatibility_date = "2026-06-01"
-pages_build_output_dir = "./dist/public"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
 
-# For a separate API Worker after the runtime port and access review:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "orbits"
-# database_id = "<assigned by Cloudflare>"
-# migrations_dir = "db/sqlite"
-#
-# [[r2_buckets]]
-# binding = "PAPERS"
-# bucket_name = "orbits-private"
+# Every request passes the password check in worker/index.ts, pages included.
+[assets]
+directory = "./dist/public"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "orbits-studio"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "db/sqlite"
+
+[[workflows]]
+name = "orbits-analysis"
+binding = "ANALYSIS"
+class_name = "AnalysisWorkflow"
+
+# Files that only work on a computer, and what replaces them here.
+[alias]
+"./connection" = "./worker/connection.ts"
+"./start-run" = "./worker/start-run.ts"
+"./lib/logger" = "./worker/logger.ts"
+"../lib/logger" = "./worker/logger.ts"
+"node:dns/promises" = "./worker/dns.ts"
+"dotenv/config" = "./worker/empty.ts"

@@ -1,0 +1,1041 @@
+{
+ "tabs": {
+  "source1360": {
+   "navs": [
+    "ground",
+    "overview",
+    "guided",
+    "general",
+    "moral",
+    "map",
+    "classifications",
+    "vocabulary",
+    "run"
+   ],
+   "r": [
+    [
+     "ground",
+     {
+      "overflow": 0,
+      "height": 1167
+     }
+    ],
+    [
+     "overview",
+     {
+      "overflow": 0,
+      "height": 2967
+     }
+    ],
+    [
+     "guided",
+     {
+      "overflow": 0,
+      "height": 11818
+     }
+    ],
+    [
+     "general",
+     {
+      "overflow": 0,
+      "height": 3843
+     }
+    ],
+    [
+     "moral",
+     {
+      "overflow": 0,
+      "height": 5798
+     }
+    ],
+    [
+     "map",
+     {
+      "overflow": 0,
+      "height": 2934
+     }
+    ],
+    [
+     "classifications",
+     {
+      "overflow": 0,
+      "height": 5225
+     }
+    ],
+    [
+     "vocabulary",
+     {
+      "overflow": 0,
+      "height": 18607
+     }
+    ],
+    [
+     "run",
+     {
+      "overflow": 0,
+      "height": 5277
+     }
+    ]
+   ],
+   "errors": [],
+   "external": [
+    "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700&family",
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tig",
+    "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0P",
+    "https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2"
+   ]
+  },
+  "source390": {
+   "navs": [
+    "ground",
+    "overview",
+    "guided",
+    "general",
+    "moral",
+    "map",
+    "classifications",
+    "vocabulary",
+    "run"
+   ],
+   "r": [
+    [
+     "ground",
+     {
+      "overflow": 0,
+      "height": 5808
+     }
+    ],
+    [
+     "overview",
+     {
+      "overflow": 0,
+      "height": 5039
+     }
+    ],
+    [
+     "guided",
+     {
+      "overflow": 0,
+      "height": 19567
+     }
+    ],
+    [
+     "general",
+     {
+      "overflow": 0,
+      "height": 7334
+     }
+    ],
+    [
+     "moral",
+     {
+      "overflow": 0,
+      "height": 11251
+     }
+    ],
+    [
+     "map",
+     {
+      "overflow": 0,
+      "height": 4126
+     }
+    ],
+    [
+     "classifications",
+     {
+      "overflow": 0,
+      "height": 16265
+     }
+    ],
+    [
+     "vocabulary",
+     {
+      "overflow": 0,
+      "height": 18216
+     }
+    ],
+    [
+     "run",
+     {
+      "overflow": 0,
+      "height": 9723
+     }
+    ]
+   ],
+   "errors": [],
+   "external": [
+    "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700&family",
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tig",
+    "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0P",
+    "https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2"
+   ]
+  },
+  "index1360": {
+   "navs": [
+    "guided",
+    "simulation",
+    "spine",
+    "print",
+    "ground",
+    "overview",
+    "general",
+    "moral",
+    "map",
+    "classifications",
+    "vocabulary",
+    "run"
+   ],
+   "r": [
+    [
+     "guided",
+     {
+      "overflow": 0,
+      "height": 3826
+     }
+    ],
+    [
+     "simulation",
+     {
+      "overflow": 0,
+      "height": 1417
+     }
+    ],
+    [
+     "spine",
+     {
+      "overflow": 0,
+      "height": 2402
+     }
+    ],
+    [
+     "print",
+     {
+      "overflow": 0,
+      "height": 1095
+     }
+    ],
+    [
+     "ground",
+     {
+      "overflow": 0,
+      "height": 2560
+     }
+    ],
+    [
+     "overview",
+     {
+      "overflow": 0,
+      "height": 2967
+     }
+    ],
+    [
+     "general",
+     {
+      "overflow": 0,
+      "height": 3843
+     }
+    ],
+    [
+     "moral",
+     {
+      "overflow": 0,
+      "height": 5798
+     }
+    ],
+    [
+     "map",
+     {
+      "overflow": 0,
+      "height": 2934
+     }
+    ],
+    [
+     "classifications",
+     {
+      "overflow": 0,
+      "height": 5225
+     }
+    ],
+    [
+     "vocabulary",
+     {
+      "overflow": 0,
+      "height": 18607
+     }
+    ],
+    [
+     "run",
+     {
+      "overflow": 0,
+      "height": 5277
+     }
+    ]
+   ],
+   "errors": [],
+   "external": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tig",
+    "https://fonts.gstatic.com/l/font?kit=UcCB3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmME",
+    "https://fonts.gstatic.com/l/font?kit=tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKw",
+    "https://fonts.gstatic.com/l/font?kit=NGSav5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjUQ_IVwa"
+   ]
+  },
+  "index390": {
+   "navs": [
+    "guided",
+    "simulation",
+    "spine",
+    "print",
+    "ground",
+    "overview",
+    "general",
+    "moral",
+    "map",
+    "classifications",
+    "vocabulary",
+    "run"
+   ],
+   "r": [
+    [
+     "guided",
+     {
+      "overflow": 0,
+      "height": 6768
+     }
+    ],
+    [
+     "simulation",
+     {
+      "overflow": 0,
+      "height": 1550
+     }
+    ],
+    [
+     "spine",
+     {
+      "overflow": 0,
+      "height": 2856
+     }
+    ],
+    [
+     "print",
+     {
+      "overflow": 0,
+      "height": 1105
+     }
+    ],
+    [
+     "ground",
+     {
+      "overflow": 0,
+      "height": 5808
+     }
+    ],
+    [
+     "overview",
+     {
+      "overflow": 0,
+      "height": 5039
+     }
+    ],
+    [
+     "general",
+     {
+      "overflow": 0,
+      "height": 7334
+     }
+    ],
+    [
+     "moral",
+     {
+      "overflow": 0,
+      "height": 11251
+     }
+    ],
+    [
+     "map",
+     {
+      "overflow": 0,
+      "height": 4126
+     }
+    ],
+    [
+     "classifications",
+     {
+      "overflow": 0,
+      "height": 16265
+     }
+    ],
+    [
+     "vocabulary",
+     {
+      "overflow": 0,
+      "height": 18216
+     }
+    ],
+    [
+     "run",
+     {
+      "overflow": 0,
+      "height": 9779
+     }
+    ]
+   ],
+   "errors": [],
+   "external": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tig",
+    "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0P",
+    "https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2"
+   ]
+  }
+ },
+ "content_parity": {
+  "data_identical": true,
+  "ground": {
+   "identical": true,
+   "lenOrig": 0,
+   "lenNow": 0,
+   "missingWords": []
+  },
+  "overview": {
+   "identical": true,
+   "lenOrig": 3570,
+   "lenNow": 3570,
+   "missingWords": []
+  },
+  "general": {
+   "identical": true,
+   "lenOrig": 22080,
+   "lenNow": 22080,
+   "missingWords": []
+  },
+  "moral": {
+   "identical": true,
+   "lenOrig": 9439,
+   "lenNow": 9439,
+   "missingWords": []
+  },
+  "map": {
+   "identical": true,
+   "lenOrig": 2644,
+   "lenNow": 2644,
+   "missingWords": []
+  },
+  "classifications": {
+   "identical": true,
+   "lenOrig": 10231,
+   "lenNow": 10231,
+   "missingWords": []
+  },
+  "vocabulary": {
+   "identical": true,
+   "lenOrig": 21867,
+   "lenNow": 21867,
+   "missingWords": []
+  },
+  "run": {
+   "identical": false,
+   "lenOrig": 8294,
+   "lenNow": 8306,
+   "missingWords": [
+    "JSONLoad"
+   ]
+  },
+  "guided": {
+   "identical": false,
+   "lenOrig": 30730,
+   "lenNow": 31121,
+   "missingWords": [
+    "axesOpen",
+    "Record"
+   ]
+  }
+ },
+ "design_tokens": {
+  "source": {
+   "body": "Inter, system-ui, sans-serif|16px|rgb(232, 234, 240)|rgb(11, 13, 18)",
+   "h1": "\"Inter Tight\", Inter, sans-serif|76px|rgb(232, 234, 240)|rgba(0, 0, 0, 0)",
+   ".g-hero .deck": "Inter, system-ui, sans-serif|20px|rgb(154, 161, 178)|rgba(0, 0, 0, 0)",
+   ".btn.primary": "Inter, system-ui, sans-serif|13px|rgb(8, 10, 15)|rgb(217, 180, 90)",
+   ".nav-btn.on": "Inter, system-ui, sans-serif|13px|rgb(217, 180, 90)|rgba(0, 0, 0, 0)",
+   ".g-order-cell h3": "\"Inter Tight\", Inter, sans-serif|17px|rgb(232, 234, 240)|rgba(0, 0, 0, 0)"
+  },
+  "index": {
+   "body": "Inter, system-ui, sans-serif|16px|rgb(232, 234, 240)|rgb(11, 13, 18)",
+   "h1": "\"Inter Tight\", Inter, sans-serif|76px|rgb(232, 234, 240)|rgba(0, 0, 0, 0)",
+   ".g-hero .deck": "Inter, system-ui, sans-serif|20px|rgb(154, 161, 178)|rgba(0, 0, 0, 0)",
+   ".btn.primary": "Inter, system-ui, sans-serif|13px|rgb(8, 10, 15)|rgb(217, 180, 90)",
+   ".nav-btn.on": "Inter, system-ui, sans-serif|13px|rgb(217, 180, 90)|rgba(0, 0, 0, 0)",
+   ".g-order-cell h3": "\"Inter Tight\", Inter, sans-serif|17px|rgb(232, 234, 240)|rgba(0, 0, 0, 0)"
+  }
+ },
+ "chapters": {
+  "landing": "view-guided",
+  "chapters": [
+   {
+    "n": 1,
+    "id": "guide-god",
+    "title": "God: Father, Son, and Holy Spirit",
+    "audio": {
+     "t": 0.318362,
+     "dur": 13.17,
+     "err": null
+    }
+   },
+   {
+    "n": 1,
+    "id": "guide-foundations",
+    "title": "Two axes. One reality. No flat truth.",
+    "audio": {
+     "t": 0.273653,
+     "dur": 13.44,
+     "err": null
+    }
+   },
+   {
+    "n": 1,
+    "id": "guide-human",
+    "title": "One person, not seven separate pieces",
+    "audio": {
+     "t": 0.294545,
+     "dur": 13.13,
+     "err": null
+    }
+   },
+   {
+    "n": 1,
+    "id": "guide-agent",
+    "title": "One choice, one moment at a time",
+    "audio": {
+     "t": 0.286959,
+     "dur": 13.125,
+     "err": null
+    }
+   },
+   {
+    "n": 1,
+    "id": "guide-trinity",
+    "title": "Four lanes. One moment. No forced choice.",
+    "audio": {
+     "t": 0.278819,
+     "dur": 11.445,
+     "err": null
+    }
+   },
+   {
+    "n": 1,
+    "id": "guide-rulings",
+    "title": "The pages are present. The rulings are not missing pages.",
+    "audio": {
+     "t": 0.271364,
+     "dur": 13.565,
+     "err": null
+    }
+   }
+  ],
+  "afterLast": "view-simulation",
+  "audioPausedOnExit": true,
+  "back": "view-guided",
+  "deadGuideGo": [],
+  "hashChapters": [
+   [
+    "guide-human",
+    "view-overview"
+   ],
+   [
+    "simulation",
+    "view-simulation"
+   ],
+   [
+    "spine",
+    "view-spine"
+   ],
+   [
+    "print",
+    "view-print"
+   ],
+   [
+    "foo",
+    "view-overview"
+   ]
+  ],
+  "printGuidedVisibleChapters": 1,
+  "timelineButton": [
+   "guide-agent"
+  ],
+  "errors": []
+ },
+ "simulation": {
+  "operationsByAgent": {
+   "God — Father": [
+    12,
+    0
+   ],
+   "God — Son": [
+    12,
+    0
+   ],
+   "God — Holy Spirit": [
+    12,
+    0
+   ],
+   "Person — Self": [
+    12,
+    0
+   ],
+   "Other person": [
+    12,
+    0
+   ],
+   "Community / Institution": [
+    12,
+    0
+   ],
+   "Adversary": [
+    12,
+    0
+   ],
+   "Artificial intelligence": [
+    12,
+    0
+   ],
+   "None": [
+    12,
+    0
+   ]
+  },
+  "combos": {
+   "total": 108,
+   "c": {
+    "Permitted within scope": 72,
+    "Held · authority required": 32,
+    "Prohibited by the model": 4
+   },
+   "list": [
+    [
+     "God — Father",
+     "RECEIVE",
+     "🟡"
+    ],
+    [
+     "God — Father",
+     "READOUT",
+     "🟡"
+    ],
+    [
+     "God — Son",
+     "RECEIVE",
+     "🟡"
+    ],
+    [
+     "God — Son",
+     "READOUT",
+     "🟡"
+    ],
+    [
+     "God — Holy Spirit",
+     "RECEIVE",
+     "🟡"
+    ],
+    [
+     "God — Holy Spirit",
+     "READOUT",
+     "🟡"
+    ],
+    [
+     "Person — Self",
+     "RESTRICT",
+     "🟡"
+    ],
+    [
+     "Person — Self",
+     "TRANSFORM",
+     "🟡"
+    ],
+    [
+     "Person — Self",
+     "AUTHORIZE",
+     "🟡"
+    ],
+    [
+     "Person — Self",
+     "SETTLE",
+     "🟡"
+    ],
+    [
+     "Other person",
+     "RESTRICT",
+     "🟡"
+    ],
+    [
+     "Other person",
+     "TRANSFORM",
+     "🟡"
+    ],
+    [
+     "Other person",
+     "AUTHORIZE",
+     "🟡"
+    ],
+    [
+     "Other person",
+     "SETTLE",
+     "🟡"
+    ],
+    [
+     "Community / Institution",
+     "RESTRICT",
+     "🟡"
+    ],
+    [
+     "Community / Institution",
+     "TRANSFORM",
+     "🟡"
+    ],
+    [
+     "Community / Institution",
+     "AUTHORIZE",
+     "🟡"
+    ],
+    [
+     "Community / Institution",
+     "SETTLE",
+     "🟡"
+    ],
+    [
+     "Adversary",
+     "SUPPLY",
+     "🟡"
+    ],
+    [
+     "Adversary",
+     "RESTRICT",
+     "🟡"
+    ],
+    [
+     "Adversary",
+     "COMPARE",
+     "🟡"
+    ],
+    [
+     "Adversary",
+     "TRANSFORM",
+     "🟡"
+    ],
+    [
+     "Adversary",
+     "RELATE",
+     "🟡"
+    ],
+    [
+     "Adversary",
+     "AUTHORIZE",
+     "🔴"
+    ],
+    [
+     "Adversary",
+     "SETTLE",
+     "🔴"
+    ],
+    [
+     "Artificial intelligence",
+     "RESTRICT",
+     "🟡"
+    ],
+    [
+     "Artificial intelligence",
+     "COMPARE",
+     "🟡"
+    ],
+    [
+     "Artificial intelligence",
+     "SELECT",
+     "🟡"
+    ],
+    [
+     "Artificial intelligence",
+     "TRANSFORM",
+     "🟡"
+    ],
+    [
+     "Artificial intelligence",
+     "RELATE",
+     "🟡"
+    ],
+    [
+     "Artificial intelligence",
+     "AUTHORIZE",
+     "🟡"
+    ],
+    [
+     "Artificial intelligence",
+     "SETTLE",
+     "🟡"
+    ],
+    [
+     "None",
+     "COMPARE",
+     "🟡"
+    ],
+    [
+     "None",
+     "SELECT",
+     "🟡"
+    ],
+    [
+     "None",
+     "AUTHORIZE",
+     "🔴"
+    ],
+    [
+     "None",
+     "SETTLE",
+     "🔴"
+    ]
+   ]
+  },
+  "stateBefore": "T0 / INPUT · NOT HIS OPERATION\nThe harsh word\n\nThe word arrives from outside the man. Receiving it is not yet his moral act.",
+  "stateAfter": "T0 / INPUT · NOT HIS OPERATION\nThe harsh word\n\nThe word arrives from outside the man. Receiving it is not yet his moral act.",
+  "stateUnchangedByAnyOperation": true,
+  "conditionInput": 0,
+  "gentle": [
+   "T0 / INPUT · NOT HIS OPERATION\nThe harsh word\n\nThe word arrives from outside the man. Receiving it is not yet his moral act.",
+   "T1 / B + PRIOR S\nMind reads; conscience weighs\n\nThe mind interprets the word and conscience weighs it. The current State colors that reading.",
+   "T2 / S + B + POSSIBLE OPERATIONS\nOptions become reachable\n\nTwo answers may be possible. Whether gentleness is actually on the table depends on State, Boundary, and grace. This draft places grace’s widening here; that placement remains an open ruling.",
+   "T3 / O · THE OPERATION\nThe man selects\n\nThe man is the agent; SELECT is the operation. The choice is real. The empty divine-lane box at t3 is a stated theological position, not a neutral result.",
+   "T4 / R · READOUT\nThe answer becomes visible\n\nThe gentle answer is spoken. Words and fruit become publicly readable; gentleness carries the Spirit’s signature · Gal 5:23.",
+   "T5 / T → NEW S\nHistory and a new State\n\nThe choice is a fact in history. State moves one step toward life; repetition can make gentleness a habit. The Father keeps the record."
+  ],
+  "harsh": [
+   "T0 / INPUT · NOT HIS OPERATION\nThe harsh word\n\nThe word arrives from outside the man. Receiving it is not yet his moral act.",
+   "T1 / B + PRIOR S\nMind reads; conscience weighs\n\nThe mind interprets the word and conscience weighs it. The current State colors that reading.",
+   "T2 / S + B + POSSIBLE OPERATIONS\nOptions become reachable\n\nTwo answers may be possible. Whether gentleness is actually on the table depends on State, Boundary, and grace. This draft places grace’s widening here; that placement remains an open ruling.",
+   "T3 / O · THE OPERATION\nThe man selects\n\nThe man is the agent; SELECT is the operation. The choice is real. The empty divine-lane box at t3 is a stated theological position, not a neutral result.",
+   "T4 / R · READOUT\nThe answer becomes visible\n\nThe harsh answer is spoken. Anger is stirred and anti-fruit becomes publicly readable · Prov 15:1.",
+   "T5 / T → NEW S\nHistory and a new State\n\nThe choice is a fact in history. State moves toward hardening. The Father still holds the record, the Son advocates, and the Spirit is grieved yet keeps convicting. The next gate is repent or defend."
+  ],
+  "sameUntilT3": true,
+  "historyKept": [
+   [
+    "Person — Self",
+    "SELECT",
+    "gentle"
+   ],
+   [
+    "Person — Self",
+    "SELECT",
+    "harsh"
+   ]
+  ],
+  "reset": "T0 / INPUT · NOT HIS OPERATION",
+  "historyAfterReset": 111,
+  "secondHarshIdenticalText": true,
+  "trialsAfterReload": 0
+ },
+ "spine": {
+  "labels": [
+   "01　Foundation",
+   "02　Axiom",
+   "03　Definition",
+   "04　Proposition",
+   "05　Dependency",
+   "06　Derivation",
+   "07　Evidence",
+   "08　Support",
+   "09　Challenge",
+   "10　Alternative",
+   "11　Interpretation",
+   "12　ORBITS check",
+   "13　Assessment"
+  ],
+  "questionsExact": true,
+  "parallelInOneRow": [
+   "09　Challenge",
+   "10　Alternative",
+   "11　Interpretation"
+  ],
+  "directionChangesOnlyText": true,
+  "premise": "Start by granting “God Is.” Ask what follows, and name every extra assumption.",
+  "circularBottomUpWarning": "Open entries · Foundation, Definition, Proposition, Dependency, Derivation, Evidence, Support, Challenge, Alternative, Interpretation, ORBITS check",
+  "allX": "All entries filled · independent verification pending",
+  "afterDefinitionChange": "All entries filled · independent verification pending",
+  "exampleKeptOwnDraft": "x",
+  "typed3000chars": {
+   "changes": 3000,
+   "exportBytes": 9459709,
+   "ready": "SPINE · Working record · 13 levels · Full input included in Source. Missing answers remain open."
+  },
+  "beforeunloadGuard": false,
+  "answersAfterReload": 0,
+  "fileInputsInSpineView": 0
+ },
+ "json_inputs": {
+  "malformed": {
+   "msg": "Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "ok": false
+  },
+  "array": {
+   "msg": "Choose a SPINE, simulation or ORBITS run JSON export.",
+   "ok": false
+  },
+  "nulls": {
+   "msg": "Choose a SPINE, simulation or ORBITS run JSON export.",
+   "ok": false
+  },
+  "number": {
+   "msg": "Choose a SPINE, simulation or ORBITS run JSON export.",
+   "ok": false
+  },
+  "twelve": {
+   "msg": "Expected 13 SPINE answers and questions.",
+   "ok": false
+  },
+  "nonstring": {
+   "msg": "Expected 13 SPINE answers and questions.",
+   "ok": false
+  },
+  "reordered": {
+   "msg": "Expected the 13 ordered SPINE levels.",
+   "ok": false
+  },
+  "badDirection": {
+   "msg": "A · 13 levels · Full input included in Source. Missing answers remain open.",
+   "ok": true
+  },
+  "standard": {
+   "msg": "SPINE · Working record · 13 levels · Full input included in Source. Missing answers remain open.",
+   "ok": true
+  },
+  "review": {
+   "msg": "A · 13 levels · Full input included in Source. Missing answers remain open.",
+   "ok": true
+  },
+  "trialsEmpty": {
+   "msg": "Complete a choice or check a permission first.",
+   "ok": false
+  },
+  "trialsBad": {
+   "msg": "Incomplete simulation entry.",
+   "ok": false
+  },
+  "run": {
+   "msg": "X · 13 levels · Full input included in Source. Missing answers remain open.",
+   "ok": true
+  },
+  "loops": {
+   "msg": "Choose a SPINE, simulation or ORBITS run JSON export.",
+   "ok": false
+  },
+  "dual": {
+   "msg": "Choose a SPINE, simulation or ORBITS run JSON export.",
+   "ok": false
+  },
+  "reportJsonBackIntoKit": {
+   "msg": "Choose a SPINE, simulation or ORBITS run JSON export.",
+   "ok": false
+  },
+  "reportFields": {
+   "answers": 13,
+   "top_down": 0,
+   "bottom_up": 0,
+   "depends_on": 0,
+   "record_ids": 0,
+   "arguments": 0,
+   "people": 0,
+   "spans": 0,
+   "recheck_queue": 0,
+   "review": {
+    "position": "Start with what the other person grants. Keep “God Is” out until the climb reaches it.",
+    "unknowns": "",
+    "next_test": "",
+    "reviewer": "",
+    "meaning": "",
+    "reflection": "",
+    "carry_line": ""
+   },
+   "history_keys": [
+    [
+     "review",
+     "object"
+    ],
+    [
+     "method_reviews",
+     3
+    ],
+    [
+     "change_log",
+     0
+    ],
+    [
+     "decision_history",
+     0
+    ]
+   ],
+   "source_text_is_json": true
+  },
+  "shell_roundtrip": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "shell_tampered": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "shell_tampered_answer": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "shell_missing": "Import blocked. Expected companion version orbits-companion/0.2.",
+  "shell_missing_answer": "Import blocked. Cannot read properties of undefined (reading 'digest')",
+  "errors": []
+ },
+ "run_import": {
+  "bad": [
+   "Import failed: Expected property name or '}' in JSON at position 1 (line 1 column 2)",
+   "SAMPLE-LAB-001"
+  ],
+  "noId": [
+   "Import failed: Missing required run_id. Load the blank run to see the working shape.",
+   "SAMPLE-LAB-001"
+  ],
+  "minimal": [
+   "",
+   "MIN"
+  ],
+  "junk": [
+   "Import failed: claims.map is not a function",
+   "JUNK"
+  ],
+  "afterJunk": 4313,
+  "afterReload": "SAMPLE-LAB-001",
+  "errors": []
+ },
+ "pdf": {
+  "spine_self": {
+   "ms": 303
+  },
+  "missing_answers": {
+   "ms": 238
+  },
+  "unicode_math": {
+   "ms": 252
+  },
+  "conflicting": {
+   "ms": 235
+  },
+  "long_unbroken": {
+   "ms": 256
+  },
+  "p25": {
+   "ms": 269
+  },
+  "p50": {
+   "ms": 313
+  },
+  "p100": {
+   "ms": 413
+  },
+  "big_history": {
+   "ms": 538
+  },
+  "sim": {
+   "ms": 272
+  },
+  "run": {
+   "ms": 244
+  }
+ }
+}

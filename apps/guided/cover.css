@@ -1,0 +1,28 @@
+.quiet.quiet.quiet.quiet{display:none!important}
+.cover{min-height:calc(100dvh - var(--topbar));display:flex;flex-direction:column;gap:30px;padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.cover-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:none;color:var(--dim);font-size:14px}.cover-top b{color:var(--gold);font-weight:700;letter-spacing:.32em}
+.cover-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:44px;align-items:center;flex:1}
+.cover h1{font-size:clamp(44px,6.6vw,104px);font-weight:700;line-height:.98;letter-spacing:-.045em}.cover h1.mid{font-size:clamp(38px,5vw,78px)}.cover h1.long{font-size:clamp(32px,3.7vw,56px);line-height:1.05}
+.cover-label{color:var(--gold);font-size:14px;font-weight:600;margin-bottom:8px}.cover h1+.cover-label{margin-top:34px}
+.cover-claim{font-size:clamp(23px,2.4vw,36px);line-height:1.22;font-weight:500;letter-spacing:-.015em;padding-left:20px;border-left:4px solid var(--gold);max-width:32ch;text-wrap:balance}.cover-claim.long{font-size:clamp(19px,1.8vw,26px);max-width:46ch}
+.cover-stand{margin-top:24px}.cover-stand span{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;font-size:18px;padding:7px 16px;border-radius:3px}
+.cover-orbit{width:100%;max-width:430px;justify-self:end}.cover-orbit .ring{fill:none;stroke:var(--gold);stroke-width:1.5}.cover-orbit .ring.inner{stroke:var(--blue)}
+.cover-orbit text{font:600 14px "Inter Tight","Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--deep)}.cover-orbit g circle{fill:var(--gold);stroke:var(--gold);stroke-width:1.5}.cover-orbit g.lens circle{fill:var(--blue);stroke:var(--blue)}
+.cover-orbit g.off circle{fill:var(--bg);stroke:var(--dim);stroke-dasharray:3 3}.cover-orbit g.off text{fill:var(--dim)}.cover-orbit .lens text{font-size:18px;font-weight:700}
+.cover-orbit .core{font-size:66px;font-weight:700;fill:var(--ink)}.cover-orbit .core-label{font-size:14px;fill:var(--dim)}
+.cover-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;font-size:17px;line-height:1.45}.cover-two ul{list-style:none;margin:0;padding:0}.cover-two li{padding:9px 0;border-top:1px solid var(--line)}
+.cover-facts{display:flex;flex-wrap:wrap;gap:20px 52px;margin:0;padding-top:20px;border-top:1px solid var(--line)}.cover-facts dt{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.03em}.cover-facts dd{margin:6px 0 0;color:var(--dim);font-size:14px}
+.cover-foot{color:var(--dim);font-size:13px;max-width:none}.cover .actions{margin:0}
+@media screen and (max-width:820px){.cover-main{grid-template-columns:minmax(0,1fr)}.cover-orbit{justify-self:center;max-width:300px}.cover{min-height:0}.cover-facts{display:grid;grid-template-columns:1fr 1fr}}
+.level.unanswered .level-name{color:var(--dim)}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@media print{
+ .cover{page:cover;--bg:oklch(0.13 0.016 265);--deep:oklch(0.13 0.016 265);--ink:oklch(0.97 0.005 90);--dim:oklch(0.78 0.015 260);--line:oklch(0.36 0.02 260);--gold:oklch(0.80 0.12 85);--blue:oklch(0.74 0.12 250);
+  background:var(--bg);color:var(--ink);box-sizing:border-box;height:100vh;min-height:0;padding:17mm 16mm 13mm!important;margin:0;border:0;gap:8mm;overflow:hidden!important;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .cover *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.cover-main{grid-template-columns:minmax(0,1fr) 58mm;gap:8mm}
+ .cover h1{font-size:46pt;color:var(--ink)}.cover h1.mid{font-size:35pt}.cover h1.long{font-size:25pt}.cover-claim{font-size:18pt}.cover-claim.long{font-size:13.5pt}.cover-two{font-size:11.5pt;gap:9mm}.cover-stand span{font-size:12.5pt}.cover-facts{gap:5mm 11mm}.cover-facts dt{font-size:27pt}.cover-facts dd,.cover-foot,.cover-top,.cover-label{font-size:9.5pt}
+ .level-list details.level.unanswered{break-before:auto!important;break-inside:avoid!important}.level-list details.level:not(.unanswered)+details.level.unanswered{break-before:page!important}
+ body.filled #order-section{display:none!important}
+}
+@media print{body.filled .level-list details.level.level.level{break-before:auto!important;break-inside:auto!important}body.filled .level>summary,body.filled .level-body h4,body.filled .prose h5{break-after:avoid!important}body.filled .prose .labelled{break-inside:avoid}}
+@media print{body.filled .level-body>:first-child,body.filled .level-body .question-list,body.filled .level-body .question-list li{break-after:avoid!important;break-inside:avoid}}

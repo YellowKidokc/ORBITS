@@ -1,0 +1,426 @@
+{
+ "modus_ponens": {
+  "args": [
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "contrapositive_equivalent": {
+  "args": [
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "affirming_consequent": {
+  "args": [
+   [
+    "boolean",
+    false,
+    "At least one assignment satisfies the premises and defeats the conclusion."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "circular": {
+  "args": [
+   [
+    "boolean",
+    false,
+    "The conclusion repeats a premise. No independent justification has been checked."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "circular_two_step": {
+  "args": [
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "circular_disguised": {
+  "args": [
+   [
+    "boolean",
+    false,
+    "The conclusion repeats a premise. No independent justification has been checked."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "contradictory_premises": {
+  "args": [
+   [
+    "boolean",
+    false,
+    "The premises conflict. No assignment satisfies them."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "clock": {
+  "args": [
+   [
+    "clock",
+    true,
+    "The stated order follows from the supplied same-day clock readings."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "clock_paraphrase": {
+  "args": [
+   [
+    "clock",
+    true,
+    "The stated order follows from the supplied same-day clock readings."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "clock_prose": {
+  "args": [
+   [
+    "open",
+    false,
+    "No explicit conclusion identified. Mark its wording or document why none is required."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "irrelevant_times": {
+  "args": [
+   [
+    "clock",
+    false,
+    "The stated order conflicts with the recorded times."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "joint_conflict": {
+  "args": [
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ],
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ]
+  ],
+  "joint": [
+   false,
+   "The premises conflict. No assignment satisfies them."
+  ]
+ },
+ "joint_circle": {
+  "args": [
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ],
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ]
+  ],
+  "joint": [
+   true,
+   "Every assignment satisfying the stated premises also satisfies the conclusion."
+  ]
+ },
+ "mixed": {
+  "args": [
+   [
+    "boolean",
+    true,
+    "Every assignment satisfying the stated premises also satisfies the conclusion."
+   ],
+   [
+    "open",
+    false,
+    "No explicit conclusion identified. Mark its wording or document why none is required."
+   ]
+  ],
+  "joint": [
+   false,
+   "Check dependencies and possible conflicts across the reviewed arguments. A local decision alone cannot establish joint consistency."
+  ]
+ },
+ "prose_all": {
+  "args": [
+   [
+    "open",
+    false,
+    "No supported mechanical rule covers this full passage. Check the stated conclusion against the evidence."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "prose_some": {
+  "args": [
+   [
+    "open",
+    false,
+    "No supported mechanical rule covers this full passage. Check the stated conclusion against the evidence."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "prose_missing": {
+  "args": [
+   [
+    "open",
+    false,
+    "No supported mechanical rule covers this full passage. Check the stated conclusion against the evidence."
+   ]
+  ],
+  "joint": [
+   true,
+   "One argument. No cross-argument conclusion requested."
+  ]
+ },
+ "lexicon_hits": {
+  "all": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Quantifiers · Which members and how many? (Starter)"
+  ],
+  "some": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Quantifiers · Which members and how many? (Starter)"
+  ],
+  "must": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Modality · Possibility, permission, ability or obligation? (Starter)"
+  ],
+  "may": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Modality · Possibility, permission, ability or obligation? (Starter)"
+  ],
+  "necessary": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Necessity and sufficiency · Which way does implication run? (Starter)"
+  ],
+  "sufficient": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Necessity and sufficiency · Which way does implication run? (Starter)"
+  ],
+  "before": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Temporality · What order or interval is specified? (Starter)"
+  ],
+  "after": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Temporality · What order or interval is specified? (Starter)"
+  ],
+  "proves": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Evidence · How strong is the inference? (Starter)",
+   "Commitment · Whose claim is this? Check negation, quotation and evidential support. (Wording review)"
+  ],
+  "suggests": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Evidence · How strong is the inference? (Starter)",
+   "Proposition · Whose commitment is being reported? (Force pair 04)"
+  ],
+  "causes": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Causality · Cause, enablement, prevention or sequence? (Starter)"
+  ],
+  "correlates": [
+   "Attribution · What does the speaker endorse or only report? (Starter)"
+  ],
+  "is": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Identity · Identity, attribution, comparison or membership? (Starter)"
+  ],
+  "resembles": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Identity · Identity, attribution, comparison or membership? (Starter)",
+   "Comparison · Relative to which reference? (Starter)",
+   "Interpretation · Which differences remain after mapping the properties? (Force pair 11)"
+  ],
+  "only": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Exclusivity · What is excluded and where is the focus? (Starter)",
+   "Presupposition · What background is taken for granted? (Starter)"
+  ],
+  "unless": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Conditionality · Which clause is required and in which direction? (Starter)"
+  ],
+  "except": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Exceptions · Which cases fall outside scope? (Starter)"
+  ],
+  "never": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Negation · Which proposition is denied? (Starter)",
+   "Frequency · Over which opportunities or time period? (Starter)"
+  ],
+  "not": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Negation · Which proposition is denied? (Starter)"
+  ],
+  "every": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Quantifiers · Which members and how many? (Starter)"
+  ],
+  "cannot": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Negation · Which proposition is denied? (Starter)"
+  ],
+  "could": [
+   "Attribution · What does the speaker endorse or only report? (Starter)",
+   "Modality · Possibility, permission, ability or obligation? (Starter)"
+  ]
+ },
+ "lexicon_size": 169,
+ "guided_two": {
+  "A1": [
+   "fork:Only if",
+   "fork:before",
+   "fork:must",
+   "fork:not",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung"
+  ],
+  "A2": [
+   "fork:All",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung",
+   "rung"
+  ],
+  "J": [
+   "pair",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint",
+   "joint"
+  ],
+  "jointBlocked": true
+ },
+ "junk_support": {
+  "done": true,
+  "answer": {
+   "choice": "Supported within scope",
+   "evidence": "x",
+   "reason": "x",
+   "authority": "Reviewer",
+   "event": 0
+  }
+ },
+ "grade": {
+  "over": "Overstatement",
+  "under": "Understatement",
+  "aligned": "Aligned",
+  "diffRel": "Different relationship"
+ },
+ "levels": [
+  "Tentative possibility",
+  "Plausible",
+  "Supported",
+  "Established within scope",
+  "Conclusive within scope"
+ ],
+ "modes": [
+  "Same relation and scope",
+  "Different relationship",
+  "Scope mismatch",
+  "Incomparable",
+  "No applicable assertion"
+ ],
+ "replay": true,
+ "tampered": "Check argument spans and titles.",
+ "long200k": {
+  "chars": 204000,
+  "ms": 102,
+  "notes": 12000,
+  "exportMB": 3.5
+ }
+}

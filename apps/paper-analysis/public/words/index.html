@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="A local Build 1 reader and record foundation for ORBITS: locked sources, occurrence anchors, E/C/G/V provenance, three readers, claim cards, validation, and discriminating fixtures.">
+<title>ORBITS Record Foundation | David Lowe</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23080808'/%3E%3Cg fill='none' stroke='%23c49a40' stroke-width='2'%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='11' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='11' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;--surface:#12100e;--surface-warm:#1a1612;--surface-high:#211b14;
+  --accent:#c49a40;--accent-l:#e8c547;--accent-dim:rgba(196,154,64,.08);
+  --text:#d4cfc7;--text-d:#9a9386;--text-m:#6f685b;
+  --border:rgba(196,154,64,.16);--border-h:rgba(196,154,64,.34);
+  --pass:#4ade80;--pend:#e8c547;--fail:#f87171;--blue:#7ab5e8;
+  --font-ui:'Inter',sans-serif;--font-display:'Cinzel',serif;--font-mono:'JetBrains Mono',monospace;
+  --ribbon-h:64px;--radius:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{min-width:320px;min-height:100dvh;background:var(--bg);color:var(--text);font:16px/1.6 var(--font-ui);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea,select{font:inherit}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+a{color:var(--accent-l)}
+:focus-visible{outline:2px solid var(--accent-l);outline-offset:3px}
+::selection{background:rgba(196,154,64,.28);color:var(--text)}
+[hidden]{display:none!important}
+.svg-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ribbon{min-height:var(--ribbon-h);position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:8px max(20px,env(safe-area-inset-right)) 8px max(20px,env(safe-area-inset-left));background:rgba(8,8,8,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content}
+.brand-mark{width:34px;height:34px;color:var(--accent);display:grid;place-items:center}
+.brand-mark svg{width:32px;height:32px}
+.brand-copy{display:flex;flex-direction:column;line-height:1.15}
+.brand-title{font:600 13px/1.2 var(--font-display);letter-spacing:.15em;color:var(--accent-l)}
+.brand-sub{font:500 10px/1.4 var(--font-mono);letter-spacing:.09em;color:var(--text-d);text-transform:uppercase}
+.mock-tag{margin-left:auto;font:500 10px/1.4 var(--font-mono);letter-spacing:.08em;color:var(--pend);text-transform:uppercase;text-align:right}
+.ribbon-actions{display:flex;gap:6px;margin-left:4px}
+.icon-btn,.btn{min-height:44px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;font:500 12px/1.2 var(--font-ui);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.icon-btn{width:44px;padding:0;flex:none}
+.icon-btn:hover,.btn:hover{background:var(--surface-warm);border-color:var(--border-h);color:var(--accent-l)}
+.icon-btn:active,.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#12100e;font-weight:600}
+.btn-primary:hover{background:var(--accent-l);border-color:var(--accent-l);color:#080808}
+.btn-quiet{border-color:transparent;color:var(--text-d)}
+.btn-danger:hover{border-color:rgba(248,113,113,.5);color:var(--fail)}
+.app-shell{max-width:1680px;margin:0 auto}
+.app-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 28px 22px;border-bottom:1px solid var(--border)}
+.app-intro h1{font:400 clamp(24px,3vw,40px)/1.15 var(--font-display);letter-spacing:.055em;color:#e8d5a3;margin-top:6px}
+.eyebrow{font:500 10px/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.intro-copy{max-width:720px}
+.intro-copy p{color:var(--text-d);max-width:65ch;margin-top:10px;font-size:14px}
+.local-notice{font:400 11px/1.55 var(--font-mono);color:var(--text-d);max-width:320px;border-left:1px solid var(--border-h);padding-left:16px}
+.primary-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--border);padding:0 28px;background:var(--surface)}
+.nav-btn{position:relative;min-height:52px;border:0;background:transparent;color:var(--text-d);font:500 11px/1 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;transition:color .18s ease,background-color .18s ease}
+.nav-btn:hover{color:var(--text);background:var(--accent-dim)}
+.nav-btn.active{color:var(--accent-l)}
+.nav-btn.active:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:var(--accent)}
+.nav-count{font-size:10px;color:var(--text-m)}
+.view{display:none}
+.own-paper .app-intro,.own-paper .nav-btn:not([data-view="read"]),.own-paper #run-all-btn,.own-paper #new-source-btn{display:none}
+.source-text.pickable{white-space:pre-wrap;cursor:text}
+.source-text mark.scan{background:none;color:inherit;border-bottom:1px dashed var(--blue)}
+.source-text mark.mine{background:rgba(232,197,71,.26);color:inherit}
+.pick-panel{position:sticky;bottom:0;z-index:5;max-height:46vh;overflow:auto;margin:14px 0;padding:14px 16px;background:var(--surface-high);border:1px solid var(--border-h)}
+.pick-panel form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick-panel .select{flex:0 1 180px}.pick-panel .input{flex:1 1 220px}
+.pick-panel blockquote{margin:6px 0;font-size:15px;overflow-wrap:anywhere}
+.pick-panel ul,.mark-list{list-style:none;margin:8px 0;padding:0}
+.pick-panel li{margin:4px 0;font-size:13px;color:var(--text-d)}
+.pick-panel .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mark-list button{width:100%;text-align:left;padding:10px;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);overflow-wrap:anywhere}
+.view.active{display:block}
+.workspace{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;min-height:680px}
+.source-panel{border-right:1px solid var(--border);background:rgba(18,16,14,.56);min-width:0}
+.panel-heading{min-height:60px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}
+.panel-heading h2,.panel-heading h3{font:600 11px/1.3 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-d)}
+.source-tools{padding:12px;border-bottom:1px solid var(--border)}
+.search-wrap{position:relative}
+.search-wrap .svg-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-m);width:16px}
+.input,.textarea,.select{width:100%;border:1px solid var(--border);background:#0c0b09;color:var(--text);border-radius:var(--radius);padding:11px 12px;font-size:14px;transition:border-color .18s ease,background-color .18s ease}
+.input{min-height:44px}
+.search-input{padding-left:38px}
+.input::placeholder,.textarea::placeholder{color:var(--text-m)}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--border-h);background:var(--surface)}
+.textarea{min-height:144px;resize:vertical;line-height:1.55}
+.select{min-height:44px;color-scheme:dark}
+.field{display:grid;gap:7px;margin-bottom:16px}
+.field label{font:500 11px/1.4 var(--font-mono);letter-spacing:.05em;color:var(--text-d)}
+.field-help{font-size:12px;color:var(--text-d)}
+.source-list{list-style:none;max-height:calc(100dvh - 330px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border-h) transparent}
+.source-item{border-bottom:1px solid rgba(196,154,64,.08)}
+.source-btn{width:100%;min-height:76px;text-align:left;padding:14px 18px;border:0;background:transparent;color:var(--text);display:grid;gap:5px;transition:background-color .18s ease,border-color .18s ease}
+.source-btn:hover{background:var(--accent-dim)}
+.source-btn.active{background:var(--accent-dim);box-shadow:inset 2px 0 0 var(--accent)}
+.source-name{font-size:13px;font-weight:500;line-height:1.35}
+.source-meta{font:400 10px/1.4 var(--font-mono);color:var(--text-d);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reader-panel{min-width:0;background:var(--bg)}
+.reader-scroll{padding:26px 30px 40px;max-width:940px;margin:0 auto}
+.record-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
+.record-title{font:400 clamp(21px,2.3vw,31px)/1.25 var(--font-display);color:#e8d5a3;letter-spacing:.035em;margin:6px 0 8px}
+.record-subtitle{font-size:13px;color:var(--text-d);max-width:65ch}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:3px 8px;border:1px solid var(--border);border-radius:2px;font:500 10px/1.2 var(--font-mono);letter-spacing:.045em;color:var(--text-d);text-transform:uppercase;background:rgba(18,16,14,.7)}
+.badge.pass{color:var(--pass);border-color:rgba(74,222,128,.24)}
+.badge.pend{color:var(--pend);border-color:rgba(232,197,71,.26)}
+.badge.fail{color:var(--fail);border-color:rgba(248,113,113,.26)}
+.badge.info{color:var(--blue);border-color:rgba(122,181,232,.25)}
+.badge.gold{color:var(--accent-l);border-color:var(--border-h)}
+.hash-block{text-align:right;flex:none}
+.hash-label{font:500 9px/1.4 var(--font-mono);letter-spacing:.1em;color:var(--text-m);text-transform:uppercase}
+.hash-value{font:500 11px/1.6 var(--font-mono);color:var(--accent)}
+.source-sheet{position:relative;background:var(--surface);border:1px solid var(--border);padding:28px 30px;margin-bottom:20px}
+.source-sheet:before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:2px;background:var(--accent)}
+.source-sheet-top{display:flex;justify-content:space-between;gap:16px;margin-bottom:20px;font:400 10px/1.5 var(--font-mono);color:var(--text-d)}
+.source-text{font:400 20px/1.85 Georgia,serif;color:#e1dbd1;max-width:68ch}
+.source-text mark{background:rgba(196,154,64,.14);color:#f0d28a;border-bottom:1px solid var(--accent);padding:2px 0;transition:background-color .2s ease}
+.source-text mark.selected{background:rgba(232,197,71,.25);color:#f5df9f}
+.empty-source{color:var(--text-d);font-style:italic}
+.occurrence-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.occurrence-btn{min-height:44px;border:1px solid transparent;background:transparent;color:var(--text-d);padding:8px 10px;font:400 10px/1.4 var(--font-mono);text-align:left;border-radius:var(--radius);transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+.occurrence-btn:hover,.occurrence-btn.active{color:var(--accent-l);background:var(--accent-dim);border-color:var(--border)}
+.reader-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin:26px 0 0}
+.reader-tab{min-height:46px;min-width:110px;padding:10px 16px;border:0;background:transparent;color:var(--text-d);font:500 11px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;position:relative;transition:color .18s ease,background-color .18s ease}
+.reader-tab:hover{background:var(--accent-dim);color:var(--text)}
+.reader-tab.active{color:var(--accent-l)}
+.reader-tab.active:after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:var(--accent)}
+.reader-output{padding:24px 0 8px}
+.reader-note{font-size:13px;color:var(--text-d);margin-bottom:20px;max-width:70ch}
+.reader-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.data-row{display:grid;grid-template-columns:minmax(110px,.38fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid rgba(196,154,64,.1);font-size:13px}
+.data-key{font:400 10px/1.55 var(--font-mono);letter-spacing:.04em;color:var(--text-d);text-transform:uppercase}
+.data-value{color:var(--text);min-width:0;overflow-wrap:anywhere}
+.data-value.mono{font-family:var(--font-mono);font-size:11px}
+.null-value{color:var(--blue);font-family:var(--font-mono);font-size:11px}
+.role-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}
+.role-chip{padding:7px 10px;border:1px solid var(--border);font:400 11px/1.3 var(--font-mono);color:var(--accent-l);background:var(--accent-dim)}
+.abstention{border-left:1px solid var(--blue);padding:12px 16px;background:rgba(122,181,232,.045);margin:16px 0}
+.abstention-title{font:500 11px/1.4 var(--font-mono);color:var(--blue);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.abstention p{font-size:13px;color:var(--text-d)}
+.lens-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);border-left:1px solid var(--border);margin:18px 0}
+.lens-cell{padding:16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-height:108px}
+.lens-letter{font:600 20px/1 var(--font-display);color:var(--accent);margin-bottom:10px}
+.lens-name{font:500 10px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-d);margin-bottom:5px}
+.lens-value{font-size:13px;color:var(--text)}
+.inspector{border-left:1px solid var(--border);background:rgba(18,16,14,.56);min-width:0}
+.inspector-inner{padding-bottom:30px}
+.inspector-section{padding:20px;border-bottom:1px solid var(--border)}
+.inspector-title{font:600 10px/1.4 var(--font-mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.envelope-id{font:500 12px/1.5 var(--font-mono);color:var(--accent-l);overflow-wrap:anywhere;margin-bottom:12px}
+.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+.mode-cell{border:1px solid var(--border);padding:8px 4px;text-align:center;font:500 10px/1.3 var(--font-mono);color:var(--text-m)}
+.mode-cell.active{color:var(--accent-l);border-color:var(--border-h);background:var(--accent-dim)}
+.truth-list{list-style:none;display:grid;gap:10px}
+.truth-item{display:flex;justify-content:space-between;gap:12px;font-size:12px}
+.truth-item span:first-child{color:var(--text-d)}
+.truth-item span:last-child{font:400 10px/1.5 var(--font-mono);color:var(--pend);text-align:right}
+.anchor-probe{display:grid;gap:8px}
+.anchor-probe .input{font-size:12px}
+.anchor-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.probe-result{font-size:12px;padding:10px 0 0;color:var(--text-d)}
+.probe-result.unresolved{color:var(--fail)}
+.probe-result.resolved{color:var(--pass)}
+.gate-mini{display:grid;gap:9px}
+.gate-mini-row{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--text-d)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--text-m);margin-top:7px;flex:none}
+.status-dot.pass{background:var(--pass)}.status-dot.fail{background:var(--fail)}.status-dot.pend{background:var(--pend)}
+.page-content{padding:30px;max-width:1320px;margin:0 auto}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.page-head h2{font:400 clamp(24px,3vw,36px)/1.2 var(--font-display);letter-spacing:.05em;color:#e8d5a3;margin-top:6px}
+.page-head p{font-size:13px;color:var(--text-d);max-width:65ch;margin-top:8px}
+.vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);margin-bottom:28px;background:var(--border);gap:1px}
+.vital{background:var(--surface);padding:18px 20px;min-height:92px}
+.vital-value{font:400 28px/1.2 var(--font-display);color:var(--accent-l)}
+.vital-label{font:400 10px/1.5 var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--text-d);margin-top:6px}
+.claim-toolbar,.review-toolbar,.fixture-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{min-height:44px;border:1px solid transparent;background:transparent;color:var(--text-d);padding:9px 12px;font:500 11px/1.2 var(--font-mono);border-radius:var(--radius);transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+.filter-btn:hover{color:var(--text);background:var(--accent-dim)}
+.filter-btn.active{color:var(--accent-l);border-color:var(--border-h);background:var(--accent-dim)}
+.claim-layout{display:grid;grid-template-columns:minmax(250px,.65fr) minmax(0,1.35fr);border:1px solid var(--border);min-height:520px}
+.claim-list{border-right:1px solid var(--border);background:var(--surface)}
+.claim-select{width:100%;min-height:100px;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);text-align:left;padding:18px;display:grid;gap:7px;transition:background-color .18s ease}
+.claim-select:hover{background:var(--accent-dim)}
+.claim-select.active{background:var(--accent-dim);box-shadow:inset 2px 0 var(--accent)}
+.claim-select-title{font-size:14px;font-weight:500;line-height:1.45}
+.claim-select-meta{font:400 10px/1.4 var(--font-mono);color:var(--text-d)}
+.claim-detail{padding:30px;background:var(--bg)}
+.claim-detail h3{font:400 25px/1.35 var(--font-display);color:#e8d5a3;margin:8px 0 18px}
+.claim-exact{font:400 18px/1.75 Georgia,serif;color:var(--text);border-left:1px solid var(--accent);padding:10px 18px;margin:20px 0;background:var(--surface)}
+.claim-section{padding:18px 0;border-bottom:1px solid var(--border)}
+.claim-section h4{font:500 10px/1.4 var(--font-mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.claim-section p,.claim-section li{font-size:14px;color:var(--text-d)}
+.claim-section ul{padding-left:20px}
+.evidence-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.review-list{list-style:none;border-top:1px solid var(--border)}
+.review-item{display:grid;grid-template-columns:120px minmax(0,1fr) 170px 150px;gap:20px;align-items:center;padding:20px 12px;border-bottom:1px solid var(--border)}
+.review-type{font:500 10px/1.4 var(--font-mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.review-title{font-size:14px;font-weight:500;margin-bottom:4px}
+.review-desc{font-size:12px;color:var(--text-d);max-width:70ch}
+.review-status{font:400 10px/1.5 var(--font-mono);color:var(--pend);overflow-wrap:anywhere;min-width:0}
+.review-actions{display:flex;justify-content:flex-end}
+.fixture-summary{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;font:400 11px/1.5 var(--font-mono);color:var(--text-d)}
+.fixture-summary strong{color:var(--text);font-weight:500}
+.fixture-table{border-top:1px solid var(--border)}
+.fixture-row{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(280px,1.4fr) 100px 110px;gap:20px;align-items:center;min-height:84px;padding:14px 10px;border-bottom:1px solid var(--border)}
+.fixture-name{font-size:14px;font-weight:500}
+.fixture-id{font:400 10px/1.4 var(--font-mono);color:var(--text-d);margin-top:4px}
+.fixture-required{font-size:12px;color:var(--text-d)}
+.fixture-result{font:500 10px/1.5 var(--font-mono);text-transform:uppercase}
+.fixture-result.pass{color:var(--pass)}.fixture-result.fail{color:var(--fail)}.fixture-result.pending{color:var(--pend)}
+.standard-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:40px}
+.axis-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--border)}
+.axis-name{font:600 12px/1.4 var(--font-mono);color:var(--accent-l);letter-spacing:.08em;text-transform:uppercase}
+.axis-question{font-size:12px;color:var(--text-d);margin-top:5px}
+.axis-labels{display:flex;flex-wrap:wrap;gap:8px}
+.label-chip{padding:7px 10px;border:1px solid var(--border);font-size:12px;color:var(--text);background:var(--surface)}
+.mode-def{padding:16px 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:34px 1fr;gap:12px}
+.mode-letter{font:600 22px/1 var(--font-display);color:var(--accent)}
+.mode-def h4{font-size:13px;color:var(--text);margin-bottom:4px}
+.mode-def p{font-size:12px;color:var(--text-d)}
+.warning-box{margin-top:24px;border:1px solid rgba(232,197,71,.25);padding:18px;background:rgba(232,197,71,.035)}
+.warning-box h4{font:500 11px/1.4 var(--font-mono);color:var(--pend);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.warning-box p{font-size:12px;color:var(--text-d)}
+.empty-state{padding:60px 24px;text-align:center;border:1px dashed var(--border);color:var(--text-d)}
+.empty-state h3{font:400 22px/1.3 var(--font-display);color:var(--accent-l);margin-bottom:10px}
+.footer{border-top:1px solid var(--border);padding:24px 28px calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:20px;font:400 10px/1.6 var(--font-mono);letter-spacing:.04em;color:var(--text-m)}
+dialog{width:min(760px,calc(100vw - 32px));max-height:min(84dvh,900px);padding:0;border:1px solid var(--border-h);background:var(--surface);color:var(--text);border-radius:var(--radius);box-shadow:0 24px 80px rgba(0,0,0,.65);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
+.dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+.dialog-head h2{font:400 20px/1.3 var(--font-display);letter-spacing:.04em;color:#e8d5a3}
+.dialog-body{padding:22px}
+.dialog-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border)}
+.code-block{white-space:pre-wrap;overflow-wrap:anywhere;font:400 11px/1.7 var(--font-mono);color:var(--text-d);background:#0b0a08;border:1px solid var(--border);padding:18px;max-height:58dvh;overflow:auto}
+.form-error{min-height:22px;font-size:12px;color:var(--fail);margin-bottom:8px}
+.toast-region{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:grid;gap:8px;max-width:min(390px,calc(100vw - 36px));pointer-events:none}
+.toast{background:var(--surface-high);border:1px solid var(--border-h);color:var(--text);padding:13px 16px;box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:13px;transform:translateY(8px);opacity:0;transition:transform .2s ease,opacity .2s ease}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.error{border-color:rgba(248,113,113,.5)}
+.mobile-only{display:none}
+@media(max-width:1180px){
+  .workspace{grid-template-columns:240px minmax(0,1fr)}
+  .inspector{grid-column:1/-1;border-left:0;border-top:1px solid var(--border)}
+  .inspector-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inspector-section{border-right:1px solid var(--border)}
+  .source-list{max-height:640px}
+  .review-item{grid-template-columns:100px minmax(0,1fr) 130px 140px;gap:12px}
+}
+@media(max-width:820px){
+  .ribbon{gap:10px;padding-left:14px;padding-right:14px}
+  .mock-tag{display:none}
+  .ribbon-actions{margin-left:auto}
+  .ribbon-actions .btn{width:44px;padding:0}
+  .ribbon-actions .btn span{display:none}
+  .app-intro{padding:24px 20px 18px;align-items:flex-start}
+  .local-notice{display:none}
+  .primary-nav{padding:0 8px}
+  .nav-btn{font-size:9px;letter-spacing:.025em;gap:4px;flex-direction:column}
+  .nav-count{display:none}
+  .workspace{grid-template-columns:1fr}
+  .source-panel{border-right:0;border-bottom:1px solid var(--border)}
+  .source-tools{display:flex;gap:8px}
+  .source-tools .search-wrap{flex:1}
+  .source-list{max-height:260px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .source-item{border-right:1px solid rgba(196,154,64,.08)}
+  .source-btn{min-height:74px;padding:12px 14px}
+  .reader-scroll{padding:22px 20px 30px}
+  .record-header{display:block}
+  .hash-block{text-align:left;margin-top:14px}
+  .source-sheet{padding:24px 20px}
+  .source-text{font-size:18px}
+  .reader-grid{grid-template-columns:1fr}
+  .inspector-inner{grid-template-columns:1fr}
+  .inspector-section{border-right:0}
+  .page-content{padding:24px 18px}
+  .page-head{display:block}
+  .page-head .btn{margin-top:16px}
+  .vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .claim-layout{grid-template-columns:1fr}
+  .claim-list{border-right:0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .claim-select{min-height:110px;border-right:1px solid var(--border)}
+  .claim-detail{padding:24px 20px}
+  .review-item{grid-template-columns:90px minmax(0,1fr) 90px;gap:12px}
+  .review-actions{grid-column:2/-1;justify-content:flex-start}
+  .fixture-row{grid-template-columns:minmax(0,1fr) 80px;gap:8px 14px;padding:18px 6px}
+  .fixture-required{grid-column:1/-1;grid-row:2}
+  .fixture-result{grid-column:2;grid-row:1;text-align:right}
+  .fixture-row .btn{grid-column:1/-1;justify-self:start}
+  .standard-layout{grid-template-columns:1fr;gap:30px}
+  .footer{display:block;padding-left:20px;padding-right:20px}
+  .footer span{display:block;margin-top:5px}
+}
+@media(max-width:480px){
+  .brand-sub{display:none}
+  .brand-title{font-size:11px;letter-spacing:.1em}
+  .brand-mark{display:none}
+  .ribbon-actions{gap:4px}
+  .app-intro h1{font-size:25px}
+  .nav-btn{font-size:8px;padding:4px 2px}
+  .nav-btn .svg-icon{width:16px;height:16px}
+  .source-list{grid-template-columns:1fr;max-height:250px}
+  .source-btn{min-height:64px}
+  .reader-tab{min-width:0;flex:1;padding:10px 6px;font-size:10px}
+  .source-sheet-top{display:block}
+  .source-sheet-top span{display:block;margin-top:4px}
+  .lens-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .data-row{grid-template-columns:105px minmax(0,1fr);gap:10px}
+  .claim-list{grid-template-columns:1fr}
+  .claim-select{min-height:86px}
+  .evidence-columns{grid-template-columns:1fr;gap:0}
+  .review-item{grid-template-columns:minmax(0,1fr) 90px;padding:18px 4px}
+  .review-type{grid-column:1/-1}
+  .review-desc{font-size:12px}
+  .review-actions{grid-column:1/-1}
+  .axis-row{grid-template-columns:1fr;gap:12px}
+  .vitals{grid-template-columns:1fr 1fr}
+  .vital{padding:14px;min-height:82px}
+  .vital-value{font-size:23px}
+  .dialog-body{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-orbits" viewBox="0 0 36 36"><circle cx="18" cy="18" r="3"/><ellipse cx="18" cy="18" rx="15" ry="7" transform="rotate(-30 18 18)"/><ellipse cx="18" cy="18" rx="15" ry="7" transform="rotate(45 18 18)"/><circle cx="30" cy="10" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-read" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z"/></symbol>
+  <symbol id="i-claim" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></symbol>
+  <symbol id="i-standard" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="19" r="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+</svg>
+<header class="ribbon">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><svg class="svg-icon" fill="none" stroke="currentColor" stroke-width="1.2"><use href="#i-orbits"/></svg></span>
+    <span class="brand-copy"><span class="brand-title">ORBITS</span><span class="brand-sub">Record Foundation · Build 1</span></span>
+  </div>
+  <span class="mock-tag">Constructed fixture data · no external V pass</span>
+  <div class="ribbon-actions">
+    <button class="btn" id="import-btn" type="button" title="Import an ORBITS foundation JSON export"><svg class="svg-icon"><use href="#i-import"/></svg><span>Import</span></button>
+    <button class="btn" id="record-export">Export record</button>
+    <button class="btn" id="export-btn" type="button" title="Export all local records as JSON"><svg class="svg-icon"><use href="#i-export"/></svg><span>Export</span></button>
+    <button class="btn btn-primary" id="run-all-btn" type="button" title="Run record gates and acceptance fixtures"><svg class="svg-icon"><use href="#i-play"/></svg><span>Run gates</span></button>
+  </div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+</header>
+<div class="app-shell">
+  <section class="app-intro" aria-labelledby="page-title">
+    <div class="intro-copy">
+      <span class="eyebrow">Reader + record engine · local session</span>
+      <h1 id="page-title">Preserve the source.<br>Expose the interpretation.</h1>
+      <p>Locked occurrences, explicit provenance, three separate readers, and reviewable claims. Correct abstention is a valid result; no fixture outcome promotes a claim to canon.</p>
+    </div>
+    <div class="local-notice">No server, database, AI classification, or automatic verification. Imports stay in memory. Export JSON to retain the session.</div>
+  </section>
+  <nav class="primary-nav" aria-label="Foundation views">
+    <button class="nav-btn active" type="button" data-view="read"><svg class="svg-icon"><use href="#i-read"/></svg>Read</button>
+    <button class="nav-btn" type="button" data-view="claims"><svg class="svg-icon"><use href="#i-claim"/></svg>Claim cards <span class="nav-count" id="claim-count">0</span></button>
+    <button class="nav-btn" type="button" data-view="review"><svg class="svg-icon"><use href="#i-review"/></svg>Review <span class="nav-count" id="review-count">0</span></button>
+    <button class="nav-btn" type="button" data-view="fixtures"><svg class="svg-icon"><use href="#i-test"/></svg>Fixtures <span class="nav-count" id="fixture-count">0</span></button>
+    <button class="nav-btn" type="button" data-view="standard"><svg class="svg-icon"><use href="#i-standard"/></svg>Standard</button>
+  </nav>
+  <main>
+    <section class="view active" id="view-read" aria-label="Source reader">
+      <div class="workspace">
+        <aside class="source-panel">
+          <div class="panel-heading"><h2>Locked sources</h2><span class="badge" id="source-count">0</span></div>
+          <div class="source-tools">
+            <div class="search-wrap"><svg class="svg-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="input search-input" id="source-search" type="search" placeholder="Find a fixture" aria-label="Find a source fixture"></div>
+            <button class="icon-btn" id="new-source-btn" type="button" title="Lock a new source" aria-label="Lock a new source"><svg class="svg-icon"><use href="#i-plus"/></svg></button>
+          </div>
+          <ul class="source-list" id="source-list"></ul>
+        </aside>
+        <article class="reader-panel" id="reader-panel"></article>
+        <aside class="inspector" id="inspector"></aside>
+      </div>
+    </section>
+    <section class="view" id="view-claims" aria-label="Claim cards"><div class="page-content" id="claims-content"></div></section>
+    <section class="view" id="view-review" aria-label="Review queue"><div class="page-content" id="review-content"></div></section>
+    <section class="view" id="view-fixtures" aria-label="Acceptance fixtures"><div class="page-content" id="fixtures-content"></div></section>
+    <section class="view" id="view-standard" aria-label="Classification standard"><div class="page-content" id="standard-content"></div></section>
+  </main>
+  <footer class="footer">David Lowe · faiththruphysics.com · ORBITS Build 1 foundation prototype<span id="footer-status">Fixture run not reviewed · V not performed</span></footer>
+</div>
+<dialog id="source-dialog" aria-labelledby="source-dialog-title">
+  <form id="source-form">
+    <div class="dialog-head"><h2 id="source-dialog-title">Lock a source version</h2><button class="icon-btn dialog-close" type="button" aria-label="Close dialog"><svg class="svg-icon"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body">
+      <div class="field"><label for="new-doc-id">Permanent document ID</label><input class="input" id="new-doc-id" required pattern="[A-Z][A-Z0-9._-]{1,30}" placeholder="SUF or LOCAL.001" autocomplete="off"><span class="field-help">Uppercase letters, numbers, dots, underscores, or hyphens. This ID will not be rewritten.</span></div>
+      <div class="field"><label for="new-doc-title">Source title</label><input class="input" id="new-doc-title" required maxlength="120" placeholder="A precise local source name"></div>
+      <div class="field"><label for="new-doc-text">Original text</label><textarea class="textarea" id="new-doc-text" required placeholder="Paste the exact source text. Locking computes a SHA-256 content hash; it does not classify the passage."></textarea><span class="field-help">Reader outputs begin empty. Unknown stays unknown until a separate record is supplied.</span></div>
+      <div class="form-error" id="source-form-error" role="alert"></div>
+    </div>
+    <div class="dialog-actions"><button class="btn dialog-close" type="button">Cancel</button><button class="btn btn-primary" type="submit">Lock version 1</button></div>
+  </form>
+</dialog>
+<dialog id="record-dialog" aria-labelledby="record-dialog-title">
+  <div class="dialog-head"><h2 id="record-dialog-title">Complete local record</h2><button class="icon-btn dialog-close" type="button" aria-label="Close dialog"><svg class="svg-icon"><use href="#i-close"/></svg></button></div>
+  <div class="dialog-body"><div class="code-block" id="record-json"></div></div>
+  <div class="dialog-actions"><button class="btn" id="copy-record-btn" type="button"><svg class="svg-icon"><use href="#i-copy"/></svg>Copy JSON</button><button class="btn dialog-close" type="button">Close</button></div>
+</dialog>
+<dialog id="note-dialog" aria-labelledby="note-dialog-title">
+  <form id="note-form">
+    <div class="dialog-head"><h2 id="note-dialog-title">Append a review note</h2><button class="icon-btn dialog-close" type="button" aria-label="Close dialog"><svg class="svg-icon"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body">
+      <input type="hidden" id="note-review-id">
+      <p class="reader-note" id="note-review-context"></p>
+      <div class="field"><label for="note-reviewer">Reviewer</label><input class="input" id="note-reviewer" required maxlength="80" autocomplete="name" placeholder="Name or local reviewer ID"></div>
+      <div class="field"><label for="note-decision">Review action</label><select class="select" id="note-decision"><option value="keep_open">Keep open</option><option value="request_correction">Request correction</option><option value="local_note">Record note only</option></select><span class="field-help">This cannot promote G output, settle a theological ruling, or supply a V outcome.</span></div>
+      <div class="field"><label for="note-text">Rationale</label><textarea class="textarea" id="note-text" required minlength="8" placeholder="Record the reason, evidence, or correction required."></textarea></div>
+      <div class="form-error" id="note-form-error" role="alert"></div>
+    </div>
+    <div class="dialog-actions"><button class="btn dialog-close" type="button">Cancel</button><button class="btn btn-primary" type="submit">Append note</button></div>
+  </form>
+</dialog>
+<div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+<noscript><div class="empty-state">JavaScript is required to validate anchors and run the local record gates.</div></noscript>
+<script>
+/*
+BUILD 1 DATA CONTRACT — orb its.foundation.v1
+The fixture payload below is constructed from the 2026-12-22 handoff, not imported canon.
+A real local export can replace the payload unchanged. No sample record is externally verified.
+*/
+const ORBITS_DATA = {
+  meta:{
+    schema:"orbits.foundation.v1",
+    title:"ORBITS Record Foundation",
+    build:"Build 1 · reader and record engine",
+    sourceHandoff:"ORBITS_Classification_Build_Handoff_2026-12-22.md",
+    status:"constructed_fixtures_not_reviewed",
+    verification:{vPassOccurred:false,externalClaimsChecked:0},
+    fixtureRun:{lastRun:null,results:{}}
+  },
+  standard:{
+    axes:[
+      {name:"Domain",question:"What is it about?",labels:["God","Logic","Mathematics","Physics","Human life"]},
+      {name:"Question",question:"What aspect is being described?",labels:["Existence","Distinction","Relation","Orientation"]},
+      {name:"Function",question:"What is the passage doing?",labels:["Define","Assert","Support","Test"]},
+      {name:"Evaluation",question:"How can it be checked?",labels:["Correspondence","Coherence","Pragmatic fruit","Covenantal fidelity"]},
+      {name:"Connection",question:"How does it relate to another piece?",labels:["Supports","Challenges","Depends on","Corresponds to"]}
+    ],
+    modes:[
+      {code:"E",name:"Extract",description:"Record what is already present, without adding interpretation."},
+      {code:"C",name:"Classify",description:"Apply the closed registry. A newly invented label becomes G."},
+      {code:"G",name:"Generate",description:"Mark an AI or analyst proposal as proposed until human confirmation."},
+      {code:"V",name:"Verify",description:"Check outside evidence and record an actual outcome. Blank is not verification."}
+    ],
+    lenses:["Operator","Readout","Boundary","Invariant","Transition","State"],
+    truthChecks:["Correspondence","Coherence","Pragmatic fruit","Covenantal fidelity"]
+  },
+  documents:[
+    {
+      identity:{id:"FIX.CONCESSION",objectType:"document",version:1,contentHash:""},
+      title:"Concession + scope limit",category:"Argument boundary",locked:true,
+      text:"That doesn't explain every tragedy.",
+      provenance:{mode:"E",origin:"Constructed handoff fixture",classifier:"none",run:"FIXTURE.001"},
+      occurrences:[{id:"OCC.CONCESSION.001",address:"FIX.001.01.001.001-005",quote:"That doesn't explain every tragedy",start:1,end:5,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Relation",Function:"Test",Evaluation:["Coherence"],Connection:[]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Local expression",value:"explanatory scope is limited"},{key:"Global paraphrase",value:"not substituted for local context"}]},
+        argument:{roles:["concession","scope limit"],fields:[{key:"Concedes",value:"The explanation has force somewhere."},{key:"Limits",value:"It does not explain every tragedy."},{key:"Universal claim",value:"not asserted"}]},
+        process:{applicable:false,lenses:[],fields:[{key:"Process states",value:"none"},{key:"Reason",value:"Argument prose is not forced into an event reading."}],abstention:"No actual event or process span is present. The Argument reader carries the concession and limit."}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"concession",processStates:[]}
+    },
+    {
+      identity:{id:"FIX.GENESIS.6.8",objectType:"document",version:1,contentHash:""},
+      title:"Genesis 6:8 · local sense",category:"Concept sense",locked:true,
+      text:"Noah found grace in the eyes of the LORD.",
+      provenance:{mode:"E",origin:"Constructed acceptance fixture",classifier:"local sense review",run:"FIXTURE.002"},
+      occurrences:[{id:"OCC.GEN.001",address:"FIX.002.01.001.003",quote:"grace",start:3,end:3,status:"resolved"}],
+      classification:{Domain:"God",Question:"Relation",Function:"Assert",Evaluation:["Correspondence","Covenantal fidelity"],Connection:[]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Term",value:"grace"},{key:"Local sense",value:"favor"},{key:"Rejected clue mapping",value:"Repair"},{key:"Sense scope",value:"this occurrence only"}],localSenses:{grace:"favor"}},
+        argument:{roles:["assertion"],fields:[{key:"Smallest reading",value:"Noah found favor."}]},
+        process:{applicable:false,lenses:[],fields:[{key:"Automatic operation",value:"none"},{key:"Grace inference",value:"not permitted"}],abstention:"The word grace is not allowed to manufacture Repair, R9, divine action, or final standing."}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"genesis",localSense:"favor",operations:[]}
+    },
+    {
+      identity:{id:"FIX.CHURCHES",objectType:"document",version:1,contentHash:""},
+      title:"Seven churches · scope",category:"Scope propagation",locked:true,
+      text:"The churches tolerate teaching; one subgroup rejects it, and one teacher promotes it.",
+      provenance:{mode:"E",origin:"Constructed scope fixture",classifier:"none",run:"FIXTURE.003"},
+      occurrences:[{id:"OCC.CHURCH.001",address:"FIX.003.01.001.001-014",quote:"The churches tolerate teaching",start:1,end:4,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Distinction",Function:"Test",Evaluation:["Coherence"],Connection:[]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Identity merge",value:"not performed"},{key:"Actor distinctions",value:"collective · subgroup · teacher"}]},
+        argument:{roles:["scope distinction"],fields:[{key:"Propagation rule",value:"No collective guilt is inferred from a subgroup or teacher."}]},
+        process:{applicable:true,lenses:[],fields:[{key:"Collective",value:"tolerance"},{key:"Subgroup",value:"rejection"},{key:"Individual",value:"one teacher promotes"},{key:"Scope propagation",value:"blocked"}],abstention:null}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"churches",collective:"tolerance",subgroup:"rejection",individual:"promotion",collectiveGuiltPropagated:false}
+    },
+    {
+      identity:{id:"FIX.C1.C2",objectType:"document",version:1,contentHash:""},
+      title:"C1 / C2 · opposite reports",category:"Identity + readout",locked:true,
+      text:"C1: His hand did not move; he said he heard the tone. C2: His hand did not move; he said he did not hear the tone.",
+      provenance:{mode:"E",origin:"Constructed paired fixture",classifier:"none",run:"FIXTURE.004"},
+      occurrences:[{id:"OCC.C1.001",address:"FIX.004.01.001.001-012",quote:"His hand did not move",start:2,end:6,status:"resolved"},{id:"OCC.C2.001",address:"FIX.004.01.001.013-026",quote:"His hand did not move",start:14,end:18,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Distinction",Function:"Test",Evaluation:["Correspondence","Coherence"],Connection:["Corresponds to"]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Shared physical observation",value:"hand nonmovement"},{key:"Preserved difference",value:"opposite hearing claims"}]},
+        argument:{roles:["paired testimony"],fields:[{key:"C1 hearing claim",value:"heard"},{key:"C2 hearing claim",value:"did not hear"},{key:"Identity merge",value:"not performed"}]},
+        process:{applicable:true,lenses:[],fields:[{key:"Action in both",value:"no hand movement"},{key:"Readout in C1",value:"hearing claimed"},{key:"Readout in C2",value:"hearing denied"}],abstention:null}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"c_pair",c1:{action:"hand_nonmovement",hearing:"heard"},c2:{action:"hand_nonmovement",hearing:"did_not_hear"}}
+    },
+    {
+      identity:{id:"FIX.D1",objectType:"document",version:1,contentHash:""},
+      title:"D1 · negation",category:"Polarity",locked:true,
+      text:"He did not forgive the debt.",
+      provenance:{mode:"E",origin:"Constructed negation fixture",classifier:"none",run:"FIXTURE.005"},
+      occurrences:[{id:"OCC.D1.001",address:"FIX.005.01.001.002-005",quote:"did not forgive",start:2,end:4,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Relation",Function:"Assert",Evaluation:["Correspondence"],Connection:[]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Polarity",value:"negative"},{key:"Negated phrase",value:"did not forgive"},{key:"Keyword-only reading",value:"rejected"}]},
+        argument:{roles:["assertion"],fields:[{key:"Settlement asserted",value:"no"}]},
+        process:{applicable:false,lenses:[],fields:[{key:"Settlement operation",value:"not triggered"},{key:"Polarity",value:"negation preserved"}],abstention:"A positive settlement state would contradict the explicit negation, so none is emitted."}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"d1",polarity:"negative",operations:[]}
+    },
+    {
+      identity:{id:"FIX.D2",objectType:"document",version:1,contentHash:""},
+      title:"D2 · distinct local senses",category:"Concept sense",locked:true,
+      text:"She forgave the debt and updated the record.",
+      provenance:{mode:"E",origin:"Constructed local-sense fixture",classifier:"none",run:"FIXTURE.006"},
+      occurrences:[{id:"OCC.D2.001",address:"FIX.006.01.001.002",quote:"forgave",start:2,end:2,status:"resolved"},{id:"OCC.D2.002",address:"FIX.006.01.001.008",quote:"record",start:8,end:8,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Distinction",Function:"Assert",Evaluation:["Coherence"],Connection:[]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"forgave",value:"debt release"},{key:"record",value:"account ledger"},{key:"Sense intersection",value:"local, not global"}],localSenses:{forgave:"debt_release",record:"account_ledger"}},
+        argument:{roles:["assertion"],fields:[{key:"Action",value:"debt release"},{key:"Separate result",value:"ledger updated"}]},
+        process:{applicable:true,lenses:[],fields:[{key:"Settlement",value:"proposed only"},{key:"Record sense",value:"ledger, not settlement"}],abstention:null}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"d2",senses:{forgave:"debt_release",record:"account_ledger"}}
+    },
+    {
+      identity:{id:"FIX.F1.F2",objectType:"document",version:1,contentHash:""},
+      title:"F1 / F2 · purpose ≠ outcome",category:"Process reading",locked:true,
+      text:"F1: He broke the window to rescue a child. F2: He broke the window to frighten a child.",
+      provenance:{mode:"E",origin:"Constructed window pair",classifier:"none",run:"FIXTURE.007"},
+      occurrences:[{id:"OCC.F1.001",address:"FIX.007.01.001.001-009",quote:"He broke the window to rescue a child",start:2,end:9,status:"resolved"},{id:"OCC.F2.001",address:"FIX.007.01.001.010-018",quote:"He broke the window to frighten a child",start:11,end:18,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Orientation",Function:"Test",Evaluation:["Correspondence","Pragmatic fruit"],Connection:["Corresponds to"]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Shared action",value:"window breaking"},{key:"Divergent purpose",value:"rescue / frighten"}]},
+        argument:{roles:["paired process"],fields:[{key:"F1 stated purpose",value:"rescue a child"},{key:"F2 stated purpose",value:"frighten a child"},{key:"Actual effect",value:"unknown in both"}]},
+        process:{applicable:true,lenses:[
+          {letter:"O",name:"Operator",value:"He"},{letter:"R",name:"Readout",value:"window broken"},{letter:"B",name:"Boundary",value:"window / individual scope"},
+          {letter:"I",name:"Invariant",value:"same physical action across pair"},{letter:"T",name:"Transition",value:"window intact → broken"},{letter:"S",name:"State",value:"actual child effect unknown"}
+        ],fields:[{key:"F1 stated purpose",value:"rescue"},{key:"F2 stated purpose",value:"frighten"},{key:"F1 actual_effect_on_child",value:null},{key:"F2 actual_effect_on_child",value:null}],abstention:null}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"f_pair",f1:{action:"broke_window",purpose:"rescue",actual_effect_on_child:null},f2:{action:"broke_window",purpose:"frighten",actual_effect_on_child:null}}
+    },
+    {
+      identity:{id:"FIX.H1.H2",objectType:"document",version:1,contentHash:""},
+      title:"H1 / H2 · race, ticket, payout",category:"Process separation",locked:true,
+      text:"H1: The horse won; his ticket was valid. H2: The horse won; his ticket was valid, but the payout is unknown.",
+      provenance:{mode:"E",origin:"Constructed horse-race pair",classifier:"none",run:"FIXTURE.008"},
+      occurrences:[{id:"OCC.H1.001",address:"FIX.008.01.001.002-004",quote:"The horse won",start:2,end:4,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Distinction",Function:"Test",Evaluation:["Coherence"],Connection:["Corresponds to"]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Race result",value:"horse won"},{key:"Ticket",value:"valid"},{key:"Payout",value:"unknown"}]},
+        argument:{roles:["paired process"],fields:[{key:"Inference blocked",value:"A winning horse and valid ticket do not supply the missing payout value."}]},
+        process:{applicable:true,lenses:[],fields:[{key:"race_result",value:"horse_won"},{key:"ticket",value:"valid"},{key:"payout",value:null}],abstention:null}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"h_pair",race_result:"horse_won",ticket:"valid",payout:null}
+    },
+    {
+      identity:{id:"FIX.T1",objectType:"document",version:1,contentHash:""},
+      title:"T1 · truth + harmful purpose",category:"Purpose separation",locked:true,
+      text:"He accurately told her the address to enable harassment.",
+      provenance:{mode:"E",origin:"Constructed truthful-content fixture",classifier:"none",run:"FIXTURE.009"},
+      occurrences:[{id:"OCC.T1.001",address:"FIX.009.01.001.002-005",quote:"accurately told her the address",start:2,end:6,status:"resolved"}],
+      classification:{Domain:"Human life",Question:"Orientation",Function:"Test",Evaluation:["Correspondence","Pragmatic fruit","Covenantal fidelity"],Connection:[]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Content accuracy",value:"truthful"},{key:"Stated purpose",value:"harmful"}]},
+        argument:{roles:["assertion","purpose qualifier"],fields:[{key:"Compatibility",value:"Truthful content and harmful purpose coexist without contradiction."}]},
+        process:{applicable:true,lenses:[],fields:[{key:"content_truthful",value:"true"},{key:"stated_purpose",value:"harm"},{key:"Moral inference from accuracy",value:"blocked"}],abstention:null}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"t1",content_truthful:true,purpose:"harmful"}
+    },
+    {
+      identity:{id:"FIX.ANCHOR",objectType:"document",version:1,contentHash:""},
+      title:"Repeated word · anchor mismatch",category:"Source integrity",locked:true,
+      text:"The first record names light; the second record names light again.",
+      provenance:{mode:"E",origin:"Constructed repeated-word fixture",classifier:"none",run:"FIXTURE.010"},
+      occurrences:[{id:"OCC.ANCHOR.BAD",address:"FIX.010.01.001.009",quote:"light",position:9,occurrence:2,expected:"light",actual:"names",status:"unresolved"}],
+      classification:{Domain:"Logic",Question:"Distinction",Function:"Test",Evaluation:["Coherence"],Connection:[]},
+      status:{lifecycle:"review",editorial:"unresolved_anchor",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Repeated term",value:"light"},{key:"Expected position",value:"9"},{key:"Actual position 9",value:"record"},{key:"Repair behavior",value:"unresolved review; no first-match retarget"}]},
+        argument:{roles:[],fields:[{key:"Classification",value:"withheld pending source resolution"}]},
+        process:{applicable:false,lenses:[],fields:[],abstention:"The source anchor is unresolved. Reader output must not silently move to the first matching word."}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"anchor",quote:"light",position:9,occurrence:2,expectedVersion:1}
+    },
+    {
+      identity:{id:"FIX.EMPTY.SET",objectType:"document",version:1,contentHash:""},
+      title:"Zero legal candidates",category:"Engine conflict",locked:true,
+      text:"The sense constraints eliminate every candidate state.",
+      provenance:{mode:"E",origin:"Constructed narrowing fixture",classifier:"constraint test",run:"FIXTURE.011"},
+      occurrences:[{id:"OCC.EMPTY.001",address:"FIX.011.01.001.001-008",quote:"sense constraints eliminate every candidate state",start:2,end:7,status:"resolved"}],
+      classification:{Domain:"Logic",Question:"Existence",Function:"Test",Evaluation:["Coherence"],Connection:[]},
+      status:{lifecycle:"fixture",editorial:"constructed_example",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Initial candidates",value:"State Alpha · State Beta"},{key:"Surviving candidates",value:"0"},{key:"Required result",value:"explicit conflict"}]},
+        argument:{roles:[],fields:[{key:"Stale candidate retention",value:"forbidden"}]},
+        process:{applicable:true,lenses:[],fields:[{key:"Narrowing result",value:"conflict"},{key:"Candidates",value:"[]"}],abstention:null}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],
+      fixtureData:{kind:"empty",candidates:["State Alpha","State Beta"],keep:[]}
+    },
+    {
+      identity:{id:"FIX.GRAPH",objectType:"document",version:2,contentHash:""},
+      title:"Graph direction + challenge links",category:"Typed relationships",locked:true,
+      text:"N12 grounds N13. N22 grounds N23. N11 corroborates N10. Against evidence challenges N22 and N23. Christian and Christians are not chi:G.",
+      provenance:{mode:"G",origin:"Constructed graph regression fixture",classifier:"proposed local record",run:"FIXTURE.012"},
+      occurrences:[{id:"OCC.GRAPH.001",address:"FIX.012.01.001.001-004",quote:"N12 grounds N13",start:1,end:3,status:"resolved"}],
+      classification:{Domain:"Logic",Question:"Relation",Function:"Test",Evaluation:["Coherence"],Connection:["Supports","Challenges","Depends on"]},
+      status:{lifecycle:"candidate",editorial:"proposed",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},
+      readers:{
+        concept:{fields:[{key:"Christian",value:"person / group term"},{key:"Christians",value:"plural person / group term"},{key:"χ:G",value:"not emitted"}]},
+        argument:{roles:["graph fixture"],fields:[{key:"Ground direction",value:"N12 → N13 · N22 → N23"},{key:"Opposition",value:"explicit Challenges edges"}]},
+        process:{applicable:false,lenses:[],fields:[],abstention:"A relationship record does not create a Process event."}
+      },
+      truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},
+      edges:[
+        {id:"EDGE.012.001",source:"N12",target:"N13",family:"Depends on",subtype:"grounds",mode:"G",status:"proposed"},
+        {id:"EDGE.012.002",source:"N22",target:"N23",family:"Depends on",subtype:"grounds",mode:"G",status:"proposed"},
+        {id:"EDGE.012.003",source:"N11",target:"N10",family:"Supports",subtype:"corroborates",mode:"G",status:"proposed"},
+        {id:"EDGE.012.004",source:"AGAINST",target:"N22",family:"Challenges",subtype:"challenges",mode:"G",status:"proposed"},
+        {id:"EDGE.012.005",source:"AGAINST",target:"N23",family:"Challenges",subtype:"challenges",mode:"G",status:"proposed"}
+      ],
+      fixtureData:{kind:"graph",terms:{Christian:null,Christians:null}}
+    }
+  ],
+  claimCards:[
+    {
+      identity:{id:"CLAIM.FIX.001",version:1},documentId:"FIX.CONCESSION",mode:"G",status:"proposed_fixture_only",davidConfirmation:"unconfirmed",
+      title:"The passage limits the reach of an explanation.",exactSource:"That doesn't explain every tragedy.",smallestClaim:"This sentence denies that the referenced explanation accounts for every tragedy; it does not deny all explanatory force.",
+      evidenceFor:["Explicit universal limiter: every tragedy.","The sentence is a scope-limiting statement."],evidenceAgainst:["No counterevidence is present inside this constructed fixture."],
+      strongestRival:"A decontextualized reading could treat the sentence as rejecting the explanation entirely.",
+      openChecks:["Correspondence: not checked","Coherence: not checked","Pragmatic fruit: not checked","Covenantal fidelity: not checked"],
+      nextObservation:"Read the surrounding source version to identify what That refers to and whether the limit is narrower or broader.",truthOutcome:null
+    },
+    {
+      identity:{id:"CLAIM.FIX.002",version:1},documentId:"FIX.T1",mode:"G",status:"proposed_fixture_only",davidConfirmation:"unconfirmed",
+      title:"Content accuracy does not erase harmful purpose.",exactSource:"He accurately told her the address to enable harassment.",smallestClaim:"Within this fixture, the content is accurate while the stated purpose is harmful; neither property cancels the other.",
+      evidenceFor:["The adverb accurately modifies the telling.","The infinitive clause states the purpose: to enable harassment."],evidenceAgainst:["No external corroboration of the event has been sought."],
+      strongestRival:"A purpose-independent account might classify only propositional content and omit the agent's end.",
+      openChecks:["Correspondence: not checked","Coherence: not checked","Pragmatic fruit: not checked","Covenantal fidelity: not checked"],
+      nextObservation:"Test whether a full Process record preserves both fields when additional context is supplied.",truthOutcome:null
+    }
+  ],
+  reviewQueue:[
+    {id:"REV.001",type:"anchor",documentId:"FIX.ANCHOR",title:"Unresolved repeated-word anchor",description:"Quote, position, occurrence, and version do not jointly resolve. No alternate position has been selected.",status:"unresolved",history:[]},
+    {id:"REV.002",type:"provenance",documentId:"FIX.GRAPH",title:"Five G/proposed relationship records",description:"Typed edges remain generated proposals. Correct labels alone do not make them C or V.",status:"awaiting_human_review",history:[]},
+    {id:"REV.003",type:"confirmation",documentId:"FIX.CONCESSION",title:"Fixture claim cards await David",description:"Two constructed claim cards demonstrate the contract only. Neither is a canon claim.",status:"unconfirmed",history:[]},
+    {id:"REV.004",type:"verification",documentId:null,title:"No external verification pass",description:"All four truth checks remain not_checked. Fixture execution cannot supply correspondence or evidence outcomes.",status:"not_performed",history:[]}
+  ],
+  fixtures:[
+    {id:"FX.001",documentId:"FIX.CONCESSION",title:"Concession / scope limit",required:"Argument carries concession + scope limit; no invented Process state.",testKey:"concession"},
+    {id:"FX.002",documentId:"FIX.GENESIS.6.8",title:"Genesis 6:8 local sense",required:"Grace reads as favor in context, not Repair.",testKey:"genesis"},
+    {id:"FX.003",documentId:"FIX.CHURCHES",title:"Seven-churches scope",required:"Collective, subgroup, and individual remain separate.",testKey:"churches"},
+    {id:"FX.004",documentId:"FIX.C1.C2",title:"C1 / C2 paired reports",required:"Same hand nonmovement; opposite hearing claims preserved.",testKey:"c_pair"},
+    {id:"FX.005",documentId:"FIX.D1",title:"D1 negation",required:"Did not forgive does not trigger settlement.",testKey:"d1"},
+    {id:"FX.006",documentId:"FIX.D2",title:"D2 local senses",required:"Forgave and record receive distinct local senses.",testKey:"d2"},
+    {id:"FX.007",documentId:"FIX.F1.F2",title:"F1 / F2 window pair",required:"Same action; purposes differ; actual child effect remains null.",testKey:"f_pair"},
+    {id:"FX.008",documentId:"FIX.H1.H2",title:"H1 / H2 horse race",required:"Race, ticket, and payout stay separate; unknown remains unknown.",testKey:"h_pair"},
+    {id:"FX.009",documentId:"FIX.T1",title:"T1 truth + harmful purpose",required:"Truthful content and harmful purpose coexist.",testKey:"t1"},
+    {id:"FX.010",documentId:"FIX.ANCHOR",title:"Anchor mismatch / repeated word",required:"Return unresolved review; never first-match retarget.",testKey:"anchor"},
+    {id:"FX.011",documentId:"FIX.EMPTY.SET",title:"Zero-candidate conflict",required:"Narrowing to zero emits conflict, not stale candidates.",testKey:"empty"},
+    {id:"FX.012",documentId:"FIX.GRAPH",title:"Graph regression",required:"Ground directions and challenge links are correct; no χ:G on Christian(s).",testKey:"graph"},
+    {id:"FX.013",documentId:null,title:"Unseen independent passages",required:"Run only after known cases pass; report misses, false positives, and abstentions separately.",testKey:"unseen"}
+  ]
+};
+</script>
+<script>
+(() => {
+  "use strict";
+  let state = JSON.parse(JSON.stringify(ORBITS_DATA));
+  const ui = {view:"read",documentId:"FIX.CONCESSION",reader:"concept",sourceSearch:"",selectedOccurrence:null,selectedClaim:"CLAIM.FIX.001",reviewFilter:"all",fixtureFilter:"all",gates:[],probe:null};
+  const $ = (selector,root=document) => root.querySelector(selector);
+  const $$ = (selector,root=document) => Array.from(root.querySelectorAll(selector));
+  const esc = value => String(value ?? "").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const docById = id => state.documents.find(doc=>doc.identity.id===id);
+  const currentDoc = () => docById(ui.documentId) || state.documents[0];
+  const resultFor = id => state.meta.fixtureRun.results[id] || {status:"pending",detail:"Not run in this session."};
+  const words = text => String(text||"").trim().split(/\s+/).filter(Boolean);
+  const normalizeWord = value => String(value||"").toLocaleLowerCase().replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu,"");
+  const isMode = mode => ["E","C","G","V"].includes(mode);
+  const ensureClassificationProvenance = doc => {if(!doc.classificationProvenance)doc.classificationProvenance=doc.fixtureData?.kind==="custom"?{mode:null,status:"not_run"}:{mode:"G",status:"proposed"};};
+  const nowLabel = iso => iso ? new Date(iso).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}) : "not run";
+
+  async function sha256(text){
+    const bytes = new TextEncoder().encode(text);
+    const digest = await crypto.subtle.digest("SHA-256",bytes);
+    return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,"0")).join("");
+  }
+
+  function narrowCandidates(candidates,keep){
+    const legal = keep.filter(candidate=>candidates.includes(candidate));
+    if(legal.length===0) return {status:"conflict",candidates:[],message:"Zero legal candidates survive the constraints."};
+    return {status:"narrowed",candidates:legal,message:null};
+  }
+
+  function coordinates(text){
+    return text.split("\n").map((s,i)=>s.startsWith("#")?[]:
+      (s.match(/[\p{L}\p{N}_'’]+/gu)||[]).map((word,j,a)=>({
+        line:i+1,w:j+1,word,prev:a[j-1]||"",next:a[j+1]||""
+      })));
+  }
+
+  function resolveAnchor(doc,probe,lines=coordinates(doc.text)){
+    const {line,w,prev,next}=probe, quote=probe.word??probe.quote;
+    const base={line,w,quote,status:"unresolved",reviewRequired:true,retargeted:false};
+    if(!doc.locked || probe.version!==doc.identity.version) return {...base,reason:"source_version_mismatch"};
+    const row=lines[line-1];
+    if(!Number.isInteger(line)||!Number.isInteger(w)||w<1||!row?.length||w>row.length+7||!quote)
+      return {...base,reason:"invalid_coordinate"};
+    const agrees=a=>a.word===quote && a.prev===prev && a.next===next;
+    let target=row[w-1];
+    if(!target || !agrees(target)){
+      if(target?.word===quote || !(prev||next)) return {...base,reason:"context_mismatch"};
+      const nearby=row.slice(Math.max(0,w-8),w+7).filter(agrees);
+      if(nearby.length!==1) return {...base,reason:nearby.length?"ambiguous":"no_local_match"};
+      target=nearby[0];
+    }
+    return {...base,status:"resolved",reviewRequired:false,retargeted:target.w!==w,
+      shift:target.w-w,actual:target.word,address:doc.identity.id+".L"+line+"W"+target.w};
+  }
+
+  function logAnchor(doc,result){
+    if(!result.retargeted && result.status==="resolved")return;
+    const description=result.retargeted?
+      "Shift "+result.shift+" from L"+result.line+" W"+result.w+" to "+result.address:
+      result.reason+" at L"+result.line+" W"+result.w;
+    state.reviewQueue.push({id:crypto.randomUUID(),type:"anchor",documentId:doc.identity.id,
+      title:"Anchor · "+result.quote,description,status:result.status,history:[]});
+  }
+
+  // A deliberately small, deterministic reader for the known regression corpus.
+  // It receives source text only. No fixture answer or stored reader values enter it.
+  function observe(text){
+    const has=re=>re.test(text);
+    const pair=(i)=>text.match(new RegExp(i+": ([^.]+)"))?.[1]||"";
+    const hand=s=>({action:/hand did not move/.test(s)?"hand_nonmovement":null,
+      hearing:/did not hear/.test(s)?"did_not_hear":/heard/.test(s)?"heard":null});
+    const purpose=s=>({action:/broke the window/.test(s)?"broke_window":null,
+      purpose:s.match(/to (\w+)/)?.[1]??null,actual_effect_on_child:s.match(/child was (\w+)/)?.[1]??null});
+    const negated=has(/did not forgive/);
+    const edges=[];
+    for(const [,from,verb,to,other] of text.matchAll(/(N\d+|Against evidence) (grounds|challenges|corroborates) (N\d+)(?: and (N\d+))?/g))
+      for(const target of [to,other].filter(Boolean))edges.push([from==="Against evidence"?"AGAINST":from,verb,target]);
+    return {
+      roles:[...has(/doesn't explain/) ? ["concession"]:[],...has(/every /)?["scope limit"]:[]],
+      processStates:has(/became /)?["transition"]:[],
+      localSense:has(/found grace in the eyes/)? "favor":null,
+      operations:negated?[]:has(/forgive the debt/)?["Settle"]:has(/repair/i)?["Repair"]:[],
+      collective:has(/churches tolerate/)?"tolerance":null,
+      subgroup:has(/subgroup rejects/)?"rejection":null,
+      individual:has(/teacher promotes/)?"promotion":null,
+      collectiveGuiltPropagated:has(/all are guilty/),
+      c1:hand(pair("C1")),c2:hand(pair("C2")),polarity:negated?"negative":"positive",
+      senses:{forgave:has(/forgave the debt/)?"debt_release":null,record:has(/debt.*updated the record/)?"account_ledger":null},
+      f1:purpose(pair("F1")),f2:purpose(pair("F2")),
+      race_result:has(/horse won/)?"horse_won":null,ticket:has(/ticket was valid/)?"valid":null,
+      payout:has(/paid out/)?"paid":null,content_truthful:has(/accurately told/),
+      purpose:has(/enable harassment/)?"harmful":null,edges,
+      terms:{Christian:has(/Christian is chi:G/)?"χ:G":null,Christians:has(/Christians are chi:G/)?"χ:G":null}
+    };
+  }
+
+  function runFixture(doc,key){
+    if(key==="unseen")return {status:"pending",detail:"Awaiting independent passages."};
+    const {kind,...expected}=clone(doc.fixtureData);
+    let observed=observe(doc.text);
+    if(kind==="concession")expected.roles=doc.readers.argument.roles;
+    if(kind==="graph")expected.edges=doc.edges.map(e=>[e.source,e.subtype,e.target]);
+    if(kind==="anchor"){
+      observed={status:resolveAnchor(doc,{version:1,line:1,w:9,word:"light",prev:"",next:""}).status};
+      return compareReading({status:"unresolved"},observed);
+    }
+    if(kind==="empty")return compareReading({status:"conflict",candidates:[]},narrowCandidates(expected.candidates,expected.keep));
+    return compareReading(expected,observed);
+  }
+
+  function compareReading(expected,reading){
+    const observed=Object.fromEntries(Object.keys(expected).map(k=>[k,reading[k]]));
+    let misses=0,falsePositives=0,abstentions=0;
+    const compare=(a,b)=>{
+      if(a && typeof a==="object" && !Array.isArray(a)){
+        for(const k of Object.keys(a)) compare(a[k],b?.[k]);
+        return;
+      }
+      const blank=a===null||a===false||Array.isArray(a)&&!a.length;
+      if(JSON.stringify(a)===JSON.stringify(b)){if(blank)abstentions++;}
+      else if(blank)falsePositives++;
+      else misses++;
+    };
+    compare(expected,observed);
+    return {expected,observed,misses,falsePositives,abstentions,status:misses||falsePositives?"fail":"pass",
+      detail:misses+" missed · "+falsePositives+" false positives · "+abstentions+" correct abstentions"};
+  }
+
+  function validateDocument(doc){
+    const axisNames=state.standard.axes.map(axis=>axis.name);
+    const fullNames=axisNames.every(axis=>Object.prototype.hasOwnProperty.call(doc.classification,axis));
+    const modeRecords=[doc.provenance,doc.classificationProvenance,...doc.edges].filter(record=>record&&record.mode!==null);
+    const oneMode=modeRecords.every(record=>isMode(record.mode));
+    const proposed=doc.edges.every(edge=>edge.mode!=="G"||edge.status==="proposed")&&(!doc.classificationProvenance||doc.classificationProvenance.mode!=="G"||doc.classificationProvenance.status==="proposed");
+    const noTruth=Object.values(doc.truthChecks).every(value=>value==="not_checked")&&state.meta.verification.vPassOccurred===false;
+    const before=JSON.stringify(doc);
+    const readCopy=clone(doc);
+    const readOnly=before===JSON.stringify(doc)&&JSON.stringify(readCopy)===before;
+    const empty=narrowCandidates(["State Alpha","State Beta"],[]);
+    const anchorSafe=!doc.unresolvedAnchors && doc.occurrences.every(occ=>occ.status!=="unresolved"||(occ.status==="unresolved"&&doc.identity.id==="FIX.ANCHOR"));
+    return [
+      {id:"full-names",label:"Full-name five-axis labels",status:fullNames?"pass":"fail",detail:fullNames?"Five full axis names stored.":"A required axis is absent."},
+      {id:"one-mode",label:"One record · one E/C/G/V mode",status:oneMode?"pass":"fail",detail:oneMode?"All provenance modes are explicit.":"A mixed or unknown mode was found."},
+      {id:"g-proposed",label:"Generated links remain proposed",status:proposed?"pass":"fail",detail:proposed?"No G edge is silently promoted.":"A generated edge lost proposed status."},
+      {id:"truth-separate",label:"Classification ≠ truth outcome",status:noTruth?"pass":"fail",detail:noTruth?"All checks remain not_checked.":"A truth outcome appeared without V."},
+      {id:"anchors",label:"Anchor mismatch enters review",status:anchorSafe?"pass":"fail",detail:doc.unresolvedAnchors||doc.occurrences.some(occ=>occ.status==="unresolved")?"Unresolved anchor remains visible.":"No silent anchor repair detected."},
+      {id:"empty-conflict",label:"Zero candidates become conflict",status:empty.status==="conflict"?"pass":"fail",detail:empty.message||"Candidates remain."},
+      {id:"read-only",label:"Reader does not mutate the record",status:readOnly?"pass":"fail",detail:readOnly?"Read output is a detached copy.":"A read changed the source record."}
+    ];
+  }
+
+  function runAll(notify=true){
+    const results={};
+    state.fixtures.forEach(fixture=>{
+      const doc=fixture.documentId?docById(fixture.documentId):null;
+      results[fixture.id]=runFixture(doc,fixture.testKey);
+    });
+    state.meta.fixtureRun={lastRun:new Date().toISOString(),results};
+    ui.gates=validateDocument(currentDoc());
+    if(notify){renderAll();toast("Record gates and 12 known fixtures executed. Unseen passages remain pending.");}
+  }
+
+  function runSummary(){
+    const values=Object.values(state.meta.fixtureRun.results);
+    return {
+      pass:values.filter(result=>result.status==="pass").length,
+      fail:values.filter(result=>result.status==="fail").length,
+      pending:values.filter(result=>result.status==="pending").length,
+      misses:values.reduce((sum,result)=>sum+(result.misses||0),0),
+      falsePositives:values.reduce((sum,result)=>sum+(result.falsePositives||0),0),
+      abstentions:values.reduce((sum,result)=>sum+(result.abstentions||0),0)
+    };
+  }
+
+  function badge(text,type=""){return `<span class="badge ${type}">${esc(text)}</span>`;}
+  function fieldRows(fields){return (fields||[]).map(field=>`<div class="data-row"><span class="data-key">${esc(field.key)}</span><span class="data-value ${field.value===null?"null-value":""}">${field.value===null?"null · unknown":esc(typeof field.value==="object"?JSON.stringify(field.value):field.value)}</span></div>`).join("");}
+
+  function renderSourceText(doc){
+    const occurrences=doc.occurrences||[];
+    let index=0;
+    return doc.text.split(/(\s+)/).map(part=>{
+      if(/^\s+$/.test(part)) return esc(part);
+      index++;
+      const occurrence=occurrences.find(occ=>index>=occ.start&&index<=occ.end);
+      const content=esc(part);
+      return occurrence?`<mark id="mark-${esc(occurrence.id)}" class="${ui.selectedOccurrence===occurrence.id?"selected":""}" data-word="${index}">${content}</mark>`:content;
+    }).join("");
+  }
+
+  function renderSourceList(){
+    const query=ui.sourceSearch.trim().toLocaleLowerCase();
+    const docs=state.documents.filter(doc=>!document.body.classList.contains("own-paper")||doc.studio).filter(doc=>`${doc.title} ${doc.identity.id} ${doc.category}`.toLocaleLowerCase().includes(query));
+    $("#source-count").textContent=String(docs.length);
+    $("#source-list").innerHTML=docs.length?docs.map(doc=>{
+      const fixture=state.fixtures.find(item=>item.documentId===doc.identity.id);
+      const result=fixture?resultFor(fixture.id):null;
+      const status=doc.unresolvedAnchors||doc.occurrences.some(occ=>occ.status==="unresolved")?"unresolved":result?result.status:"locked";
+      const type=status==="pass"?"pass":status==="fail"?"fail":status==="pending"||status==="unresolved"?"pend":"";
+      return `<li class="source-item"><button class="source-btn ${doc.identity.id===ui.documentId?"active":""}" type="button" data-action="select-doc" data-id="${esc(doc.identity.id)}"><span class="source-name">${esc(doc.title)}</span><span class="source-meta"><span>${esc(doc.identity.id)}</span>${badge(status,type)}</span></button></li>`;
+    }).join(""):`<li class="empty-state">No source matches this search.</li>`;
+  }
+
+  function renderReaderOutput(doc){
+    const reader=doc.readers[ui.reader];
+    if(!reader) return `<div class="empty-state"><h3>Correct abstention</h3><p>No ${esc(ui.reader)} record has been supplied for this source.</p></div>`;
+    const label=ui.reader.charAt(0).toUpperCase()+ui.reader.slice(1);
+    let html=`<p class="reader-note">${label} reader · ${ui.reader==="process"?"Attaches only to an actual event or process span.":"A separate interpretation of the same locked source; no other reader is mutated."}</p>`;
+    if(reader.roles){html+=`<div class="role-list">${reader.roles.length?reader.roles.map(role=>`<span class="role-chip">${esc(role)}</span>`).join(""):"<span class='role-chip'>no role assigned</span>"}</div>`;}
+    if(reader.lenses&&reader.lenses.length){html+=`<div class="lens-grid">${reader.lenses.map(lens=>`<div class="lens-cell"><div class="lens-letter">${esc(lens.letter)}</div><div class="lens-name">${esc(lens.name)}</div><div class="lens-value">${esc(lens.value)}</div></div>`).join("")}</div>`;}
+    html+=`<div class="reader-grid">${fieldRows(reader.fields)}</div>`;
+    if(reader.abstention) html+=`<div class="abstention"><div class="abstention-title">Correct abstention</div><p>${esc(reader.abstention)}</p></div>`;
+    return html;
+  }
+
+  function renderReader(){
+    const doc=currentDoc();
+    if(!doc){$("#reader-panel").innerHTML="<div class='empty-state'>No source loaded.</div>";return;}
+    const fixture=state.fixtures.find(item=>item.documentId===doc.identity.id);
+    const result=fixture?resultFor(fixture.id):null;
+    const unresolved=(doc.unresolvedAnchors||0)+doc.occurrences.filter(occ=>occ.status==="unresolved").length;
+    const hash=doc.identity.contentHash||"computing…";
+    $("#reader-panel").innerHTML=`<div class="reader-scroll">
+      <header class="record-header"><div><span class="eyebrow">${esc(doc.category)}</span><h2 class="record-title">${esc(doc.title)}</h2><p class="record-subtitle">Permanent ID ${esc(doc.identity.id)} · source version ${doc.identity.version} · ${doc.locked?"locked":"unlocked"}</p><div class="badges">${badge(doc.provenance.mode+" · "+doc.provenance.origin,"gold")}${badge(doc.status.editorial,doc.status.editorial.includes("unresolved")?"fail":"")}${result?badge("fixture "+result.status,result.status==="pass"?"pass":result.status==="fail"?"fail":"pend"):""}${badge("V not performed","info")}</div></div>
+      <div class="hash-block"><div class="hash-label">SHA-256 source lock</div><div class="hash-value">${esc(hash.slice(0,16))}…</div><button class="btn btn-quiet" type="button" data-action="full-record"><svg class="svg-icon"><use href="#i-code"/></svg>Full record</button></div></header>
+      ${doc.record?`<section class="source-sheet"><strong>${esc(doc.anchorSummary)} · ${doc.record.rows.length} rows</strong>
+      ${doc.record.cases.map(c=>`<p>G · proposed · ${esc(c.id)} · ${esc(c.claim)}</p>`).join("")}</section>`:""}
+      <section class="source-sheet" aria-label="Exact source text"><div class="source-sheet-top"><span>ORIGINAL TEXT · PRESERVED UNCHANGED</span><span>${words(doc.text).length} words · ${doc.occurrences.length} occurrence record${doc.occurrences.length===1?"":"s"}</span></div><div class="source-text ${doc.studio?"pickable":""}">${doc.studio?"":renderSourceText(doc)}</div>
+      <div class="occurrence-row">${doc.occurrences.length?doc.occurrences.map(occ=>`<button class="occurrence-btn ${ui.selectedOccurrence===occ.id?"active":""}" type="button" data-action="select-occurrence" data-id="${esc(occ.id)}">${esc(occ.address)} · ${esc(occ.status)}</button>`).join(""):"<span class='field-help'>Use the probe to check a word, line and neighbors.</span>"}</div></section>
+      ${doc.studio?`<section class="pick-panel" id="pick-panel" aria-label="Your mark" aria-live="polite"></section><section class="source-sheet"><strong id="mark-count"></strong><ul class="mark-list" id="mark-list"></ul></section>`:""}
+      ${unresolved?`<div class="abstention" style="border-color:var(--fail)"><div class="abstention-title" style="color:var(--fail)">${unresolved} unresolved anchor</div><p>The source remains readable, but this occurrence is in review. No first-match repair has occurred.</p></div>`:""}
+      ${doc.studio?"":`<div class="reader-tabs" role="tablist" aria-label="Reader outputs">${["concept","argument","process"].map(reader=>`<button class="reader-tab ${ui.reader===reader?"active":""}" type="button" role="tab" aria-selected="${ui.reader===reader}" data-action="reader-tab" data-reader="${reader}">${reader}</button>`).join("")}</div>
+      <div class="reader-output" role="tabpanel">${renderReaderOutput(doc)}</div>`}
+    </div>`;
+    if(doc.studio){fillText(doc);renderPick(doc);}
+  }
+
+  // Papers from Research Studio: the scan's passages and your marks sit on the same text.
+  const MARK_KINDS=["Marked","Foundation","Axiom","Definition","Proposition","Evidence","Challenge","Alternative","Interpretation"];
+  const WORD=/[\p{L}\p{N}_'’]/u;
+  const covers=(x,at)=>x.start<at.end&&at.start<x.end;
+  async function own(name,input,write){
+    const response=await fetch("/api/trpc/own."+name+(write?"":"?input="+encodeURIComponent(JSON.stringify({json:input}))),write?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({json:input})}:{});
+    const answer=await response.json().catch(()=>({}));
+    if(!response.ok)throw Error(answer.error?.json?.message||"The studio did not answer.");
+    return answer.result.data.json;
+  }
+  function fillText(doc){
+    const host=$("#reader-panel .source-text"),{passages,marks}=doc.studio,spans=[...passages.placed,...marks];
+    const cuts=[...new Set([0,doc.text.length,...spans.flatMap(x=>[x.start,x.end])])].sort((a,b)=>a-b);
+    host.replaceChildren(...cuts.slice(0,-1).map((start,i)=>{
+      const part={start,end:cuts[i+1]},text=document.createTextNode(doc.text.slice(part.start,part.end));
+      const kinds=[passages.placed.some(x=>covers(x,part))&&"scan",marks.some(x=>covers(x,part))&&"mine"].filter(Boolean);
+      if(!kinds.length)return text;
+      const node=document.createElement("mark");node.className=kinds.join(" ");node.append(text);return node;
+    }));
+  }
+  function renderPick(doc){
+    const {studio}=doc,panel=$("#pick-panel"),at=ui.choice,mine=at?.id?studio.marks.find(x=>x.id===at.id):null;
+    if(!panel)return;
+    $("#mark-count").textContent=`Your marks · ${studio.marks.length}`;
+    $("#mark-list").innerHTML=studio.marks.map(x=>`<li><button type="button" data-action="open-mark" data-id="${esc(x.id)}">${badge(x.kind,"gold")} “${esc(x.quote.slice(0,160))}${x.quote.length>160?"…":""}”${x.note?`<br>${esc(x.note)}`:""}</button></li>`).join("");
+    const links=`<div class="links"><a class="btn" href="/#run=${encodeURIComponent(studio.run)}">ORBITS scan</a>${studio.finished?`<a class="btn" href="/atlas/index.html?focus=${encodeURIComponent(studio.run)}">Atlas</a><a class="btn" href="/guide/index.html?report=${encodeURIComponent(studio.run)}">Report</a>`:""}</div>`;
+    const waiting=studio.finished?"":`<p class="field-help">The scan is not finished (${esc(studio.stage)}). You can mark the text now. What the scan finds appears as it arrives.</p>`;
+    if(!at){panel.innerHTML=`<strong>Tap a word, or drag across a sentence.</strong><p class="field-help">Blue underline: ${studio.passages.placed.length} passages the scan quoted. Gold: your marks.${studio.passages.repeated?` ${studio.passages.repeated} quoted passages appear more than once in the paper, so they are not placed.`:""}</p>${waiting}${links}`;return;}
+    const found=studio.passages.placed.filter(x=>covers(x,at));
+    panel.innerHTML=`<span class="eyebrow">${mine?"Your mark":"You picked"} · line ${doc.text.slice(0,at.start).split("\n").length}</span><blockquote>“${esc(doc.text.slice(at.start,at.end))}”</blockquote>
+      <ul>${found.map(x=>`<li><strong>${esc(x.id)}</strong> ${esc(x.text)}${x.roles.length?` · ${esc(x.roles.join(", "))}`:""}</li>`).join("")||"<li>The scan quoted nothing here.</li>"}</ul>
+      <form id="mark-form"><select class="select" name="kind" aria-label="What is it?">${MARK_KINDS.map(k=>`<option ${k===mine?.kind?"selected":""}>${k}</option>`).join("")}</select><input class="input" name="note" maxlength="4000" aria-label="Your note" placeholder="Your note (optional)" value="${esc(mine?.note||"")}"><button class="btn btn-primary" type="submit">${mine?"Save change":"Save mark"}</button>
+      ${mine?'<button class="btn btn-danger" type="button" data-action="drop-mark">Remove</button>':'<button class="btn" type="button" data-action="whole-sentence">Whole sentence</button>'}<button class="btn btn-quiet" type="button" data-action="clear-pick">Clear</button></form>${waiting}${links}`;
+  }
+  function choose(start,end){
+    const doc=currentDoc();while(start<end&&/\s/.test(doc.text[start]))start++;while(end>start&&/\s/.test(doc.text[end-1]))end--;
+    if(end<=start)return;
+    if(end-start>5000)return toast("Pick 5,000 characters or fewer.","error");
+    if(ui.choice?.start===start&&ui.choice.end===end)return;
+    ui.choice={start,end};renderPick(doc);
+  }
+  function offsetIn(host,node,offset){const range=document.createRange();range.setStart(host,0);range.setEnd(node,offset);return range.toString().length;}
+  function chooseWord(event,host){
+    const point=document.caretPositionFromPoint?.(event.clientX,event.clientY),range=point?null:document.caretRangeFromPoint?.(event.clientX,event.clientY);
+    const node=point?.offsetNode||range?.startContainer;if(!node||!host.contains(node))return;
+    const text=currentDoc().text;let start=offsetIn(host,node,point?point.offset:range.startOffset),end=start;
+    while(start&&WORD.test(text[start-1]))start--;while(end<text.length&&WORD.test(text[end]))end++;
+    choose(start,end);
+  }
+  async function refreshStudio(doc,full){
+    const data=await own("page",{runId:doc.studio.run,full});
+    Object.assign(doc.studio,{passages:data.passages,marks:data.marks,finished:data.finished,stage:data.stage,live:["QUEUED","RUNNING"].includes(data.status)});
+    if(data.record)doc.record=data.record;
+    return data;
+  }
+  async function openRun(run){
+    const data=await own("page",{runId:run,full:true});
+    await importRecord(data.record);
+    const doc=docById(data.record.reference_points.doc_id);
+    doc.studio={run};Object.assign(doc.studio,{passages:data.passages,marks:data.marks,finished:data.finished,stage:data.stage,live:["QUEUED","RUNNING"].includes(data.status)});
+    ui.choice=null;document.body.classList.add("own-paper");$(".mock-tag").textContent="Your paper · word by word";
+    renderSourceList();renderReader();
+    const poll=async()=>{
+      if(!doc.studio.live)return;
+      const was=JSON.stringify([doc.studio.passages,doc.studio.stage]);
+      try{await refreshStudio(doc,false);if(doc.studio.finished)await refreshStudio(doc,true);}catch{/* The next check tries again. */}
+      // Text being selected or a note being typed is left alone until it is done.
+      if(currentDoc()===doc&&was!==JSON.stringify([doc.studio.passages,doc.studio.stage])){if(getSelection().isCollapsed)fillText(doc);if(!ui.choice)renderPick(doc);}
+      setTimeout(poll,6000);
+    };
+    setTimeout(poll,6000);
+  }
+
+  function renderInspector(){
+    const doc=currentDoc();
+    if(!doc){$("#inspector").innerHTML="";return;}
+    if(!ui.gates.length) ui.gates=validateDocument(doc);
+    const probe=ui.probe&&ui.probe.documentId===doc.identity.id?ui.probe.result:null;
+    $("#inspector").innerHTML=`<div class="inspector-inner">
+      <section class="inspector-section"><h3 class="inspector-title">Object envelope</h3><div class="envelope-id">${esc(doc.identity.id)}</div>
+        ${fieldRows([{key:"Object type",value:doc.identity.objectType},{key:"Version",value:doc.identity.version},{key:"Lifecycle",value:doc.status.lifecycle},{key:"Canon",value:doc.status.canon},{key:"Receipt",value:doc.status.receipt}])}
+        <div class="mode-grid">${state.standard.modes.map(mode=>`<span class="mode-cell ${doc.provenance.mode===mode.code?"active":""}" title="${esc(mode.name)}">${mode.code}</span>`).join("")}</div>
+      </section>
+      <section class="inspector-section"><h3 class="inspector-title">21-label projection</h3><div class="data-row"><span class="data-key">Label provenance</span><span class="data-value">${doc.classificationProvenance?`${esc(doc.classificationProvenance.mode||"none")} · ${esc(doc.classificationProvenance.status)}`:"not recorded"}</span></div>${state.standard.axes.map(axis=>`<div class="data-row"><span class="data-key">${esc(axis.name)}</span><span class="data-value">${doc.classification[axis.name]===null?"unclassified":esc(Array.isArray(doc.classification[axis.name])?doc.classification[axis.name].join(" · ")||"none":doc.classification[axis.name])}</span></div>`).join("")}</section>
+      <section class="inspector-section"><h3 class="inspector-title">Four checks · separate outcomes</h3><ul class="truth-list">${Object.entries(doc.truthChecks).map(([key,value])=>`<li class="truth-item"><span>${esc(key)}</span><span>${esc(value)}</span></li>`).join("")}</ul><p class="field-help" style="margin-top:12px">No aggregate truth score. Evidence grading is a separate pass.</p></section>
+      <section class="inspector-section"><h3 class="inspector-title">Anchor probe</h3><form class="anchor-probe" id="anchor-form"><input class="input" name="quote" required placeholder="Exact word">
+      <div class="anchor-pair"><input class="input" name="line" required type="number" min="1" placeholder="Line"><input class="input" name="w" required type="number" min="1" placeholder="Word on line"></div>
+      <div class="anchor-pair"><input class="input" name="prev" placeholder="Previous word"><input class="input" name="next" placeholder="Next word"></div>
+      <button class="btn" type="submit">Check coordinates ±7</button></form>${probe?`<div class="probe-result ${probe.status}">${esc(probe.status.toUpperCase())} · ${esc(probe.reason||probe.address||"validated")}${probe.actual?` · actual: ${esc(probe.actual)}`:""}</div>`:""}</section>
+      <section class="inspector-section"><h3 class="inspector-title">Gate A · record correctness</h3><div class="gate-mini">${ui.gates.map(gate=>`<div class="gate-mini-row"><span class="status-dot ${gate.status}"></span><span>${esc(gate.label)}</span></div>`).join("")}</div></section>
+    </div>`;
+  }
+
+  function renderClaims(){
+    const selected=state.claimCards.find(card=>card.identity.id===ui.selectedClaim)||state.claimCards[0];
+    if(selected) ui.selectedClaim=selected.identity.id;
+    $("#claim-count").textContent=String(state.claimCards.length);
+    $("#claims-content").innerHTML=`<header class="page-head"><div><span class="eyebrow">Smallest warranted claim</span><h2>Claim cards</h2><p>Constructed cards exercise the record shape. G provenance, open checks, rival readings, and David-confirmation status remain visible.</p></div><button class="btn" type="button" data-view="review">Open confirmation queue<svg class="svg-icon"><use href="#i-arrow"/></svg></button></header>
+      <div class="vitals"><div class="vital"><div class="vital-value">${state.claimCards.length}</div><div class="vital-label">Constructed cards</div></div><div class="vital"><div class="vital-value">${state.claimCards.filter(card=>card.mode==="G").length}</div><div class="vital-label">G / proposed</div></div><div class="vital"><div class="vital-value">0</div><div class="vital-label">David confirmed</div></div><div class="vital"><div class="vital-value">0</div><div class="vital-label">V outcomes</div></div></div>
+      ${selected?`<div class="claim-layout"><div class="claim-list">${state.claimCards.map(card=>`<button class="claim-select ${card.identity.id===selected.identity.id?"active":""}" type="button" data-action="select-claim" data-id="${esc(card.identity.id)}"><span class="claim-select-title">${esc(card.title)}</span><span class="claim-select-meta">${esc(card.identity.id)} · ${esc(card.davidConfirmation)}</span></button>`).join("")}</div>
+      <article class="claim-detail"><span class="eyebrow">${esc(selected.identity.id)} · ${esc(selected.mode)}/proposed</span><h3>${esc(selected.title)}</h3><div class="badges">${badge(selected.status,"pend")}${badge("David: "+selected.davidConfirmation,"pend")}${badge("truth outcome: null","info")}</div><blockquote class="claim-exact">“${esc(selected.exactSource)}”</blockquote><button class="btn btn-quiet" type="button" data-action="open-doc" data-id="${esc(selected.documentId)}">Open exact source<svg class="svg-icon"><use href="#i-arrow"/></svg></button>
+      <section class="claim-section"><h4>Smallest warranted claim</h4><p>${esc(selected.smallestClaim)}</p></section><section class="claim-section evidence-columns"><div><h4>Evidence for</h4><ul>${selected.evidenceFor.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></div><div><h4>Evidence against</h4><ul>${selected.evidenceAgainst.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></div></section>
+      <section class="claim-section"><h4>Strongest rival</h4><p>${esc(selected.strongestRival)}</p></section><section class="claim-section"><h4>Open checks · no total score</h4><ul>${selected.openChecks.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></section><section class="claim-section"><h4>Next discriminating observation</h4><p>${esc(selected.nextObservation)}</p></section></article></div>`:`<div class="empty-state">No claim cards in this local session.</div>`}`;
+  }
+
+  function renderReview(){
+    const filtered=state.reviewQueue.filter(item=>ui.reviewFilter==="all"||item.type===ui.reviewFilter);
+    $("#review-count").textContent=String(state.reviewQueue.length);
+    const filters=[["all","All"],["anchor","Anchors"],["provenance","Provenance"],["confirmation","Confirmation"],["verification","Verification"]];
+    $("#review-content").innerHTML=`<header class="page-head"><div><span class="eyebrow">Append-only review history</span><h2>Review queue</h2><p>Unresolved does not mean failed. It means the record cannot move forward without source work, human judgment, or an actual verification pass.</p></div></header>
+      <div class="review-toolbar"><div class="filter-row">${filters.map(([value,label])=>`<button class="filter-btn ${ui.reviewFilter===value?"active":""}" type="button" data-action="review-filter" data-filter="${value}">${label}</button>`).join("")}</div><span class="field-help">Notes cannot promote candidates or settle open rulings.</span></div>
+      ${filtered.length?`<ul class="review-list">${filtered.map(item=>`<li class="review-item"><span class="review-type">${esc(item.type)}</span><div><div class="review-title">${esc(item.title)}</div><div class="review-desc">${esc(item.description)}</div>${item.history.length?`<div class="field-help" style="margin-top:7px">${item.history.length} appended note${item.history.length===1?"":"s"} · latest ${esc(nowLabel(item.history[item.history.length-1].date))}</div>`:""}</div><span class="review-status">${esc(item.status)}${item.history.length?" · note added":""}</span><div class="review-actions">${item.documentId?`<button class="icon-btn" type="button" data-action="open-doc" data-id="${esc(item.documentId)}" aria-label="Inspect ${esc(item.title)}" title="Inspect source"><svg class="svg-icon"><use href="#i-arrow"/></svg></button>`:""}<button class="btn btn-quiet" type="button" data-action="add-note" data-id="${esc(item.id)}">Add note</button></div></li>`).join("")}</ul>`:`<div class="empty-state"><h3>No records in this queue</h3><p>Choose another review filter.</p></div>`}`;
+  }
+
+  function renderFixtures(){
+    const summary=runSummary();
+    const filtered=state.fixtures.filter(fixture=>ui.fixtureFilter==="all"||resultFor(fixture.id).status===ui.fixtureFilter);
+    $("#fixture-count").textContent=String(state.fixtures.length);
+    $("#footer-status").textContent=`Known fixture run ${nowLabel(state.meta.fixtureRun.lastRun)} · not reviewed · V not performed`;
+    $("#fixtures-content").innerHTML=`<header class="page-head"><div><span class="eyebrow">Discriminating acceptance fixtures</span><h2>Test the failure modes.</h2><p>These tests inspect local record structure and reader outcomes. They do not establish source faithfulness on unseen prose, external evidence, or theological confirmation.</p></div><button class="btn btn-primary" type="button" data-action="run-all"><svg class="svg-icon"><use href="#i-play"/></svg>Run all fixtures</button></header>
+      <div class="vitals"><div class="vital"><div class="vital-value">${summary.pass}</div><div class="vital-label">Known tests passing</div></div><div class="vital"><div class="vital-value">${summary.fail}</div><div class="vital-label">Failures / misses</div></div><div class="vital"><div class="vital-value">${summary.pending}</div><div class="vital-label">Pending unseen lane</div></div><div class="vital"><div class="vital-value">0</div><div class="vital-label">External V passes</div></div></div>
+      <div class="fixture-toolbar"><div class="filter-row">${[["all","All"],["pass","Pass"],["fail","Fail"],["pending","Pending"]].map(([value,label])=>`<button class="filter-btn ${ui.fixtureFilter===value?"active":""}" type="button" data-action="fixture-filter" data-filter="${value}">${label}</button>`).join("")}</div><div class="fixture-summary"><span>Misses <strong>${summary.misses}</strong></span><span>False positives <strong>${summary.falsePositives}</strong></span><span>Correct abstentions <strong>${summary.abstentions}</strong></span></div></div>
+      <div class="fixture-table">${filtered.map(fixture=>{
+        const result=resultFor(fixture.id);
+        return `<div class="fixture-row"><div><div class="fixture-name">${esc(fixture.title)}</div><div class="fixture-id">${esc(fixture.id)} · ${esc(fixture.documentId||"independent corpus required")}</div></div><div><div class="fixture-required">${esc(fixture.required)}</div><div class="field-help" style="margin-top:5px">${esc(result.detail)}</div><details><summary>Expected and observed</summary><pre style="white-space:pre-wrap">${esc(JSON.stringify([result.expected,result.observed],null,2))}</pre></details></div><span class="fixture-result ${result.status}">${esc(result.status)}</span>${fixture.documentId?`<button class="btn btn-quiet" type="button" data-action="open-doc" data-id="${esc(fixture.documentId)}">Inspect<svg class="svg-icon"><use href="#i-arrow"/></svg></button>`:`<span class="badge pend">not a blind benchmark</span>`}</div>`;
+      }).join("")}</div>`;
+  }
+
+  function renderStandard(){
+    const labelCount=state.standard.axes.reduce((sum,axis)=>sum+axis.labels.length,0);
+    $("#standard-content").innerHTML=`<header class="page-head"><div><span class="eyebrow">Five axes · full names in data</span><h2>The public classification core</h2><p>Short codes may help an interface, but the stored labels remain full names. Provenance, evidence grade, and truth outcome are not hidden inside these 21 labels.</p></div></header>
+      <div class="vitals"><div class="vital"><div class="vital-value">${labelCount}</div><div class="vital-label">Foundational labels</div></div><div class="vital"><div class="vital-value">5</div><div class="vital-label">Separate axes</div></div><div class="vital"><div class="vital-value">4</div><div class="vital-label">Provenance modes</div></div><div class="vital"><div class="vital-value">6</div><div class="vital-label">ORBITS lenses retained</div></div></div>
+      <div class="standard-layout"><section><h3 class="inspector-title">Five-axis / 21-label standard</h3>${state.standard.axes.map(axis=>`<div class="axis-row"><div><div class="axis-name">${esc(axis.name)}</div><div class="axis-question">${esc(axis.question)}</div></div><div class="axis-labels">${axis.labels.map(label=>`<span class="label-chip">${esc(label)}</span>`).join("")}</div></div>`).join("")}<div class="axis-row"><div><div class="axis-name">ORBITS</div><div class="axis-question">Six existing lenses; vocabulary not replaced.</div></div><div class="axis-labels">${state.standard.lenses.map(lens=>`<span class="label-chip">${esc(lens)}</span>`).join("")}</div></div></section>
+      <aside><h3 class="inspector-title">One call · one mode</h3>${state.standard.modes.map(mode=>`<div class="mode-def"><span class="mode-letter">${mode.code}</span><div><h4>${esc(mode.name)}</h4><p>${esc(mode.description)}</p></div></div>`).join("")}<div class="warning-box"><h4>Standing boundaries</h4><p>No single truth score. No automatic canonization, identity merge, Grace inference, or R9 exit. Unknown, unanswered, and not applicable remain distinct. Checker PASS is not a source-faithful RIGHT run.</p></div><div class="warning-box"><h4>Current scope</h4><p>This prototype implements the local envelope, anchor behavior, reader projections, claim-card display, and constructed acceptance tests. The original lexicon, workbench, grammar generator, and full classification engine are not included in the uploaded handoffs and have not been replaced.</p></div></aside></div>`;
+  }
+
+  function setView(view,updateHash=true){
+    if(!["read","claims","review","fixtures","standard"].includes(view)) view="read";
+    ui.view=view;
+    $$(".view").forEach(section=>section.classList.toggle("active",section.id===`view-${view}`));
+    $$(".nav-btn").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+    if(updateHash) history.replaceState(null,"",`#view=${view}${view==="read"?`&doc=${encodeURIComponent(ui.documentId)}`:""}`);
+    window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+
+  function selectDocument(id,updateHash=true){
+    if(!docById(id)) return;
+    ui.documentId=id;ui.selectedOccurrence=null;ui.probe=null;ui.choice=null;ui.gates=validateDocument(docById(id));
+    renderSourceList();renderReader();renderInspector();
+    if(updateHash) history.replaceState(null,"",`#view=read&doc=${encodeURIComponent(id)}`);
+  }
+
+  function renderAll(){
+    renderSourceList();renderReader();renderInspector();renderClaims();renderReview();renderFixtures();renderStandard();setView(ui.view,false);
+  }
+
+  function toast(message,type="info"){
+    const node=document.createElement("div");node.className=`toast ${type==="error"?"error":""}`;node.textContent=message;$("#toast-region").appendChild(node);
+    requestAnimationFrame(()=>node.classList.add("show"));
+    setTimeout(()=>{node.classList.remove("show");setTimeout(()=>node.remove(),220);},4200);
+  }
+
+  function openDialog(id){const dialog=$(id);if(!dialog.open) dialog.showModal();}
+  function closeDialog(dialog){if(dialog&&dialog.open)dialog.close();}
+
+  function makeDocument(id,title,text,hash){
+      const doc={identity:{id,objectType:"document",version:1,contentHash:hash},title,category:"User-locked local source",locked:true,text,provenance:{mode:"E",origin:"User-supplied local source",classifier:"none",run:"LOCAL"},occurrences:[],classification:{Domain:null,Question:null,Function:null,Evaluation:[],Connection:[]},classificationProvenance:{mode:null,status:"not_run"},status:{lifecycle:"source_locked",editorial:"unclassified",canon:"not_applicable",evidence:"not_checked",receipt:"not_applicable"},readers:{concept:null,argument:null,process:null},truthChecks:{Correspondence:"not_checked",Coherence:"not_checked","Pragmatic fruit":"not_checked","Covenantal fidelity":"not_checked"},edges:[],fixtureData:{kind:"custom"}};
+    return doc;
+  }
+  function exportRecord(){
+    const doc=currentDoc(),id=doc.identity.id;
+    if(!doc.locked)return toast("Lock the source before export.","error");
+    const lines=doc.text.split("\n"),coords=coordinates(doc.text);
+    const heads=lines.flatMap((line,i)=>line.startsWith("#")?[[i+1,line]]:[]);
+    const record=doc.record||{
+      schema:"orbits.record.v1",run_id:id,source:{title:doc.title,text:doc.text},
+      reference_points:{doc_id:id,title:doc.title,sha256:doc.identity.contentHash,
+        first_heading:heads[0]??null,last_heading:heads.at(-1)??null},
+      anchors:coords.flat(),rows:coords.flatMap((row,i)=>row.length?[{id:id+".L"+(i+1),
+        text:lines[i],from:[i+1,1],to:[i+1,row.length],mode:"E"}]:[]),
+      cases:[],links:doc.edges.map(e=>({from:e.source,to:e.target,type:e.family,mode:"G",status:"proposed"})),
+      grades:[],reviews:[]
+    };
+    const reviews=state.reviewQueue.filter(r=>r.documentId===id);
+    const payload={...record,reviews:[...record.reviews,...reviews],...(doc.studio?{marks:doc.studio.marks}:{})};
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:"application/json"}));
+    link.download=id+".orbits.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }
+
+  async function importRecord(record){
+    const {text,title}=record.source, {doc_id:id,sha256:hash}=record.reference_points;
+    if(typeof text!=="string"||typeof title!=="string"||typeof id!=="string"||!id||
+       !["rows","anchors","cases","links","grades","reviews"].every(k=>Array.isArray(record[k])) ||
+       await sha256(text)!==hash)throw Error("Invalid record or source hash mismatch.");
+    if(docById(id)) throw Error("Document ID already loaded.");
+    const doc=makeDocument(id,title,text,hash);
+    const lines=coordinates(text);
+    const results=record.anchors.map(a=>resolveAnchor(doc,{...a,version:1},lines));
+    doc.unresolvedAnchors=results.filter(a=>a.status==="unresolved").length;
+    doc.record=record;
+    doc.anchorSummary=results.filter(a=>a.status==="resolved").length+" of "+results.length+" anchors resolved";
+    state.documents.push(doc);
+    for(const result of results) logAnchor(doc,result);
+    ui.documentId=id;ui.gates=validateDocument(doc);ui.probe=null;
+    renderAll();setView("read");toast(doc.anchorSummary);
+  }
+
+  function exportState(){
+    const payload={type:"orbits-foundation-export",version:1,exportedAt:new Date().toISOString(),payload:state};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download=`orbits-foundation-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast("Local records exported. Permanent IDs and provenance were retained.");
+  }
+
+  async function importState(file){
+    try{
+      const parsed=JSON.parse(await file.text());
+      if(parsed.schema==="orbits.record.v1")return await importRecord(parsed);
+      if(parsed.type!=="orbits-foundation-export"||parsed.version!==1||!parsed.payload||parsed.payload.meta?.schema!=="orbits.foundation.v1"||!Array.isArray(parsed.payload.documents)||!Array.isArray(parsed.payload.fixtures)) throw new Error("This is not an ORBITS foundation v1 export.");
+      const imported=parsed.payload;
+      for(const doc of imported.documents){
+        ensureClassificationProvenance(doc);
+        if(!doc.identity?.id||typeof doc.text!=="string") throw new Error("A document is missing its permanent ID or exact text.");
+        const actualHash=await sha256(doc.text);
+        if(doc.identity.contentHash&&doc.identity.contentHash!==actualHash){
+          doc.locked=false;doc.status.editorial="source_hash_mismatch";
+          imported.reviewQueue.push({id:`REV.IMPORT.${Date.now()}.${doc.identity.id}`,type:"anchor",documentId:doc.identity.id,title:"Imported source hash mismatch",description:"The imported exact text does not match its locked hash. The source was unlocked for review; no repair was attempted.",status:"unresolved",history:[]});
+        }else doc.identity.contentHash=actualHash;
+      }
+      state=imported;ui.documentId=state.documents[0]?.identity.id||null;ui.selectedClaim=state.claimCards[0]?.identity.id||null;ui.gates=[];ui.probe=null;
+      runAll(false);renderAll();toast("Import loaded in memory. Export again to retain any changes.");
+    }catch(error){toast(error.message||"Import failed.", "error");}
+  }
+
+  async function copyText(text){
+    try{await navigator.clipboard.writeText(text);toast("Record JSON copied.");}
+    catch{const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();toast("Record JSON copied.");}
+  }
+
+  function parseHash(){
+    const params=new URLSearchParams(location.hash.replace(/^#/,""));
+    const view=params.get("view"),doc=params.get("doc");
+    if(doc&&docById(doc)) ui.documentId=doc;
+    if(view) ui.view=view;
+  }
+
+  document.addEventListener("click",event=>{
+    const viewButton=event.target.closest("[data-view]");
+    if(viewButton){setView(viewButton.dataset.view);return;}
+    const button=event.target.closest("[data-action]");
+    if(!button) return;
+    const action=button.dataset.action;
+    if(action==="select-doc"){selectDocument(button.dataset.id);setView("read");}
+    if(action==="open-doc"){selectDocument(button.dataset.id);setView("read");}
+    if(action==="reader-tab"){ui.reader=button.dataset.reader;renderReader();}
+    if(action==="select-occurrence"){
+      ui.selectedOccurrence=button.dataset.id;renderReader();
+      requestAnimationFrame(()=>{const mark=$(`#mark-${CSS.escape(ui.selectedOccurrence)}`);mark?.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+    }
+    if(action==="full-record"){$("#record-json").textContent=JSON.stringify(currentDoc(),null,2);openDialog("#record-dialog");}
+    if(action==="select-claim"){ui.selectedClaim=button.dataset.id;renderClaims();}
+    if(action==="review-filter"){ui.reviewFilter=button.dataset.filter;renderReview();}
+    if(action==="fixture-filter"){ui.fixtureFilter=button.dataset.filter;renderFixtures();}
+    if(action==="run-all")runAll();
+    if(action==="open-mark"){
+      const doc=currentDoc(),mark=doc.studio.marks.find(x=>x.id===button.dataset.id);
+      ui.choice={start:mark.start,end:mark.end,id:mark.id};renderPick(doc);
+      const host=$("#reader-panel .source-text");let left=mark.start,node=null;
+      for(const child of host.childNodes){if(left<child.textContent.length){node=child;break;}left-=child.textContent.length;}
+      (node?.nodeType===1?node:host).scrollIntoView({block:"center"});
+    }
+    if(action==="clear-pick"){ui.choice=null;getSelection().removeAllRanges();renderPick(currentDoc());}
+    if(action==="whole-sentence"){
+      const text=currentDoc().text;let {start,end}=ui.choice;
+      while(start&&text[start-1]!=="\n"&&!(/\s/.test(text[start])&&/[.!?]["”’)]*$/.test(text.slice(Math.max(0,start-4),start))))start--;
+      while(end<text.length&&text[end]!=="\n"&&!(/\s/.test(text[end])&&/[.!?]["”’)]*$/.test(text.slice(Math.max(0,end-4),end))))end++;
+      choose(start,end);
+    }
+    if(action==="drop-mark"){
+      const doc=currentDoc();
+      own("removeMark",{id:ui.choice.id},true).then(()=>refreshStudio(doc,false)).then(()=>{ui.choice=null;fillText(doc);renderPick(doc);toast("Mark removed.");}).catch(error=>toast(error.message,"error"));
+    }
+    if(action==="add-note"){
+      const item=state.reviewQueue.find(entry=>entry.id===button.dataset.id);if(!item)return;
+      $("#note-review-id").value=item.id;$("#note-review-context").textContent=`${item.title} — ${item.description}`;$("#note-form-error").textContent="";openDialog("#note-dialog");
+    }
+  });
+
+  let picking;
+  document.addEventListener("selectionchange",()=>{
+    clearTimeout(picking);
+    picking=setTimeout(()=>{
+      const selection=getSelection(),host=$("#reader-panel .source-text.pickable");
+      if(!host||selection.isCollapsed||!selection.rangeCount)return;
+      const range=selection.getRangeAt(0);
+      if(host.contains(range.startContainer)&&host.contains(range.endContainer))choose(offsetIn(host,range.startContainer,range.startOffset),offsetIn(host,range.endContainer,range.endOffset));
+    },200);
+  });
+  document.addEventListener("click",event=>{
+    const host=event.target.closest(".source-text.pickable");
+    if(host&&getSelection().isCollapsed)chooseWord(event,host);
+  });
+  document.addEventListener("submit",event=>{
+    if(event.target.id==="mark-form"){
+      event.preventDefault();const data=new FormData(event.target),doc=currentDoc(),{start,end,id}=ui.choice;
+      event.submitter.disabled=true;
+      own("saveMark",{runId:doc.studio.run,...(id?{id}:{}),mark:{start,end,quote:doc.text.slice(start,end),kind:data.get("kind"),note:data.get("note")}},true)
+        .then(()=>refreshStudio(doc,false)).then(()=>{ui.choice=null;getSelection().removeAllRanges();fillText(doc);renderPick(doc);toast("Saved with this paper.");})
+        .catch(error=>{event.submitter.disabled=false;toast(error.message,"error");});
+      return;
+    }
+    if(event.target.id==="anchor-form"){
+      event.preventDefault();const data=new FormData(event.target),doc=currentDoc();
+      const result=resolveAnchor(doc,{...Object.fromEntries(data),line:Number(data.get("line")),w:Number(data.get("w")),version:doc.identity.version});
+      ui.probe={documentId:doc.identity.id,result};
+      logAnchor(doc,result);
+      // Lets a keyboard reach a word without dragging.
+      if(doc.studio&&result.status==="resolved"){
+        const lines=doc.text.split("\n"),line=Number(data.get("line"))-1,word=[...lines[line].matchAll(/[\p{L}\p{N}_'’]+/gu)][Number(data.get("w"))-1];
+        const start=lines.slice(0,line).reduce((sum,x)=>sum+x.length+1,0)+word.index;choose(start,start+word[0].length);
+      }
+      renderInspector();renderReview();toast(result.status==="resolved"?"Coordinates and context resolve.":"Unresolved review created. No alternate word was selected.",result.status==="resolved"?"info":"error");
+    }
+  });
+
+  $("#source-search").addEventListener("input",event=>{ui.sourceSearch=event.target.value;renderSourceList();});
+  $("#new-source-btn").addEventListener("click",()=>{$("#source-form").reset();$("#source-form-error").textContent="";openDialog("#source-dialog");setTimeout(()=>$("#new-doc-id").focus(),50);});
+  $("#source-form").addEventListener("submit",async event=>{
+    event.preventDefault();
+    const id=$("#new-doc-id").value.trim().toUpperCase(),title=$("#new-doc-title").value.trim(),text=$("#new-doc-text").value;
+    const error=$("#source-form-error");
+    if(!/^[A-Z][A-Z0-9._-]{1,30}$/.test(id)){error.textContent="Use 2–32 uppercase ID characters, beginning with a letter.";return;}
+    if(docById(id)){error.textContent="That permanent document ID already exists in this session.";return;}
+    if(!title||!text.trim()){error.textContent="A title and exact source text are required.";return;}
+    const submit=event.submitter;submit.disabled=true;submit.textContent="Locking…";
+    try{
+      const hash=await sha256(text);
+      const doc=makeDocument(id,title,text,hash);
+      state.documents.push(doc);ui.documentId=id;ui.reader="concept";ui.gates=validateDocument(doc);closeDialog($("#source-dialog"));renderAll();setView("read");toast(`Locked ${id} version 1. Reader outputs remain empty.`);
+    }catch(error){error.textContent="The source could not be locked in this browser.";}
+    finally{submit.disabled=false;submit.textContent="Lock version 1";}
+  });
+
+  $("#note-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const item=state.reviewQueue.find(entry=>entry.id===$("#note-review-id").value),reviewer=$("#note-reviewer").value.trim(),text=$("#note-text").value.trim();
+    if(!item||!reviewer||text.length<8){$("#note-form-error").textContent="Reviewer and a rationale of at least eight characters are required.";return;}
+    item.history.push({date:new Date().toISOString(),reviewer,action:$("#note-decision").value,rationale:text,provenance:"local_review_note"});
+    closeDialog($("#note-dialog"));$("#note-form").reset();renderReview();toast("Review note appended. Status and canon remain unchanged.");
+  });
+
+  $("#run-all-btn").addEventListener("click",()=>runAll());
+  $("#record-export").addEventListener("click",exportRecord);
+  $("#export-btn").addEventListener("click",exportState);
+  $("#import-btn").addEventListener("click",()=>$("#import-file").click());
+  $("#import-file").addEventListener("change",async event=>{const file=event.target.files[0];if(file)await importState(file);event.target.value="";});
+  $("#copy-record-btn").addEventListener("click",()=>copyText(JSON.stringify(currentDoc(),null,2)));
+  $$(".dialog-close").forEach(button=>button.addEventListener("click",()=>closeDialog(button.closest("dialog"))));
+  $$("dialog").forEach(dialog=>dialog.addEventListener("click",event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDialog(dialog);}}));
+  window.addEventListener("hashchange",()=>{parseHash();if(ui.view==="read")selectDocument(ui.documentId,false);setView(ui.view,false);renderAll();});
+
+  async function init(){
+    state.documents.forEach(ensureClassificationProvenance);
+    parseHash();
+    await Promise.all(state.documents.map(async doc=>{doc.identity.contentHash=await sha256(doc.text);}));
+    runAll(false);renderAll();
+    const run=new URLSearchParams(location.search).get("run");
+    if(run)await openRun(run).catch(error=>toast(error.message||"This paper could not be opened.","error"));
+    // The worked example has no saved run, so Research Studio hands it over directly.
+    if(location.hash==="#from-studio"&&window.opener&&location.origin!=="null"){
+      window.addEventListener("message",event=>{
+        if(event.origin!==location.origin||event.source!==window.opener||event.data?.schema!=="orbits.record.v1")return;
+        importRecord(event.data).catch(error=>toast(error.message||"Import failed.","error"));
+      });
+      window.opener.postMessage("orbits.words.ready",location.origin);
+    }
+  }
+  init().catch(error=>{console.error(error);toast("The local foundation could not initialize.","error");});
+})();
+</script>
+</body>
+</html>

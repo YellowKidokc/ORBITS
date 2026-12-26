@@ -1,0 +1,269 @@
+{
+ "schema": "orbits.bit.v1",
+ "id": "word-by-word",
+ "version": "1",
+ "name": "Word by word",
+ "note": "Finds consequential words and asks about each one. It locates words and judges nothing. Groups come from review_loops/public-terms.txt.",
+ "kind": "method",
+ "method": "words",
+ "levels": [
+  {
+   "order": 3,
+   "label": "Definition",
+   "questions": [
+    "Which words here change what is claimed, and which reading is meant?"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "group": "Negation",
+   "question": "Which proposition is denied?",
+   "words": [
+    "not",
+    "never",
+    "no",
+    "neither",
+    "without",
+    "cannot",
+    "nor",
+    "can't",
+    "won't",
+    "didn't",
+    "isn't",
+    "wasn't",
+    "don't",
+    "doesn't",
+    "shouldn't",
+    "mustn't"
+   ]
+  },
+  {
+   "group": "Quantifiers",
+   "question": "Which members and how many?",
+   "words": [
+    "all",
+    "every",
+    "some",
+    "none",
+    "many",
+    "few",
+    "most",
+    "no",
+    "each",
+    "exactly one",
+    "at least",
+    "at most",
+    "both"
+   ]
+  },
+  {
+   "group": "Modality",
+   "question": "Possibility, permission, ability or obligation?",
+   "words": [
+    "may",
+    "might",
+    "must",
+    "can",
+    "could",
+    "should",
+    "would",
+    "shall"
+   ]
+  },
+  {
+   "group": "Exclusivity",
+   "question": "What is excluded and where is the focus?",
+   "words": [
+    "only",
+    "solely",
+    "exclusively",
+    "alone"
+   ]
+  },
+  {
+   "group": "Conditionality",
+   "question": "Which clause is required and in which direction?",
+   "words": [
+    "if",
+    "unless",
+    "provided",
+    "provided that",
+    "only if",
+    "if and only if",
+    "even if"
+   ]
+  },
+  {
+   "group": "Temporality",
+   "question": "What order or interval is specified?",
+   "words": [
+    "before",
+    "after",
+    "until",
+    "during",
+    "when",
+    "since",
+    "already",
+    "still"
+   ]
+  },
+  {
+   "group": "Causality",
+   "question": "Cause, enablement, prevention or sequence?",
+   "words": [
+    "causes",
+    "enables",
+    "prevents",
+    "because",
+    "since",
+    "caused by",
+    "leads to"
+   ]
+  },
+  {
+   "group": "Logical connectives",
+   "question": "Which clauses are joined and how?",
+   "words": [
+    "and",
+    "or",
+    "nor",
+    "either",
+    "neither",
+    "both"
+   ]
+  },
+  {
+   "group": "Certainty",
+   "question": "Whose degree of confidence?",
+   "words": [
+    "possibly",
+    "probably",
+    "certainly",
+    "apparently",
+    "likely"
+   ]
+  },
+  {
+   "group": "Exceptions",
+   "question": "Which cases fall outside scope?",
+   "words": [
+    "except",
+    "excluding",
+    "notwithstanding",
+    "except for"
+   ]
+  },
+  {
+   "group": "Identity",
+   "question": "Identity, attribution, comparison or membership?",
+   "words": [
+    "is",
+    "equals",
+    "constitutes",
+    "resembles",
+    "is identical to"
+   ]
+  },
+  {
+   "group": "Evidence",
+   "question": "How strong is the inference?",
+   "words": [
+    "proves",
+    "suggests",
+    "implies",
+    "supports",
+    "indicates",
+    "shows"
+   ]
+  },
+  {
+   "group": "Necessity and sufficiency",
+   "question": "Which way does implication run?",
+   "words": [
+    "necessary",
+    "sufficient",
+    "required",
+    "requires",
+    "necessary for",
+    "sufficient for"
+   ]
+  },
+  {
+   "group": "Frequency",
+   "question": "Over which opportunities or time period?",
+   "words": [
+    "always",
+    "sometimes",
+    "rarely",
+    "never",
+    "often"
+   ]
+  },
+  {
+   "group": "Presupposition",
+   "question": "What background is taken for granted?",
+   "words": [
+    "again",
+    "still",
+    "stopped",
+    "stop",
+    "continue",
+    "know",
+    "both",
+    "only"
+   ]
+  },
+  {
+   "group": "Comparison",
+   "question": "Relative to which reference?",
+   "words": [
+    "more",
+    "less",
+    "equivalent",
+    "more than",
+    "less than",
+    "resembles"
+   ]
+  },
+  {
+   "group": "Attribution",
+   "question": "What does the speaker endorse or only report?",
+   "words": [
+    "know",
+    "knows",
+    "knew",
+    "believes",
+    "believed",
+    "said",
+    "reported",
+    "claims",
+    "claim",
+    "realize",
+    "realized"
+   ]
+  },
+  {
+   "group": "Focus",
+   "question": "What is emphasized or taken for granted?",
+   "words": [
+    "even",
+    "also",
+    "just",
+    "too"
+   ]
+  },
+  {
+   "group": "Contrast",
+   "question": "Which expectation is qualified?",
+   "words": [
+    "but",
+    "although",
+    "however",
+    "yet",
+    "therefore",
+    "so"
+   ]
+  }
+ ]
+}

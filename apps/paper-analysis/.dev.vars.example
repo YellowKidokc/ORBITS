@@ -1,0 +1,6 @@
+DEEPSEEK_API_KEY="" # Your DeepSeek key
+# Optional, all three or none: a different AI that argues against the paper. It receives the paper.
+# ADVERSARY_KEY=""
+# ADVERSARY_URL=""
+# ADVERSARY_MODEL=""
+ORBITS_PASSWORD="" # Choose a password of at least 12 characters

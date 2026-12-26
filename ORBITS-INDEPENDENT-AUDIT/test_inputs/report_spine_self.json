@@ -1,0 +1,22 @@
+{
+ "review": {
+  "argument": "SPINE examines its own order",
+  "direction": "bottom_up",
+  "source": "The Foundation - print me.pdf, p. 1 and supplied SPINE JSON",
+  "answers": [
+   "The object under review is the structure of a written argument.",
+   "Grant that a reader should be able to trace a conclusion to its reasons and challenge those reasons.",
+   "Presentation order is the order readers see. Evaluation order is the sequence of checks and revisions. A dependency is something a check requires.",
+   "SPINE provides a consistent way to present an argument while allowing earlier checks to reopen.",
+   "Stable level identifiers, explicit links between claims and reasons, and a way to record revisions are required.",
+   "If a term changes meaning, every inference using that meaning needs review. Stable identifiers let a writer revisit those inferences without renumbering the paper.",
+   "The printout and JSON agree on 13 levels. Consider “All samples passed” with two passing samples and one untested sample. Revising “all” to “some” changes what those observations support.",
+   "The two formats reproduce one specification. The sample example illustrates why scope matters. Neither establishes improved accuracy across papers.",
+   "A reader needs definitions to interpret an axiom at 02, although Definition appears at 03. A strict single pass could miss that dependency.",
+   "A dependency graph with multiple possible reading orders could also expose missing reasons.",
+   "Calling the sequence uniquely necessary would require ruling out every adequate alternative ordering.",
+   "A reviewer changes a quantifier. The record shows the edit. The sample set bounds the inference. The observations stay fixed. The supported scope changes. Dependent conclusions reopen.",
+   "Keep the fixed display order and allow rechecks. Logical uniqueness and improved performance remain open. Compare blinded reviewers on the same papers using SPINE and a graph, measuring missed errors and agreement."
+  ]
+ }
+}

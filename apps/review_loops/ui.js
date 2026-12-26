@@ -176,7 +176,7 @@ function runNotes(a,s){
  const rows=a===s.joint?s.args:[a];
  return '<section><h2>Automatic checks</h2>'+rows.map(x=>{
  const r=x.inspection;
- return '<details><summary>'+x.id+' · '+esc(x.answers[0]?.choice||r.kind)+' · '+r.notes.length+' word notes</summary><p>'+esc(r.reason)+'</p>'+
+ return '<details><summary>'+x.id+' · '+esc(x.answers[0]?.choice||r.kind)+' · '+r.notes.length+' word notes</summary><p>'+esc(r.reason)+'</p>'+(r.needs?'<p>'+esc('Needed · '+(r.needs.filter(n=>n.needed).map(n=>n.premise).join(', ')||'No single premise. More than one route works')+(r.needs.some(n=>!n.needed)?'. Each of these can be removed on its own · '+r.needs.filter(n=>!n.needed).map(n=>n.premise).join(', '):''))+'</p>':'')+
  '<pre>'+esc(s.paper.slice(x.start,x.end))+'</pre>'+r.notes.map(n=>'<p><b>'+esc(n.word)+'</b> · '+esc(n.sentence)+'</p>').join('')+
  '<details><summary>Coverage of the 13 rungs</summary>'+r.coverage.map(c=>'<p>'+esc(c.name+' · '+c.status)+'</p>').join('')+'</details></details>'
  }).join('')+(a===s.joint&&a.inspection.pairs.length?'<details><summary>Shared wording by pair</summary>'+a.inspection.pairs.map(pair=>'<p><b>'+esc(pair.left+' × '+pair.right)+'</b> · '+esc(pair.sharedTriggers.join(', ')||'No shared expressions')+'</p>').join('')+'</details>':'')+'</section>'
