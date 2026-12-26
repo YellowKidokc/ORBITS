@@ -79,5 +79,5 @@ Readings are never overwritten. A revision is a new reading. When one is replace
 3. Can word-by-word fit one level per reading, or does it need to run before the spine and feed it?
 4. What stops someone swapping bits until they get the answer they want? Proposed: every run stays in the record and the report lists all bits tried.
 
-## Still David's call
-`spine.json` as the default bit is a recommendation. It has not been confirmed.
+## Decided
+David confirmed `spine.json` as the default question set on 2026-12-26. The other two sets stay available as named bits, as proposed above.
