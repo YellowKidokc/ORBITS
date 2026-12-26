@@ -11,7 +11,7 @@ paper.hidden=true
 review.after(paper)
 paper.innerHTML=`<div class="kicker">ORBITS / Report kit · 0.2</div><h1>Print report</h1>
 <p class="deck">Choose a record. Open the report and select Print / PDF to print every section. Each level starts on a fresh page.</p>
-<div class="actions"><button class="btn" data-paper="spine">Current SPINE review</button><button class="btn" data-paper="simulation">Simulation history</button><button class="btn" data-paper="run">Current run</button></div>
+<div class="actions"><button class="btn" data-paper="spine">Current SPINE review</button><button class="btn" data-paper="simulation">Simulation history</button><button class="btn" data-paper="run">Current run</button><button class="btn" id="blankPaper">Blank template</button></div>
 <div class="lab"><label>Or load a saved JSON file from Graph, SPINE, Simulation, Run review, Argument review or Independent review<input type="file" id="paperFile" accept=".json"></label>
 <output id="ready" aria-live="polite"></output>
 <div class="actions" id="formats" hidden><a class="btn primary" target="_blank" rel="noopener" id="previewPaper">Open report →</a><a class="btn" download="ORBITS-report.html" id="savePaper">Save HTML</a><button class="btn" id="kitJSON">Report JSON</button></div></div>`
@@ -362,6 +362,26 @@ async function prepare(input){
     $('#formats').hidden=false
     return html
   }catch(e){if(number===ticket)$('#ready').textContent=e instanceof SyntaxError?'This file is not valid JSON.':e.message}
+}
+// Runs inside the blank page: words that only report an empty record are taken out.
+const blankTidy=`{const filler=/^(None recorded|No dependencies recorded|No spans linked|No source spans recorded\\.|Unrecorded|Unknown|Unnamed person|ARG-001 · Proposed|No swapped reading is claimed\\.)$/
+const walk=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT)
+while(walk.nextNode())if(filler.test(walk.currentNode.data.trim()))walk.currentNode.data=''
+document.querySelector('#open-summary').textContent=''}`
+// The same report with nothing filled in: every empty field becomes space to write.
+function blankReport(){
+  const result=JSON.parse(JSON.stringify(reportTemplate)),c=result.companion
+  c.title='Title:'
+  c.levels.forEach((l,i)=>{l.questions=[...new Set([spine.levels[i].question,...l.questions])].filter(Boolean);l.record_ids=[]})
+  return reportShell.replace('__ORBITS_PAYLOAD__',()=>JSON.stringify(result).replaceAll('<','\\u003c')).replace('ORBITS    /    SPINE','ORBITS    /    Blank template').replace('</head>','<script>window.BLANK=true<\/script><style>'+blankCss+'</style></head>').replace(/<\/body>(?![\s\S]*<\/body>)/,()=>'<script>'+blankTidy+'<\/script></body>')
+}
+$('#blankPaper').onclick=()=>{
+  ticket++
+  const url=URL.createObjectURL(new Blob([blankReport()],{type:'text/html;charset=utf-8'}))
+  $('#previewPaper').href=$('#savePaper').href=url
+  $('#kitJSON').onclick=()=>exportRun(reportTemplate,'ORBITS-blank')
+  $('#ready').textContent='Blank template · 13 levels · nothing filled in'
+  $('#formats').hidden=false
 }
 $('#paperFile').onchange=e=>{if(e.target.files[0])prepare(e.target.files[0]);e.target.value=''}
 document.addEventListener('click',e=>{

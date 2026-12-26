@@ -65,7 +65,7 @@ shell=swap(shell,'<h4>Word, phrase &amp; sentence proposals</h4>${wording}',r"""
 # Blank template rows are not wording records.
 shell=swap(shell,'n+level.wording.length','n+level.wording.filter(w=>w.original||w.proposed||w.reason).length')
 # A group with nothing in it says so once, by name. A partly filled group still shows every blank.
-shell=swap(shell,"const dl=(entries)=>`<dl>","const dl=(entries)=>entries.every(([,value])=>!String(value??'').trim())?`<p class=\"none-recorded\">Not recorded: ${entries.map(([key])=>esc(key.toLowerCase())).join(', ')}.</p>`:`<dl>")
+shell=swap(shell,"const dl=(entries)=>`<dl>","const dl=(entries)=>!window.BLANK&&entries.every(([,value])=>!String(value??'').trim())?`<p class=\"none-recorded\">Not recorded: ${entries.map(([key])=>esc(key.toLowerCase())).join(', ')}.</p>`:`<dl>")
 shell=swap(shell,"`${argument.argument_id}: Toulmin warrant missing`","`Toulmin warrant missing for “${argument.claim||argument.argument_id}”`")
 # The full list of open slots prints in Review. Earlier pages show the first six and the count.
 shell=swap(shell,"$('#level-alerts').innerHTML=openNotices()","$('#level-alerts').innerHTML=openNotices(6)")
@@ -76,7 +76,7 @@ shell=swap(shell,"  const c=candidate.companion;if(!c||",r"""  const problems=sc
   if(problems.length)throw new Error(problems.slice(0,4).join('. ')+(problems.length>4?'. '+(problems.length-4)+' more.':'.'));
   const seal=sealOf(candidate.companion);if(seal&&seal!==await recordHash(candidate.companion))throw new Error('The answers or records changed after this file was exported. Remove the REPORT-FINGERPRINT line from change_log to load an intentional edit.');
   const c=candidate.companion;if(!c||""")
-extra='const reportSchemaFor='+json.dumps(json.loads(read('schema.json')),separators=(',',':'))+', reportShell='+json.dumps(shell).replace('<',r'\u003c')+', reportTemplate='+read('template.json')+';\n'
+extra='const reportSchemaFor='+json.dumps(json.loads(read('schema.json')),separators=(',',':'))+', reportShell='+json.dumps(shell).replace('<',r'\u003c')+', blankCss='+json.dumps(read('blank.css'))+', reportTemplate='+read('template.json')+';\n'
 s=s.replace('</body>','<script>'+extra+read('reports.js')+read('import.js')+read('graphview.js')+'</script></body>')
 (here/'index.html').write_text(s,encoding='utf-8')
 if args.packages:
