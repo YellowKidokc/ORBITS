@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>The Operator Lab | David Lowe</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<style>
+html, body { margin: 0; min-width: 320px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); color-scheme: dark; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .38; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
+a { color: #d4af37; } a:hover { color: #f0c64a; }
+input[type="range"] { accent-color: #d4af37; cursor: pointer; }
+</style>
+</helmet>
+<div style="min-height: 100dvh; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font-family: Inter, system-ui, sans-serif;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 68px; padding: 0 28px; border-bottom: 1px solid oklch(35% .025 85 / .72); background: oklch(18.5% .008 85);">
+  <a href="/" style="display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: oklch(90% .015 85); text-decoration: none;"><span style="display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #d4af37; border-radius: 50%; color: #d4af37; font: 400 19px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">χ</span><span style="font: 500 21px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">Faith thru Physics</span></a>
+  <nav style="display: flex; flex-wrap: wrap; gap: 2px;">
+    <a href="/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; color: oklch(68% .018 85); font-size: 11px; font-weight: 500; text-decoration: none;">Research Studio</a>
+    <a href="/atlas/index.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; color: oklch(68% .018 85); font-size: 11px; font-weight: 500; text-decoration: none;">Consilience Atlas</a>
+    <a href="/lab/index.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; color: oklch(90% .015 85); font-size: 11px; font-weight: 500; text-decoration: none; box-shadow: inset 0 -1px 0 #d4af37;">Operator lab</a>
+    <a href="https://theophysics-operators.pages.dev/Operator%20Observatory.dc" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; color: oklch(68% .018 85); font-size: 11px; font-weight: 500; text-decoration: none;">Observatory ↗</a>
+    <a href="https://theophysics-operators.pages.dev/Axiom%20Bench.dc" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; color: oklch(68% .018 85); font-size: 11px; font-weight: 500; text-decoration: none;">Axiom bench ↗</a>
+  </nav>
+  <span style="color: #d4af37; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .11em; text-transform: uppercase;">Operator observatory · David Lowe</span>
+</header>
+
+<main style="padding: 0 24px 24px;">
+  <section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; max-width: 1600px; margin: 0 auto; padding: 30px 4px 24px;">
+    <div style="flex: 1 1 420px;">
+      <p style="margin: 0 0 9px; color: #d4af37; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase;">Operators, run as process</p>
+      <h1 style="margin: 0; font: 300 clamp(44px, 4.5vw, 66px)/.94 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.035em;">The operator lab</h1>
+    </div>
+    <p style="flex: 1 1 320px; max-width: 640px; margin: 0; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;"><strong style="color: oklch(90% .015 85); font-weight: 500;">Every operator is typed. Every run is a path.</strong> Chains run action after action, through branches and loops. Six ORBITS agents read each step: Operator, Readout, Boundary, Invariant, Transition, State. “Allowed” means the encoded guard held in this model, not that the theology is proved. <a href="https://theophysics-operators.pages.dev/The%20Operator%20Walk.dc" style="color: #d4af37; white-space: nowrap;">New here? Take the walk first →</a></p>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; max-width: 1600px; margin: 0 auto 12px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px;">
+      <button onClick="{{ goRunner }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid {{ viewBtn.runner }}; border-radius: 2px; background: transparent; color: {{ viewFg.runner }}; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Chain runner</button>
+      <button onClick="{{ goLedger }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid {{ viewBtn.ledger }}; border-radius: 2px; background: transparent; color: {{ viewFg.ledger }}; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Axiom ledger · {{ axiomCount }}</button>
+      <button onClick="{{ goMake }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid {{ viewBtn.make }}; border-radius: 2px; background: transparent; color: {{ viewFg.make }}; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">13 levels + your own</button>
+      <button onClick="{{ goSaved }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid {{ viewBtn.saved }}; border-radius: 2px; background: transparent; color: {{ viewFg.saved }}; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Saved runs · {{ savedCount }}</button>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+      <button onClick="{{ dlAxiomTemplate }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="border-color: #d4af37; color: #d4af37;">Axiom template</button>
+      <button onClick="{{ dlOperatorTemplate }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="border-color: #d4af37; color: #d4af37;">Operator template</button>
+      <button onClick="{{ dlReceipt }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="border-color: #d4af37; color: #d4af37;">ORBITS receipt</button>
+      <button onClick="{{ openSave }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="border-color: #d4af37; color: #d4af37;">Save run</button>
+      <button onClick="{{ pickFile }}" style="flex: none; white-space: nowrap; min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 9px/1 'JetBrains Mono', monospace;">Import</button>
+      <input ref="{{ fileRef }}" type="file" accept=".json,.html,application/json,text/html" onChange="{{ onFile }}" style="display: none;">
+    </div>
+  </div>
+
+  <sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1600px; margin: 0 auto 12px; padding: 10px 0; border-top: 1px solid oklch(35% .025 85 / .72); border-bottom: 1px solid oklch(35% .025 85 / .72); color: {{ noticeColor }}; font: 400 10px/1.6 'JetBrains Mono', monospace;">
+      <span style="white-space: pre-wrap;">{{ notice }}</span>
+      <button onClick="{{ clearNotice }}" style="min-height: 32px; padding: 0 8px; border: 0; background: transparent; color: oklch(68% .018 85); font: 400 12px/1 'JetBrains Mono', monospace;">×</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ saving }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 1600px; margin: 0 auto 12px; padding: 12px 0; border-top: 1px solid oklch(35% .025 85 / .72); border-bottom: 1px solid oklch(35% .025 85 / .72);">
+      <span style="color: #d4af37; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase;">Save this run as</span>
+      <input value="{{ nameDraft }}" onChange="{{ onNameDraft }}" onKeyDown="{{ onNameKey }}" placeholder="Name the run" style="flex: 1 1 260px; min-height: 44px; padding: 0 12px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 20px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">
+      <button onClick="{{ cancelSave }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;">Cancel</button>
+      <button onClick="{{ confirmSave }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="background: #d4af37; color: #11100d;">Save to this browser</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isRunner }}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); max-width: 1600px; margin: 0 auto 16px; border-top: 1px solid oklch(35% .025 85 / .72); border-bottom: 1px solid oklch(35% .025 85 / .72);">
+      <sc-for list="{{ scenarios }}" as="sc" hint-placeholder-count="4">
+        <button onClick="{{ sc.pick }}" style="display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; min-height: 66px; padding: 10px 16px; border: 0; border-right: 1px solid oklch(35% .025 85 / .72); background: {{ sc.bg }}; color: {{ sc.fg }}; text-align: left; transition: background 180ms ease-out, color 180ms ease-out;">
+          <span style="color: #d4af37; font: 400 10px/1 'JetBrains Mono', monospace;">{{ sc.num }}</span>
+          <span><span style="display: block; font: 400 20px/1.1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">{{ sc.name }}</span><span style="display: block; margin-top: 4px; font: 400 8px/1.4 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase;">{{ sc.sub }}</span></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; max-width: 1600px; margin: 0 auto;">
+      <div style="position: relative; flex: 999 1 600px; min-width: 0; border: 1px solid oklch(35% .025 85 / .72); border-radius: 4px; background: oklch(14.5% .006 85);">
+        <div style="position: absolute; top: -1px; right: 34%; left: 34%; height: 2px; background: #d4af37;"></div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 18px 20px 0;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;"><i style="width: 5px; height: 5px; border-radius: 50%; background: {{ statusDot }};"></i>{{ runState }}</span>
+          <span style="color: oklch(68% .018 85); font: 400 9px/1.5 'JetBrains Mono', monospace;">{{ fieldSource }}</span>
+        </div>
+        <p style="margin: 6px 20px 0; max-width: 560px; color: oklch(68% .018 85); font: 400 10px/1.55 Inter, sans-serif;">Select any step to inspect it. Branch choices change the path; the six agents re-read every step.</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 16px 20px 4px;">
+          <sc-for list="{{ branches }}" as="br" hint-placeholder-count="1">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px;">
+              <span style="margin-right: 6px; color: oklch(68% .018 85); font: 400 9px/1 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase;">Branch · {{ br.label }}</span>
+              <sc-for list="{{ br.options }}" as="bo" hint-placeholder-count="2">
+                <button onClick="{{ bo.pick }}" style="min-height: 36px; padding: 0 11px; border: 1px solid {{ bo.border }}; border-radius: 2px; background: transparent; color: {{ bo.fg }}; font: 500 9px/1 'JetBrains Mono', monospace;">{{ bo.name }}</button>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+
+        <div ref="{{ trackRef }}" style="display: flex; align-items: stretch; overflow-x: auto; padding: 14px 20px 18px; scrollbar-width: thin; scrollbar-color: oklch(35% .025 85 / .72) transparent;">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="6">
+            <div style="display: flex; align-items: stretch; flex: none;">
+              <div style="display: {{ st.connDisplay }}; align-items: center; justify-content: center; width: 26px; flex: none; color: {{ st.connColor }}; font: 400 12px/1 'JetBrains Mono', monospace;">→</div>
+              <button onClick="{{ st.select }}" style="display: flex; flex-direction: column; gap: 7px; width: 176px; flex: none; padding: 12px 12px 11px; border: 1px {{ st.borderStyle }} {{ st.borderColor }}; border-radius: 3px; background: {{ st.bg }}; color: oklch(90% .015 85); text-align: left; opacity: {{ st.opacity }}; box-shadow: {{ st.shadow }}; transition: opacity 180ms ease-out, background 180ms ease-out;">
+                <span style="display: flex; justify-content: space-between; gap: 8px; font: 400 9px/1.3 'JetBrains Mono', monospace;"><span style="color: #d4af37;">{{ st.num }}</span><span style="color: oklch(68% .018 85); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ st.ctx }}</span></span>
+                <span style="display: flex; align-items: baseline; gap: 9px;"><span style="font: 400 32px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; color: {{ st.symColor }};">{{ st.sym }}</span><span style="font: 500 12px/1.25 Inter, sans-serif;">{{ st.label }}</span></span>
+                <span style="color: oklch(68% .018 85); font: 400 8px/1.45 'JetBrains Mono', monospace; letter-spacing: .03em; text-transform: uppercase;">{{ st.kindLine }}</span>
+                <span style="color: {{ st.statusColor }}; font: 500 8px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">{{ st.status }}</span>
+                <span style="min-height: 30px; color: oklch(68% .018 85); font: 400 10.5px/1.45 Inter, sans-serif;">{{ st.diff }}</span>
+                <sc-if value="{{ st.showDots }}" hint-placeholder-val="{{ false }}">
+                  <span style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding-top: 8px; border-top: 1px solid oklch(35% .025 85 / .72);">
+                    <sc-for list="{{ st.dots }}" as="dt" hint-placeholder-count="6">
+                      <span title="{{ dt.title }}" style="display: grid; height: 18px; place-items: center; border: 1px solid {{ dt.color }}; border-radius: 2px; color: {{ dt.color }}; font: 500 8px/1 'JetBrains Mono', monospace;">{{ dt.l }}</span>
+                    </sc-for>
+                  </span>
+                </sc-if>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="padding: 0 20px 4px;">
+          <p style="margin: 0 0 10px; color: #d4af37; font: 500 8px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase;">State after step {{ posLabel }} · indexed by dimension</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0 16px; border-top: 1px solid oklch(35% .025 85 / .72);">
+            <sc-for list="{{ lens }}" as="ln" hint-placeholder-count="6">
+              <div style="padding: 12px 0 14px; border-bottom: 1px solid oklch(35% .025 85 / .72);">
+                <span style="display: block; color: {{ ln.labelColor }}; font: 500 8px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">{{ ln.label }}</span>
+                <span style="display: block; margin-top: 4px; font: 400 22px/1.1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">{{ ln.value }}</span>
+                <span style="display: block; height: 2px; margin-top: 8px; background: oklch(22.5% .012 85);"><span style="display: block; height: 2px; width: {{ ln.bar }}; background: {{ ln.barColor }}; transition: width 300ms ease-out;"></span></span>
+                <span style="display: block; margin-top: 6px; color: oklch(68% .018 85); font: 400 8px/1.4 'JetBrains Mono', monospace;">{{ ln.start }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 16px 18px 18px; padding: 7px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 3px; background: oklch(18.5% .008 85);">
+          <button onClick="{{ togglePlay }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 86px; min-height: 44px; padding: 0 12px; border: 1px solid #d4af37; border-radius: 2px; background: #d4af37; color: #11100d; font: 600 9px/1 'JetBrains Mono', monospace;">{{ playLabel }}</button>
+          <button onClick="{{ stepFwd }}" aria-label="Advance one step" style="display: inline-grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 2px; background: transparent; color: oklch(90% .015 85);" style-hover="background: oklch(22.5% .012 85); color: #d4af37;"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4l7 6-7 6zM15 4v12"></path></svg></button>
+          <button onClick="{{ replay }}" aria-label="Replay" style="display: inline-grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 2px; background: transparent; color: oklch(90% .015 85);" style-hover="background: oklch(22.5% .012 85); color: #d4af37;"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7a7 7 0 1 1 0 7M4 3v4h4"></path></svg></button>
+          <input type="range" min="0" max="{{ stepCount }}" value="{{ pos }}" onChange="{{ onScrub }}" aria-label="Run timeline" style="flex: 1 1 160px; min-height: 44px;">
+          <span style="min-width: 60px; color: oklch(68% .018 85); font: 400 9px/1.4 'JetBrains Mono', monospace; text-align: center; font-variant-numeric: tabular-nums;">{{ posReadout }}</span>
+          <select value="{{ speed }}" onChange="{{ onSpeed }}" aria-label="Playback speed" style="min-height: 44px; padding: 0 7px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(18.5% .008 85); color: oklch(90% .015 85); font: 400 9px/1 'JetBrains Mono', monospace;"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select>
+        </div>
+      </div>
+
+      <aside style="flex: 1 1 330px; display: flex; flex-direction: column; max-height: 960px; overflow: hidden; border: 1px solid oklch(35% .025 85 / .72); border-radius: 4px; background: oklch(18.5% .008 85);">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); flex: none; border-bottom: 1px solid oklch(35% .025 85 / .72);">
+          <button onClick="{{ tabRun }}" style="min-height: 44px; border: 0; border-right: 1px solid oklch(35% .025 85 / .72); background: {{ tabBg.run }}; color: {{ tabFg.run }}; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Run</button>
+          <button onClick="{{ tabStep }}" style="min-height: 44px; border: 0; border-right: 1px solid oklch(35% .025 85 / .72); background: {{ tabBg.step }}; color: {{ tabFg.step }}; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Step</button>
+          <button onClick="{{ tabAgents }}" style="min-height: 44px; border: 0; background: {{ tabBg.agents }}; color: {{ tabFg.agents }}; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Agents</button>
+        </div>
+        <div style="overflow-y: auto; padding: 20px; scrollbar-width: thin; scrollbar-color: oklch(35% .025 85 / .72) transparent;">
+
+          <sc-if value="{{ isTabRun }}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 0 0 8px; color: #d4af37; font: 500 8px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase;">Run · {{ fieldId }}</p>
+            <h2 style="margin: 0 0 10px; font: 400 29px/1.04 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.025em;">{{ fieldName }}</h2>
+            <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.65;">{{ fieldNote }}</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; padding: 12px 0; border-top: 1px solid oklch(35% .025 85 / .72); border-bottom: 1px solid oklch(35% .025 85 / .72);">
+              <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="3">
+                <div><strong style="display: block; font: 500 22px/1 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; color: {{ m.color }};">{{ m.v }}</strong><span style="display: block; margin-top: 7px; color: oklch(68% .018 85); font: 400 7px/1.45 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase;">{{ m.k }}</span></div>
+              </sc-for>
+            </div>
+            <h3 style="margin: 0 0 10px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;">Path</h3>
+            <p style="margin: 0 0 14px; color: oklch(90% .015 85); font: 400 11px/1.7 'JetBrains Mono', monospace; word-break: break-word;">{{ pathSig }}</p>
+            <h3 style="margin: 24px 0 6px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;">Same field, other paths</h3>
+            <p style="margin: 0 0 8px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.65;">Every branch combination, run to the end and compared with this run dimension by dimension. A twin reaches the same state by a different path: the same output, a different operation.</p>
+            <ul style="margin: 0; padding: 0; list-style: none;">
+              <sc-for list="{{ alts }}" as="al" hint-placeholder-count="1">
+                <li style="padding: 10px 0; border-bottom: 1px solid oklch(35% .025 85 / .72);">
+                  <span style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline;"><span style="font: 500 10px/1.4 'JetBrains Mono', monospace;">{{ al.label }}</span><button onClick="{{ al.take }}" style="min-height: 30px; padding: 0; border: 0; background: transparent; color: #d4af37; font: 500 9px/1 'JetBrains Mono', monospace; white-space: nowrap;">Take path</button></span>
+                  <span style="display: block; margin-top: 4px; color: oklch(68% .018 85); font: 400 9px/1.6 'JetBrains Mono', monospace; word-break: break-word;">{{ al.sig }}</span>
+                  <span style="display: block; margin-top: 4px; color: {{ al.color }}; font-size: 11px; line-height: 1.55;">{{ al.verdict }}</span>
+                </li>
+              </sc-for>
+            </ul>
+            <sc-if value="{{ noAlts }}" hint-placeholder-val="{{ false }}"><p style="padding: 10px 0; color: oklch(68% .018 85); font-size: 12px; line-height: 1.6;">This field has no branches. Every run takes one path.</p></sc-if>
+            <h3 style="margin: 24px 0 10px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;">Events, newest first</h3>
+            <ul style="margin: 0; padding: 0; list-style: none;">
+              <sc-for list="{{ events }}" as="ev" hint-placeholder-count="3">
+                <li style="display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid oklch(35% .025 85 / .72);">
+                  <span style="color: #d4af37; font: 400 9px/1.5 'JetBrains Mono', monospace;">{{ ev.num }}</span>
+                  <span style="color: oklch(68% .018 85); font-size: 11px; line-height: 1.55;"><button onClick="{{ ev.select }}" style="display: block; min-height: 24px; padding: 0; border: 0; background: transparent; color: {{ ev.color }}; font: 500 10px/1.4 'JetBrains Mono', monospace; text-align: left;">{{ ev.head }}</button>{{ ev.say }}</span>
+                </li>
+              </sc-for>
+            </ul>
+            <sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}"><p style="padding: 10px 0; color: oklch(68% .018 85); font-size: 12px; line-height: 1.6;">Nothing has run yet. Press Run or step forward.</p></sc-if>
+          </sc-if>
+
+          <sc-if value="{{ isTabStep }}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 0 0 8px; color: #d4af37; font: 500 8px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase;">{{ sel.kicker }}</p>
+              <h2 style="margin: 0 0 10px; font: 400 29px/1.04 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.025em;">{{ sel.title }}</h2>
+              <span style="display: inline-flex; align-items: center; min-height: 26px; margin: 0 0 14px; padding: 0 8px; border: 1px solid {{ sel.claimColor }}; border-radius: 2px; color: {{ sel.claimColor }}; font: 500 8px/1 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase;">{{ sel.claim }}</span>
+              <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.65;">{{ sel.say }}</p>
+              <div style="margin: 0 0 14px; padding: 12px; border: 1px solid {{ sel.statusColor }}; border-radius: 3px; font-size: 11px; line-height: 1.6;"><strong style="display: block; margin-bottom: 6px; color: {{ sel.statusColor }}; font: 500 8px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">{{ sel.status }}</strong>{{ sel.statusText }}</div>
+              <h3 style="margin: 24px 0 10px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;">Operator typing</h3>
+              <sc-for list="{{ sel.typing }}" as="ty" hint-placeholder-count="4">
+                <div style="display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid oklch(35% .025 85 / .72); font: 400 10px/1.45 'JetBrains Mono', monospace;"><span style="color: oklch(68% .018 85);">{{ ty.k }}</span><span>{{ ty.v }}</span></div>
+              </sc-for>
+              <h3 style="margin: 24px 0 10px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;">Change, by dimension</h3>
+              <sc-for list="{{ sel.diff }}" as="df" hint-placeholder-count="4">
+                <div style="display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid oklch(35% .025 85 / .72); font: 400 10px/1.45 'JetBrains Mono', monospace; color: {{ df.color }};"><span>{{ df.k }}</span><span>{{ df.v }}</span></div>
+              </sc-for>
+              <h3 style="margin: 24px 0 10px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;">Six agents on this step</h3>
+              <sc-for list="{{ sel.agents }}" as="ag" hint-placeholder-count="6">
+                <div style="display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid oklch(35% .025 85 / .72);"><span style="display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid {{ ag.color }}; border-radius: 50%; color: {{ ag.color }}; font: 500 9px/1 'JetBrains Mono', monospace;">{{ ag.l }}</span><span style="color: oklch(68% .018 85); font-size: 11px; line-height: 1.55;"><strong style="color: oklch(90% .015 85); font-weight: 500;">{{ ag.name }}.</strong> {{ ag.text }}</span></div>
+              </sc-for>
+              <h3 style="margin: 24px 0 10px; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase;">Warrant and receipt</h3>
+              <p style="margin: 0 0 8px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.65;">{{ sel.warrant }}</p>
+              <p style="margin: 0; color: #d4af37; font: 400 10px/1.6 'JetBrains Mono', monospace; word-break: break-word;">{{ sel.receipt }}</p>
+            </sc-if>
+            <sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}"><p style="padding: 10px 0; color: oklch(68% .018 85); font-size: 12px; line-height: 1.6;">Select a step on the track.</p></sc-if>
+          </sc-if>
+
+          <sc-if value="{{ isTabAgents }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0 0 8px; color: #d4af37; font: 500 8px/1.5 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase;">ORBITS v3 · six readers</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 18px;">
+              <sc-for list="{{ roster }}" as="rc" hint-placeholder-count="6">
+                <button onClick="{{ rc.pick }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-height: 58px; padding: 9px 10px; border: 1px solid {{ rc.border }}; border-radius: 2px; background: transparent; color: {{ rc.fg }}; text-align: left;"><span style="font: 400 22px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">{{ rc.l }}</span><span style="font: 400 8px/1 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase;">{{ rc.name }}</span></button>
+              </sc-for>
+            </div>
+            <h2 style="margin: 0 0 10px; font: 400 29px/1.04 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.025em;">{{ agent.title }}</h2>
+            <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.65;">{{ agent.job }}</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; padding: 12px 0; border-top: 1px solid oklch(35% .025 85 / .72); border-bottom: 1px solid oklch(35% .025 85 / .72);">
+              <sc-for list="{{ agent.metrics }}" as="am" hint-placeholder-count="3">
+                <div><strong style="display: block; font: 500 22px/1 'JetBrains Mono', monospace; color: {{ am.color }};">{{ am.v }}</strong><span style="display: block; margin-top: 7px; color: oklch(68% .018 85); font: 400 7px/1.45 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase;">{{ am.k }}</span></div>
+              </sc-for>
+            </div>
+            <ul style="margin: 0; padding: 0; list-style: none;">
+              <sc-for list="{{ agent.log }}" as="lg" hint-placeholder-count="3">
+                <li style="display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid oklch(35% .025 85 / .72);">
+                  <span style="color: #d4af37; font: 400 9px/1.5 'JetBrains Mono', monospace;">{{ lg.num }}</span>
+                  <span style="color: oklch(68% .018 85); font-size: 11px; line-height: 1.55;"><button onClick="{{ lg.select }}" style="display: block; min-height: 24px; padding: 0; border: 0; background: transparent; color: {{ lg.color }}; font: 500 10px/1.4 'JetBrains Mono', monospace; text-align: left;">{{ lg.head }}</button>{{ lg.text }}</span>
+                </li>
+              </sc-for>
+            </ul>
+          </sc-if>
+        </div>
+      </aside>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isLedger }}" hint-placeholder-val="{{ false }}">
+    <section style="max-width: 1600px; margin: 0 auto; border-top: 1px solid oklch(35% .025 85 / .72);">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px; padding: 24px 0 18px;">
+        <div>
+          <p style="margin: 0 0 9px; color: #d4af37; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase;">Axiom ledger · {{ axiomSource }}</p>
+          <h2 style="margin: 0; font: 400 40px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.025em;">{{ axiomName }}</h2>
+        </div>
+        <p style="flex: 0 1 560px; margin: 0; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">Each axiom or boundary with its status and what it does not prove. “Used by” lists the operators whose guards cite it. Download the axiom template, fill one object per axiom, and import it to replace this ledger.</p>
+      </div>
+      <sc-for list="{{ axioms }}" as="ax" hint-placeholder-count="5">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 18px 0; border-top: 1px solid oklch(35% .025 85 / .72);">
+          <span style="flex: 0 0 150px; color: #d4af37; font: 500 10px/1.6 'JetBrains Mono', monospace; word-break: break-word;">{{ ax.id }}</span>
+          <div style="flex: 2 1 340px; min-width: 0;">
+            <span style="display: block; font: 400 22px/1.15 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">{{ ax.title }}</span>
+            <span style="display: block; margin-top: 6px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.6; text-wrap: pretty;">{{ ax.statement }}</span>
+          </div>
+          <div style="flex: 1 1 200px; min-width: 0;">
+            <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px; border: 1px solid {{ ax.statusColor }}; border-radius: 2px; color: {{ ax.statusColor }}; font: 500 8px/1 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase;">{{ ax.status }}</span>
+            <span style="display: block; margin-top: 8px; color: oklch(68% .018 85); font: 400 9px/1.6 'JetBrains Mono', monospace;">{{ ax.kind }}</span>
+          </div>
+          <div style="flex: 1.4 1 240px; min-width: 0;">
+            <span style="display: block; color: oklch(68% .018 85); font: 500 8px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Not proved</span>
+            <span style="display: block; margin-top: 4px; font-size: 12px; line-height: 1.55;">{{ ax.notProved }}</span>
+            <span style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px;">
+              <sc-for list="{{ ax.usedBy }}" as="ub" hint-placeholder-count="2">
+                <button onClick="{{ ub.go }}" style="min-height: 30px; padding: 6px 9px; text-align: left; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(90% .015 85); font: 400 9px/1.4 'JetBrains Mono', monospace;" style-hover="border-color: #d4af37; color: #d4af37;">{{ ub.label }}</button>
+              </sc-for>
+            </span>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isSaved }}" hint-placeholder-val="{{ false }}">
+    <section style="max-width: 1600px; margin: 0 auto; border-top: 1px solid oklch(35% .025 85 / .72);">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px; padding: 24px 0 18px;">
+        <div>
+          <p style="margin: 0 0 9px; color: #d4af37; font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase;">Kept in this browser</p>
+          <h2 style="margin: 0; font: 400 40px/1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; letter-spacing: -.025em;">Saved runs</h2>
+        </div>
+        <p style="flex: 0 1 560px; margin: 0; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">A saved run keeps its field, its branch choices and its path. Export page writes a standalone page you can publish and return to; importing that page brings the run back here.</p>
+      </div>
+      <sc-for list="{{ saved }}" as="sv" hint-placeholder-count="0">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 18px 0; border-top: 1px solid oklch(35% .025 85 / .72);">
+          <div style="flex: 2 1 320px; min-width: 0;">
+            <span style="display: block; font: 400 24px/1.1 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;">{{ sv.name }}</span>
+            <span style="display: block; margin-top: 6px; color: oklch(68% .018 85); font: 400 9px/1.6 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase;">{{ sv.meta }}</span>
+          </div>
+          <span style="flex: 2 1 300px; min-width: 0; font: 400 10px/1.7 'JetBrains Mono', monospace; word-break: break-word;">{{ sv.sig }}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <button onClick="{{ sv.open }}" style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 9px/1 'JetBrains Mono', monospace;">Open</button>
+            <button onClick="{{ sv.page }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="border-color: #d4af37; color: #d4af37;">Export page</button>
+            <button onClick="{{ sv.json }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="border-color: #d4af37; color: #d4af37;">JSON</button>
+            <button onClick="{{ sv.del }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 9px/1 'JetBrains Mono', monospace;" style-hover="border-color: #f2705f; color: #f2705f;">Delete</button>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noSaved }}" hint-placeholder-val="{{ true }}">
+        <p style="padding: 24px 0; border-top: 1px solid oklch(35% .025 85 / .72); color: oklch(68% .018 85); font-size: 13px; line-height: 1.6;">No saved runs yet. Run a field, set its branches, and press Save run.</p>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ isMake }}" hint-placeholder-val="{{ false }}">
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 30px 44px; max-width: 1600px; margin: 0 auto; padding: 26px 0; border-top: 1px solid oklch(35% .025 85 / .72);">
+      <div style="grid-column: 1 / -1; min-width: 0;">
+        <h3 style="margin: 0 0 12px; font: 400 26px/1.1 'Cormorant Garamond', Georgia, serif;">Start from the 13 levels</h3>
+        <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">Pick a scanned paper. Bring its 13 levels straight in, or download them, correct them in a spreadsheet and upload the file (saved as CSV). Each argument becomes a hub.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px;">
+          <label style="flex: 1 1 260px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Paper</span><select value="{{ paperId }}" onChange="{{ onPaper }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ papers }}" as="o" hint-placeholder-count="1"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label>
+          <button onClick="{{ bringIn }}" style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">Bring it in as hubs</button><button onClick="{{ dlPaper }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Download its 13 levels</button><button onClick="{{ pickSheet }}" style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">Upload a file</button><button onClick="{{ dlBlank }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Blank 13 levels</button><button onClick="{{ dlMine }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Download all of mine</button>
+          <input ref="{{ sheetRef }}" type="file" accept=".csv,text/csv" onChange="{{ onSheet }}" aria-label="Upload a 13-level file" style="display: none;">
+        </div>
+      </div>
+      <div style="min-width: 0;">
+        <h3 style="margin: 0 0 12px; font: 400 26px/1.1 'Cormorant Garamond', Georgia, serif;">{{ mk.heading }}</h3>
+        <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">An axiom is what you grant at the start: level 2. It is saved as yours, not as proved. You can place an entry at any of the 13 levels.</p>
+        <label style="display: block; margin-bottom: 13px;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Short name</span><input value="{{ mk.title }}" onChange="{{ mk.onTitle }}" maxlength="160" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"></label>
+        <label style="display: block; margin-bottom: 13px;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">The axiom, in one sentence</span><textarea value="{{ mk.statement }}" onChange="{{ mk.onStatement }}" rows="3" placeholder="What do you grant?" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif; resize: vertical;"></textarea></label>
+        <label style="display: block; margin-bottom: 13px;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">What it does not prove (optional)</span><textarea value="{{ mk.not_proved }}" onChange="{{ mk.onNot }}" rows="2" placeholder="Leave blank if you have not worked this out yet." style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif; resize: vertical;"></textarea></label>
+        <sc-if value="{{ mk.hasSource }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">From: {{ mk.source }}</p></sc-if>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;"><label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Level</span><select value="{{ mk.level }}" onChange="{{ mk.onLevel }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ mk.levels }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label><label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Hub (optional)</span><input value="{{ mk.hub }}" onChange="{{ mk.onHub }}" maxlength="240" placeholder="A paper, a series, a group" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"></label></div>
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px;"><input type="checkbox" checked="{{ mk.useRule }}" onChange="{{ mk.onRule }}" style="width: 20px; height: 20px; accent-color: #d4af37;">{{ mk.ruleLabel }}</label>
+        <sc-if value="{{ mk.useRule }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px;">
+            <label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Allow this action</span><select value="{{ mk.operator }}" onChange="{{ mk.onOperator }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ mk.operators }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label>
+            <label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Only when</span><select value="{{ mk.dimension }}" onChange="{{ mk.onDimension }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ mk.dimensions }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label>
+            <label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Test</span><select value="{{ mk.test }}" onChange="{{ mk.onTest }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ mk.tests }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label>
+            <sc-if value="{{ mk.pickValue }}" hint-placeholder-val="{{ true }}"><label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Value</span><select value="{{ mk.value }}" onChange="{{ mk.onValue }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ mk.values }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label></sc-if>
+            <sc-if value="{{ mk.typeValue }}" hint-placeholder-val="{{ false }}"><label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Value</span><input value="{{ mk.value }}" onChange="{{ mk.onValue }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"></label></sc-if>
+          </div>
+        </sc-if>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;"><button onClick="{{ mk.save }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ mk.saveLabel }}</button><button onClick="{{ mk.clear }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Clear</button></div>
+        <div style="margin-top: 34px;">
+          <h3 style="margin: 0 0 12px; font: 400 26px/1.1 'Cormorant Garamond', Georgia, serif;">Found in your papers</h3>
+          <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">{{ foundNote }}</p>
+          <sc-for list="{{ found }}" as="fo" hint-placeholder-count="1">
+            <div style="padding: 12px 0; border-top: 1px solid oklch(35% .025 85 / .72);"><span style="display: block; font-size: 14px; line-height: 1.55;">{{ fo.text }}</span><span style="display: block; margin: 5px 0 9px; color: oklch(68% .018 85); font: 400 10px/1.5 'JetBrains Mono', monospace;">{{ fo.where }}</span><button onClick="{{ fo.use }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Start from this</button></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="min-width: 0;">
+        <h3 style="margin: 0 0 12px; font: 400 26px/1.1 'Cormorant Garamond', Georgia, serif;">Your hubs · {{ hubCount }}</h3>
+        <sc-if value="{{ noOwn }}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">None yet. “God Is” (A0) is already in the framework and is counted once.</p></sc-if>
+        <sc-for list="{{ hubs }}" as="hb" hint-placeholder-count="1">
+          <details open="{{ hb.open }}" style="border-top: 1px solid oklch(35% .025 85 / .72);">
+            <summary style="padding: 14px 0; cursor: pointer; font: 400 20px/1.3 'Cormorant Garamond', Georgia, serif; overflow-wrap: anywhere;">{{ hb.name }}<span style="display: block; color: oklch(68% .018 85); font: 400 10px/1.5 'JetBrains Mono', monospace;">{{ hb.meta }}</span></summary>
+            <sc-if value="{{ hb.hasRules }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;"><button onClick="{{ hb.allOn }}" style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">Whole hub on</button><button onClick="{{ hb.allOff }}" style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Whole hub off</button></div></sc-if>
+            <sc-for list="{{ hb.levels }}" as="lv" hint-placeholder-count="2">
+              <div style="padding: 8px 0 8px 12px; border-left: 1px solid {{ lv.edge }};"><span style="color: {{ lv.color }}; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ lv.label }}</span>
+                <sc-for list="{{ lv.items }}" as="ow" hint-placeholder-count="1">
+          <div style="padding: 14px 0; border-top: 1px solid oklch(35% .025 85 / .72);">
+            <span style="color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ ow.code }} · {{ ow.state }}</span>
+            <span style="display: block; font: 400 22px/1.2 'Cormorant Garamond', Georgia, serif;">{{ ow.title }}</span>
+            <span style="display: block; margin: 5px 0; font-size: 13px; line-height: 1.6;">{{ ow.statement }}</span>
+            <span style="display: block; margin-bottom: 9px; color: oklch(68% .018 85); font-size: 12px; line-height: 1.6;">{{ ow.rule }}</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-if value="{{ ow.hasRule }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ow.toggle }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">{{ ow.toggleLabel }}</button></sc-if><button onClick="{{ ow.edit }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Edit</button><button onClick="{{ ow.remove }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Remove</button></div>
+          </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </details>
+        </sc-for>
+        <div style="margin-top: 34px;">
+          <h3 style="margin: 0 0 12px; font: 400 26px/1.1 'Cormorant Garamond', Georgia, serif;">What your rules change</h3>
+          <label style="display: block; margin-bottom: 14px;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Simulation</span><select value="{{ simKey }}" onChange="{{ onSim }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ sims }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label>
+          <p style="margin: 0 0 14px; color: oklch(90% .015 85); font-size: 13px; line-height: 1.65;">{{ compare.verdict }}</p>
+          <div style="padding: 10px 0; border-top: 1px solid oklch(35% .025 85 / .72); font: 400 11px/1.5 'JetBrains Mono', monospace; overflow-wrap: anywhere;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">Without your rules</span>{{ compare.without }}</div>
+          <div style="padding: 10px 0; border-top: 1px solid oklch(35% .025 85 / .72); font: 400 11px/1.5 'JetBrains Mono', monospace; overflow-wrap: anywhere;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">With them</span>{{ compare.with }}</div>
+          <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">× means the action was refused.</p>
+          <button onClick="{{ goRunner }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid #d4af37; border-radius: 2px; background: transparent; color: #d4af37; font: 500 10px/1.5 'JetBrains Mono', monospace;">Watch it run</button>
+        </div>
+        <div style="margin-top: 34px;">
+          <h3 style="margin: 0 0 12px; font: 400 26px/1.1 'Cormorant Garamond', Georgia, serif;">Starting values</h3>
+          <p style="margin: 0 0 14px; color: oklch(68% .018 85); font-size: 13px; line-height: 1.65;">Change where the simulation begins. Both runs above use the same starting values.</p>
+          <sc-for list="{{ starts }}" as="sx" hint-placeholder-count="2">
+            <div style="padding: 9px 0; border-top: 1px solid oklch(35% .025 85 / .72);">
+              <sc-if value="{{ sx.slide }}" hint-placeholder-val="{{ true }}"><label style="display: block;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">{{ sx.label }} · {{ sx.value }}</span><input type="range" min="{{ sx.min }}" max="{{ sx.max }}" step="{{ sx.step }}" value="{{ sx.value }}" onChange="{{ sx.set }}" style="width: 100%; min-height: 36px;"></label></sc-if>
+              <sc-if value="{{ sx.choose }}" hint-placeholder-val="{{ false }}"><label style="flex: 1 1 170px; min-width: 0;"><span style="display: block; margin-bottom: 5px; color: oklch(68% .018 85); font: 500 9px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;">{{ sx.label }}</span><select value="{{ sx.value }}" onChange="{{ sx.set }}" style="width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: oklch(14.5% .006 85); color: oklch(90% .015 85); font: 400 14px/1.5 Inter, sans-serif;"><sc-for list="{{ sx.values }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></label></sc-if>
+            </div>
+          </sc-for>
+          <button onClick="{{ resetStarts }}"  style="min-height: 44px; padding: 0 13px; border: 1px solid oklch(35% .025 85 / .72); border-radius: 2px; background: transparent; color: oklch(68% .018 85); font: 500 10px/1.5 'JetBrains Mono', monospace;">Reset starting values</button>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; max-width: 1600px; margin: 18px auto 0; padding: 18px 4px 0; border-top: 1px solid oklch(35% .025 85 / .72); color: oklch(68% .018 85); font: 400 9px/1.6 'JetBrains Mono', monospace; letter-spacing: .05em;"><span>David Lowe · faiththruphysics.com</span><span style="color: #d4af37;">ORBITS v3 · API_06 · simulations run in this browser</span></footer>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;stepMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:900,&quot;min&quot;:200,&quot;max&quot;:3000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Playback&quot;},&quot;agentDots&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Track&quot;},&quot;defaultScenario&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;grace&quot;,&quot;ledger&quot;,&quot;order&quot;,&quot;rival&quot;],&quot;default&quot;:&quot;grace&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Track&quot;}}">
+const K = { void:'oklch(14.5% .006 85)', surface:'oklch(18.5% .008 85)', raised:'oklch(22.5% .012 85)', text:'oklch(90% .015 85)', muted:'oklch(68% .018 85)', line:'oklch(35% .025 85 / .72)', gold:'#d4af37', proved:'#f0c64a', cond:'#3cbfae', adm:'#7aa7f2', open:'#9b968c', fail:'#f2705f' };
+const VCOL = { ok:K.cond, flag:K.proved, deny:K.fail, note:K.open };
+const SCR = 'scr' + 'ipt';
+const ROLES = [
+  { l:'O', name:'Operator', job:'Types what acts: operator kind, agent, standing and target, kept in separate fields. A formal map is not an agent; an act with no agent, or a MIXED operator treated as one thing, is flagged.' },
+  { l:'R', name:'Readout', job:'Names what can be observed and the standard N it is judged against. Evaluation is not transformation: a readout that changes the state is flagged.' },
+  { l:'B', name:'Boundary', job:'Checks every guard before the step runs. A denied step changes nothing and stays on the path as an attempt. An operator with no guard where one was removed is flagged.' },
+  { l:'I', name:'Invariant', job:'Checks the dimensions declared invariant, and says which step they held under.' },
+  { l:'T', name:'Transition', job:'Records the path, not only the end state. Two runs that end in the same state by different paths are different operations.' },
+  { l:'S', name:'State', job:'Indexes the state by dimension. Zero on one dimension is not zero on every dimension.' }
+];
+const CLAIMS = ['science rail','grammar claim','bridge claim','structural analogy','theological axiom','Christological identification','derivation-owed','formal result'];
+const PERSON_R = { operator_kind:'AGENT_ACT', agent:'HUMAN', standing:'BOUNDED', target:'own will', claim:'theological axiom', warrant:'admitted (revelation); M-FREEDOM admitted', receipt:'Grace001Consent.lean: both_responses_permitted, only_person_responds' };
+
+const FIELDS = {
+  grace: {
+    format:'operator-chain/1', id:'grace-001', name:'Grace route', sub:'GRACE-001 · P D A R K G W',
+    note:'Process, corruption, a premature answer, the knock, the answer, the cost, restoration and growth, in that order. Every warrant is admitted (revelation): the guards check encoded contract behavior, not the theology.',
+    source:'node_contracts.json · candidate_operator_contracts.json',
+    dimensions:[
+      { id:'phase', label:'Phase', type:'enum', labels:{ '-1':'−1 turned away', '0':'0 awakened', '1':'+1 accepted' } },
+      { id:'debt', label:'Debt', type:'scalar', min:0, max:1 },
+      { id:'standing', label:'Standing', type:'enum', labels:{ '0':'not restored', '1':'restored' } },
+      { id:'c_spiritual', label:'Spiritual coherence', type:'scalar', min:0, max:1 },
+      { id:'c_moral', label:'Moral coherence', type:'scalar', min:0, max:1 },
+      { id:'identity', label:'Identity', type:'tag', invariant:true, axiom:'IDENTITY' },
+      { id:'record', label:'Record', type:'tag', invariant:true, axiom:'RECORD' }
+    ],
+    start:{ phase:-1, debt:1, standing:0, c_spiritual:0, c_moral:0.5, identity:'I-07', record:'E₀' },
+    operators:{
+      P:{ sym:'P', label:'Process inside', operator_kind:'AGENT_ACT', agent:'HUMAN', standing:'BOUNDED', target:'own state', say:'The person works it over inside. Nothing changes, and it gives no permission to restore.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'node_contracts.json: operator P; Wall.lean: invariant_preserved' },
+      D:{ sym:'D', label:'Corrupt', operator_kind:'AGENT_ACT', agent:'UNSTATED', standing:'BOUNDED', target:'person’s coherence', requires:[{ when:'s.c_moral > 0.01 || s.c_spiritual > 0.01', fail:'Nothing left to damage.' }], effect:'s.c_moral = Math.round(s.c_moral/2*1000)/1000; s.c_spiritual = Math.round(s.c_spiritual/2*1000)/1000;', say:'The adversary halves moral and spiritual coherence. It cannot awaken, answer, pay or restore.', claim:'theological axiom', warrant:'admitted (revelation); agent left UNSTATED in the type', receipt:'node_contracts.json: operator D; grace_model.py: corrupt' },
+      R_try:Object.assign({}, PERSON_R, { sym:'R', label:'Respond before the knock', requires:[{ when:'s.phase === 0', boundary:'CAPACITY', fail:'Response does not awaken a dormant state. At phase −1 there is nothing to answer.' }], effect:'s.phase = 1;', say:'The person tries to answer before being awakened.' }),
+      A:{ sym:'A', label:'Awaken', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'person', requires:[{ when:'s.phase === -1', fail:'A acts on a dormant state only.' }], effect:'s.phase = 0;', say:'The Spirit knocks from outside: the person is awakened (−1 → 0). Nothing is forced.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'Grace001Consent.lean: only_spirit_awakens, awakening_not_alignment' },
+      R_acc:Object.assign({}, PERSON_R, { sym:'R', label:'Respond · accept', requires:[{ when:'s.phase === 0', boundary:'CAPACITY', fail:'Only an awakened person can answer.' }], effect:'s.phase = 1;', say:'The person answers from inside: accept.' }),
+      R_ref:Object.assign({}, PERSON_R, { sym:'R', label:'Respond · refuse', requires:[{ when:'s.phase === 0', boundary:'CAPACITY', fail:'Only an awakened person can answer.' }], effect:'s.phase = -1;', say:'The person answers from inside: refuse. Both answers are permitted from the same state.' }),
+      K:{ sym:'K', label:'Pay the cost', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'the person’s debt', requires:[{ when:'s.debt > 0', fail:'No debt to pay.' }], effect:'s.debt = 0;', say:'The Son pays the cost. Payment does not open the door.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'Law5JusticeMercy.lean: cross_conserves, cross_unique' },
+      ENTER:{ sym:'E', label:'Restore standing', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'person’s standing', requires:[{ when:'s.phase === 1', boundary:'CONSENT', fail:'Refusal blocks restoration: there is no accepted answer.' }, { when:'s.debt === 0', fail:'The cost is not discharged.' }], effect:'s.standing = 1;', say:'Father through Son restores standing, which opens only after acceptance and a paid cost.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'Grace001Consent.lean: refusal_blocks_restoration, response_then_restoration' },
+      G:{ sym:'G', label:'Grow', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'spiritual coherence', requires:[{ when:'s.standing === 1', fail:'Growth needs restored standing.' }], effect:'s.c_spiritual = Math.round(Math.min(1, (s.c_spiritual + 1) / 2)*1000)/1000;', say:'Father through Son restores: coherence grows. Growth is not idempotent; each pass moves it.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'grace_model.py: restore · native_operator_results.json growth_witness 0, 1/2, 3/4' },
+      W:{ sym:'W', label:'Witness', operator_kind:'REPRESENTATION', agent:'HUMAN', standing:'NONE', target:'the person’s life, as assessed', evaluates:{ standard:'a witness’s assessment', test:'s.standing === 1' }, say:'A person assesses what they see. It reads; it changes no state.', claim:'grammar claim', warrant:'observable only', receipt:'node_contracts.json: operator W (not simulated)' }
+    },
+    chain:[ 'P', 'D', 'R_try', 'A', { branch:'respond', label:'Response', options:{ accept:['R_acc'], refuse:['R_ref'] }, default:'accept' }, 'K', 'ENTER', { loop:['G'], label:'Growth', until:'s.c_spiritual >= 0.75', max:6, halt_on_deny:true }, 'W' ]
+  },
+  ledger: {
+    format:'operator-chain/1', id:'ledger-pay-forgive', name:'Paid or forgiven', sub:'Ledger · same zero, two paths',
+    note:'A debt reaches zero by payment or by release. Both end with nothing owed. The creditor, the substitute and the judge are kept as separate dimensions so the two operations cannot be merged.',
+    source:'candidate_operator_contracts.json · forgive_or_pay (separate ledger module)',
+    dimensions:[
+      { id:'debt', label:'Debt owed', type:'scalar', min:0, max:1 },
+      { id:'released', label:'Debtor', type:'enum', labels:{ '0':'bound', '1':'released' } },
+      { id:'creditor_loss', label:'Creditor’s loss', type:'scalar', min:0, max:1 },
+      { id:'substitute_cost', label:'Substitute’s cost', type:'scalar', min:0, max:1 },
+      { id:'capacity', label:'Debtor’s capacity', type:'scalar', min:0, max:1 },
+      { id:'identity', label:'Identity', type:'tag', invariant:true, axiom:'IDENTITY' },
+      { id:'record', label:'Record', type:'tag', invariant:true, axiom:'RECORD' }
+    ],
+    start:{ debt:1, released:0, creditor_loss:1, substitute_cost:0, capacity:0, identity:'D-01', record:'E₀ · the offense' },
+    operators:{
+      SELF:{ sym:'Σ', label:'Pay from own capacity', operator_kind:'AGENT_ACT', agent:'HUMAN', standing:'BOUNDED', target:'own debt', requires:[{ when:'s.capacity >= s.debt', boundary:'SOLVENCY', fail:'Capacity 0 against a debt of 1. The debtor cannot discharge it alone.' }], effect:'s.debt = 0; s.creditor_loss = 0; s.released = 1;', say:'The debtor tries to pay from their own capacity.', claim:'structural analogy', warrant:'modeling choice', receipt:'none: ledger pilot' },
+      PAY:{ sym:'K', label:'Substitute pays', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'the debt', requires:[{ when:'s.debt > 0', fail:'No debt to pay.' }], effect:'s.substitute_cost = s.substitute_cost + s.debt; s.creditor_loss = 0; s.debt = 0; s.released = 1;', say:'A willing substitute pays. The creditor is made whole; the cost moves to the substitute.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'Law5JusticeMercy.lean: cross_conserves' },
+      FORGIVE:{ sym:'F', label:'Creditor forgives', operator_kind:'AGENT_ACT', agent:'HUMAN', standing:'BOUNDED', target:'the debt owed to them', requires:[{ when:'s.debt > 0', boundary:'STANDING', fail:'Only the one owed can release a debt, and only a debt that exists.' }], effect:'s.debt = 0; s.released = 1;', say:'The creditor releases the debt. The loss is absorbed, not repaid.', claim:'structural analogy', warrant:'modeling choice', receipt:'none: ledger pilot' },
+      J:{ sym:'J', label:'Judge the balance', operator_kind:'INSTITUTIONAL_ACT', agent:'INSTITUTION', standing:'BOUNDED', target:'the ledger', evaluates:{ standard:'justice: nothing owed and no unrecovered loss', test:'s.debt === 0 && s.creditor_loss === 0' }, say:'A judge reads the ledger against a standard. Judging changes nothing on it.', claim:'grammar claim', warrant:'J(X, Y, T; N) evaluates; it does not transform', receipt:'ORBITS v3: evaluation is not transformation' }
+    },
+    chain:[ 'SELF', { branch:'settle', label:'Settlement', options:{ pay:['PAY'], forgive:['FORGIVE'] }, default:'pay' }, 'J' ]
+  },
+  order: {
+    format:'operator-chain/1', id:'order-awaken-respond', name:'Order matters', sub:'A∘R ≠ R∘A',
+    note:'The same two operators in the opposite order. At a dormant start with consent true, awaken and respond do not commute.',
+    source:'candidate_operator_contracts.json · ORDER (proved in Lean)',
+    dimensions:[
+      { id:'phase', label:'Phase', type:'enum', labels:{ '-1':'−1 turned away', '0':'0 awakened', '1':'+1 accepted' } },
+      { id:'standing', label:'Standing', type:'enum', labels:{ '0':'not restored', '1':'restored' } },
+      { id:'identity', label:'Identity', type:'tag', invariant:true, axiom:'IDENTITY' },
+      { id:'record', label:'Record', type:'tag', invariant:true, axiom:'RECORD' }
+    ],
+    start:{ phase:-1, standing:0, identity:'I-07', record:'E₀' },
+    operators:{
+      A:{ sym:'A', label:'Awaken', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'person', requires:[{ when:'s.phase === -1', fail:'A acts on a dormant state only.' }], effect:'s.phase = 0;', say:'The Spirit awakens the person.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'Grace001Consent.lean: only_spirit_awakens' },
+      R:Object.assign({}, PERSON_R, { sym:'R', label:'Respond · accept', requires:[{ when:'s.phase === 0', boundary:'CAPACITY', fail:'Response does not awaken a dormant state.' }], effect:'s.phase = 1;', say:'The person answers: accept.' }),
+      ENTER:{ sym:'E', label:'Restore standing', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'person’s standing', requires:[{ when:'s.phase === 1', boundary:'CONSENT', fail:'No accepted answer.' }], effect:'s.standing = 1;', say:'Standing is restored.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'GraceNodeCandidate.lean: NONVACUITY' }
+    },
+    chain:[ { branch:'order', label:'Order', options:{ 'A then R':['A','R'], 'R then A':['R','A'] }, default:'A then R' }, 'ENTER' ]
+  },
+  rival: {
+    format:'operator-chain/1', id:'rival-no-bc1', name:'Rival: no Wall', sub:'BC1 held or removed',
+    note:'One rule changed. With BC1, a person at phase −1 cannot open the Wall and keeps trying. Without it, the person climbs through and arrives awake without the knock. This is not a claim anyone holds; it shows what one rule changes.',
+    source:'grace-rival.json · node_contracts.json BC1',
+    dimensions:[
+      { id:'position', label:'Position', type:'enum', labels:{ '0':'the World', '1':'at the Wall', '2':'through the Wall' } },
+      { id:'phase', label:'Phase', type:'enum', labels:{ '-1':'−1 turned away', '0':'0 awakened', '1':'+1 accepted' } },
+      { id:'attempts', label:'Successful attempts alone', type:'scalar', min:0, max:3 },
+      { id:'identity', label:'Identity', type:'tag', invariant:true, axiom:'IDENTITY' }
+    ],
+    start:{ position:0, phase:-1, attempts:0, identity:'I-07' },
+    operators:{
+      WALK:{ sym:'→', label:'Walk to the Wall', operator_kind:'AGENT_ACT', agent:'HUMAN', standing:'BOUNDED', target:'own position', effect:'s.position = 1;', say:'The person walks to the Wall to get through on their own.', claim:'structural analogy', warrant:'modeling choice', receipt:'none: movement only' },
+      TRY:{ sym:'T', label:'Try the Wall alone', operator_kind:'AGENT_ACT', agent:'HUMAN', standing:'BOUNDED', target:'the Wall', requires:[{ when:'s.phase >= 0', boundary:'BC1', fail:'No handle on the inside: at phase −1 the person cannot open the boundary.' }], effect:'s.position = 2; s.attempts = s.attempts + 1;', say:'The person tries the Wall alone.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'node_contracts.json: BC1' },
+      CLIMB:{ sym:'C', label:'Climb through alone', operator_kind:'AGENT_ACT', agent:'HUMAN', standing:'UNSTATED', target:'the Wall', unguarded:'No guard: BC1 is removed in this rival field. The step runs, and nothing checks it.', effect:'s.position = 2; s.phase = 0; s.attempts = s.attempts + 1;', say:'The person climbs through on their own and arrives awake without the Spirit’s knock.', claim:'structural analogy', warrant:'rival rule, not a claim anyone holds', receipt:'grace-rival.json' },
+      A:{ sym:'A', label:'Awaken', operator_kind:'AGENT_ACT', agent:'DIVINE', standing:'UNLIMITED', target:'person', requires:[{ when:'s.phase === -1', fail:'A acts on a dormant state only. This person is already awake.' }], effect:'s.phase = 0;', say:'The Spirit knocks from outside.', claim:'theological axiom', warrant:'admitted (revelation)', receipt:'Grace001Consent.lean: only_spirit_awakens' },
+      R:Object.assign({}, PERSON_R, { sym:'R', label:'Respond · accept', requires:[{ when:'s.phase === 0', boundary:'CAPACITY', fail:'Only an awakened person can answer.' }], effect:'s.phase = 1;', say:'The person answers: accept.' })
+    },
+    chain:[ 'WALK', { branch:'field', label:'Boundary rule', options:{ 'BC1 holds':[{ loop:['TRY'], label:'Attempts', until:'s.position === 2', max:3 }], 'BC1 removed':['CLIMB'] }, default:'BC1 holds' }, 'A', 'R' ]
+  }
+};
+
+const AXIOMS = {
+  format:'axiom-list/1', name:'Grace node · boundaries and axioms', source:'candidate_operator_contracts.json · node_contracts.json',
+  axioms:[
+    { id:'BC1', title:'No handle on the inside', statement:'At phase −1 a person cannot open the boundary on their own.', kind:'theological axiom', status:'ADMITTED', not_proved:'That the boundary describes every human life.', receipt:'node_contracts.json: BC1' },
+    { id:'CAPACITY', title:'Response does not awaken', statement:'Response does not awaken a dormant state.', kind:'theological axiom', status:'PROVED_WITHIN_CANDIDATE', not_proved:'That the phase meanings are the right ones.', receipt:'GraceNodeCandidate.lean' },
+    { id:'CONSENT', title:'Refusal blocks restoration', statement:'False consent input blocks response restoration.', kind:'grammar claim', status:'PROVED_BY_DEFINITION', not_proved:'Causal non-coercion or resistibility across Christian traditions.', receipt:'Grace001Consent.lean: refusal_blocks_restoration' },
+    { id:'IDENTITY', title:'Identity is preserved', statement:'Awaken and respond preserve the identity field.', kind:'grammar claim', status:'PROVED_BY_DEFINITION', not_proved:'Metaphysical identity survival.', receipt:'Grace001Consent.lean: all_steps_preserve_identity' },
+    { id:'RECORD', title:'The record is preserved', statement:'Awaken and respond preserve the record field.', kind:'grammar claim', status:'PROVED_BY_DEFINITION', not_proved:'Physical information conservation or an inexhaustible historical ledger.', receipt:'Grace001Consent.lean: all_steps_preserve_record' },
+    { id:'ORDER', title:'Awaken and respond do not commute', statement:'At a dormant start with consent true, A then R and R then A end in different states.', kind:'formal result', status:'PROVED_IN_LEAN', not_proved:'Anything beyond the encoded two-operator projection.', receipt:'GraceNodeCandidate.lean' },
+    { id:'NONVACUITY', title:'Restoration is reachable', statement:'A restored state is reachable by the defined sequence.', kind:'formal result', status:'PROVED_IN_LEAN', not_proved:'That any actual person takes the sequence.', receipt:'GraceNodeCandidate.lean' },
+    { id:'EXTERNALITY', title:'Outside means outside a named family', statement:'Outside means outside a named family of admissible operations.', kind:'bridge claim', status:'REQUIRES_APPLICATION_PREMISE', not_proved:'Outside nature or the universe.', receipt:'candidate_operator_contracts.json' },
+    { id:'UNBOUNDED_DEMAND', title:'Demand exceeds finite capacity', statement:'A uniform positive integer cost per step implies cumulative demand exceeds any finite capacity.', kind:'derivation-owed', status:'PROVED_CONDITIONAL_IN_LEAN', not_proved:'That an actually infinite reservoir exists or is God.', receipt:'AdversarialAudit.lean' },
+    { id:'SOLVENCY', title:'A debtor cannot pay past capacity', statement:'A debt larger than the debtor’s capacity cannot be discharged by the debtor alone.', kind:'structural analogy', status:'OPEN', not_proved:'Ledger pilot only; no Lean receipt yet.', receipt:'none' },
+    { id:'STANDING', title:'Only the one owed can release', statement:'Release of a debt requires the standing of the one owed.', kind:'grammar claim', status:'OPEN', not_proved:'Who holds standing when creditor, victim and judge differ.', receipt:'candidate_operator_contracts.json: forgive_or_pay' }
+  ]
+};
+
+const fnCache = new Map();
+function fn(args, body) { const k = args + '|' + body; if (!fnCache.has(k)) fnCache.set(k, new Function(args, body)); return fnCache.get(k); }
+function test(expr, s) { try { return !!fn('s,Math', 'return (' + expr + ');')(s, Math); } catch (e) { return false; } }
+const clone = o => JSON.parse(JSON.stringify(o));
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+function fmt(d, v) {
+  if (v === undefined || v === null) return '—';
+  if (d.type === 'enum') return (d.labels || {})[String(v)] ?? String(v);
+  if (typeof v === 'number') return String(Math.round(v * 1000) / 1000).replace('-', '−');
+  return String(v);
+}
+
+function runField(f, choices) {
+  const trace = []; let s = clone(f.start || {});
+  const dims = f.dimensions || [];
+  const step = (id, ctx) => {
+    const op = (f.operators || {})[id]; if (!op) return;
+    const pre = clone(s); let allowed = true, fail = null;
+    for (const r of op.requires || []) { if (!test(r.when, pre)) { allowed = false; fail = r; break; } }
+    const post = clone(pre);
+    if (allowed && op.effect) { try { fn('s,Math', op.effect)(post, Math); } catch (e) { allowed = false; fail = { boundary:'ERROR', fail:e.message }; } }
+    const fin = allowed ? post : pre;
+    const changed = dims.filter(d => JSON.stringify(pre[d.id]) !== JSON.stringify(fin[d.id])).map(d => d.id);
+    const verdictN = op.evaluates ? test(op.evaluates.test, fin) : null;
+    s = fin;
+    trace.push({ id, op, pre, post:fin, allowed, fail, changed, ctx, verdictN });
+  };
+  const exec = (items, ctx) => {
+    for (const it of items || []) {
+      if (trace.length > 240) return;
+      if (typeof it === 'string') step(it, ctx);
+      else if (it && it.branch) {
+        const opts = it.options || {}, keys = Object.keys(opts);
+        const ch = (choices && Object.prototype.hasOwnProperty.call(opts, choices[it.branch])) ? choices[it.branch] : (it.default ?? keys[0]);
+        exec(opts[ch], Object.assign({}, ctx, { branch:it.label || it.branch, choice:ch }));
+      } else if (it && it.loop) {
+        let n = 0; const max = it.max ?? 5;
+        while (n < max && !(it.until && test(it.until, s))) {
+          n++; const b = trace.length;
+          exec(it.loop, Object.assign({}, ctx, { loop:it.label || 'Loop', iter:n, max }));
+          if (it.halt_on_deny && trace.slice(b).some(t => !t.allowed)) break;
+          if (trace.length === b) break;
+        }
+      }
+    }
+  };
+  exec(f.chain, {});
+  return { trace, end:s };
+}
+function collectBranches(items, out = []) {
+  for (const it of items || []) {
+    if (it && it.branch && !out.find(b => b.id === it.branch)) { out.push({ id:it.branch, label:it.label || it.branch, keys:Object.keys(it.options || {}), def:it.default }); Object.values(it.options || {}).forEach(o => collectBranches(o, out)); }
+    else if (it && it.loop) collectBranches(it.loop, out);
+  }
+  return out;
+}
+function pathSig(trace) { return trace.map(t => (t.allowed ? '' : '×') + (t.op.sym || t.id)).join(' · ') || '—'; }
+
+function agentsFor(t, f) {
+  const op = t.op, dims = f.dimensions || [], sym = op.sym || t.id;
+  const lbl = id => (dims.find(d => d.id === id) || {}).label || id;
+  const out = {};
+  let ov = 'ok', ot = `${op.operator_kind || 'UNTYPED'} · agent ${op.agent || 'UNSTATED'} · standing ${op.standing || 'UNSTATED'} · on ${op.target || 'unstated'}.`;
+  if (!op.operator_kind) { ov = 'flag'; ot = 'Untyped operator. ' + ot; }
+  else if (op.operator_kind === 'MIXED') { ov = 'flag'; ot = 'MIXED operator treated as one thing: list its components. ' + ot; }
+  else if (op.operator_kind === 'AGENT_ACT' && (!op.agent || op.agent === 'NONE')) { ov = 'flag'; ot = 'An act with no agent. ' + ot; }
+  else if (op.agent && op.agent !== 'NONE' && op.standing === 'UNSTATED') { ov = 'flag'; ot = 'Agent named, standing unstated. ' + ot; }
+  out.O = { v:ov, text:ot };
+  if (op.evaluates) out.R = { v:t.changed.length ? 'flag' : 'ok', text:`J(·; N = ${op.evaluates.standard}) → ${t.verdictN ? 'satisfied' : 'not satisfied'}. ` + (t.changed.length ? 'The evaluation changed the state: that is a transformation.' : 'State unchanged: evaluation, not transformation.') };
+  else if (!t.allowed) out.R = { v:'note', text:'Nothing to read: the step was denied.' };
+  else if (t.changed.length) out.R = { v:'ok', text:'Observable change on ' + t.changed.map(lbl).join(', ') + '. No standard applied.' };
+  else out.R = { v:'note', text:'No observable change.' };
+  const req = op.requires || [];
+  if (!t.allowed) out.B = { v:'deny', text:`Denied by ${t.fail.boundary || 'guard'}: ${t.fail.fail || t.fail.when}` };
+  else if (op.unguarded) out.B = { v:'flag', text:op.unguarded };
+  else if (req.length) out.B = { v:'ok', text:'Guards held: ' + req.map(r => r.boundary || r.when).join(', ') + '.' };
+  else out.B = { v:'note', text:'No guard on this operator.' };
+  const inv = dims.filter(d => d.invariant), broken = inv.filter(d => t.changed.includes(d.id));
+  out.I = !inv.length ? { v:'note', text:'No invariant declared in this field.' } : broken.length ? { v:'flag', text:broken.map(d => d.label).join(', ') + ' changed under ' + sym + '.' } : { v:'ok', text:inv.map(d => d.label).join(', ') + ' preserved under ' + sym + '.' };
+  if (!t.allowed) out.T = { v:'note', text:'No transition. The attempt stays on the path.' };
+  else if (t.changed.length) out.T = { v:'ok', text:t.changed.map(id => { const d = dims.find(x => x.id === id); return `${d.label}: ${fmt(d, t.pre[id])} → ${fmt(d, t.post[id])}`; }).join('; ') + ` by ${sym}.` };
+  else out.T = { v:'note', text:'Act without change: the path grows, the state does not.' };
+  const sc = dims.filter(d => d.type === 'scalar');
+  const z = sc.filter(d => t.post[d.id] === 0).map(d => d.label), nz = sc.filter(d => t.post[d.id] !== 0).map(d => d.label);
+  out.S = { v:'note', text:sc.length ? `Zero on ${z.join(', ') || 'nothing'}. Not zero on ${nz.join(', ') || 'nothing'}.` : 'No scalar dimensions.' };
+  return out;
+}
+
+function validateField(f) {
+  const errs = [];
+  if (!f || typeof f !== 'object') return ['Not a JSON object.'];
+  if (!Array.isArray(f.dimensions) || !f.dimensions.length) errs.push('dimensions: needs at least one dimension.');
+  if (!f.operators || typeof f.operators !== 'object') errs.push('operators: needs an object of operators.');
+  if (!Array.isArray(f.chain)) errs.push('chain: needs an array.');
+  const ops = f.operators || {};
+  const walk = items => (items || []).forEach(it => {
+    if (typeof it === 'string') { if (!ops[it]) errs.push(`chain: unknown operator "${it}".`); }
+    else if (it && it.branch) Object.values(it.options || {}).forEach(walk);
+    else if (it && it.loop) walk(it.loop);
+    else errs.push('chain: each item is an operator id, a {branch} or a {loop}.');
+  });
+  walk(f.chain);
+  Object.entries(ops).forEach(([id, op]) => {
+    (op.requires || []).forEach(r => { try { new Function('s,Math', 'return (' + r.when + ');'); } catch (e) { errs.push(`${id}.requires: ${e.message}`); } });
+    if (op.effect) { try { new Function('s,Math', op.effect); } catch (e) { errs.push(`${id}.effect: ${e.message}`); } }
+  });
+  return errs;
+}
+
+function download(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const slug = s => String(s || 'run').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'run';
+
+const OP_GUIDE = {
+  read_me:'Fill this file and import it into the Operator Lab. The _guide block is ignored on import.',
+  dimensions:'One object per dimension. type: scalar (min, max) | enum (labels: value -> text) | tag. invariant: true means the I agent checks it never changes. axiom: optional axiom id from your ledger.',
+  start:'Starting value for every dimension id.',
+  operators:'Keyed by id. sym: short symbol. operator_kind: FORMAL_MAP | PHYSICAL_TRANSITION | AGENT_ACT | INSTITUTIONAL_ACT | REPRESENTATION | MIXED. agent: NONE | HUMAN | DIVINE | INSTITUTION | UNSTATED. standing: NONE | BOUNDED | UNLIMITED | UNSTATED. target: what is acted on. requires: [{ when, boundary, fail }] where when is a JavaScript test over the state s and boundary is an axiom id. effect: JavaScript statements over s. evaluates: { standard, test } makes it a readout that must not change state. unguarded: text that flags a deliberately unguarded rival rule. claim: one claim label. warrant, receipt, say: text.',
+  chain:'Ordered list, run action after action. Each item is an operator id, a branch { branch, label, options: { name: [items] }, default }, or a loop { loop: [items], label, until, max, halt_on_deny }. Branches and loops nest.',
+  claim_labels:CLAIMS
+};
+const AX_GUIDE = {
+  read_me:'One object per axiom or boundary. Import into the Operator Lab to replace the ledger. Operators cite an axiom by putting its id in requires[].boundary.',
+  fields:'id, title, statement, kind (one claim label), status (PROVED_IN_LEAN | PROVED_BY_DEFINITION | PROVED_WITHIN_CANDIDATE | PROVED_CONDITIONAL_IN_LEAN | CONDITIONAL | ADMITTED | REQUIRES_APPLICATION_PREMISE | OPEN | FAILED), not_proved, receipt, depends_on (list of ids).',
+  claim_labels:CLAIMS
+};
+function statusColor(st) {
+  const s = String(st || '').toUpperCase();
+  if (s.startsWith('PROVED')) return K.proved;
+  if (s.includes('CONDITIONAL')) return K.cond;
+  if (s.includes('ADMITTED')) return K.adm;
+  if (s.includes('FAIL')) return K.fail;
+  return K.open;
+}
+function claimColor(c) {
+  if (c === 'formal result') return K.proved;
+  if (c === 'theological axiom' || c === 'Christological identification') return K.adm;
+  if (c === 'science rail') return K.cond;
+  if (c === 'derivation-owed') return K.open;
+  return K.gold;
+}
+
+const BLANK = { id:null, title:'', statement:'', not_proved:'', source:'', hub:'', level:2, useRule:false, operator:'', dimension:'', test:'is', value:'', on:true };
+const TESTS = { 'is':'===', 'is not':'!==', 'at least':'>=', 'at most':'<=' };
+const num = v => v !== '' && isFinite(v) ? Number(v) : v;
+// A saved rule is plain data. Only these four tests can become a guard.
+const guardOf = a => ({ when:`s[${JSON.stringify(a.rule.dimension)}] ${TESTS[a.rule.test]} ${JSON.stringify(a.rule.value)}`, boundary:a.code, fail:a.title });
+const asLedger = a => ({ id:a.code, title:a.title, statement:a.statement, kind:'your own axiom', status:a.origin === 'scan' ? 'PROPOSED BY THE AI' : 'GRANTED BY YOU', not_proved:a.not_proved || 'Not written yet.', receipt:a.source });
+async function studio(name, input, write) {
+  const q = input === undefined || write ? '' : '?input=' + encodeURIComponent(JSON.stringify({ json:input }));
+  const res = await fetch('/api/trpc/' + name + q, write ? { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ json:input }) } : {});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { let m = data.error?.json?.message || 'The studio did not answer.'; try { m = JSON.parse(m).map(x => x.message).join(' '); } catch (e) {} throw new Error(m); }
+  return data.result.data.json;
+}
+
+// Reads a spreadsheet file, with commas or semicolons and quoted cells.
+function parseCsv(text) {
+  text = text.replace(/^\uFEFF/, ''); const first = text.split('\n')[0], sep = first.split(';').length > first.split(',').length ? ';' : ',';
+  const rows = [[]]; let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c !== '"') cell += c; else if (text[i + 1] === '"') { cell += c; i++; } else quoted = false; }
+    else if (c === '"' && !cell) quoted = true;
+    else if (c === sep) { rows.at(-1).push(cell); cell = ''; }
+    else if (c === '\n') { rows.at(-1).push(cell.replace(/\r$/, '')); cell = ''; rows.push([]); }
+    else cell += c;
+  }
+  rows.at(-1).push(cell);
+  const head = rows.shift().map(x => x.trim());
+  return rows.map(r => Object.fromEntries(head.map((k, i) => [k, (r[i] || '').trim().replace(/^'(?=[=+\-@])/, '')])));
+}
+const A0 = /^["“]?god (is|exists)["”.\s]*$/i;
+
+class Component extends DCLogic {
+  state = (() => {
+    const ls = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const sess = ls('opLab.session.v1') || {};
+    return {
+      view:'runner', tab:'run', agent:'B', pos:null, sel:null, playing:false, speed:'1',
+      fieldKey:sess.fieldKey || ('b:' + ((this.props && this.props.defaultScenario) || 'grace')), choices:sess.choices || {},
+      imported:ls('opLab.imported.v1') || {}, saved:ls('opLab.saved.v1') || [], axioms:ls('opLab.axioms.v1') || null,
+      saving:false, nameDraft:'', notice:'', noticeErr:false,
+      own:[], found:[], foundNote:'Looking through your scans…', form:BLANK, levels:[], papers:[], paperId:'', starts:ls('opLab.starts.v1') || {}
+    };
+  })();
+  fileRef = React.createRef();
+  sheetRef = React.createRef();
+  trackRef = React.createRef();
+
+  componentDidMount() {
+    this.onHash = () => {
+      const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      if (h.get('field') && FIELDS[h.get('field')]) this.setField('b:' + h.get('field'));
+      if (h.get('saved') && this.state.saved.find(x => String(x.id) === h.get('saved'))) { const r = this.state.saved.find(x => String(x.id) === h.get('saved')); this.setField('s:' + r.id, r.choices); }
+      if (h.get('view') === 'ledger' || h.get('view') === 'saved' || h.get('view') === 'make') this.setState({ view:h.get('view') });
+    };
+    window.addEventListener('hashchange', this.onHash); this.onHash();
+    this.loadOwn().catch(e => this.say('Your axioms could not be loaded: ' + e.message, true));
+    studio('own.structure', {}).then(x => this.setState({ levels:parseCsv(x).filter(l => l.Level).map(l => ({ n:Number(l.Level), name:l['Level name'], question:l.Question })) })).catch(() => {});
+    this.loadFound().catch(() => this.setState({ foundNote:'Your scans could not be loaded.' }));
+  }
+  componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('hashchange', this.onHash); }
+  componentDidUpdate() {
+    // This page's runtime does not pass the earlier state, so it is kept here.
+    const ps = this.lastState || {}; this.lastState = this.state;
+    if (ps.fieldKey !== this.state.fieldKey || ps.choices !== this.state.choices) { try { localStorage.setItem('opLab.session.v1', JSON.stringify({ fieldKey:this.state.fieldKey, choices:this.state.choices })); } catch (e) {} }
+    if (ps.pos !== this.state.pos && this.trackRef.current) {
+      const el = this.trackRef.current, p = this.curPos();
+      try { const left = Math.max(0, (p - 1) * 202 - el.clientWidth / 2 + 110); if (el.scrollTo) el.scrollTo({ left, behavior:'smooth' }); else el.scrollLeft = left; } catch (e) {}
+    }
+  }
+  persist(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  async loadOwn() { this.setState({ own:await studio('own.axioms') }); }
+  async loadFound() {
+    const runs = (await studio('analysis.list')).filter(x => x.status === 'COMPLETE').slice(0, 20), found = [];
+    this.setState({ papers:runs.map(x => ({ v:x.id, t:x.title })), paperId:runs[0] ? runs[0].id : '' });
+    for (const run of runs) for (const s of (await studio('analysis.atlasPaper', { id:run.id })).statements) if (s.axiom_of.length) found.push({ text:s.text, where:`${run.title} · ${s.id} · needed by ${s.axiom_of.join(', ')}` });
+    this.setState({ found, foundNote:found.length ? 'The AI proposed these from your scans: remove one and the named argument fails. Nothing here is yours until you save it.' : 'No scan has found an axiom yet. Scan a paper and what its arguments grant will show here.' });
+  }
+  // Your switched-on rules and starting values are laid over a copy. The original field is never changed.
+  getField(key = this.state.fieldKey, rules = true) {
+    const raw = this.rawField(key); if (key.startsWith('s:')) return raw;
+    const starts = this.state.starts[key], mine = rules ? this.state.own.filter(a => a.on && a.rule && a.rule.field === key && raw.operators[a.rule.operator] && raw.dimensions.some(d => d.id === a.rule.dimension)) : [];
+    if (!starts && !mine.length) return raw;
+    const f = clone(raw); Object.assign(f.start, starts);
+    mine.forEach(a => { const op = f.operators[a.rule.operator]; op.requires = [...(op.requires || []), guardOf(a)]; });
+    return f;
+  }
+  // Every row is checked before anything is saved.
+  async importSheet(text) {
+    const rows = parseCsv(text), errs = [], sims = [...Object.entries(FIELDS).map(([k, f]) => ['b:' + k, f]), ...Object.entries(this.state.imported).map(([k, f]) => ['i:' + k, f])];
+    if (!rows.length || !('Statement' in rows[0]) || !('Level' in rows[0])) return this.say('This is not a 13-level file. It needs the columns Level and Statement.', true);
+    const like = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+    let a0 = 0; const out = [];
+    rows.forEach((x, i) => {
+      const bad = m => errs.push(`Row ${i + 2}: ${m}`);
+      if (!x.Statement) { if (x.Name || x['Allow this action']) bad('it has no statement.'); return; }
+      if (A0.test(x.Statement)) { a0++; return; }
+      const level = Number(x.Level); if (!Number.isInteger(level) || level < 1 || level > 13) return bad('the level must be 1 to 13.');
+      let rule = null;
+      if (x['Allow this action'] || x['Only when']) {
+        const sim = x.Simulation ? sims.find(([k, f]) => like(k, x.Simulation) || like(f.name, x.Simulation)) : sims.find(([k]) => k === this.state.fieldKey);
+        if (!sim) return bad(`no simulation is called “${x.Simulation}”.`);
+        const op = Object.entries(sim[1].operators).find(([k, o]) => like(k, x['Allow this action'])) || Object.entries(sim[1].operators).find(([, o]) => like(o.label, x['Allow this action']));
+        const d = sim[1].dimensions.find(y => y.type !== 'tag' && (like(y.id, x['Only when']) || like(y.label, x['Only when'])));
+        if (!op) return bad(`“${x['Allow this action']}” is not an action in ${sim[1].name}.`);
+        if (!d) return bad(`“${x['Only when']}” is not a value in ${sim[1].name}.`);
+        const test = (x.Test || 'is').toLowerCase(); if (!TESTS[test]) return bad('the test must be: is, is not, at least or at most.');
+        const named = d.type === 'enum' ? Object.entries(d.labels || {}).find(([k, v]) => like(k, x.Value) || like(v, x.Value)) : null, value = num(named ? named[0] : x.Value ?? '');
+        if (typeof value !== 'number') return bad(`${d.label} needs a value it can have.`);
+        rule = { field:sim[0], operator:op[0], operator_label:op[1].label || op[0], dimension:d.id, dimension_label:d.label, test, value };
+      }
+      out.push({ code:x.ID || '', axiom:{ title:(x.Name || x.Statement).slice(0, 80), statement:x.Statement.slice(0, 2000), not_proved:x['Does not prove'] || '', source:(x.Source || '').slice(0, 500), hub:x.Hub || '', level, origin:/^ai/i.test(x.Whose || '') ? 'scan' : 'you', rule, on:true } });
+      if (x.Statement.length > 2000) bad('the statement is longer than 2,000 characters.');
+    });
+    if (errs.length) return this.say('Nothing was brought in.\n' + errs.slice(0, 8).join('\n') + (errs.length > 8 ? `\nand ${errs.length - 8} more.` : ''), true);
+    if (!out.length) return this.say('The file has no filled-in statements, so nothing was brought in.', true);
+    const total = { added:0, changed:0, repeated:0 }, old = out.filter(x => x.code), fresh = out.filter(x => !x.code);
+    try {
+      for (const [list, size] of [[old, 15], [fresh, 200]]) for (let i = 0; i < list.length; i += size) { const got = await studio('own.importStructure', list.slice(i, i + size), true); Object.keys(total).forEach(k => { total[k] += got[k]; }); }
+      await this.loadOwn();
+      this.say(`${total.added} added, ${total.changed} changed.` + (total.repeated ? ` ${total.repeated} were already here.` : '') + (a0 ? ' “God Is” is already built in as A0, so it was not added again.' : ''));
+    } catch (e) { await this.loadOwn().catch(() => {}); this.say(`Stopped after ${total.added} added and ${total.changed} changed: ${e.message}`, true); }
+  }
+  ledger() { return [...((this.state.axioms || AXIOMS).axioms || []), ...this.state.own.filter(a => a.level === 2 || a.rule).map(asLedger)]; }
+  rawField(key) {
+    if (key.startsWith('b:')) return FIELDS[key.slice(2)] || FIELDS.grace;
+    if (key.startsWith('i:')) return this.state.imported[key.slice(2)] || FIELDS.grace;
+    if (key.startsWith('s:')) { const r = this.state.saved.find(x => String(x.id) === key.slice(2)); return r ? r.field : FIELDS.grace; }
+    return FIELDS.grace;
+  }
+  curRun() { return runField(this.getField(), this.state.choices); }
+  curPos() { const n = this.curRun().trace.length; return this.state.pos == null ? n : Math.min(this.state.pos, n); }
+  setField(key, choices = {}) { this.stop(); this.setState({ fieldKey:key, choices, pos:null, sel:null, view:'runner', saving:false }); }
+  say(msg, err = false) { this.setState({ notice:msg, noticeErr:err }); }
+  stop() { clearInterval(this.timer); this.timer = null; if (this.state.playing) this.setState({ playing:false }); }
+  play() {
+    const n = this.curRun().trace.length;
+    let p = this.curPos(); if (p >= n) p = 0;
+    this.setState({ playing:true, pos:p, sel:null });
+    clearInterval(this.timer);
+    const ms = (this.props.stepMs ?? 900) / Number(this.state.speed || 1);
+    this.timer = setInterval(() => {
+      const N = this.curRun().trace.length, q = this.curPos();
+      if (q >= N) { this.stop(); return; }
+      this.setState({ pos:q + 1 });
+    }, ms);
+  }
+
+  receiptMd(f, run) {
+    const used = [...new Set(run.trace.map(t => t.id))].map(id => [id, f.operators[id]]);
+    const kinds = [...new Set(used.map(([, o]) => o.operator_kind || 'UNTYPED'))];
+    const inv = (f.dimensions || []).filter(d => d.invariant);
+    const ev = used.find(([, o]) => o.evaluates);
+    const bounds = [...new Set(used.flatMap(([, o]) => (o.requires || []).map(r => r.boundary).filter(Boolean)))];
+    const changed = run.trace.some(t => t.changed.length);
+    const roles = [true, true, bounds.length > 0, inv.length > 0, changed, changed].filter(Boolean).length;
+    const mergedOps = used.filter(([, o]) => o.operator_kind === 'MIXED').map(([id]) => id);
+    const br = collectBranches(f.chain);
+    const F = '```';
+    let md = `# ORBITS receipt · ${f.name}\n\nGenerated by the Operator Lab from a chain run. Path: ${pathSig(run.trace)}\n\n` + F + 'record\n### ORB-001\nkind: orbits\n' +
+      `paper_id: ${f.id || 'UNKNOWN'}\nsource_sha256: UNKNOWN\nroles_exhibited: ${roles}/6\n` +
+      `O: YES | operator_kind: ${kinds.join(', ')} | agents: ${[...new Set(used.map(([, o]) => o.agent || 'UNSTATED'))].join(', ')} | ${used.length} operators typed\n` +
+      `R: ${ev ? `YES | standard_N: ${ev[1].evaluates.standard} | evaluation_not_transformation: YES` : 'AMBIGUOUS | no standard N named; readouts are observable changes only'}\n` +
+      `B: ${bounds.length ? 'YES | stated_by_paper: YES | ' + bounds.join(', ') : 'NOT_EXHIBITED'}\n` +
+      `I: ${inv.length ? 'YES | invariant_under: every operator in the chain | ' + inv.map(d => d.id).join(', ') : 'NOT_EXHIBITED'}\n` +
+      `T: ${changed ? 'YES | path: ' + pathSig(run.trace) : 'NOT_EXHIBITED'}\n` +
+      `S: ${changed ? 'YES | indexed by dimension: ' + (f.dimensions || []).map(d => d.id).join(', ') : 'NOT_EXHIBITED'}\n` +
+      `selection: ${br.length ? 'YES | branches: ' + br.map(b => b.label).join(', ') : 'NO'}\n` +
+      `merged_slots: ${mergedOps.length ? mergedOps.join(', ') : 'NONE'}\n` +
+      `native_boundary_for_BRG: ${f.note || ''}\n` + F + '\n\n';
+    used.forEach(([id, o], i) => {
+      md += F + 'record\n' + `### OP-${String(i + 1).padStart(3, '0')}\nkind: operator\nname: ${o.label || id}\nsignature: ${o.target || 'state'} -> ${o.target || 'state'}\noperator_kind: ${o.operator_kind || 'UNTYPED'}\nagent: ${o.agent || 'UNSTATED'}\nstanding: ${o.standing || 'UNSTATED'}\nclaim_label: ${o.claim || 'UNSTATED'}\nreceipt: ${o.receipt || 'none'}\ndefined_in: ${f.id || 'UNKNOWN'}\norbits_receipt: ORB-001\n` + F + '\n\n';
+    });
+    const ax = this.ledger();
+    const open = bounds.map(b => ax.find(a => a.id === b)).filter(Boolean).map(a => `${a.id}: not proved: ${a.not_proved}`);
+    md += F + 'text\nUNMAPPED_TERMS: none recorded by the lab\nOPEN_QUESTIONS:\n' + (open.length ? open.map(x => '- ' + x).join('\n') : '- none') + '\nSTRONGEST_OBJECTION_TO_THIS_RECEIPT: the guards and effects are encoded by hand, so a hostile reader would say the boundaries were written to produce this path.\n' + F + '\n';
+    return md;
+  }
+
+  pageHtml(rec) {
+    const f = rec.field, run = runField(f, rec.choices), dims = f.dimensions || [];
+    const L = 'oklch(35% .025 85 / .72)', M = 'oklch(68% .018 85)';
+    const rows = run.trace.map((t, i) => {
+      const a = agentsFor(t, f);
+      const ch = t.changed.map(id => { const d = dims.find(x => x.id === id); return `${esc(d.label)}: ${esc(fmt(d, t.pre[id]))} → ${esc(fmt(d, t.post[id]))}`; }).join('<br>') || `<span style="color:${M}">no change</span>`;
+      const ctx = [t.ctx.branch ? `${t.ctx.branch} · ${t.ctx.choice}` : '', t.ctx.loop ? `${t.ctx.loop} ${t.ctx.iter}/${t.ctx.max}` : ''].filter(Boolean).join(' · ');
+      return `<tr><td style="color:#d4af37">${pad(i + 1)}</td><td><span style="font:400 24px/1 'Cormorant Garamond',serif">${esc(t.op.sym || t.id)}</span> ${esc(t.op.label || t.id)}<div style="color:${M};font-size:9px">${esc(ctx)}</div></td><td style="color:${M}">${esc(t.op.operator_kind)} · ${esc(t.op.agent)} · ${esc(t.op.standing)}</td><td style="color:${t.allowed ? '#3cbfae' : '#f2705f'}">${t.allowed ? 'ALLOWED' : 'DENIED · ' + esc(t.fail.boundary || 'guard')}</td><td>${ch}</td><td>${ROLES.map(r => `<span title="${esc(a[r.l].text)}" style="color:${VCOL[a[r.l].v]}">${r.l}</span>`).join(' ')}</td></tr>`;
+    }).join('');
+    const endRows = dims.map(d => `<div style="padding:12px 0;border-bottom:1px solid ${L}"><div style="color:${M};font:500 8px/1.5 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase">${esc(d.label)}</div><div style="font:400 22px/1.2 'Cormorant Garamond',serif">${esc(fmt(d, run.end[d.id]))}</div></div>`).join('');
+    const payload = JSON.stringify({ format:'operator-run/1', name:rec.name, savedAt:rec.savedAt, choices:rec.choices, field:f }).replace(/</g, '\\u003c');
+    const H = s => `<h2 style="margin:32px 0 10px;font:500 9px/1.5 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase">${s}</h2>`;
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(rec.name)} | Operator Lab</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"><style>html,body{margin:0;background:oklch(14.5% .006 85);color:oklch(90% .015 85);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#d4af37}table{width:100%;border-collapse:collapse;font:400 10px/1.5 'JetBrains Mono',monospace}td,th{padding:10px 12px 10px 0;border-bottom:1px solid ${L};text-align:left;vertical-align:top}th{color:${M};font-weight:500;font-size:8px;letter-spacing:.08em;text-transform:uppercase}</style></head><body>` +
+      `<header style="display:flex;align-items:center;gap:11px;min-height:68px;padding:0 28px;border-bottom:1px solid ${L};background:oklch(18.5% .008 85)"><span style="display:grid;width:30px;height:30px;place-items:center;border:1px solid #d4af37;border-radius:50%;color:#d4af37;font:400 19px/1 'Cormorant Garamond',serif">χ</span><span style="font:500 21px/1 'Cormorant Garamond',serif">Faith thru Physics</span><span style="margin-left:auto;color:#d4af37;font:500 9px/1.5 'JetBrains Mono',monospace;letter-spacing:.11em;text-transform:uppercase">Operator lab · saved run</span></header>` +
+      `<main style="max-width:1200px;margin:0 auto;padding:30px 24px 40px"><p style="margin:0 0 9px;color:#d4af37;font:500 9px/1.5 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase">${esc(f.name)} · saved ${esc(new Date(rec.savedAt).toISOString().slice(0, 10))}</p>` +
+      `<h1 style="margin:0 0 16px;font:300 clamp(40px,5vw,64px)/.95 'Cormorant Garamond',serif;letter-spacing:-.035em">${esc(rec.name)}</h1><p style="max-width:680px;color:${M};font-size:14px;line-height:1.65">${esc(f.note)}</p>` +
+      `<p style="color:${M};font:400 9px/1.6 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em">Source · ${esc(f.source || 'unstated')} · choices · ${esc(Object.entries(rec.choices || {}).map(([k, v]) => k + ': ' + v).join(', ') || 'defaults')}</p>` +
+      H('Path') + `<p style="font:400 13px/1.7 'JetBrains Mono',monospace">${esc(pathSig(run.trace))}</p>` +
+      H('Steps and the six agents') + `<div style="overflow-x:auto"><table><tr><th>#</th><th>Operator</th><th>Kind · agent · standing</th><th>Boundary</th><th>Change</th><th>O R B I T S</th></tr>${rows}</table></div>` +
+      H('End state, by dimension') + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 16px">${endRows}</div>` +
+      `<footer style="margin-top:40px;padding-top:18px;border-top:1px solid ${L};color:${M};font:400 9px/1.6 'JetBrains Mono',monospace">David Lowe · faiththruphysics.com · Import this page into the Operator Lab to reopen the run. “Allowed” means the encoded guard held in this model, not that the theology is proved.</footer></main>` +
+      `<${SCR} type="application/json" id="operator-run">${payload}</${SCR}></body></html>`;
+  }
+
+  handleImport(text, name) {
+    let data;
+    if (/\.html?$/i.test(name) || /^\s*</.test(text)) {
+      const m = text.match(new RegExp('<' + SCR + ' type="application/json" id="operator-run">([\\s\\S]*?)</' + SCR + '>'));
+      if (!m) return this.say('That page has no embedded operator run.', true);
+      try { data = JSON.parse(m[1]); } catch (e) { return this.say('The embedded run could not be read: ' + e.message, true); }
+    } else { try { data = JSON.parse(text); } catch (e) { return this.say('Not valid JSON: ' + e.message, true); } }
+    const kind = data.format || '';
+    if (kind === 'axiom-list/1' || (Array.isArray(data.axioms) && !data.operators)) {
+      if (!Array.isArray(data.axioms) || !data.axioms.length) return this.say('axiom-list/1 needs an "axioms" array.', true);
+      const bad = data.axioms.filter(a => !a.id);
+      if (bad.length) return this.say(`${bad.length} axiom(s) have no id.`, true);
+      delete data._guide;
+      this.persist('opLab.axioms.v1', data);
+      this.setState({ axioms:data, view:'ledger', notice:`Loaded ${data.axioms.length} axioms from ${name}.`, noticeErr:false });
+      return;
+    }
+    if (kind === 'operator-run/1') {
+      const errs = validateField(data.field); if (errs.length) return this.say('This run’s field has problems:\n' + errs.join('\n'), true);
+      const rec = { id:Date.now(), name:data.name || name, savedAt:data.savedAt || Date.now(), choices:data.choices || {}, field:data.field };
+      const saved = [rec, ...this.state.saved]; this.persist('opLab.saved.v1', saved);
+      this.setState({ saved }, () => { this.setField('s:' + rec.id, rec.choices); this.say(`Reopened “${rec.name}”.`); });
+      return;
+    }
+    const errs = validateField(data);
+    if (errs.length) return this.say(`${name} was not loaded:\n` + errs.join('\n'), true);
+    delete data._guide;
+    const id = slug(data.id || data.name || name) + '-' + Date.now().toString(36);
+    data.name = data.name || name;
+    const imported = Object.assign({}, this.state.imported, { [id]:data });
+    this.persist('opLab.imported.v1', imported);
+    this.setState({ imported }, () => { this.setField('i:' + id); this.say(`Loaded field “${data.name}”. It runs locally and is kept in this browser.`); });
+  }
+
+  renderVals() {
+    const st = this.state, f = this.getField(), dims = f.dimensions || [];
+    const run = runField(f, st.choices), tr = run.trace, n = tr.length, pos = this.curPos();
+    const showDots = this.props.agentDots ?? true;
+    const ax = st.axioms || AXIOMS;
+    const selIdx = st.sel != null ? Math.min(st.sel, n - 1) : pos - 1;
+    const allAgents = tr.map(t => agentsFor(t, f));
+    const curState = pos === 0 ? (f.start || {}) : tr[pos - 1].post;
+
+    const vb = v => st.view === v ? K.gold : K.line, vf = v => st.view === v ? K.gold : K.muted;
+    const builtins = Object.entries(FIELDS).map(([k, x]) => ({ key:'b:' + k, f:x }));
+    const imps = Object.entries(st.imported).map(([k, x]) => ({ key:'i:' + k, f:x }));
+    const list = [...builtins, ...imps];
+    if (st.fieldKey.startsWith('s:')) { const r = st.saved.find(x => 's:' + x.id === st.fieldKey); if (r) list.push({ key:st.fieldKey, f:r.field, savedName:r.name }); }
+    const scenarios = list.map((x, i) => ({
+      num:pad(i + 1), name:x.savedName || x.f.name,
+      sub:x.savedName ? 'Saved · ' + x.f.name : (x.key.startsWith('i:') ? 'Imported · ' : '') + (x.f.sub || x.f.id || ''),
+      bg:x.key === st.fieldKey ? K.surface : 'transparent', fg:x.key === st.fieldKey ? K.text : K.muted,
+      pick:() => this.setField(x.key)
+    }));
+
+    const bl = collectBranches(f.chain);
+    const branches = bl.map(b => {
+      const cur = Object.prototype.hasOwnProperty.call(st.choices, b.id) ? st.choices[b.id] : (b.def ?? b.keys[0]);
+      return { label:b.label, options:b.keys.map(k => ({ name:k, border:k === cur ? K.gold : K.line, fg:k === cur ? K.gold : K.muted,
+        pick:() => { this.stop(); this.setState({ choices:Object.assign({}, st.choices, { [b.id]:k }), pos:null, sel:null }); } })) };
+    });
+
+    const steps = tr.map((t, i) => {
+      const done = i < pos, current = i === pos - 1, selected = st.sel === i, a = allAgents[i];
+      const ctx = [t.ctx.branch ? `${t.ctx.branch} · ${t.ctx.choice}` : '', t.ctx.loop ? `↻ ${t.ctx.loop} ${t.ctx.iter}/${t.ctx.max}` : ''].filter(Boolean).join(' · ');
+      let status, sc;
+      if (!done) { status = 'Planned'; sc = K.open; }
+      else if (!t.allowed) { status = 'Denied · ' + (t.fail.boundary || 'guard'); sc = K.fail; }
+      else if (t.op.evaluates) { status = 'Readout · N ' + (t.verdictN ? 'satisfied' : 'not satisfied'); sc = K.adm; }
+      else if (t.op.unguarded) { status = 'Allowed · unguarded'; sc = K.proved; }
+      else { status = 'Allowed'; sc = K.cond; }
+      const d0 = dims.find(d => d.id === t.changed[0]);
+      const diff = !t.allowed && done ? (t.fail.fail || 'Guard failed.') : d0 ? `${d0.label}: ${fmt(d0, t.pre[d0.id])} → ${fmt(d0, t.post[d0.id])}${t.changed.length > 1 ? ` · +${t.changed.length - 1} more` : ''}` : (t.op.evaluates ? 'Reads; changes nothing.' : 'No change.');
+      return {
+        num:pad(i + 1), ctx, sym:t.op.sym || t.id, label:t.op.label || t.id,
+        kindLine:`${t.op.operator_kind || 'untyped'} · ${t.op.agent || 'unstated'}`,
+        status, statusColor:sc, diff,
+        symColor:!done ? K.muted : !t.allowed ? K.fail : K.text,
+        connDisplay:i === 0 ? 'none' : 'flex', connColor:i < pos ? K.gold : K.line,
+        borderStyle:done ? 'solid' : 'dashed', borderColor:selected ? K.text : current ? K.gold : (!t.allowed && done) ? 'rgba(242,112,95,.55)' : K.line,
+        bg:done ? (current ? K.raised : K.surface) : 'transparent', opacity:done ? 1 : .5,
+        shadow:current ? '0 0 0 1px rgba(212,175,55,.35), 0 0 18px rgba(212,175,55,.18)' : 'none',
+        showDots:showDots && done,
+        dots:ROLES.map(r => ({ l:r.l, color:VCOL[a[r.l].v], title:`${r.name}: ${a[r.l].text}` })),
+        select:() => { this.stop(); this.setState({ sel:i, tab:'step', pos:Math.max(pos, i + 1) }); }
+      };
+    });
+
+    const lens = dims.map(d => {
+      const v = curState[d.id], sv = (f.start || {})[d.id];
+      const ch = pos > 0 && tr[pos - 1].changed.includes(d.id);
+      let bar;
+      if (d.type === 'scalar' && typeof v === 'number') { const mn = d.min ?? 0, mx = d.max ?? 1; bar = Math.max(0, Math.min(100, (v - mn) / ((mx - mn) || 1) * 100)) + '%'; }
+      else if (d.type === 'enum' && d.labels) { const ks = Object.keys(d.labels).map(Number).sort((x, y) => x - y).map(String); const ix = ks.indexOf(String(v)); bar = ks.length > 1 && ix >= 0 ? (ix / (ks.length - 1) * 100) + '%' : '0%'; }
+      else bar = '100%';
+      return { label:d.label + (d.invariant ? ' · invariant' : ''), value:fmt(d, v), bar, barColor:d.invariant ? K.open : ch ? K.gold : K.muted, labelColor:ch ? K.gold : K.muted, start:'start · ' + fmt(d, sv) };
+    });
+
+    const done = tr.slice(0, pos), allowedN = done.filter(t => t.allowed).length;
+    const invFlag = done.filter((t, i) => allAgents[i].I.v === 'flag').length;
+    const metrics = [
+      { k:'Steps run', v:`${pos}/${n}`, color:K.text },
+      { k:'Denied by a guard', v:String(pos - allowedN), color:pos - allowedN ? K.fail : K.text },
+      { k:'Invariant breaks', v:String(invFlag), color:invFlag ? K.proved : K.cond }
+    ];
+
+    const alts = [];
+    if (bl.length) {
+      let combos = [{}];
+      bl.forEach(b => { const nx = []; combos.forEach(c => b.keys.forEach(k => nx.push(Object.assign({}, c, { [b.id]:k })))); combos = nx.slice(0, 64); });
+      const seen = new Set([pathSig(tr)]);
+      combos.forEach(c => {
+        const r = runField(f, c), sig = pathSig(r.trace);
+        if (seen.has(sig)) return; seen.add(sig);
+        const eq = dims.filter(d => JSON.stringify(r.end[d.id]) === JSON.stringify(run.end[d.id])).map(d => d.label);
+        const df = dims.filter(d => JSON.stringify(r.end[d.id]) !== JSON.stringify(run.end[d.id])).map(d => d.label);
+        alts.push({ label:bl.map(b => `${b.label}: ${c[b.id]}`).join(' · '), sig,
+          verdict:df.length ? `Differs on ${df.join(', ')}. Equal on ${eq.join(', ') || 'nothing'}.` : 'Twin: the same end state on every dimension, by a different path. A different operation.',
+          color:df.length ? K.muted : K.proved,
+          take:() => { this.stop(); this.setState({ choices:c, pos:null, sel:null }); } });
+      });
+    }
+
+    const events = done.map((t, i) => ({ num:pad(i + 1), head:`${t.op.sym || t.id} · ${t.op.label || t.id}${t.allowed ? '' : ' · denied'}`, color:t.allowed ? K.text : K.fail, say:t.allowed ? (t.op.say || '') : (t.fail.fail || ''), select:() => this.setState({ sel:i, tab:'step' }) })).reverse();
+
+    let sel = {}; const hasSel = selIdx >= 0 && selIdx < n;
+    if (hasSel) {
+      const t = tr[selIdx], a = allAgents[selIdx], op = t.op, ran = selIdx < pos, req = op.requires || [];
+      sel = {
+        kicker:`Step ${pad(selIdx + 1)} of ${pad(n)}` + (t.ctx.branch ? ` · ${t.ctx.branch} · ${t.ctx.choice}` : '') + (t.ctx.loop ? ` · ${t.ctx.loop} ${t.ctx.iter}/${t.ctx.max}` : ''),
+        title:`${op.sym || t.id} · ${op.label || t.id}`, claim:op.claim || 'no claim label', claimColor:claimColor(op.claim), say:op.say || '',
+        status:!ran ? 'Planned' : !t.allowed ? `Denied · ${t.fail.boundary || 'guard'}` : op.unguarded ? 'Allowed · unguarded' : 'Allowed',
+        statusColor:!ran ? K.open : !t.allowed ? K.fail : op.unguarded ? K.proved : K.cond,
+        statusText:!t.allowed ? t.fail.fail : req.length ? 'Guards: ' + req.map(r => `${r.boundary ? r.boundary + ' · ' : ''}${r.when}`).join('; ') : (op.unguarded || 'This operator has no guard.'),
+        typing:[{ k:'operator_kind', v:op.operator_kind || 'UNTYPED' }, { k:'agent', v:op.agent || 'UNSTATED' }, { k:'standing', v:op.standing || 'UNSTATED' }, { k:'target', v:op.target || 'unstated' }].concat(op.evaluates ? [{ k:'standard N', v:op.evaluates.standard }] : []),
+        diff:dims.map(d => ({ k:d.label, v:t.changed.includes(d.id) ? `${fmt(d, t.pre[d.id])} → ${fmt(d, t.post[d.id])}` : fmt(d, t.pre[d.id]) + ' · unchanged', color:t.changed.includes(d.id) ? K.text : K.muted })),
+        agents:ROLES.map(r => ({ l:r.l, name:r.name, text:a[r.l].text, color:VCOL[a[r.l].v] })),
+        warrant:op.warrant || 'No warrant stated.', receipt:op.receipt || 'No receipt.'
+      };
+    }
+
+    const role = ROLES.find(r => r.l === st.agent) || ROLES[2];
+    const logAll = done.map((t, i) => ({ t, i, a:allAgents[i][role.l] }));
+    const agent = {
+      title:`${role.l} · ${role.name}`, job:role.job,
+      metrics:[{ k:'Held / ok', v:String(logAll.filter(x => x.a.v === 'ok').length), color:K.cond }, { k:'Flagged', v:String(logAll.filter(x => x.a.v === 'flag').length), color:K.proved }, { k:'Denied', v:String(logAll.filter(x => x.a.v === 'deny').length), color:K.fail }],
+      log:logAll.map(x => ({ num:pad(x.i + 1), head:`${x.t.op.sym || x.t.id} · ${x.t.op.label || x.t.id}`, text:x.a.text, color:VCOL[x.a.v], select:() => this.setState({ sel:x.i, tab:'step' }) }))
+    };
+    const roster = ROLES.map(r => {
+      const vs = done.map((t, i) => allAgents[i][r.l].v);
+      const worst = vs.includes('deny') ? K.fail : vs.includes('flag') ? K.proved : K.muted;
+      return { l:r.l, name:r.name, border:r.l === st.agent ? K.gold : K.line, fg:r.l === st.agent ? K.gold : worst, pick:() => this.setState({ agent:r.l }) };
+    });
+
+    const usedBy = id => {
+      const out = [];
+      [...builtins, ...imps].forEach(x => {
+        Object.entries(x.f.operators || {}).forEach(([oid, o]) => { if ((o.requires || []).some(r => r.boundary === id) || st.own.some(a => a.code === id && a.rule && a.rule.field === x.key && a.rule.operator === oid)) out.push({ label:`${o.sym || oid} ${o.label || ''} · ${x.f.name}`, go:() => this.setField(x.key) }); });
+        (x.f.dimensions || []).forEach(d => { if (d.axiom === id) out.push({ label:`${d.label} · ${x.f.name}`, go:() => this.setField(x.key) }); });
+      });
+      return out;
+    };
+    const axioms = this.ledger().map(a => ({ id:a.id, title:a.title || a.id, statement:a.statement || '', status:a.status || 'UNSTATED', statusColor:statusColor(a.status), kind:(a.kind || 'no claim label') + (a.receipt ? ' · ' + a.receipt : ''), notProved:a.not_proved || '—', usedBy:usedBy(a.id) }));
+
+    const saved = st.saved.map(r => {
+      const rr = runField(r.field, r.choices);
+      return { name:r.name, meta:`${r.field.name} · ${new Date(r.savedAt).toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' })} · ${rr.trace.length} steps`, sig:pathSig(rr.trace),
+        open:() => this.setField('s:' + r.id, r.choices),
+        page:() => download(slug(r.name) + '.html', this.pageHtml(r), 'text/html'),
+        json:() => download(slug(r.name) + '.run.json', JSON.stringify({ format:'operator-run/1', name:r.name, savedAt:r.savedAt, choices:r.choices, field:r.field }, null, 1), 'application/json'),
+        del:() => { const s2 = this.state.saved.filter(x => x.id !== r.id); this.persist('opLab.saved.v1', s2); this.setState({ saved:s2, fieldKey:this.state.fieldKey === 's:' + r.id ? 'b:grace' : this.state.fieldKey }); } };
+    });
+
+    const F = st.form, set = patch => this.setState({ form:Object.assign({}, F, patch) }), type = k => e => set({ [k]:e.target.value });
+    const usable = dims.filter(d => d.type !== 'tag'), opts = d => Object.entries(d.labels || {}).map(([v, t]) => ({ v, t }));
+    const dim = usable.find(d => d.id === F.dimension) || usable[0], ops = Object.entries(f.operators || {}), canRule = !st.fieldKey.startsWith('s:') && !!dim && ops.length > 0;
+    const first = d => d.type === 'enum' ? String(Object.keys(d.labels || {})[0]) : String(d.max ?? 1);
+    const opId = (f.operators || {})[F.operator] ? F.operator : (ops[0] || [''])[0], val = F.value === '' && dim && dim.type === 'enum' ? first(dim) : F.value;
+    const write = (name, input, done) => studio(name, input, true).then(() => this.loadOwn()).then(() => this.say(done)).catch(e => this.say('Not saved: ' + e.message, true));
+    const strip = a => ({ title:a.title, statement:a.statement, not_proved:a.not_proved, source:a.source, hub:a.hub, level:a.level, origin:a.origin, rule:a.rule, on:a.on });
+    const saveAxiom = () => {
+      const useRule = F.useRule && canRule;
+      if (useRule && val === '') return this.say('Give the rule a value first.', true);
+      if (useRule && dim.type === 'scalar' && typeof num(val) !== 'number') return this.say(`${dim.label} needs a number.`, true);
+      const kept = F.id && F.useRule && !canRule ? (st.own.find(a => a.id === F.id) || {}).rule : null;
+      const rule = useRule ? { field:st.fieldKey, operator:opId, operator_label:f.operators[opId].label || opId, dimension:dim.id, dimension_label:dim.label, test:F.test, value:num(val) } : kept || null;
+      studio('own.saveAxiom', Object.assign({ axiom:{ title:F.title, statement:F.statement, not_proved:F.not_proved, source:F.source, hub:F.hub, level:Number(F.level), origin:'you', rule, on:F.on } }, F.id ? { id:F.id } : {}), true)
+        .then(() => this.loadOwn()).then(() => { this.setState({ form:BLANK }); this.say(rule ? 'Saved. Its rule is ' + (F.on ? 'on' : 'off') + '.' : 'Saved.'); })
+        .catch(e => this.say('Not saved: ' + e.message, true));
+    };
+    const plain = runField(this.getField(st.fieldKey, false), st.choices), same = JSON.stringify(plain.trace.map(t => [t.id, t.allowed])) === JSON.stringify(tr.map(t => [t.id, t.allowed]));
+    const stopped = [...new Set(tr.filter(t => !t.allowed && st.own.some(a => a.code === t.fail.boundary)).map(t => `${t.fail.boundary} refused “${t.op.label || t.id}”`))];
+    const live = st.own.filter(a => a.on && a.rule && a.rule.field === st.fieldKey).length;
+    const valueName = r => { const d = (this.rawField(r.field).dimensions || []).find(x => x.id === r.dimension); return d ? fmt(d, r.value) : r.value; };
+    const grab = (input, name) => studio('own.structure', input).then(x => download(name, x, 'text/csv')).catch(e => this.say(e.message, true));
+    const paperName = slug((st.papers.find(x => x.v === st.paperId) || {}).t);
+    const make = {
+      papers:st.papers.length ? st.papers : [{ v:'', t:'No finished scan yet' }], paperId:st.paperId, onPaper:e => this.setState({ paperId:e.target.value }),
+      dlPaper:() => st.paperId ? grab({ runId:st.paperId }, paperName + '.13-levels.csv') : this.say('Scan a paper first.', true), dlBlank:() => grab({}, 'blank.13-levels.csv'), dlMine:() => grab({ mine:true }, 'mine.13-levels.csv'),
+      bringIn:() => st.paperId ? studio('own.structure', { runId:st.paperId }).then(x => this.importSheet(x)).catch(e => this.say(e.message, true)) : this.say('Scan a paper first.', true),
+      sheetRef:this.sheetRef, pickSheet:() => this.sheetRef.current && this.sheetRef.current.click(),
+      onSheet:e => { const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; if (file.size > 2e6) return this.say('File is over 2 MB.', true); if (/\.xls/i.test(file.name)) return this.say('Save the spreadsheet as CSV first, then upload that.', true);
+        // Excel's plain CSV is not always UTF-8.
+        file.arrayBuffer().then(b => { let x = new TextDecoder().decode(b); if (x.includes('\uFFFD')) x = new TextDecoder('windows-1252').decode(b); return this.importSheet(x); }); },
+      mk:{ ...F, heading:F.id ? 'Change your axiom' : 'Make an axiom', saveLabel:F.id ? 'Save change' : 'Save axiom', hasSource:!!F.source, ruleLabel:`Make it a rule in the simulation: ${f.name}`, onLevel:type('level'), onHub:type('hub'), levels:st.levels.map(l => ({ v:String(l.n), t:`${pad(l.n)} ${l.name}` })), level:String(F.level), useRule:F.useRule && canRule,
+        onTitle:type('title'), onStatement:type('statement'), onNot:type('not_proved'),
+        onRule:e => canRule ? set({ useRule:e.target.checked }) : this.say('A saved run is a fixed copy. Choose another simulation to add a rule.', true),
+        operator:opId, onOperator:type('operator'), operators:ops.map(([v, o]) => ({ v, t:o.label || v })),
+        dimension:dim ? dim.id : '', onDimension:e => set({ dimension:e.target.value, value:'' }), dimensions:usable.map(d => ({ v:d.id, t:d.label })),
+        onTest:type('test'), tests:Object.keys(TESTS).map(v => ({ v, t:v })), value:val, onValue:type('value'), values:dim ? opts(dim) : [], pickValue:!!dim && dim.type === 'enum', typeValue:!!dim && dim.type !== 'enum',
+        save:saveAxiom, clear:() => this.setState({ form:BLANK }) },
+      hubs:[...new Set(st.own.map(a => a.hub))].map(hub => { const all = st.own.filter(a => a.hub === hub), rules = all.filter(a => a.rule); return {
+        name:hub || 'On their own', meta:`${all.length} ${all.length === 1 ? 'entry' : 'entries'} · ${rules.filter(a => a.on).length} of ${rules.length} rules on`, open:st.own.length <= 12, hasRules:rules.length > 0,
+        allOn:() => write('own.switchHub', { hub, on:true }, 'The whole hub is on.'), allOff:() => write('own.switchHub', { hub, on:false }, 'The whole hub is off.'),
+        levels:st.levels.map(l => { const items = all.filter(a => a.level === l.n); return { label:`${pad(l.n)} ${l.name}${items.length ? '' : ' · empty'}`, color:items.length ? K.gold : K.open, edge:items.length ? K.gold : K.line, items:items.map(a => ({ ...a, state:(a.origin === 'scan' ? 'AI proposal · ' : 'yours · ') + (a.rule ? (a.on ? 'rule on' : 'rule off') : 'no rule'), hasRule:!!a.rule, toggleLabel:a.on ? 'Switch off' : 'Switch on',
+        rule:a.rule ? `${a.rule.operator_label}: only when ${a.rule.dimension_label} ${a.rule.test} ${valueName(a.rule)} · in ${this.rawField(a.rule.field).name}` : 'No rule yet, so it changes nothing in the simulation.',
+        toggle:() => write('own.saveAxiom', { id:a.id, axiom:Object.assign(strip(a), { on:!a.on }) }, a.on ? `${a.code} is off.` : `${a.code} is on.`),
+        remove:() => write('own.removeAxiom', { id:a.id }, `${a.code} removed.`),
+        edit:() => { this.setState({ fieldKey:a.rule ? a.rule.field : st.fieldKey, pos:null, sel:null, form:Object.assign({}, BLANK, strip(a), { id:a.id, useRule:!!a.rule }, a.rule ? { operator:a.rule.operator, dimension:a.rule.dimension, test:a.rule.test, value:String(a.rule.value) } : {}) }); window.scrollTo({ top:0 }); } })) }; }) }; }),
+      hubCount:new Set(st.own.map(a => a.hub)).size, ownCount:st.own.length, noOwn:!st.own.length, foundNote:st.foundNote,
+      found:st.found.map(x => ({ ...x, use:() => { this.setState({ form:Object.assign({}, BLANK, { title:x.text.slice(0, 80), statement:x.text, source:x.where }) }); window.scrollTo({ top:0 }); } })),
+      sims:list.map(x => ({ v:x.key, t:x.savedName || x.f.name })), simKey:st.fieldKey, onSim:e => this.setState({ fieldKey:e.target.value, choices:{}, pos:null, sel:null }),
+      compare:{ without:pathSig(plain.trace), with:pathSig(tr), verdict:st.fieldKey.startsWith('s:') ? 'This is a saved run, kept exactly as it was. Choose another simulation to test your rules.' : !live ? 'None of your rules is switched on here, so both runs are the same.' : same ? 'Your rules held at every step, so they changed nothing in this run.' : stopped.join('. ') + '.' },
+      starts:st.fieldKey.startsWith('s:') ? [] : usable.map(d => ({ label:d.label, slide:d.type === 'scalar', choose:d.type === 'enum', min:d.min ?? 0, max:d.max ?? 1, step:((d.max ?? 1) - (d.min ?? 0)) / 20 || 1, value:String(f.start[d.id]), values:opts(d),
+        set:e => { const v = num(e.target.value), starts = Object.assign({}, st.starts, { [st.fieldKey]:Object.assign({}, st.starts[st.fieldKey], { [d.id]:v }) }); this.persist('opLab.starts.v1', starts); this.setState({ starts, pos:null, sel:null }); } })),
+      resetStarts:() => { const starts = Object.assign({}, st.starts); delete starts[st.fieldKey]; this.persist('opLab.starts.v1', starts); this.setState({ starts, pos:null, sel:null }); }
+    };
+
+    const confirmSave = () => {
+      const name = (this.state.nameDraft || '').trim() || `${f.name} · ${new Date().toLocaleString()}`;
+      const rec = { id:Date.now(), name, savedAt:Date.now(), choices:clone(this.state.choices), field:clone(f) };
+      const s2 = [rec, ...this.state.saved]; this.persist('opLab.saved.v1', s2);
+      this.setState({ saved:s2, saving:false, nameDraft:'', notice:`Saved “${name}”. Open it from Saved runs, or export it as its own page.`, noticeErr:false });
+    };
+
+    return {
+      viewBtn:{ make:vb('make'), runner:vb('runner'), ledger:vb('ledger'), saved:vb('saved') }, viewFg:{ make:vf('make'), runner:vf('runner'), ledger:vf('ledger'), saved:vf('saved') },
+      isMake:st.view === 'make', goMake:() => { this.stop(); this.setState({ view:'make' }); }, ...make,
+      isRunner:st.view === 'runner', isLedger:st.view === 'ledger', isSaved:st.view === 'saved',
+      goRunner:() => this.setState({ view:'runner' }), goLedger:() => { this.stop(); this.setState({ view:'ledger' }); }, goSaved:() => { this.stop(); this.setState({ view:'saved' }); },
+      axiomCount:axioms.length, savedCount:st.saved.length,
+      dlAxiomTemplate:() => download('axiom-template.json', JSON.stringify(Object.assign({ _guide:AX_GUIDE }, ax), null, 1), 'application/json'),
+      dlOperatorTemplate:() => download(slug(f.name) + '.operator-template.json', JSON.stringify(Object.assign({ _guide:OP_GUIDE }, f), null, 1), 'application/json'),
+      dlReceipt:() => download(slug(f.name) + '.orbits.md', this.receiptMd(f, run), 'text/markdown'),
+      openSave:() => this.setState({ saving:true }),
+      cancelSave:() => this.setState({ saving:false }), confirmSave,
+      nameDraft:st.nameDraft, onNameDraft:e => this.setState({ nameDraft:e.target.value }), onNameKey:e => { if (e.key === 'Enter') confirmSave(); },
+      saving:st.saving,
+      fileRef:this.fileRef, pickFile:() => this.fileRef.current && this.fileRef.current.click(),
+      onFile:e => { const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; if (file.size > 5e6) return this.say('File is over 5 MB.', true); file.text().then(t => this.handleImport(t, file.name)); },
+      hasNotice:!!st.notice, notice:st.notice, noticeColor:st.noticeErr ? K.fail : K.cond, clearNotice:() => this.setState({ notice:'' }),
+      scenarios, branches, steps, trackRef:this.trackRef, lens, posLabel:pad(pos),
+      runState:st.playing ? 'Running' : pos === 0 ? 'Field ready' : pos === n ? 'Run complete' : 'Paused',
+      statusDot:st.playing ? K.gold : pos === n ? K.cond : K.open,
+      fieldSource:'Source · ' + (f.source || 'unstated'),
+      togglePlay:() => st.playing ? this.stop() : this.play(), playLabel:st.playing ? 'Pause' : (pos >= n ? 'Run again' : 'Run'),
+      stepFwd:() => { this.stop(); this.setState({ pos:Math.min(n, pos + 1), sel:null }); },
+      replay:() => { this.setState({ pos:0, sel:null }, () => this.play()); },
+      stepCount:n, pos, posReadout:`${pos} / ${n}`, onScrub:e => { this.stop(); this.setState({ pos:Number(e.target.value), sel:null }); },
+      speed:st.speed, onSpeed:e => { this.setState({ speed:e.target.value }, () => { if (this.state.playing) this.play(); }); },
+      tabBg:{ run:st.tab === 'run' ? K.raised : 'transparent', step:st.tab === 'step' ? K.raised : 'transparent', agents:st.tab === 'agents' ? K.raised : 'transparent' },
+      tabFg:{ run:st.tab === 'run' ? K.gold : K.muted, step:st.tab === 'step' ? K.gold : K.muted, agents:st.tab === 'agents' ? K.gold : K.muted },
+      tabRun:() => this.setState({ tab:'run' }), tabStep:() => this.setState({ tab:'step' }), tabAgents:() => this.setState({ tab:'agents' }),
+      isTabRun:st.tab === 'run', isTabStep:st.tab === 'step', isTabAgents:st.tab === 'agents',
+      fieldId:f.id || 'imported', fieldName:f.name, fieldNote:f.note || '', metrics,
+      pathSig:pos === 0 ? 'Not run yet. Full chain: ' + pathSig(tr) : pathSig(done),
+      alts, noAlts:!bl.length, events, noEvents:!events.length,
+      sel, hasSel, noSel:!hasSel, agent, roster,
+      axioms, axiomName:ax.name || 'Imported ledger', axiomSource:st.axioms ? 'imported' : 'default',
+      saved, noSaved:!saved.length
+    };
+  }
+}
+</script>
+</body>
+</html>

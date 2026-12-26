@@ -63,6 +63,18 @@ a{color:var(--accent-l)}
 .nav-btn.active:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:var(--accent)}
 .nav-count{font-size:10px;color:var(--text-m)}
 .view{display:none}
+.own-paper .app-intro,.own-paper .nav-btn:not([data-view="read"]),.own-paper #run-all-btn,.own-paper #new-source-btn{display:none}
+.source-text.pickable{white-space:pre-wrap;cursor:text}
+.source-text mark.scan{background:none;color:inherit;border-bottom:1px dashed var(--blue)}
+.source-text mark.mine{background:rgba(232,197,71,.26);color:inherit}
+.pick-panel{position:sticky;bottom:0;z-index:5;max-height:46vh;overflow:auto;margin:14px 0;padding:14px 16px;background:var(--surface-high);border:1px solid var(--border-h)}
+.pick-panel form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick-panel .select{flex:0 1 180px}.pick-panel .input{flex:1 1 220px}
+.pick-panel blockquote{margin:6px 0;font-size:15px;overflow-wrap:anywhere}
+.pick-panel ul,.mark-list{list-style:none;margin:8px 0;padding:0}
+.pick-panel li{margin:4px 0;font-size:13px;color:var(--text-d)}
+.pick-panel .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mark-list button{width:100%;text-align:left;padding:10px;background:none;border:0;border-bottom:1px solid var(--border);color:var(--text);overflow-wrap:anywhere}
 .view.active{display:block}
 .workspace{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;min-height:680px}
 .source-panel{border-right:1px solid var(--border);background:rgba(18,16,14,.56);min-width:0}
@@ -887,8 +899,8 @@ const ORBITS_DATA = {
 
   function renderSourceList(){
     const query=ui.sourceSearch.trim().toLocaleLowerCase();
-    const docs=state.documents.filter(doc=>`${doc.title} ${doc.identity.id} ${doc.category}`.toLocaleLowerCase().includes(query));
-    $("#source-count").textContent=String(state.documents.length);
+    const docs=state.documents.filter(doc=>!document.body.classList.contains("own-paper")||doc.studio).filter(doc=>`${doc.title} ${doc.identity.id} ${doc.category}`.toLocaleLowerCase().includes(query));
+    $("#source-count").textContent=String(docs.length);
     $("#source-list").innerHTML=docs.length?docs.map(doc=>{
       const fixture=state.fixtures.find(item=>item.documentId===doc.identity.id);
       const result=fixture?resultFor(fixture.id):null;
@@ -922,12 +934,87 @@ const ORBITS_DATA = {
       <div class="hash-block"><div class="hash-label">SHA-256 source lock</div><div class="hash-value">${esc(hash.slice(0,16))}…</div><button class="btn btn-quiet" type="button" data-action="full-record"><svg class="svg-icon"><use href="#i-code"/></svg>Full record</button></div></header>
       ${doc.record?`<section class="source-sheet"><strong>${esc(doc.anchorSummary)} · ${doc.record.rows.length} rows</strong>
       ${doc.record.cases.map(c=>`<p>G · proposed · ${esc(c.id)} · ${esc(c.claim)}</p>`).join("")}</section>`:""}
-      <section class="source-sheet" aria-label="Exact source text"><div class="source-sheet-top"><span>ORIGINAL TEXT · PRESERVED UNCHANGED</span><span>${words(doc.text).length} words · ${doc.occurrences.length} occurrence record${doc.occurrences.length===1?"":"s"}</span></div><div class="source-text">${renderSourceText(doc)}</div>
+      <section class="source-sheet" aria-label="Exact source text"><div class="source-sheet-top"><span>ORIGINAL TEXT · PRESERVED UNCHANGED</span><span>${words(doc.text).length} words · ${doc.occurrences.length} occurrence record${doc.occurrences.length===1?"":"s"}</span></div><div class="source-text ${doc.studio?"pickable":""}">${doc.studio?"":renderSourceText(doc)}</div>
       <div class="occurrence-row">${doc.occurrences.length?doc.occurrences.map(occ=>`<button class="occurrence-btn ${ui.selectedOccurrence===occ.id?"active":""}" type="button" data-action="select-occurrence" data-id="${esc(occ.id)}">${esc(occ.address)} · ${esc(occ.status)}</button>`).join(""):"<span class='field-help'>Use the probe to check a word, line and neighbors.</span>"}</div></section>
+      ${doc.studio?`<section class="pick-panel" id="pick-panel" aria-label="Your mark" aria-live="polite"></section><section class="source-sheet"><strong id="mark-count"></strong><ul class="mark-list" id="mark-list"></ul></section>`:""}
       ${unresolved?`<div class="abstention" style="border-color:var(--fail)"><div class="abstention-title" style="color:var(--fail)">${unresolved} unresolved anchor</div><p>The source remains readable, but this occurrence is in review. No first-match repair has occurred.</p></div>`:""}
-      <div class="reader-tabs" role="tablist" aria-label="Reader outputs">${["concept","argument","process"].map(reader=>`<button class="reader-tab ${ui.reader===reader?"active":""}" type="button" role="tab" aria-selected="${ui.reader===reader}" data-action="reader-tab" data-reader="${reader}">${reader}</button>`).join("")}</div>
-      <div class="reader-output" role="tabpanel">${renderReaderOutput(doc)}</div>
+      ${doc.studio?"":`<div class="reader-tabs" role="tablist" aria-label="Reader outputs">${["concept","argument","process"].map(reader=>`<button class="reader-tab ${ui.reader===reader?"active":""}" type="button" role="tab" aria-selected="${ui.reader===reader}" data-action="reader-tab" data-reader="${reader}">${reader}</button>`).join("")}</div>
+      <div class="reader-output" role="tabpanel">${renderReaderOutput(doc)}</div>`}
     </div>`;
+    if(doc.studio){fillText(doc);renderPick(doc);}
+  }
+
+  // Papers from Research Studio: the scan's passages and your marks sit on the same text.
+  const MARK_KINDS=["Marked","Foundation","Axiom","Definition","Proposition","Evidence","Challenge","Alternative","Interpretation"];
+  const WORD=/[\p{L}\p{N}_'’]/u;
+  const covers=(x,at)=>x.start<at.end&&at.start<x.end;
+  async function own(name,input,write){
+    const response=await fetch("/api/trpc/own."+name+(write?"":"?input="+encodeURIComponent(JSON.stringify({json:input}))),write?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({json:input})}:{});
+    const answer=await response.json().catch(()=>({}));
+    if(!response.ok)throw Error(answer.error?.json?.message||"The studio did not answer.");
+    return answer.result.data.json;
+  }
+  function fillText(doc){
+    const host=$("#reader-panel .source-text"),{passages,marks}=doc.studio,spans=[...passages.placed,...marks];
+    const cuts=[...new Set([0,doc.text.length,...spans.flatMap(x=>[x.start,x.end])])].sort((a,b)=>a-b);
+    host.replaceChildren(...cuts.slice(0,-1).map((start,i)=>{
+      const part={start,end:cuts[i+1]},text=document.createTextNode(doc.text.slice(part.start,part.end));
+      const kinds=[passages.placed.some(x=>covers(x,part))&&"scan",marks.some(x=>covers(x,part))&&"mine"].filter(Boolean);
+      if(!kinds.length)return text;
+      const node=document.createElement("mark");node.className=kinds.join(" ");node.append(text);return node;
+    }));
+  }
+  function renderPick(doc){
+    const {studio}=doc,panel=$("#pick-panel"),at=ui.choice,mine=at?.id?studio.marks.find(x=>x.id===at.id):null;
+    if(!panel)return;
+    $("#mark-count").textContent=`Your marks · ${studio.marks.length}`;
+    $("#mark-list").innerHTML=studio.marks.map(x=>`<li><button type="button" data-action="open-mark" data-id="${esc(x.id)}">${badge(x.kind,"gold")} “${esc(x.quote.slice(0,160))}${x.quote.length>160?"…":""}”${x.note?`<br>${esc(x.note)}`:""}</button></li>`).join("");
+    const links=`<div class="links"><a class="btn" href="/#run=${encodeURIComponent(studio.run)}">ORBITS scan</a>${studio.finished?`<a class="btn" href="/atlas/index.html?focus=${encodeURIComponent(studio.run)}">Atlas</a><a class="btn" href="/guide/index.html?report=${encodeURIComponent(studio.run)}">Report</a>`:""}</div>`;
+    const waiting=studio.finished?"":`<p class="field-help">The scan is not finished (${esc(studio.stage)}). You can mark the text now. What the scan finds appears as it arrives.</p>`;
+    if(!at){panel.innerHTML=`<strong>Tap a word, or drag across a sentence.</strong><p class="field-help">Blue underline: ${studio.passages.placed.length} passages the scan quoted. Gold: your marks.${studio.passages.repeated?` ${studio.passages.repeated} quoted passages appear more than once in the paper, so they are not placed.`:""}</p>${waiting}${links}`;return;}
+    const found=studio.passages.placed.filter(x=>covers(x,at));
+    panel.innerHTML=`<span class="eyebrow">${mine?"Your mark":"You picked"} · line ${doc.text.slice(0,at.start).split("\n").length}</span><blockquote>“${esc(doc.text.slice(at.start,at.end))}”</blockquote>
+      <ul>${found.map(x=>`<li><strong>${esc(x.id)}</strong> ${esc(x.text)}${x.roles.length?` · ${esc(x.roles.join(", "))}`:""}</li>`).join("")||"<li>The scan quoted nothing here.</li>"}</ul>
+      <form id="mark-form"><select class="select" name="kind" aria-label="What is it?">${MARK_KINDS.map(k=>`<option ${k===mine?.kind?"selected":""}>${k}</option>`).join("")}</select><input class="input" name="note" maxlength="4000" aria-label="Your note" placeholder="Your note (optional)" value="${esc(mine?.note||"")}"><button class="btn btn-primary" type="submit">${mine?"Save change":"Save mark"}</button>
+      ${mine?'<button class="btn btn-danger" type="button" data-action="drop-mark">Remove</button>':'<button class="btn" type="button" data-action="whole-sentence">Whole sentence</button>'}<button class="btn btn-quiet" type="button" data-action="clear-pick">Clear</button></form>${waiting}${links}`;
+  }
+  function choose(start,end){
+    const doc=currentDoc();while(start<end&&/\s/.test(doc.text[start]))start++;while(end>start&&/\s/.test(doc.text[end-1]))end--;
+    if(end<=start)return;
+    if(end-start>5000)return toast("Pick 5,000 characters or fewer.","error");
+    if(ui.choice?.start===start&&ui.choice.end===end)return;
+    ui.choice={start,end};renderPick(doc);
+  }
+  function offsetIn(host,node,offset){const range=document.createRange();range.setStart(host,0);range.setEnd(node,offset);return range.toString().length;}
+  function chooseWord(event,host){
+    const point=document.caretPositionFromPoint?.(event.clientX,event.clientY),range=point?null:document.caretRangeFromPoint?.(event.clientX,event.clientY);
+    const node=point?.offsetNode||range?.startContainer;if(!node||!host.contains(node))return;
+    const text=currentDoc().text;let start=offsetIn(host,node,point?point.offset:range.startOffset),end=start;
+    while(start&&WORD.test(text[start-1]))start--;while(end<text.length&&WORD.test(text[end]))end++;
+    choose(start,end);
+  }
+  async function refreshStudio(doc,full){
+    const data=await own("page",{runId:doc.studio.run,full});
+    Object.assign(doc.studio,{passages:data.passages,marks:data.marks,finished:data.finished,stage:data.stage,live:["QUEUED","RUNNING"].includes(data.status)});
+    if(data.record)doc.record=data.record;
+    return data;
+  }
+  async function openRun(run){
+    const data=await own("page",{runId:run,full:true});
+    await importRecord(data.record);
+    const doc=docById(data.record.reference_points.doc_id);
+    doc.studio={run};Object.assign(doc.studio,{passages:data.passages,marks:data.marks,finished:data.finished,stage:data.stage,live:["QUEUED","RUNNING"].includes(data.status)});
+    ui.choice=null;document.body.classList.add("own-paper");$(".mock-tag").textContent="Your paper · word by word";
+    renderSourceList();renderReader();
+    const poll=async()=>{
+      if(!doc.studio.live)return;
+      const was=JSON.stringify([doc.studio.passages,doc.studio.stage]);
+      try{await refreshStudio(doc,false);if(doc.studio.finished)await refreshStudio(doc,true);}catch{/* The next check tries again. */}
+      // Text being selected or a note being typed is left alone until it is done.
+      if(currentDoc()===doc&&was!==JSON.stringify([doc.studio.passages,doc.studio.stage])){if(getSelection().isCollapsed)fillText(doc);if(!ui.choice)renderPick(doc);}
+      setTimeout(poll,6000);
+    };
+    setTimeout(poll,6000);
   }
 
   function renderInspector(){
@@ -1004,7 +1091,7 @@ const ORBITS_DATA = {
 
   function selectDocument(id,updateHash=true){
     if(!docById(id)) return;
-    ui.documentId=id;ui.selectedOccurrence=null;ui.probe=null;ui.gates=validateDocument(docById(id));
+    ui.documentId=id;ui.selectedOccurrence=null;ui.probe=null;ui.choice=null;ui.gates=validateDocument(docById(id));
     renderSourceList();renderReader();renderInspector();
     if(updateHash) history.replaceState(null,"",`#view=read&doc=${encodeURIComponent(id)}`);
   }
@@ -1041,7 +1128,7 @@ const ORBITS_DATA = {
       grades:[],reviews:[]
     };
     const reviews=state.reviewQueue.filter(r=>r.documentId===id);
-    const payload={...record,reviews:[...record.reviews,...reviews]};
+    const payload={...record,reviews:[...record.reviews,...reviews],...(doc.studio?{marks:doc.studio.marks}:{})};
     const link=document.createElement("a");
     link.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:"application/json"}));
     link.download=id+".orbits.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
@@ -1123,18 +1210,63 @@ const ORBITS_DATA = {
     if(action==="review-filter"){ui.reviewFilter=button.dataset.filter;renderReview();}
     if(action==="fixture-filter"){ui.fixtureFilter=button.dataset.filter;renderFixtures();}
     if(action==="run-all")runAll();
+    if(action==="open-mark"){
+      const doc=currentDoc(),mark=doc.studio.marks.find(x=>x.id===button.dataset.id);
+      ui.choice={start:mark.start,end:mark.end,id:mark.id};renderPick(doc);
+      const host=$("#reader-panel .source-text");let left=mark.start,node=null;
+      for(const child of host.childNodes){if(left<child.textContent.length){node=child;break;}left-=child.textContent.length;}
+      (node?.nodeType===1?node:host).scrollIntoView({block:"center"});
+    }
+    if(action==="clear-pick"){ui.choice=null;getSelection().removeAllRanges();renderPick(currentDoc());}
+    if(action==="whole-sentence"){
+      const text=currentDoc().text;let {start,end}=ui.choice;
+      while(start&&text[start-1]!=="\n"&&!(/\s/.test(text[start])&&/[.!?]["”’)]*$/.test(text.slice(Math.max(0,start-4),start))))start--;
+      while(end<text.length&&text[end]!=="\n"&&!(/\s/.test(text[end])&&/[.!?]["”’)]*$/.test(text.slice(Math.max(0,end-4),end))))end++;
+      choose(start,end);
+    }
+    if(action==="drop-mark"){
+      const doc=currentDoc();
+      own("removeMark",{id:ui.choice.id},true).then(()=>refreshStudio(doc,false)).then(()=>{ui.choice=null;fillText(doc);renderPick(doc);toast("Mark removed.");}).catch(error=>toast(error.message,"error"));
+    }
     if(action==="add-note"){
       const item=state.reviewQueue.find(entry=>entry.id===button.dataset.id);if(!item)return;
       $("#note-review-id").value=item.id;$("#note-review-context").textContent=`${item.title} — ${item.description}`;$("#note-form-error").textContent="";openDialog("#note-dialog");
     }
   });
 
+  let picking;
+  document.addEventListener("selectionchange",()=>{
+    clearTimeout(picking);
+    picking=setTimeout(()=>{
+      const selection=getSelection(),host=$("#reader-panel .source-text.pickable");
+      if(!host||selection.isCollapsed||!selection.rangeCount)return;
+      const range=selection.getRangeAt(0);
+      if(host.contains(range.startContainer)&&host.contains(range.endContainer))choose(offsetIn(host,range.startContainer,range.startOffset),offsetIn(host,range.endContainer,range.endOffset));
+    },200);
+  });
+  document.addEventListener("click",event=>{
+    const host=event.target.closest(".source-text.pickable");
+    if(host&&getSelection().isCollapsed)chooseWord(event,host);
+  });
   document.addEventListener("submit",event=>{
+    if(event.target.id==="mark-form"){
+      event.preventDefault();const data=new FormData(event.target),doc=currentDoc(),{start,end,id}=ui.choice;
+      event.submitter.disabled=true;
+      own("saveMark",{runId:doc.studio.run,...(id?{id}:{}),mark:{start,end,quote:doc.text.slice(start,end),kind:data.get("kind"),note:data.get("note")}},true)
+        .then(()=>refreshStudio(doc,false)).then(()=>{ui.choice=null;getSelection().removeAllRanges();fillText(doc);renderPick(doc);toast("Saved with this paper.");})
+        .catch(error=>{event.submitter.disabled=false;toast(error.message,"error");});
+      return;
+    }
     if(event.target.id==="anchor-form"){
       event.preventDefault();const data=new FormData(event.target),doc=currentDoc();
       const result=resolveAnchor(doc,{...Object.fromEntries(data),line:Number(data.get("line")),w:Number(data.get("w")),version:doc.identity.version});
       ui.probe={documentId:doc.identity.id,result};
       logAnchor(doc,result);
+      // Lets a keyboard reach a word without dragging.
+      if(doc.studio&&result.status==="resolved"){
+        const lines=doc.text.split("\n"),line=Number(data.get("line"))-1,word=[...lines[line].matchAll(/[\p{L}\p{N}_'’]+/gu)][Number(data.get("w"))-1];
+        const start=lines.slice(0,line).reduce((sum,x)=>sum+x.length+1,0)+word.index;choose(start,start+word[0].length);
+      }
       renderInspector();renderReview();toast(result.status==="resolved"?"Coordinates and context resolve.":"Unresolved review created. No alternate word was selected.",result.status==="resolved"?"info":"error");
     }
   });
@@ -1180,7 +1312,9 @@ const ORBITS_DATA = {
     parseHash();
     await Promise.all(state.documents.map(async doc=>{doc.identity.contentHash=await sha256(doc.text);}));
     runAll(false);renderAll();
-    // Research Studio opens this page and hands over the finished scan.
+    const run=new URLSearchParams(location.search).get("run");
+    if(run)await openRun(run).catch(error=>toast(error.message||"This paper could not be opened.","error"));
+    // The worked example has no saved run, so Research Studio hands it over directly.
     if(location.hash==="#from-studio"&&window.opener&&location.origin!=="null"){
       window.addEventListener("message",event=>{
         if(event.origin!==location.origin||event.source!==window.opener||event.data?.schema!=="orbits.record.v1")return;

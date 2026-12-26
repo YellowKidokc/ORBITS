@@ -271,7 +271,60 @@ function fromGraph(c,data){
   c.decision_history=g.rulings.filter(x=>ids.has(x.case)).map(x=>({decision_id:x.id,revision_id:'L'+String(x.level).padStart(2,'0')+' '+LEVEL_NAMES[x.level-1]+' · between '+x.between.join(', '),decision:x.decision,actor:x.reviewer,reason:x.reason,timestamp:x.time}))
 }
 
+// A finished Research Studio scan: every argument at every level, your marks, and what the arguments do together.
+function fromScan(c,data){
+  const {paper}=data,map=paper.map,text=data.source.text,whole=paper.together
+  c.title=words(data.source.title);c.source_text=text
+  const place=spanner(c),span=q=>q&&text.indexOf(q)>=0&&text.indexOf(q)===text.lastIndexOf(q)?place(q):''
+  const say=id=>id==='A0'?'A0 “God Is”':(map.statements.find(s=>s.id===id)?.text??'unknown statement')
+  const voice={objection:'an objection, not the author’s belief',quotation:'quoted from someone else',concession:'granted only for the moment'}
+  c.levels.forEach((l,i)=>{
+    const parts=paper.readings.map(r=>{
+      const v=r.levels[i],a=map.arguments.find(x=>x.id===r.argument)
+      for(const x of v.answers){const id=x.verification==='exact'?span(x.quote):'';if(id&&!l.record_ids.includes(id))l.record_ids.push(id)}
+      return paragraphs([r.argument+' · '+(a?.title||''),...v.answers.map(x=>x.text+(x.by==='reviewer'?' (proposed by the AI, not stated by the paper)':'')+(x.quote?x.verification==='exact'?'\nPaper: “'+x.quote+'”':'\nThe AI gave a quote that is not in the paper word for word.':'')),
+        ...(i===1?r.axiom_tests.map(t=>paragraphs(['Tested as an axiom: '+say(t.statement),'Granted without showing it: '+t.granted_without_showing,'Could a reader deny it: '+t.reader_could_deny,'Remove it: '+t.removed_what_fails,t.other_route&&'Another route: '+t.other_route,'Result: '+t.result.replace('_',' ')])):[]),
+        'Finding: '+v.finding,v.open&&'Open: '+v.open])
+    })
+    const mine=(data.marks||[]).filter(m=>m.kind.toLowerCase()===l.level.toLowerCase())
+    mine.forEach(m=>{const id=span(m.quote);if(id&&!l.record_ids.includes(id))l.record_ids.push(id)})
+    if(mine.length)parts.push(paragraphs(['Your marks',...mine.map(m=>'“'+m.quote+'”'+(m.note?'\n'+m.note:''))]))
+    if(whole&&i===2&&whole.definition_shifts.length)parts.push(paragraphs(['Across the arguments',...whole.definition_shifts.map(x=>x.term+' ('+x.arguments.join(', ')+'): '+x.change)]))
+    if(whole&&i===7&&whole.independent_support)parts.push('Across the arguments\n'+whole.independent_support)
+    if(whole&&i===8&&whole.contradictions.length)parts.push(paragraphs(['Across the arguments',...whole.contradictions.map(x=>x.statements.map(say).join(' / ')+': '+x.why)]))
+    if(i===11)for(const [n,r] of data.reports.entries())parts.push(paragraphs(['Section '+(n+1)+' of '+data.reports.length+' · six lenses',...r.lenses.map(x=>x.key+' · '+x.verdict+'. '+x.reason)]))
+    if(whole&&i===12)parts.push(paragraphs(['All arguments together',whole.roles,whole.survives.length&&'Survives: '+whole.survives.join('. '),whole.assessment]))
+    l.answer=parts.join('\n\n')
+  })
+  const names=Object.keys(c.lenses),one=data.reports.length===1
+  names.forEach((k,i)=>{c.lenses[k]=data.reports.map((r,n)=>{const x=r.lenses.find(y=>y.key==='ORBITS'[i]);return x?one?x.reason:'Section '+(n+1)+': '+x.verdict:''}).filter(Boolean).join('. ')})
+  c.arguments=map.arguments.map(a=>{
+    const r=paper.readings.find(x=>x.argument===a.id),used=(...roles)=>(r?.uses||[]).filter(u=>roles.includes(u.role)),told=n=>(r?.levels[n].answers||[]).map(x=>x.text).join('\n')
+    const target=map.statements.find(s=>s.id===a.target)
+    return argumentRecord(a.id,(voice[a.standing]?'('+voice[a.standing]+') ':'')+say(a.target),{
+      depends_on:used('foundation','axiom','definition','premise','evidence').map(u=>u.statement+' ('+u.role+'): '+say(u.statement)),
+      span_ids:[span(target?.verification==='exact'?target.quote:'')].filter(Boolean),
+      review_status:r?'AI reading: '+r.levels[12].finding:'Not read',
+      toulmin:{data:used('premise','evidence').map(u=>say(u.statement)).join('\n'),warrant:told(5),backing:told(7),qualifier:r?.levels[12].finding??'',exception:''},
+      aspic:{target:used('challenge').map(u=>u.against).filter(Boolean).join(', '),attack_type:'',objection:used('challenge').map(u=>say(u.statement)).join('\n'),reply:''}})
+  })
+  // Claims from the section reading keep their own numbers, apart from the paper-wide arguments.
+  c.arguments.push(...data.cases.map(x=>argumentRecord('CLAIM '+x.id,x.claim,{review_status:'Proposed by the AI, not checked',span_ids:x.support.filter(s=>s.verification==='exact').map(s=>span(s.quote)).filter(Boolean),
+    depends_on:data.links.filter(l=>l.from===x.id).map(l=>'CLAIM '+l.to),
+    toulmin:{data:x.support.map(s=>s.verification==='exact'?s.quote:'A quote that is not in the paper word for word was left out.').join('\n'),warrant:words(x.bridge??''),backing:'',qualifier:'',exception:''},aspic:{target:'',attack_type:'',objection:x.rival?words(x.rival):'',reply:''}})))
+  c.review.position=whole?.assessment??''
+  c.review.unknowns=(whole?.unresolved||[]).join('. ')
+  c.review.reviewer='AI reading by '+paper.model+'. No person has approved it.'
+  c.review.reflection=(data.marks||[]).filter(m=>m.kind==='Marked').map(m=>'“'+m.quote+'”'+(m.note?' '+m.note:'')).join('\n')
+  for(const x of map.not_examined)c.unsupported_sections.push('Argument not examined: '+x)
+  c.method_reviews=[]
+  ran(c,'AI','Read '+paper.readings.length+' arguments through 13 levels and '+data.reports.length+' sections. These are proposals.',paper.model)
+  if(data.marks?.length)ran(c,'Your own reading',data.marks.length+' marked passages.','You')
+  c.method_reviews.push({method:'Formal check',status:'Unrun',finding:'',reviewer:''})
+}
+
 const READERS=[
+  [d=>d?.paper?.map&&Array.isArray(d.reports)&&Array.isArray(d.cases),fromScan,'Research Studio'],
   [d=>d?.schema===GRAPH,fromGraph,'Shared graph'],
   [d=>Array.isArray(d?.args)&&typeof d.paper==='string',fromLoops,'Argument review'],
   [d=>d?.run&&Array.isArray(d.rows)&&typeof d.run==='object',fromDual,'Independent review'],
@@ -307,6 +360,7 @@ async function prepare(input){
     $('#kitJSON').onclick=()=>exportRun(result,'ORBITS-report')
     $('#ready').textContent=c.title+' · 13 levels · '+c.unsupported_sections.length+' open notes. Missing answers remain open.'
     $('#formats').hidden=false
+    return html
   }catch(e){if(number===ticket)$('#ready').textContent=e instanceof SyntaxError?'This file is not valid JSON.':e.message}
 }
 $('#paperFile').onchange=e=>{if(e.target.files[0])prepare(e.target.files[0]);e.target.value=''}
@@ -317,3 +371,17 @@ document.addEventListener('click',e=>{
   prepare({spine:{standard:spine,review:current,verification:'pending'},simulation:{trials},run:RUN}[t.dataset.paper])
 })
 if(location.hash==='#print')nav('print',false)
+
+// Research Studio opens this page with a saved run. The finished report then takes the page over.
+const savedRun=new URLSearchParams(location.search).get('report')
+if(savedRun&&location.pathname.startsWith('/guide/')){
+  nav('print',false)
+  $('#ready').textContent='Opening your scan…'
+  fetch('/api/trpc/own.page?input='+encodeURIComponent(JSON.stringify({json:{runId:savedRun,full:true}}))).then(async r=>{
+    if(!r.ok)throw Error('This scan could not be opened.')
+    const {record,marks,finished}=(await r.json()).result.data.json
+    if(!finished)throw Error('The scan is not finished, so there is no report to print yet.')
+    const html=await prepare({...record,marks})
+    if(html){document.open();document.write(html);document.close()}
+  }).catch(e=>{$('#ready').textContent=e.message})
+}

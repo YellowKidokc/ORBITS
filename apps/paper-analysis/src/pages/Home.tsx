@@ -1,7 +1,7 @@
 import { makeRecord } from "@contracts/record";
 import { RecordImport } from "@/components/RecordImport";
 import { useEffect, useState } from "react";
-import { Download, FileSearch, GitBranch, Layers3, ListOrdered, Network, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
+import { Download, FileSearch, FlaskConical, GitBranch, Layers3, ListOrdered, Network, LoaderCircle, Orbit, Plus, Printer, ReceiptText, Share2, WholeWord } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { NewAnalysisDialog } from "@/components/NewAnalysisDialog";
@@ -92,8 +92,12 @@ export default function Home() {
     toast.success("Report exported", { description: "The JSON includes source, analysis, and API receipts." });
   }
 
-  // Record Foundation asks for the record once it is ready, so nothing is saved in between.
+  // A saved paper opens by its ID, even while the scan runs. The example has no saved run, so it is handed over.
   function openWords() {
+    if (selectedId !== "example") {
+      window.open(`/words/index.html?run=${encodeURIComponent(selectedId)}`, "_blank");
+      return;
+    }
     if (!report) return;
     const record = makeRecord(sections.length ? sections : [report], paper);
     const words = window.open("/words/index.html#from-studio", "_blank");
@@ -110,6 +114,10 @@ export default function Home() {
   }
 
   function printReport() {
+    if (selectedId !== "example") {
+      window.open(`/guide/index.html?report=${encodeURIComponent(selectedId)}`, "_blank");
+      return;
+    }
     document.querySelectorAll("details").forEach((detail) => detail.setAttribute("open", ""));
     window.print();
   }
@@ -151,6 +159,7 @@ export default function Home() {
         </button>
         <button className="primary-button new-analysis" type="button" onClick={() => setDialogOpen(true)}><Plus size={17} /> New analysis</button>
         <a className="secondary-button atlas-link" href="/atlas/index.html"><Network size={16} /> Consilience Atlas</a>
+        <a className="secondary-button atlas-link" href="/lab/index.html"><FlaskConical size={16} /> Operator Lab</a>
         <RecordImport/>
         {report && (
           <nav className="sidebar-nav" aria-label="Report sections">
@@ -185,9 +194,9 @@ export default function Home() {
           <div className="topbar-actions">
             {report && (
               <>
-                <button className="topbar-button" type="button" onClick={openWords} disabled={selected.data?.status==="FAILED" || running} title="Read this paper word by word" aria-label="Word by word"><WholeWord size={16} /><span>Word by word</span></button>
+                <button className="topbar-button" type="button" onClick={openWords} title="Read this paper word by word" aria-label="Word by word"><WholeWord size={16} /><span>Word by word</span></button>
                 <button className="topbar-button" type="button" onClick={exportReport} disabled={selected.data?.status==="FAILED" || running} title="Export JSON" aria-label="Export JSON"><Download size={16} /><span>Export</span></button>
-                <button className="topbar-button" type="button" onClick={printReport} title="Print or save as PDF" aria-label="Print or save as PDF"><Printer size={16} /><span>Print</span></button>
+                <button className="topbar-button" type="button" onClick={printReport} disabled={running} title="Open the printable report" aria-label="Open the printable report"><Printer size={16} /><span>Report</span></button>
                 <button className="topbar-button" type="button" onClick={shareReport} title="Copy report link" aria-label="Copy report link"><Share2 size={16} /><span>Share</span></button>
               </>
             )}
@@ -214,14 +223,16 @@ export default function Home() {
           <main className="loading-report" id="main-content"><p>{selected.error.message}</p><button className="secondary-button" type="button" onClick={() => selectReport("example")}>Open worked example</button></main>
         )}
         {selectedId !== "example" && selected.data && !report && (
-          <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => resume.mutate({ id: selectedId })} />
+          <RunProgress title={selected.data.title} status={selected.data.status} currentStage={selected.data.currentStage} error={selected.data.error} onNew={() => resume.mutate({ id: selectedId })} onWords={openWords} />
         )}
         {selectedId !== "example" && report && <ReportView key={report.run_id+section} report={report} />}
         {report && selected.data?.status !== "FAILED" && !running && (
           <section className="next-step" aria-label="Next step">
-            <div><small>NEXT STEP</small><strong>Go through it word by word</strong><p>Opens this paper in Record Foundation, in a new tab.</p></div>
+            <div><small>NEXT STEP</small><strong>Go through it word by word</strong><p>Pick words and sentences in your own text, beside what the scan found.</p></div>
             <button className="primary-button" type="button" onClick={openWords}><WholeWord size={17} /> Word by word</button>
             {paper?.map && <a className="secondary-button" href={`/atlas/index.html?focus=${encodeURIComponent(selectedId)}`}><Network size={17} /> See it on the Atlas</a>}
+            <button className="secondary-button" type="button" onClick={printReport}><Printer size={17} /> Printable report</button>
+            <a className="secondary-button" href="/lab/index.html#view=make"><FlaskConical size={17} /> Simulate it</a>
           </section>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { reopens, type PaperReading, type Statement } from "./paper";
+import { passages, type Mark } from "./own";
 import { SPINE } from "./spine";
 
 type Role = PaperReading["readings"][number]["uses"][number]["role"];
@@ -15,12 +16,16 @@ export type AtlasPaper = {
     reopens: string[];
   })[];
   links: { from: string; to: string; role: Role }[];
+  marks: (Pick<Mark, "id" | "quote" | "kind" | "note"> & { on: string[] })[];
 };
 
 // What one scanned paper puts on the Atlas. It copies what was recorded and adds no judgment.
-export function atlasPaper(id: string, title: string, paper?: PaperReading | null): AtlasPaper {
+export function atlasPaper(id: string, title: string, paper?: PaperReading | null, text = "", own: Mark[] = []): AtlasPaper {
+  const places = passages(text, paper).placed;
+  // A mark joins every statement whose passage it overlaps.
+  const marks = own.map(m => ({ id: m.id, quote: m.quote, kind: m.kind, note: m.note, on: places.filter(p => p.start < m.end && m.start < p.end).map(p => p.id) }));
   const map = paper?.map;
-  if (!paper || !map) return { id, title, mapped: false, assessment: "", arguments: [], statements: [], links: [] };
+  if (!paper || !map) return { id, title, mapped: false, assessment: "", arguments: [], statements: [], links: [], marks };
   const links = new Map<string, AtlasPaper["links"][number]>();
   const known = new Set(["A0", ...map.statements.map(s => s.id)]);
   const link = (argument: string, statement: string, role: Role) => {
@@ -61,5 +66,6 @@ export function atlasPaper(id: string, title: string, paper?: PaperReading | nul
       reopens: reopens(paper, s.id),
     })),
     links: all,
+    marks,
   };
 }

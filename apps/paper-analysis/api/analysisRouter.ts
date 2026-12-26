@@ -11,6 +11,7 @@ import {
   saveAnalysisRunOptions,
 } from "./queries/analysis";
 import { createRouter, publicQuery } from "./middleware";
+import { marksOf } from "./ownRouter";
 import { startRun } from "./start-run";
 import { listModels } from "./ai/ai-client";
 
@@ -69,7 +70,7 @@ export const analysisRouter = createRouter({
     .query(async ({ input }) => {
       const run = await findAnalysisRun(input.id);
       if (!run) throw new TRPCError({ code: "NOT_FOUND", message: "Analysis run not found." });
-      return atlasPaper(run.id, run.title, run.report?.paper);
+      return atlasPaper(run.id, run.title, run.report?.paper, run.sourceText, await marksOf(run.id));
     }),
 
   // Picks up a stopped run. Finished sections are kept and not paid for again.

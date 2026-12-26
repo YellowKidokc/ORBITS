@@ -1,4 +1,4 @@
-import { Check, LoaderCircle, Plus, X } from "lucide-react";
+import { Check, LoaderCircle, Plus, WholeWord, X } from "lucide-react";
 
 const stages = [
   ["DISCOVERY", "Understand the paper", "The discovery questions, before anything is judged"],
@@ -15,9 +15,10 @@ interface RunProgressProps {
   currentStage: string;
   error: string | null;
   onNew: () => void;
+  onWords: () => void;
 }
 
-export function RunProgress({ title, status, currentStage, error, onNew }: RunProgressProps) {
+export function RunProgress({ title, status, currentStage, error, onNew, onWords }: RunProgressProps) {
   const currentIndex = starts.findIndex(start => currentStage.startsWith(start));
   const failed = status === "FAILED";
   return (
@@ -25,6 +26,7 @@ export function RunProgress({ title, status, currentStage, error, onNew }: RunPr
       <div className="run-progress-kicker">ORBITS · LIVE ANALYSIS</div>
       <h1>{title}</h1>
       <p className="run-current">{failed ? "The battery stopped without a finished report." : currentStage}</p>
+      <button className="secondary-button" type="button" onClick={onWords}><WholeWord size={17} /> Read it word by word meanwhile</button>
       <div className="run-stage-list">
         {stages.map(([key, name, detail], index) => {
           const complete = !failed && currentIndex > index;

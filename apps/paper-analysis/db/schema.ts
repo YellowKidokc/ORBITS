@@ -46,6 +46,18 @@ export const analysisRunOptions = sqliteTable("analysis_run_options", {
     .notNull(),
 });
 
+// Your own marks and axioms. Kept apart from the scan, so a scan can never overwrite them.
+export const ownRecords = sqliteTable("own_records", {
+  id: text("id").primaryKey(),
+  kind: text("kind").notNull(),
+  runId: text("run_id").notNull(),
+  body: text("body", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  history: text("history", { mode: "json" }).$type<{ body: Record<string, unknown>; until: string }[]>().notNull(),
+  removed: integer("removed", { mode: "boolean" }).notNull().default(false),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+});
+
 export type AnalysisRun = typeof analysisRuns.$inferSelect;
 export type InsertAnalysisRun = typeof analysisRuns.$inferInsert;
 export type AnalysisRunOptions = typeof analysisRunOptions.$inferSelect;
