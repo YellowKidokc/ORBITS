@@ -28,6 +28,20 @@ with sync_playwright() as p:
     assert load(own)==(False,'My SPINE review')
     changed=json.loads(own);changed['companion']['levels'][0]['answer']='Changed'
     assert load(changed)[0]
+    # The argument map draws only recorded links: ARG2 builds on what ARG1 argues.
+    say=lambda i,x:{'id':i,'text':x,'quote':'','standing':'author','speaker':''}
+    level=lambda n,a='':{'order':n,'answers':[{'text':x,'quote':'','by':'author'} for x in a.split('|') if x],'finding':'Conditional','open':''}
+    def read(arg,uses):return {'argument':arg,'new_statements':[],'axiom_tests':[],'uses':[{'statement':s,'role':r,'against':a} for s,r,a in uses],'levels':[level(n,'First point.|Second **point**.' if n==6 else '') for n in range(1,14)]}
+    arg=lambda i,t:{'id':i,'title':i,'question':'','direction':'not_stated','target':t,'standing':'author'}
+    paper={'model':'m','calls':[],'map':{'not_examined':[],'statements':[say('R1','One.'),say('R2','Two.'),say('R3','Three.'),say('R4','<b>Four</b>')],'arguments':[arg('ARG1','R2'),arg('ARG2','R3')]},
+        'readings':[read('ARG1',[('R1','axiom','')]),read('ARG2',[('R2','premise',''),('R4','challenge','R2')])]}
+    assert load({**scan,'reports':[],'paper':paper})==(False,'Old scan')
+    q.locator('.path-link[data-view=arguments]').click()
+    assert q.eval_on_selector_all('.arg-map [data-from]','l=>l.map(e=>[e.dataset.from,e.dataset.to])')==[['ARG1','ARG2']]
+    q.locator('[data-map-node=ARG1]').click();assert 'ARG2 must be read again' in q.locator('.map-says').inner_text()
+    second=q.locator('#ARG2 .arg-figure');assert 'under attack' in second.locator('.ground.hit').inner_text().lower()
+    assert '<b>Four</b>' in second.locator('.attack').inner_text() and 'No reply recorded' in second.inner_text()
+    assert second.locator('.because li').count()==2 and second.locator('.because strong').inner_text()=='point'
     assert not errors,errors
     b.close()
 print('Report import passed.')

@@ -57,7 +57,7 @@ assert len(audio)==len(read('introductions.txt').splitlines())==6
 js='const recordings='+json.dumps(audio)+', spine='+read('spine.json')+', audit='+read('audit.json')+', BITS='+json.dumps(bits.load(),ensure_ascii=False,separators=(',',':'))+', PILOT='+read('pilot.json')+', AXIOM_PILOT='+read('axioms.json')+';\n'
 helpers=read('sha256.js')+read('validate.js')
 s=s.replace('</body>','<script>'+js.replace('</','<\\/')+helpers+read('bits.js')+read('graph.js')+read('convert.js')+read('app.js')+'</script></body>')
-shell=read('shell.html').replace('</head>','<style>'+css+read('paper.css')+'</style></head>')
+shell=read('shell.html').replace('</head>','<style>'+css+read('paper.css')+read('argmap.css')+'</style></head>')
 shell=swap(shell,'<textarea class="source-text"','<div id="paper-source"></div><textarea class="source-text"')
 shell=swap(shell,'sourceEl.value=c.source_text;',"sourceEl.value=c.source_text;$('#paper-source').textContent=c.source_text;")
 shell=swap(shell,'<button class="btn" id="export-open"','<button class="btn" onclick="window.print()">Print / PDF</button><button class="btn" id="export-open"')
@@ -76,6 +76,9 @@ shell=swap(shell,"  const c=candidate.companion;if(!c||",r"""  const problems=sc
   if(problems.length)throw new Error(problems.slice(0,4).join('. ')+(problems.length>4?'. '+(problems.length-4)+' more.':'.'));
   const seal=sealOf(candidate.companion);if(seal&&seal!==await recordHash(candidate.companion))throw new Error('The answers or records changed after this file was exported. Remove the REPORT-FINGERPRINT line from change_log to load an intentional edit.');
   const c=candidate.companion;if(!c||""")
+shell=swap(shell,"No argument records supplied. No inference is added by the shell.');\n}","No argument records supplied. No inference is added by the shell.');\n  drawArguments();\n}\n"+read('prose.js')+read('argmap.js'))
+shell=swap(shell,"<span>${shown(value,'Left blank — not inferred')}</span>","${window.BLANK?`<span>${shown(value)}</span>`:prose(value,'Left blank — not inferred')}")
+shell=swap(shell,"<h4>Answer at this level</h4><p>${shown(level.answer,'Unsupported — no answer recorded')}</p>","<h4>Answer at this level</h4>${window.BLANK?`<p>${shown(level.answer)}</p>`:prose(level.answer,'Unsupported — no answer recorded')}")
 # The report's own Import button takes files from every ORBITS app, not only Kimi's format.
 converter='const toReport=(()=>{const spine='+read('spine.json')+',BITS='+json.dumps(bits.load(),ensure_ascii=False,separators=(',',':'))+',reportTemplate='+read('template.json')+',reportSchemaFor=reportSchema;\n'+read('bits.js')+read('graph.js')+read('convert.js')+'return toReport})();\n'
 shell=swap(shell,"let jsonMode='export';",converter.replace('</','<\\/')+"let jsonMode='export';")
